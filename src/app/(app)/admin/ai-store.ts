@@ -45,7 +45,12 @@ export async function storeSkillSuggestions(supabase: Client, competitionId: str
     ...(await flagNewSkills(supabase, s.newSkills ?? [])).map((x) => ({ competition_id: competitionId, ...x, reason: x.reason.slice(0, 600), model })),
   ];
   if (!rows.length) return { count: 0 };
-  const { error } = await supabase.from("competition_skill_suggestions").insert(rows);
+  let { error } = await supabase.from("competition_skill_suggestions").insert(rows);
+  // Before migration 20261129000008 the duplicate-check columns do not exist yet.
+  if (error && /similar/.test(error.message)) {
+    const legacy = rows.map((r) => { const { similar_to, similarity, ...rest } = r as typeof r & { similar_to?: unknown; similarity?: unknown }; void similar_to; void similarity; return rest; });
+    ({ error } = await supabase.from("competition_skill_suggestions").insert(legacy));
+  }
   if (error) { console.error("[skill-suggestions]", error.message); return { count: 0, error: "บันทึกคำแนะนำจาก AI ไม่สำเร็จ" }; }
   return { count: rows.length };
 }
