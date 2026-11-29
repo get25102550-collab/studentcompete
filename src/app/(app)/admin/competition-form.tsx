@@ -1,11 +1,10 @@
 import { LEVELS } from "@/lib/domain/levels";
-import { COMP_CATEGORIES } from "@/lib/options";
 import type { Tables } from "@/lib/database.types";
 import type { Domain } from "@/lib/data/skills";
 import { ActionForm, Checkbox, Field, FormMessage, Select, SubmitButton, TextInput, Textarea } from "@/components/ui/forms";
 import { saveCompetition } from "./actions";
 
-export function CompetitionForm({ c, reqs = [], catalog }: { c?: Tables<"competitions">; reqs?: { skill_id: number; required_level: number }[]; catalog: Domain[] }) {
+export function CompetitionForm({ c, reqs = [], catalog, categories }: { c?: Tables<"competitions">; reqs?: { skill_id: number; required_level: number }[]; catalog: Domain[]; categories: string[] }) {
   const req = new Map(reqs.map((r) => [r.skill_id, r.required_level]));
   const lvl = [{ value: "0", label: "ไม่กำหนด" }, ...LEVELS.map((l) => ({ value: String(l.level), label: `${l.level} · ${l.th}` }))];
   const years = Array.from({ length: 8 }, (_, i) => ({ value: i + 1, label: String(i + 1) }));
@@ -15,7 +14,7 @@ export function CompetitionForm({ c, reqs = [], catalog }: { c?: Tables<"competi
       <Field label="ชื่อการแข่งขัน" name="title" required><TextInput name="title" defaultValue={c?.title} maxLength={200} /></Field>
       <div className="form-grid">
         <Field label="ผู้จัด" name="organizer" required><TextInput name="organizer" defaultValue={c?.organizer} maxLength={200} /></Field>
-        <Field label="หมวด" name="category" required><Select name="category" defaultValue={c?.category ?? ""} placeholder="เลือกหมวด" options={COMP_CATEGORIES.map((x) => ({ value: x, label: x }))} /></Field>
+        <Field label="หมวด" name="category" required><Select name="category" defaultValue={c?.category ?? ""} placeholder="เลือกหมวด" options={[...categories, ...(c?.category && !categories.includes(c.category) ? [c.category] : [])].map((x) => ({ value: x, label: x }))} /></Field>
       </div>
       <Field label="รายละเอียด" name="description" optional><Textarea name="description" defaultValue={c?.description ?? ""} rows={5} maxLength={4000} /></Field>
       <div className="form-grid">

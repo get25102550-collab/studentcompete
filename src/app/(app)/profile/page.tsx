@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { GraduationCap, School, Shuffle, Trash2, Upload, UserRound, Users } from "@/components/ui/icons";
 import { requireOnboardedUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { CAREERS, COMP_CATEGORIES, INTERESTS, SKILL_GOALS } from "@/lib/options";
+import { INTERESTS } from "@/lib/options";
+import { getOptionLists } from "@/lib/catalog/options";
 import { Avatar, Card } from "@/components/ui/core";
 import { ActionForm, FileInput, CardChoice, ChipGroup, ConfirmSubmit, Field, FormMessage, SubmitButton, TextInput, Textarea } from "@/components/ui/forms";
 import { Page, PageHeader, TwoCol } from "@/components/ui/page";
@@ -14,6 +15,7 @@ export const metadata: Metadata = { title: "โปรไฟล์" };
 export default async function ProfilePage() {
   const { user, profile: p } = await requireOnboardedUser();
   const supabase = await createClient();
+  const lists = await getOptionLists();
   const avatar = p.avatar_path ? (await supabase.storage.from("avatars").createSignedUrl(p.avatar_path, 600)).data?.signedUrl : null;
   return (
     <Page>
@@ -34,10 +36,10 @@ export default async function ProfilePage() {
             </div>
             <Field label="แนะนำตัว" name="bio" optional hint="แสดงใน portfolio สาธารณะถ้าคุณเปิดไว้"><Textarea name="bio" defaultValue={p.bio ?? ""} rows={3} maxLength={600} /></Field>
             <Field label="สิ่งที่สนใจ" name="interests" optional><ChipGroup name="interests" label="ความสนใจ" options={INTERESTS} defaultValue={p.interests} max={12} allowCustom /></Field>
-            <Field label="ทักษะที่อยากพัฒนา" name="skills_to_develop" optional><ChipGroup name="skills_to_develop" label="ทักษะที่อยากพัฒนา" options={SKILL_GOALS} defaultValue={p.skills_to_develop} max={12} allowCustom /></Field>
+            <Field label="ทักษะที่อยากพัฒนา" name="skills_to_develop" optional><ChipGroup name="skills_to_develop" label="ทักษะที่อยากพัฒนา" options={lists.skillGoals} defaultValue={p.skills_to_develop} max={12} allowCustom /></Field>
             <Field label="เป้าหมายการเรียนรู้" name="learning_goals" optional><Textarea name="learning_goals" defaultValue={p.learning_goals ?? ""} rows={2} maxLength={600} /></Field>
-            <Field label="อาชีพหรือสายที่สนใจ" name="career_interests" optional><ChipGroup name="career_interests" label="อาชีพที่สนใจ" options={CAREERS} defaultValue={p.career_interests} max={8} /></Field>
-            <Field label="หมวดการแข่งขันที่สนใจ" name="competition_categories" optional><ChipGroup name="competition_categories" label="หมวดการแข่งขัน" options={COMP_CATEGORIES} defaultValue={p.competition_categories} max={10} /></Field>
+            <Field label="อาชีพหรือสายที่สนใจ" name="career_interests" optional><ChipGroup name="career_interests" label="อาชีพที่สนใจ" options={lists.careers} defaultValue={p.career_interests} max={8} /></Field>
+            <Field label="หมวดการแข่งขันที่สนใจ" name="competition_categories" optional><ChipGroup name="competition_categories" label="หมวดการแข่งขัน" options={lists.compCategories} defaultValue={p.competition_categories} max={10} /></Field>
             <Field label="แข่งเดี่ยวหรือเป็นทีม" name="team_preference" required>
               <CardChoice name="team_preference" columns={3} defaultValue={p.team_preference ?? undefined} options={[
                 { value: "individual", title: "แข่งเดี่ยว", icon: UserRound }, { value: "team", title: "แข่งเป็นทีม", icon: Users }, { value: "either", title: "ได้ทั้งสองแบบ", icon: Shuffle },

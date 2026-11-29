@@ -7,7 +7,12 @@ import { EN_EXACT, EN_PATTERNS } from "./en";
  */
 const TH = /[฀-๿]/;
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const COMPILED = EN_PATTERNS.map(([th, en]) => ({ re: new RegExp("^" + th.split("{}").map(esc).join("(.+?)") + "$"), en }));
+// A quoted hole (“{}” or "{}") holds a name — user or catalog content — that may stay as written.
+const COMPILED = EN_PATTERNS.map(([th, en]) => {
+  const seg = th.split("{}");
+  const quoted = seg.slice(0, -1).map((a, i) => /[“"]$/.test(a) && /^[”"]/.test(seg[i + 1]));
+  return { re: new RegExp("^" + seg.map(esc).join("(.+?)") + "$"), en, quoted };
+});
 const extra = new Map<string, string>();
 
 /** Add runtime entries, e.g. skills added by admins (name_th → name_en). */
@@ -37,7 +42,7 @@ function one(s: string, depth = 0): string | null {
     if (m) {
       // Captured parts must translate too (or contain no Thai): a half-translated
       // sentence reads worse than the original, so fall through instead.
-      const parts = m.slice(1).map((v) => (TH.test(v) ? (depth < 4 ? one(norm(v), depth + 1) : null) : v));
+      const parts = m.slice(1).map((v, k) => (TH.test(v) ? (depth < 4 ? one(norm(v), depth + 1) : null) ?? (p.quoted[k] ? v : null) : v));
       if (parts.some((v) => v == null)) continue;
       let i = 0;
       return p.en.replace(/\{\}/g, () => parts[i++] ?? "");

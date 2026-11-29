@@ -9,7 +9,8 @@ import { str } from "@/lib/validation";
 import { AI_FAILURE_TEXT, aiConfigured, type AiFailure } from "@/lib/ai/gemini";
 import { analyzeCompetitionSkills, extractCompetition, searchCompetitions, type CleanSuggestions, type ExtractedCompetition } from "@/lib/ai/competitions";
 import { fetchPage } from "@/lib/fetch-page";
-import { storeSkillSuggestions } from "./ai-store";
+import { getOptionLists } from "@/lib/catalog/options";
+import { createCatalogSkill, storeSkillSuggestions } from "./ai-store";
 
 // Web search uses Gemini's Google Search grounding, which free-tier keys have no quota for.
 const SEARCH_FAILURE_TEXT: Partial<Record<AiFailure, string>> = {
@@ -44,25 +45,9 @@ async function applySuggestion(supabase: Awaited<ReturnType<typeof createClient>
   let skillId = s.skill_id;
   if (!skillId) {
     // Approved new skill: add it to the catalog first.
-    const [{ data: sameEn }, { data: sameTh }] = await Promise.all([
-      supabase.from("skills").select("id").ilike("name_en", s.new_name_en!.replace(/[\\%_]/g, (c) => "\\" + c)).limit(1),
-      supabase.from("skills").select("id").eq("name_th", s.new_name_th!).limit(1),
-    ]);
-    const same = [...(sameEn ?? []), ...(sameTh ?? [])];
-    if (same.length) skillId = same[0].id;
-    else {
-      const d = s.new_domain_id!;
-      const { data: last } = await supabase.from("skills").select("id").eq("domain_id", d).order("id", { ascending: false }).limit(1);
-      const next = (last?.[0]?.id ?? d * 100) + 1;
-      if (next >= d * 100 + 100) return "หมวดทักษะนี้เต็มแล้ว";
-      const slug = s.new_name_en!.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40) || "skill";
-      const { error } = await supabase.from("skills").insert({
-        id: next, domain_id: d, code: `${slug}_${next}`, name_th: s.new_name_th!, name_en: s.new_name_en!,
-        description_th: s.new_description_th, methods: ["evidence"], sort: 100 + (next % 100),
-      });
-      if (error) return friendlyDbError(error);
-      skillId = next;
-    }
+    const made = await createCatalogSkill(supabase, { domain_id: s.new_domain_id!, name_th: s.new_name_th!, name_en: s.new_name_en!, description_th: s.new_description_th });
+    if ("error" in made) return made.error;
+    skillId = made.id;
   }
   const { count } = await supabase.from("competition_requirements").select("skill_id", { count: "exact", head: true }).eq("competition_id", s.competition_id);
   const { data: existing } = await supabase.from("competition_requirements").select("skill_id").eq("competition_id", s.competition_id).eq("skill_id", skillId).maybeSingle();
@@ -115,7 +100,7 @@ async function importOne(userId: string, url: string, kind: "url" | "search", qu
     return { ok: false as const, error: page.error };
   }
   const { domains } = await getCatalog();
-  const res = await extractCompetition(userId, page, domains);
+  const res = await extractCompetition(userId, page, domains, (await getOptionLists()).compCategories);
   if (!res.ok) {
     await supabase.from("competition_imports").insert({ source_url: page.url, source_kind: kind, query, status: "failed", error: AI_FAILURE_TEXT[res.reason], created_by: userId });
     return { ok: false as const, error: AI_FAILURE_TEXT[res.reason] };

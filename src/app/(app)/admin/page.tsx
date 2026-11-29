@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ClipboardCheck, Plus, Sparkles } from "@/components/ui/icons";
+import { ClipboardCheck, Plus, Sparkles, ListChecks } from "@/components/ui/icons";
 import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { thDate } from "@/lib/format";
@@ -14,16 +14,18 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
   const sp = await searchParams;
   await requireAdmin();
   const supabase = await createClient();
-  const [{ data: comps }, { count }, { count: imports }] = await Promise.all([
+  const [{ data: comps }, { count }, { count: imports }, { count: entries }] = await Promise.all([
     supabase.from("competitions").select("id,title,organizer,category,deadline,is_published,is_sample,source_checked_at").order("created_at", { ascending: false }),
     supabase.from("practical_submissions").select("id", { count: "exact", head: true }).eq("status", "submitted"),
     supabase.from("competition_imports").select("id", { count: "exact", head: true }).eq("status", "pending"),
+    supabase.from("option_entries").select("id", { count: "exact", head: true }).eq("status", "pending"),
   ]);
   return (
     <Page>
       <PageHeader title="ผู้ดูแลระบบ" description="จัดการข้อมูลการแข่งขันที่ตรวจสอบแล้ว และตรวจงานปฏิบัติจริงตามเกณฑ์"
         actions={<div className="inline-form"><LinkButton href="/admin/competitions/new" icon={Plus}>เพิ่มการแข่งขัน</LinkButton>
           <LinkButton href="/admin/import" variant="outline" icon={Sparkles}>นำเข้าด้วย AI{imports ? ` (${imports})` : ""}</LinkButton>
+          <LinkButton href="/admin/catalog" variant="outline" icon={ListChecks}>รายการตัวเลือก{entries ? ` (${entries})` : ""}</LinkButton>
           <LinkButton href="/admin/reviews" variant="outline" icon={ClipboardCheck}>ตรวจงาน{count ? ` (${count})` : ""}</LinkButton></div>} />
       {sp.deleted && <Alert tone="success">ลบการแข่งขันแล้ว</Alert>}
       <Alert tone="info" title="ข้อมูลการแข่งขันต้องมาจากแหล่งจริง">เพิ่มเฉพาะการแข่งขันที่ตรวจสอบกับเว็บไซต์ผู้จัดแล้ว รายการ “ตัวอย่าง” มีไว้ทดสอบในเครื่องเท่านั้น และไม่ควรมีใน production</Alert>

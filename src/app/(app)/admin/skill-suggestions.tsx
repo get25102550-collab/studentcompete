@@ -34,6 +34,7 @@ export function SkillSuggestions({ competitionId, suggestions, current, catalog,
                     <strong>{sk ? sk.name_th : s.new_name_th}</strong>
                     {!sk && <Badge tone="info" size="sm">ทักษะใหม่ · {domains.get(s.new_domain_id ?? 0)?.name_th}</Badge>}
                     {now !== undefined && <Badge tone="warning" size="sm">ตอนนี้กำหนดไว้ระดับ {now}</Badge>}
+                    {!sk && s.similar_to && <Badge tone="warning" size="sm">{`คล้ายกับทักษะเดิม “${s.similar_to}” (${Math.round((s.similarity ?? 0) * 100)}%)`}</Badge>}
                   </div>
                   {!sk && <span className="sc-body-sm sc-muted">{s.new_name_en}{s.new_description_th ? ` · ${s.new_description_th}` : ""}</span>}
                   <span className="sc-body-sm sc-secondary">{s.reason}</span>

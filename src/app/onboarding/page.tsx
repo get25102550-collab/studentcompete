@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LanguageSwitch } from "@/components/i18n/language-switch";
+import { ExtraTranslations } from "@/components/i18n/translator";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { GraduationCap, School, UserRound, Users, Shuffle } from "@/components/ui/icons";
@@ -7,7 +8,8 @@ import { getMyProfile, requireUser } from "@/lib/auth";
 import { Wordmark } from "@/components/ui/core";
 import { StepIndicator } from "@/components/onboarding/step-indicator";
 import { ActionForm, CardChoice, ChipGroup, Field, FormMessage, SubmitButton, TextInput, Textarea } from "@/components/ui/forms";
-import { CAREERS, COMP_CATEGORIES, INTERESTS, SKILL_GOALS } from "@/lib/options";
+import { INTERESTS } from "@/lib/options";
+import { getOptionLists } from "@/lib/catalog/options";
 import { YearSelect } from "@/components/onboarding/year-select";
 import { saveStep1, saveStep2, saveStep3 } from "./actions";
 
@@ -17,6 +19,7 @@ const STEPS = ["ข้อมูลพื้นฐาน", "ความสนใ
 export default async function OnboardingPage({ searchParams }: { searchParams: Promise<{ step?: string }> }) {
   await requireUser();
   const p = await getMyProfile();
+  const lists = await getOptionLists();
   if (!p) redirect("/setup?reason=profile");
   if (p.onboarding_completed_at) redirect("/dashboard");
   const sp = await searchParams;
@@ -25,6 +28,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--color-background)" }}>
+      <ExtraTranslations pairs={lists.en} />
       <header className="sc-topnav"><Wordmark size={18} /><span className="sc-topnav__actions sc-body-sm sc-muted"><span className="hide-mobile">บันทึกความคืบหน้าอัตโนมัติทุกขั้น</span><LanguageSwitch compact /></span></header>
       <main style={{ maxWidth: 760, margin: "0 auto", padding: "32px 16px 64px", display: "flex", flexDirection: "column", gap: 24 }}>
         <StepIndicator steps={STEPS} current={step - 1} />
@@ -60,11 +64,11 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
             <ActionForm action={saveStep2} className="stack" refreshOnSuccess={false}>
               <div className="stack-sm"><h1 className="sc-h2">ความสนใจและเป้าหมาย</h1><p className="sc-secondary" style={{ margin: 0 }}>เลือกเท่าที่ตรงกับคุณ แก้ไขภายหลังได้เสมอ</p></div>
               <Field label="สิ่งที่สนใจ" name="interests" required><ChipGroup name="interests" label="ความสนใจ" options={INTERESTS} defaultValue={p.interests} max={12} allowCustom /></Field>
-              <Field label="ทักษะที่อยากพัฒนา" name="skills_to_develop" optional><ChipGroup name="skills_to_develop" label="ทักษะที่อยากพัฒนา" options={SKILL_GOALS} defaultValue={p.skills_to_develop} max={12} allowCustom /></Field>
+              <Field label="ทักษะที่อยากพัฒนา" name="skills_to_develop" optional><ChipGroup name="skills_to_develop" label="ทักษะที่อยากพัฒนา" options={lists.skillGoals} defaultValue={p.skills_to_develop} max={12} allowCustom /></Field>
               <Field label="เป้าหมายการเรียนรู้ของคุณ" htmlFor="learning_goals" name="learning_goals" optional>
                 <Textarea id="learning_goals" name="learning_goals" defaultValue={p.learning_goals ?? ""} maxLength={600} rows={3} placeholder="เช่น อยากทำโปรเจกต์วิเคราะห์ข้อมูลให้ได้ภายในเทอมนี้" />
               </Field>
-              <Field label="อาชีพหรือสายที่สนใจ" name="career_interests" optional><ChipGroup name="career_interests" label="อาชีพที่สนใจ" options={CAREERS} defaultValue={p.career_interests} max={8} /></Field>
+              <Field label="อาชีพหรือสายที่สนใจ" name="career_interests" optional><ChipGroup name="career_interests" label="อาชีพที่สนใจ" options={lists.careers} defaultValue={p.career_interests} max={8} /></Field>
               <FormMessage />
               <div className="row" style={{ justifyContent: "space-between" }}>
                 <Link href="/onboarding?step=1" className="sc-btn sc-btn--ghost">ย้อนกลับ</Link>
@@ -75,7 +79,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
           {step === 3 && (
             <ActionForm action={saveStep3} className="stack" refreshOnSuccess={false}>
               <div className="stack-sm"><h1 className="sc-h2">ความชอบด้านการแข่งขัน</h1><p className="sc-secondary" style={{ margin: 0 }}>ใช้จับคู่การแข่งขันและทีมที่เหมาะกับคุณ</p></div>
-              <Field label="หมวดการแข่งขันที่สนใจ" name="competition_categories" optional><ChipGroup name="competition_categories" label="หมวดการแข่งขัน" options={COMP_CATEGORIES} defaultValue={p.competition_categories} max={10} /></Field>
+              <Field label="หมวดการแข่งขันที่สนใจ" name="competition_categories" optional><ChipGroup name="competition_categories" label="หมวดการแข่งขัน" options={lists.compCategories} defaultValue={p.competition_categories} max={10} /></Field>
               <Field label="รูปแบบการจัดที่สะดวก" name="competition_formats" optional>
                 <CardChoice name="competition_formats" multi columns={3} defaultValue={p.competition_formats} options={[
                   { value: "online", title: "ออนไลน์" }, { value: "onsite", title: "ออนไซต์" }, { value: "hybrid", title: "ไฮบริด" },

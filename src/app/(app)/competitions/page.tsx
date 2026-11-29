@@ -6,7 +6,7 @@ import { describeCompetition, listCompetitions, profileForMatch, toMatchInput } 
 import { getMyLevelMap } from "@/lib/data/skills";
 import { matchCompetition, type CompetitionStatus } from "@/lib/domain/matching";
 import { aiConfigured, embed, toPgVector } from "@/lib/ai/gemini";
-import { COMP_CATEGORIES } from "@/lib/options";
+import { getOptionLists } from "@/lib/catalog/options";
 import { Card, Ico, LinkButton } from "@/components/ui/core";
 import { Alert, EmptyState } from "@/components/ui/feedback";
 import { CompetitionCard } from "@/components/ui/skill";
@@ -71,7 +71,7 @@ export default async function CompetitionsPage({ searchParams }: { searchParams:
         <button type="submit" className="sc-btn sc-btn--secondary">ค้นหา</button>
       </form>
       <div className="stack-sm">
-        <div className="row" aria-label="หมวด">{chip("category", undefined, "ทุกหมวด")}{COMP_CATEGORIES.map((c) => chip("category", c, c))}</div>
+        <div className="row" aria-label="หมวด">{chip("category", undefined, "ทุกหมวด")}{(await getOptionLists()).compCategories.map((c) => chip("category", c, c))}</div>
         <div className="row" aria-label="สถานะ">{chip("status", undefined, "ยังเปิดรับ")}{chip("status", "closing-soon", "ใกล้ปิดรับ")}{chip("status", "closed", "ปิดรับแล้ว")}{chip("level", "mine", "ตรงกับระดับการศึกษาของฉัน")}</div>
       </div>
       {semanticNote && <Alert tone="warning">{semanticNote}</Alert>}

@@ -40,7 +40,7 @@ export const EN_EXACT: Record<string, string> = {
  "เดี่ยวหรือทีม": "Individual or team",
  "ตรวจสอบกับแหล่งทางการเมื่อ": "Checked against the official source on",
  "ต้องเป็นแหล่งข้อมูลจริงของผู้จัด": "Must be the organizer's real source",
- "ทักษะที่แนะนำ (ใช้คำนวณความพร้อม)": "Recommended skills (used for readiness)",
+ "ทักษะที่แนะนำ (ใช้คำนวณความพร้อม)": "Recommended skills (for readiness)",
  "ทีม": "Team",
  "บันทึก": "Save",
  "ปิดรับสมัคร": "Application deadline",
@@ -1223,18 +1223,51 @@ export const EN_EXACT: Record<string, string> = {
  "งานปฏิบัติ: ออกแบบและทดสอบหน้าจอ": "Practical task: design and test screens",
  "งานปฏิบัติ: พิตช์ 3 นาที": "Practical task: 3-minute pitch",
  "ค้นหาอัตโนมัติไม่ได้: คีย์ Gemini นี้ไม่มีโควตาสำหรับการค้นหาผ่าน Google (ต้องเปิด billing ใน Google AI Studio) ระหว่างนี้ใช้ช่อง \"จากลิงก์\" แทนได้": "Automatic search is unavailable: this Gemini key has no quota for Google Search (turn on billing in Google AI Studio). Use the \"From link\" box for now",
- "ค้นหาอัตโนมัติไม่สำเร็จ ลองใหม่อีกครั้ง หรือใช้ช่อง \"จากลิงก์\" แทน": "Automatic search failed. Try again, or use the \"From link\" box instead"
+ "ค้นหาอัตโนมัติไม่สำเร็จ ลองใหม่อีกครั้ง หรือใช้ช่อง \"จากลิงก์\" แทน": "Automatic search failed. Try again, or use the \"From link\" box instead",
+ "(เคยไม่อนุมัติ)": "(previously rejected)",
+ "AI ไม่พบรายการที่ควรเพิ่มในตอนนี้": "AI found nothing worth adding right now",
+ "เพิ่มเข้าคลังทักษะแล้ว": "Added to the skill catalog",
+ "มีรายการนี้อยู่แล้ว": "This entry already exists",
+ "ไม่พบรายการ": "Entry not found",
+ "ไม่อนุมัติแล้ว": "Rejected",
+ "เลือกรายการ": "Choose a list",
+ "AI กำลังเสนอและตรวจรายการซ้ำ": "AI is proposing and checking for duplicates",
+ "AI ดูจากการแข่งขันในระบบและสิ่งที่นักเรียนพิมพ์เองซึ่งยังไม่มีในรายการ รายการที่ซ้ำกับของเดิมจะถูกตัดออก ส่วนที่คล้ายจะมีป้ายเตือน": "AI looks at competitions in the system and what students typed that isn't in the list yet. Duplicates of existing entries are dropped; similar ones get a warning badge",
+ "กดให้ AI เสนอด้านบนเพื่อเริ่ม": "Ask AI to propose above to get started",
+ "ชื่อที่ใช้ในรายการ": "Name shown in the list",
+ "ชื่อภาษาอังกฤษ": "English name",
+ "เช่น สายสุขภาพ, การแข่งขันด้านพลังงาน": "e.g. health careers, energy competitions",
+ "ตัดสินล่าสุด": "Recently decided",
+ "ทิศทางที่อยากได้": "Direction (optional)",
+ "ไม่พบรายการซ้ำ": "No duplicates found",
+ "รายการตัวเลือก": "Pick lists",
+ "ให้ AI เสนอ": "Ask AI to propose",
+ "ให้ AI เสนอรายการใหม่": "Ask AI for new entries",
+ "ให้ AI เสนอรายการใหม่ในอาชีพที่สนใจ ทักษะที่อยากพัฒนา หมวดการแข่งขัน และคลังทักษะที่ใช้คำนวณความพร้อม AI ตรวจรายการซ้ำหรือคล้ายกับของเดิมทุกครั้ง และทุกรายการต้องผ่านการอนุมัติของคุณก่อนนักเรียนจะเห็น": "Let AI propose new careers, skills to develop, competition categories and catalog skills used for readiness. AI checks every entry for duplicates or near-duplicates, and each one needs your approval before students see it",
+ "อนุมัติแล้ว": "Approved"
 };
 
 /** Templates: {} is a value (number, name, date). Longest literal text first. */
 export const EN_PATTERNS: [string, string][] = [
  [
+  "เพิ่ม {} รายการเข้าคิวรออนุมัติ ({} รายการคล้ายกับรายการเดิม โปรดตรวจ) · ตัดรายการซ้ำออก {} รายการ",
+  "Added {} entries to the approval queue ({} look similar to existing entries, please check) · {} duplicates removed"
+ ],
+ [
   "{} รายการ · ตรวจสอบกับลิงก์ต้นทางก่อนอนุมัติ ข้อมูลจาก AI อาจผิดพลาดได้",
   "{} items · Check against the source link before approving. AI data can be wrong"
  ],
  [
+  "เพิ่ม {} รายการเข้าคิวรออนุมัติ ({} รายการคล้ายกับรายการเดิม โปรดตรวจ)",
+  "Added {} entries to the approval queue ({} look similar to existing entries, please check)"
+ ],
+ [
   "พบ {} หน้า AI กรอกข้อมูลได้ {} รายการ{} ทั้งหมดรอคุณตรวจสอบและอนุมัติ",
   "Found {} pages. AI filled in {} items{}. All are waiting for your review and approval"
+ ],
+ [
+  "AI เสนอ {} รายการ แต่ซ้ำกับรายการที่มีอยู่ทั้งหมด จึงไม่ได้เพิ่ม",
+  "AI proposed {} entries, but all duplicate existing ones, so nothing was added"
  ],
  [
   "ยังไม่ถึงเกณฑ์ระดับปานกลาง (ความรู้ ≥ {}% และการประยุกต์ ≥ {}%)",
@@ -1251,6 +1284,10 @@ export const EN_PATTERNS: [string, string][] = [
  [
   "{} ผ่านเกณฑ์ระดับปานกลาง (ความรู้ ≥ {}% และการประยุกต์ ≥ {}%)",
   "{} meets the intermediate level (knowledge ≥ {}% and application ≥ {}%)"
+ ],
+ [
+  "เพิ่ม {} รายการเข้าคิวรออนุมัติ · ตัดรายการซ้ำออก {} รายการ",
+  "Added {} entries to the approval queue · {} duplicates removed"
  ],
  [
   "ผู้ประเมินตรวจงานปฏิบัติจริง \"{}\" ตามเกณฑ์ และให้ระดับ{}: {}",
@@ -1273,6 +1310,10 @@ export const EN_PATTERNS: [string, string][] = [
   "({} could not be read, see the reasons below)"
  ],
  [
+  "ซ้ำกับ “{}” ที่มีอยู่แล้ว จึงอนุมัติไม่ได้",
+  "Duplicates the existing “{}”, so it can't be approved"
+ ],
+ [
   "ทีมที่คุณเป็นหัวหน้า {} ทีมจะถูกลบไปด้วย",
   "The {} teams you lead will also be deleted"
  ],
@@ -1289,6 +1330,10 @@ export const EN_PATTERNS: [string, string][] = [
   "Type “{}” exactly to confirm"
  ],
  [
+  "{} รายการ · แก้คำได้ก่อนกดอนุมัติ",
+  "{} entries · you can edit the wording before approving"
+ ],
+ [
   "อนุมัติได้ {} รายการ ไม่สำเร็จ: {}",
   "Approved {} items. Failed: {}"
  ],
@@ -1299,6 +1344,14 @@ export const EN_PATTERNS: [string, string][] = [
  [
   "ทำเครื่องหมายว่ายังไม่เสร็จ: {}",
   "Mark as not done: {}"
+ ],
+ [
+  "เพิ่ม {} รายการเข้าคิวรออนุมัติ",
+  "Added {} entries to the approval queue"
+ ],
+ [
+  "{} (รออนุมัติในหน้าการแข่งขัน)",
+  "{} (pending on a competition page)"
  ],
  [
   "เกณฑ์การประเมิน (rubric v{})",
@@ -1315,6 +1368,10 @@ export const EN_PATTERNS: [string, string][] = [
  [
   "การประยุกต์ถูก {}/{} ข้อ ({}%)",
   "Application: {}/{} correct ({}%)"
+ ],
+ [
+  "คล้ายกับทักษะเดิม “{}” ({}%)",
+  "Similar to existing skill “{}” ({}%)"
  ],
  [
   "ประเมินเมื่อ {} · เกณฑ์ v{}",
@@ -1339,6 +1396,10 @@ export const EN_PATTERNS: [string, string][] = [
  [
   "เลือกได้ไม่เกิน {} รายการ",
   "Choose up to {} items"
+ ],
+ [
+  "เพิ่ม “{}” เข้ารายการแล้ว",
+  "Added “{}” to the list"
  ],
  [
   "คุณทำไปแล้ว {} จาก {} ขั้น",
@@ -1429,12 +1490,20 @@ export const EN_PATTERNS: [string, string][] = [
   "The website responded {}"
  ],
  [
+  "{} (เคยไม่อนุมัติ)",
+  "{} (previously rejected)"
+ ],
+ [
   "รอพิจารณา {} คำขอ",
   "{} requests pending"
  ],
  [
   "{} ชั่วโมงที่แล้ว",
   "{} hours ago"
+ ],
+ [
+  "คล้ายกับ “{}” ({}%)",
+  "Similar to “{}” ({}%)"
  ],
  [
   "ตรวจสอบล่าสุด {}",
@@ -1493,6 +1562,10 @@ export const EN_PATTERNS: [string, string][] = [
   "{}: {}, target {}"
  ],
  [
+  "{} (มี {} รายการ)",
+  "{} ({} entries)"
+ ],
+ [
   "แก้ไขล่าสุด {}",
   "Last edited {}"
  ],
@@ -1507,6 +1580,10 @@ export const EN_PATTERNS: [string, string][] = [
  [
   "{} นาทีที่แล้ว",
   "{} minutes ago"
+ ],
+ [
+  "{} (รออนุมัติ)",
+  "{} (pending)"
  ],
  [
   "สร้างเมื่อ {}",
@@ -1647,6 +1724,10 @@ export const EN_PATTERNS: [string, string][] = [
  [
   "เพิ่ม{}",
   "Add {}"
+ ],
+ [
+  "หมวด {}",
+  "Domain: {}"
  ],
  [
   "{}–{} คน",

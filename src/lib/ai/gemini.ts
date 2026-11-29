@@ -140,6 +140,29 @@ export async function embed(text: string, task: "RETRIEVAL_DOCUMENT" | "RETRIEVA
   }
 }
 
+/** Embeddings for several short texts in one call (unit length), or null when AI is unavailable. Never throws. */
+export async function embedMany(texts: string[], task: "SEMANTIC_SIMILARITY" | "RETRIEVAL_DOCUMENT" = "SEMANTIC_SIMILARITY"): Promise<number[][] | null> {
+  const g = ai();
+  if (!g || !texts.length) return null;
+  try {
+    const out: number[][] = [];
+    for (let i = 0; i < texts.length; i += 100) {
+      const res = await g.models.embedContent({
+        model: EMBED_MODEL,
+        contents: texts.slice(i, i + 100).map((t) => t.slice(0, 2000)),
+        config: { outputDimensionality: 768, taskType: task, httpOptions: { timeout: 20_000 } },
+      });
+      const vs = res.embeddings?.map((e) => e.values ?? []) ?? [];
+      if (vs.length !== Math.min(100, texts.length - i)) return null;
+      for (const v of vs) { const n = Math.sqrt(v.reduce((s, x) => s + x * x, 0)) || 1; out.push(v.map((x) => x / n)); }
+    }
+    return out;
+  } catch (e) {
+    console.error("[gemini-embed-many]", (e as Error).message?.slice(0, 200));
+    return null;
+  }
+}
+
 export const toPgVector = (v: number[]) => `[${v.join(",")}]`;
 export const hashInput = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).digest("hex").slice(0, 32);
 

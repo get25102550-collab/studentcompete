@@ -4,6 +4,7 @@ import { Sidebar } from "@/components/shell/sidebar";
 import { MobileNav, TopBar } from "@/components/shell/topbar";
 import { signOut } from "@/app/(auth)/actions";
 import { getCatalog } from "@/lib/data/skills";
+import { getOptionLists } from "@/lib/catalog/options";
 import { ExtraTranslations } from "@/components/i18n/translator";
 import { markAllNotificationsRead } from "./shared-actions";
 
@@ -20,6 +21,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   // Skill and domain names live in the database (admins can add skills): give the English translator their names.
   const names: Record<string, string> = {};
   for (const d of catalog.domains) { names[d.name_th] = d.name_en; for (const s of d.skills) names[s.name_th] = s.name_en; }
+  Object.assign(names, (await getOptionLists()).en);
   // pending applications to teams I own
   const { data: owned } = await supabase.from("teams").select("id").eq("owner_id", user.id);
   let apps = 0;

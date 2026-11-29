@@ -78,11 +78,11 @@ export async function analyzeCompetitionSkills(userId: string, competition: Comp
    Extraction: read a competition web page and fill the competition form.
    ------------------------------------------------------------------------- */
 
-export const extractionSchema = z.object({
+const extractionSchemaFor = (categories: string[]) => z.object({
   is_competition: z.boolean(),
   title: z.string().max(200),
   organizer: z.string().max(200),
-  category: z.enum(COMP_CATEGORIES as [string, ...string[]]),
+  category: z.enum((categories.length ? categories : COMP_CATEGORIES) as [string, ...string[]]),
   description: z.string().max(2000),
   deadline: z.string().max(10),
   starts_on: z.string().max(10),
@@ -124,10 +124,10 @@ const isoDate = (s: string) => (/^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(D
 const nz = (n: number) => (n > 0 ? n : null);
 const ns = (s: string) => (s.trim() ? s.trim() : null);
 
-export async function extractCompetition(userId: string, page: { url: string; title: string; text: string; image: string | null }, domains: Domain[]):
+export async function extractCompetition(userId: string, page: { url: string; title: string; text: string; image: string | null }, domains: Domain[], categories: string[] = COMP_CATEGORIES):
   Promise<{ ok: true; data: ExtractedCompetition; model: string } | { ok: false; reason: AiFailure }> {
   const res = await generateStructured({
-    userId, feature: "competition_import", schema: extractionSchema, instruction: EXTRACT_INSTRUCTION,
+    userId, feature: "competition_import", schema: extractionSchemaFor(categories), instruction: EXTRACT_INSTRUCTION,
     input: { url: page.url, page_title: page.title, page: page.text, today: new Date().toISOString().slice(0, 10), catalog: catalogInput(domains) },
   });
   if (!res.ok) return res;

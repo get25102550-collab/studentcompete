@@ -279,14 +279,14 @@ isOneToOne: false
                   ]
                 },"competition_skill_suggestions": {
                   Row: {
-                    "competition_id": string,"created_at": string,"decided_at": string | null,"decided_by": string | null,"id": string,"model": string | null,"new_description_th": string | null,"new_domain_id": number | null,"new_name_en": string | null,"new_name_th": string | null,"reason": string,"required_level": number,"skill_id": number | null,"status": string
+                    "competition_id": string,"created_at": string,"decided_at": string | null,"decided_by": string | null,"id": string,"model": string | null,"new_description_th": string | null,"new_domain_id": number | null,"new_name_en": string | null,"new_name_th": string | null,"reason": string,"required_level": number,"similar_to": string | null,"similarity": number | null,"skill_id": number | null,"status": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "competition_id": string,"created_at"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"id"?: string,"model"?: string | null,"new_description_th"?: string | null,"new_domain_id"?: number | null,"new_name_en"?: string | null,"new_name_th"?: string | null,"reason": string,"required_level": number,"skill_id"?: number | null,"status"?: string
+                    "competition_id": string,"created_at"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"id"?: string,"model"?: string | null,"new_description_th"?: string | null,"new_domain_id"?: number | null,"new_name_en"?: string | null,"new_name_th"?: string | null,"reason": string,"required_level": number,"similar_to"?: string | null,"similarity"?: number | null,"skill_id"?: number | null,"status"?: string
                   }
                   Update: {
-                    "competition_id"?: string,"created_at"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"id"?: string,"model"?: string | null,"new_description_th"?: string | null,"new_domain_id"?: number | null,"new_name_en"?: string | null,"new_name_th"?: string | null,"reason"?: string,"required_level"?: number,"skill_id"?: number | null,"status"?: string
+                    "competition_id"?: string,"created_at"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"id"?: string,"model"?: string | null,"new_description_th"?: string | null,"new_domain_id"?: number | null,"new_name_en"?: string | null,"new_name_th"?: string | null,"reason"?: string,"required_level"?: number,"similar_to"?: string | null,"similarity"?: number | null,"skill_id"?: number | null,"status"?: string
                   }
                   Relationships: [
                     {
@@ -414,6 +414,32 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"option_entries": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"decided_at": string | null,"decided_by": string | null,"description": string | null,"domain_id": number | null,"id": string,"kind": string,"label_en": string | null,"model": string | null,"reason": string | null,"similar_to": string | null,"similarity": number | null,"skill_id": number | null,"status": string,"value": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"decided_at"?: string | null,"decided_by"?: string | null,"description"?: string | null,"domain_id"?: number | null,"id"?: string,"kind": string,"label_en"?: string | null,"model"?: string | null,"reason"?: string | null,"similar_to"?: string | null,"similarity"?: number | null,"skill_id"?: number | null,"status"?: string,"value": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"decided_at"?: string | null,"decided_by"?: string | null,"description"?: string | null,"domain_id"?: number | null,"id"?: string,"kind"?: string,"label_en"?: string | null,"model"?: string | null,"reason"?: string | null,"similar_to"?: string | null,"similarity"?: number | null,"skill_id"?: number | null,"status"?: string,"value"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "option_entries_domain_id_fkey"
+      columns: ["domain_id"]
+isOneToOne: false
+      referencedRelation: "skill_domains"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "option_entries_skill_id_fkey"
+      columns: ["skill_id"]
+isOneToOne: false
+      referencedRelation: "skills"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"practical_submissions": {
                   Row: {
