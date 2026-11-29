@@ -6,10 +6,16 @@ import { requireAdmin } from "@/lib/auth";
 import { getCatalog } from "@/lib/data/skills";
 import { friendlyDbError, type ActionState } from "@/lib/action";
 import { str } from "@/lib/validation";
-import { AI_FAILURE_TEXT, aiConfigured } from "@/lib/ai/gemini";
+import { AI_FAILURE_TEXT, aiConfigured, type AiFailure } from "@/lib/ai/gemini";
 import { analyzeCompetitionSkills, extractCompetition, searchCompetitions, type CleanSuggestions, type ExtractedCompetition } from "@/lib/ai/competitions";
 import { fetchPage } from "@/lib/fetch-page";
 import { storeSkillSuggestions } from "./ai-store";
+
+// Web search uses Gemini's Google Search grounding, which free-tier keys have no quota for.
+const SEARCH_FAILURE_TEXT: Partial<Record<AiFailure, string>> = {
+  rate_limited: "ค้นหาอัตโนมัติไม่ได้: คีย์ Gemini นี้ไม่มีโควตาสำหรับการค้นหาผ่าน Google (ต้องเปิด billing ใน Google AI Studio) ระหว่างนี้ใช้ช่อง \"จากลิงก์\" แทนได้",
+  error: "ค้นหาอัตโนมัติไม่สำเร็จ ลองใหม่อีกครั้ง หรือใช้ช่อง \"จากลิงก์\" แทน",
+};
 
 const UUID = /^[0-9a-f-]{36}$/i;
 
@@ -142,7 +148,7 @@ export async function searchAndImport(_: ActionState, fd: FormData): Promise<Act
   if (query.length < 2) return { fieldErrors: { query: "พิมพ์หัวข้อที่ต้องการค้นหา" } };
   const level = (["high_school", "university"].includes(str(fd, "level")) ? str(fd, "level") : "any") as "high_school" | "university" | "any";
   const found = await searchCompetitions(user.id, query, level, 5);
-  if (!found.ok) return { error: AI_FAILURE_TEXT[found.reason] };
+  if (!found.ok) return { error: SEARCH_FAILURE_TEXT[found.reason] ?? AI_FAILURE_TEXT[found.reason] };
   const supabase = await createClient();
   // Skip pages we already have as competitions or pending imports.
   const [{ data: comps }, { data: imps }] = await Promise.all([

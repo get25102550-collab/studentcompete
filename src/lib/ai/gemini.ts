@@ -21,14 +21,17 @@ const retryable = (e: unknown) => { const st = (e as { status?: number }).status
 
 async function withModels<T>(run: (model: string) => Promise<T>): Promise<{ value: T; model: string }> {
   let last: unknown;
+  let quota: unknown;
   for (const model of MODELS) {
     try { return { value: await run(model), model }; } catch (e) {
       last = e;
+      if ((e as { status?: number }).status === 429) quota = e;
       console.warn("[gemini] model", model, "failed:", (e as { status?: number }).status ?? "", (e as Error).message?.slice(0, 120));
       if (!retryable(e)) break;
     }
   }
-  throw last;
+  // A quota error is the real cause even if a later fallback model only says "not found".
+  throw quota ?? last;
 }
 const EMBED_MODEL = process.env.GEMINI_EMBEDDING_MODEL || "gemini-embedding-001";
 const LIMIT = Number(process.env.AI_RATE_LIMIT_PER_HOUR || 30);
