@@ -537,6 +537,7 @@ export const EN_EXACT: Record<string, string> = {
  "ค่าเริ่มต้นเป็นส่วนตัวทั้งหมด คุณเลือกเองว่าจะเปิดอะไร": "Everything is private by default. You choose what to share",
  "ชื่อลิงก์ portfolio": "Portfolio link name",
  "Portfolio ฉบับเต็ม": "Full portfolio",
+ "ดู portfolio ฉบับเต็ม": "View full portfolio",
  "แนบลิงก์ (เช่น Google Drive) หรือไฟล์ PDF ให้คนที่เปิดลิงก์ portfolio ของคุณกดดูได้": "Attach a link (such as Google Drive) or a PDF that people who open your portfolio link can view",
  "ลิงก์ portfolio": "Portfolio link",
  "เช่น ลิงก์ Google Drive หรือ Canva ตั้งค่าแชร์เป็น “ทุกคนที่มีลิงก์” ก่อน": "For example a Google Drive or Canva link. Set sharing to “Anyone with the link” first",

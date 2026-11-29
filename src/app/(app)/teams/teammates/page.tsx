@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Search, Send, Sparkles, UserSearch } from "@/components/ui/icons";
+import { FolderOpen, Search, Send, Sparkles, UserSearch } from "@/components/ui/icons";
 import { requireOnboardedUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { getMyLevelMap } from "@/lib/data/skills";
@@ -27,7 +27,13 @@ export default async function Teammates({ searchParams }: { searchParams: Promis
     query, getMyLevelMap(user.id), skillNameMap(),
     supabase.from("teams").select("id,name,team_positions(id,title,is_open)").eq("owner_id", user.id),
   ]);
-  const levels = await levelsFor((people ?? []).map((p) => p.id!).filter(Boolean));
+  const ids = (people ?? []).map((p) => p.id!).filter(Boolean);
+  const [levels, { data: portfolios }] = await Promise.all([
+    levelsFor(ids),
+    // Only portfolios their owners made public appear in this view.
+    ids.length ? supabase.from("public_portfolios").select("id,public_handle").in("id", ids) : Promise.resolve({ data: [] as { id: string | null; public_handle: string | null }[] }),
+  ]);
+  const handleOf = new Map((portfolios ?? []).filter((x) => x.id && x.public_handle).map((x) => [x.id!, x.public_handle!]));
   const me = toPerson(profile, myLevels);
   const rows = (people ?? []).map((p) => ({ p, lv: levels.get(p.id!) ?? new Map(), m: matchTeammate(me, toPerson(p, levels.get(p.id!)), names) }))
     .sort((a, b) => b.m.score - a.m.score);
@@ -70,6 +76,9 @@ export default async function Teammates({ searchParams }: { searchParams: Promis
                 {(p.interests ?? []).length > 0 && <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>{(p.interests ?? []).slice(0, 4).map((i) => <Tag key={i}>{i}</Tag>)}</div>}
                 <p className="sc-body-sm sc-muted" style={{ margin: 0 }}>{[p.experience_level && EXPERIENCE_LABEL[p.experience_level], p.team_preference && TEAM_PREF_LABEL[p.team_preference]].filter(Boolean).join(" · ")}</p>
                 <p className="sc-body-sm" style={{ margin: 0, display: "flex", gap: 6, color: "var(--color-text-secondary)" }}><Ico icon={Sparkles} size={14} /><span>{m.reasons.slice(0, 2).join(" · ")}</span></p>
+                {handleOf.has(p.id!) && (
+                  <LinkButton href={`/p/${handleOf.get(p.id!)}`} size="sm" variant="secondary" icon={FolderOpen} target="_blank" rel="noopener" style={{ width: "fit-content" }}>ดู portfolio ฉบับเต็ม</LinkButton>
+                )}
                 {teamOpts.length > 0 && (
                   <details className="invite-details">
                     <summary className="sc-btn sc-btn--outline sc-btn--sm" style={{ width: "fit-content" }}><Ico icon={Send} size={14} />เชิญเข้าทีม</summary>

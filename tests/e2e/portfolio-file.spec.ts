@@ -53,3 +53,24 @@ test("students can attach a Drive link and a PDF to their public portfolio", asy
   await expect(visitor.getByRole("link", { name: "เปิดลิงก์ portfolio" })).toBeVisible();
   await ctx.close();
 });
+
+test("find teammates links to a student's public portfolio", async ({ page, browser }) => {
+  const id = uniq().slice(-6);
+  await signUp(page, `เพื่อนมีพอร์ต ${id}`, `tm-${id}@example.test`);
+  await onboard(page);
+  await page.goto("/settings");
+  await page.getByRole("switch", { name: /^ให้นักเรียนคนอื่นค้นหาโปรไฟล์ของฉันได้/ }).click();
+  await page.getByRole("switch", { name: /^เปิด portfolio สาธารณะ/ }).click();
+  await page.locator('input[name="public_handle"]').fill(`tm-${id}`);
+  await page.getByRole("button", { name: "บันทึก", exact: true }).first().click();
+  await expect(page.getByText("บันทึกการตั้งค่าความเป็นส่วนตัวแล้ว")).toBeVisible();
+
+  const ctx = await browser.newContext();
+  const other = await ctx.newPage();
+  await signUp(other, `ผู้หาทีม ${id}`, `seek-${id}@example.test`);
+  await onboard(other);
+  await other.goto(`/teams/teammates?q=${encodeURIComponent(`เพื่อนมีพอร์ต ${id}`)}`);
+  const card = other.locator("article", { hasText: `เพื่อนมีพอร์ต ${id}` });
+  await expect(card.getByRole("link", { name: "ดู portfolio ฉบับเต็ม" })).toHaveAttribute("href", `/p/tm-${id}`);
+  await ctx.close();
+});
