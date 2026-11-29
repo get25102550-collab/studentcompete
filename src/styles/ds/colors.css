@@ -1,0 +1,73 @@
+:root{
+/* ---- Base: Green (brand #16954B = 500) ---- */
+--sc-green-50:#E9F6EE;--sc-green-100:#CCEBD7;--sc-green-200:#9AD6AF;--sc-green-300:#5FBD82;--sc-green-400:#2FA662;
+--sc-green-500:#16954B;--sc-green-600:#127F40;--sc-green-700:#0F6B36;--sc-green-800:#0B532A;--sc-green-900:#073A1D;
+/* ---- Base: Navy (brand #013B55 = 600) ---- */
+--sc-navy-50:#EAF1F5;--sc-navy-100:#CFDFE8;--sc-navy-200:#9EBFD0;--sc-navy-300:#6596B0;--sc-navy-400:#2F6E8D;
+--sc-navy-500:#0B5375;--sc-navy-600:#013B55;--sc-navy-700:#012F44;--sc-navy-800:#012334;--sc-navy-900:#001824;
+/* ---- Base: Neutral (cool, navy-tinted) ---- */
+--sc-neutral-0:#FFFFFF;--sc-neutral-25:#F7F9FA;--sc-neutral-50:#F0F3F5;--sc-neutral-100:#E3E8EC;--sc-neutral-200:#CCD4DA;
+--sc-neutral-300:#A8B4BD;--sc-neutral-400:#7C8A95;--sc-neutral-500:#5B6A75;--sc-neutral-600:#43515B;--sc-neutral-700:#2D3A43;
+--sc-neutral-800:#1B2830;--sc-neutral-900:#0E1A21;
+/* ---- Base: Status hues ---- */
+--sc-amber-50:#FFF5E6;--sc-amber-200:#F7CF8F;--sc-amber-500:#D9820F;--sc-amber-700:#9A5300;
+--sc-red-50:#FDEEEC;--sc-red-200:#F2B8B1;--sc-red-500:#D2453A;--sc-red-600:#B8362C;--sc-red-700:#962A22;
+--sc-blue-50:#E9F2FA;--sc-blue-200:#A9CBEA;--sc-blue-500:#2A79BF;--sc-blue-700:#1A5A92;
+
+/* ======== Semantic ======== */
+--color-primary:var(--sc-green-600);           /* action fill: white text = 5.0:1 */
+--color-primary-hover:var(--sc-green-700);
+--color-primary-active:var(--sc-green-800);
+--color-primary-subtle:var(--sc-green-50);
+--color-primary-subtle-hover:var(--sc-green-100);
+--color-primary-brand:var(--sc-green-500);     /* brand green: progress, fills, icons, large text */
+--color-primary-text:var(--sc-green-700);      /* green text/links on white: 6.5:1 */
+--color-on-primary:#FFFFFF;
+
+--color-secondary:var(--sc-navy-600);
+--color-secondary-hover:var(--sc-navy-700);
+--color-secondary-active:var(--sc-navy-800);
+--color-secondary-subtle:var(--sc-navy-50);
+--color-on-secondary:#FFFFFF;
+
+--color-background:var(--sc-neutral-25);
+--color-surface:var(--sc-neutral-0);
+--color-surface-muted:var(--sc-neutral-50);
+--color-surface-elevated:var(--sc-neutral-0);
+--color-surface-inverse:var(--sc-navy-600);
+--color-overlay:rgba(1,24,36,.48);
+
+--color-border:var(--sc-neutral-100);
+--color-border-strong:var(--sc-neutral-200);
+--color-border-input:var(--sc-neutral-300);
+--color-border-focus:var(--sc-navy-500);
+
+--color-text-primary:var(--sc-neutral-900);
+--color-text-heading:var(--sc-navy-600);
+--color-text-secondary:var(--sc-neutral-600);
+--color-text-muted:var(--sc-neutral-500);
+--color-text-disabled:var(--sc-neutral-400);
+--color-text-inverse:#FFFFFF;
+--color-text-inverse-muted:#B9CEDA;
+--color-link:var(--sc-green-700);
+--color-link-hover:var(--sc-green-800);
+
+--color-success:var(--sc-green-600);--color-success-text:var(--sc-green-700);--color-success-subtle:var(--sc-green-50);--color-success-border:var(--sc-green-200);
+--color-warning:var(--sc-amber-500);--color-warning-text:var(--sc-amber-700);--color-warning-subtle:var(--sc-amber-50);--color-warning-border:var(--sc-amber-200);
+--color-error:var(--sc-red-600);--color-error-text:var(--sc-red-700);--color-error-subtle:var(--sc-red-50);--color-error-border:var(--sc-red-200);
+--color-info:var(--sc-blue-500);--color-info-text:var(--sc-blue-700);--color-info-subtle:var(--sc-blue-50);--color-info-border:var(--sc-blue-200);
+
+--focus-ring:var(--sc-navy-500);
+--focus-ring-offset:#FFFFFF;
+
+/* ======== Skill level visual language (navy ramp — proficiency is not "good/bad") ======== */
+--level-1:var(--sc-navy-200);--level-2:var(--sc-navy-300);--level-3:var(--sc-navy-500);--level-4:var(--sc-navy-700);
+--level-track:var(--sc-neutral-100);
+--level-insufficient:var(--sc-amber-500);
+--level-not-assessed:var(--sc-neutral-300);
+
+/* ======== AI recommendation labels ======== */
+--rec-ready:var(--sc-green-700);--rec-ready-bg:var(--sc-green-50);
+--rec-growth:var(--sc-blue-700);--rec-growth-bg:var(--sc-blue-50);
+--rec-future:var(--sc-navy-600);--rec-future-bg:var(--sc-neutral-50);
+}

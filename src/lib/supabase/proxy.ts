@@ -1,0 +1,59 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { createServerClient } from "@supabase/ssr";
+import type { Database } from "@/lib/database.types";
+
+const PUBLIC_PREFIXES = ["/", "/login", "/signup", "/forgot-password", "/reset-password", "/auth", "/p/", "/legal"];
+
+function isPublic(pathname: string) {
+  if (pathname === "/") return true;
+  return PUBLIC_PREFIXES.some((p) => p !== "/" && (pathname === p || pathname.startsWith(p.endsWith("/") ? p : p + "/")));
+}
+
+/** Refreshes the Supabase session cookie and redirects anonymous users away from app pages. */
+export async function updateSession(request: NextRequest) {
+  let response = NextResponse.next({ request });
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key) {
+    // Not configured yet (e.g. first deploy): keep the landing and legal pages, explain everything else.
+    const { pathname } = request.nextUrl;
+    if (pathname === "/" || pathname === "/setup" || pathname.startsWith("/legal")) return response;
+    const setup = request.nextUrl.clone();
+    setup.pathname = "/setup";
+    setup.search = "";
+    return NextResponse.rewrite(setup);
+  }
+
+  const supabase = createServerClient<Database>(url, key, {
+    cookies: {
+      getAll() {
+        return request.cookies.getAll();
+      },
+      setAll(cookiesToSet) {
+        cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+        response = NextResponse.next({ request });
+        cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+      },
+    },
+  });
+
+  // Do not run code between createServerClient and getUser().
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const { pathname, search } = request.nextUrl;
+  if (!user && !isPublic(pathname)) {
+    const login = request.nextUrl.clone();
+    login.pathname = "/login";
+    login.search = `?next=${encodeURIComponent(pathname + search)}`;
+    return NextResponse.redirect(login);
+  }
+  if (user && (pathname === "/login" || pathname === "/signup")) {
+    const dest = request.nextUrl.clone();
+    dest.pathname = "/dashboard";
+    dest.search = "";
+    return NextResponse.redirect(dest);
+  }
+  return response;
+}

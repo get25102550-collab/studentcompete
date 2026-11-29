@@ -1,0 +1,16 @@
+:root{
+--layout-content-max:1280px;--layout-reading-max:720px;
+--layout-sidebar-width:264px;--layout-sidebar-collapsed:72px;
+--layout-topnav-height:64px;--layout-mobilenav-height:64px;
+--layout-content-padding:32px;--layout-content-padding-md:24px;--layout-content-padding-sm:16px;
+--grid-columns:12; /* @kind other */
+--grid-gutter:24px;--grid-gutter-sm:16px;
+--bp-sm:640px;--bp-md:768px;--bp-lg:1024px;--bp-xl:1280px;--bp-2xl:1536px;
+--touch-target:44px;
+--z-sticky:100; /* @kind other */
+--z-dropdown:200; /* @kind other */
+--z-overlay:300; /* @kind other */
+--z-dialog:400; /* @kind other */
+--z-toast:500; /* @kind other */
+--z-tooltip:600; /* @kind other */
+}

@@ -1,0 +1,44 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ClipboardCheck, Plus } from "@/components/ui/icons";
+import { requireAdmin } from "@/lib/auth";
+import { createClient } from "@/lib/supabase/server";
+import { thDate } from "@/lib/format";
+import { Badge, Card, LinkButton } from "@/components/ui/core";
+import { Alert, EmptyState } from "@/components/ui/feedback";
+import { Page, PageHeader } from "@/components/ui/page";
+
+export const metadata: Metadata = { title: "ผู้ดูแลระบบ" };
+
+export default async function AdminHome({ searchParams }: { searchParams: Promise<{ deleted?: string }> }) {
+  const sp = await searchParams;
+  await requireAdmin();
+  const supabase = await createClient();
+  const [{ data: comps }, { count }] = await Promise.all([
+    supabase.from("competitions").select("id,title,organizer,category,deadline,is_published,is_sample,source_checked_at").order("created_at", { ascending: false }),
+    supabase.from("practical_submissions").select("id", { count: "exact", head: true }).eq("status", "submitted"),
+  ]);
+  return (
+    <Page>
+      <PageHeader title="ผู้ดูแลระบบ" description="จัดการข้อมูลการแข่งขันที่ตรวจสอบแล้ว และตรวจงานปฏิบัติจริงตามเกณฑ์"
+        actions={<div className="inline-form"><LinkButton href="/admin/competitions/new" icon={Plus}>เพิ่มการแข่งขัน</LinkButton>
+          <LinkButton href="/admin/reviews" variant="outline" icon={ClipboardCheck}>ตรวจงาน{count ? ` (${count})` : ""}</LinkButton></div>} />
+      {sp.deleted && <Alert tone="success">ลบการแข่งขันแล้ว</Alert>}
+      <Alert tone="info" title="ข้อมูลการแข่งขันต้องมาจากแหล่งจริง">เพิ่มเฉพาะการแข่งขันที่ตรวจสอบกับเว็บไซต์ผู้จัดแล้ว รายการ “ตัวอย่าง” มีไว้ทดสอบในเครื่องเท่านั้น และไม่ควรมีใน production</Alert>
+      <Card title="การแข่งขันทั้งหมด" subtitle={`${comps?.length ?? 0} รายการ`}>
+        {!comps?.length ? <EmptyState title="ยังไม่มีการแข่งขัน" primary={<LinkButton href="/admin/competitions/new" size="sm">เพิ่มการแข่งขัน</LinkButton>} /> : comps.map((c) => (
+          <div key={c.id} className="list-row">
+            <div className="stack-sm" style={{ gap: 2 }}>
+              <Link href={`/admin/competitions/${c.id}`}><strong>{c.title}</strong></Link>
+              <span className="sc-body-sm sc-muted">{c.organizer} · {c.category}{c.deadline ? ` · ปิดรับ ${thDate(c.deadline)}` : ""}{c.source_checked_at ? ` · ตรวจสอบ ${thDate(c.source_checked_at)}` : ""}</span>
+            </div>
+            <div className="inline-form">
+              {c.is_sample && <Badge tone="warning" size="sm">ตัวอย่าง</Badge>}
+              <Badge tone={c.is_published ? "success" : "neutral"} size="sm">{c.is_published ? "เผยแพร่" : "ฉบับร่าง"}</Badge>
+            </div>
+          </div>
+        ))}
+      </Card>
+    </Page>
+  );
+}

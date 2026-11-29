@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StudentCompete
 
-## Getting Started
+Web app for high-school and university students: assess skills against explicit rubrics, follow a learning path, find competitions that fit, form teams and work in a private team workspace, and build an evidence-based portfolio. UI is Thai-first; the landing page has a Thai/English toggle.
 
-First, run the development server:
+Stack: Next.js 16 (App Router, server actions, `src/proxy.ts`), React 19, Supabase (Postgres + RLS, Auth, Storage, pgvector), Google Gemini (Flash for explanations, `gemini-embedding-001` for semantic search), `motion` for animation, Vitest + Playwright for tests.
+
+## Setup (local)
+
+Requirements: Node 20+, Docker, the Supabase CLI (`npx supabase`).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install --legacy-peer-deps      # vitest/@types/node peer range
+npx supabase start                  # local Postgres, Auth, Storage, Mailpit
+npx supabase db reset               # runs supabase/migrations + supabase/seed.sql
+cp .env.example .env.local          # fill with the values printed by `supabase start`
+npm run dev                         # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Local auth emails (confirmation, password reset) are caught by Mailpit at http://127.0.0.1:54324.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`supabase/seed.sql` adds **5 fictional sample competitions** (marked `is_sample`, shown as “(ตัวอย่าง)”). It is for local development only.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Make yourself an admin
 
-## Learn More
+Admins curate competitions and review practical tasks (`/admin`). There is no UI to grant admin, on purpose:
 
-To learn more about Next.js, take a look at the following resources:
+```sql
+insert into public.app_admins (user_id) select id from auth.users where email = 'you@example.com';
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Environment variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Name | Where | Notes |
+|---|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | browser + server | Project URL |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | browser + server | Publishable (anon) key; everything it does goes through RLS |
+| `SUPABASE_SECRET_KEY` | **server only** | Secret / service-role key. Used only to score tests, write results, review submissions and sign public portfolio files. Never prefix with `NEXT_PUBLIC_` |
+| `NEXT_PUBLIC_SITE_URL` | server | Public URL, used in auth email redirects. Must match the host users browse on |
+| `GEMINI_API_KEY` | **server only** | Optional. Without it AI buttons show “AI ยังไม่พร้อมใช้งาน”; all deterministic features work |
+| `GEMINI_MODEL` | server | Default `gemini-2.5-flash` |
+| `GEMINI_EMBEDDING_MODEL` | server | Default `gemini-embedding-001` (768 dims) |
+| `AI_RATE_LIMIT_PER_HOUR` | server | Per-user AI calls per hour (default 30) |
 
-## Deploy on Vercel
+## Deploying (Vercel + Supabase)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Create a Supabase project. Link and push the schema: `npx supabase link --project-ref <ref>` then `npx supabase db push`. **Do not run `seed.sql` in production.**
+2. Supabase → Authentication → URL configuration: Site URL = your domain; add `https://<domain>/auth/callback` to Redirect URLs.
+3. Turn on email confirmation (on by default in hosted projects; it is off in `supabase/config.jsonc` only for local dev) and configure a real SMTP provider — the built-in mailer is rate-limited.
+4. Storage buckets (`avatars`, `portfolio`, `workspace`) and their policies are created by the migrations; verify they exist and are private.
+5. Vercel: import the repo, set the env vars above (secret ones as server-only), deploy.
+6. Grant an admin (SQL above) and add **real, verified competitions** in `/admin`. Publishing requires a “source checked” date.
+7. Optional: set `GEMINI_API_KEY`. Saving a competition in `/admin` then stores its embedding for semantic search.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Tests
+
+```bash
+npm run lint && npm run typecheck
+npm test                    # unit: scoring, readiness matching, team matching, validation, upload sniffing, learning path
+npm run test:integration    # RLS with two real accounts against the running local Supabase (reads .env.local)
+npm run build && npm start  # then, in another terminal:
+npm run test:e2e            # Playwright: landing, sign-up/onboarding, assessment, competitions, teams, portfolio, password reset
+```
+
+If Playwright can't download its browser, point it at an installed Chrome: `PW_CHROME_PATH=/usr/bin/google-chrome npm run test:e2e`. The e2e base URL must be the same host as `NEXT_PUBLIC_SITE_URL` (default `http://localhost:3000`).
+
+## How the important parts work
+
+- **Auth & sessions** — Supabase Auth with cookie sessions (`@supabase/ssr`). `src/proxy.ts` refreshes the session and redirects anonymous users to `/login`; every page and action re-checks the user on the server (`requireOnboardedUser`).
+- **Isolation** — RLS on every table. User IDs are always taken from the session, never from the form. Answer keys are hidden with column grants; results/attempts can only be written by the server after it verifies the attempt. Team workspace data and files are members-only. Profiles are private by default; the teammate directory shows only students who opted in; public portfolios show only items marked public.
+- **Skill levels** — deterministic and explainable (`src/lib/domain/scoring.ts`): knowledge <50% → L1; knowledge ≥70% and application ≥70% → L3; otherwise L2. Tests cap at L3; L4 only from a reviewed practical task. “Not assessed” and “insufficient evidence” are real states, never guessed. Results are append-only; rubrics are versioned and immutable.
+- **Matching** — deterministic readiness (`src/lib/domain/matching.ts`): *Ready to Challenge* (all requirements met), *Growth Opportunity* (small gap), *Future Target*; ineligible competitions are not recommended. Every recommendation lists its reasons.
+- **AI** — Gemini only explains and suggests (profile summary, result explanation, match explanation, learning-path tips, team task breakdown). Output is validated with zod JSON schemas, cached, rate-limited and logged. On failure the UI says so plainly; it never shows fabricated output.
+- **Uploads** — type + size limits in the bucket config and in the server, with magic-byte sniffing (`src/lib/uploads.ts`), random file names, private buckets, short-lived signed URLs.
+
+## Known limitations
+
+- No real competition data ships with the app; admins must add verified listings.
+- Avatars are shown on the profile page; elsewhere the app shows initials.
+- Team workspace is not real-time (changes appear on refresh/navigation).
+- Practical-task review and competition curation need at least one admin.
+- AI features were built against the Gemini API but were **not exercised with a real key** in this build; without a key they show the “not available” state.
+- Account deletion is by request to an admin (no self-service button yet).
+- Legal pages are drafts and need legal review (PDPA).
+
+## Production checklist
+
+- [ ] Supabase project created, migrations pushed, `seed.sql` **not** applied
+- [ ] Site URL + redirect URLs set; email confirmation on; custom SMTP configured
+- [ ] Env vars set in hosting; `SUPABASE_SECRET_KEY` and `GEMINI_API_KEY` are server-only
+- [ ] Storage buckets present and private
+- [ ] Admin user granted; real competitions added with verified sources
+- [ ] `npm run lint && npm run typecheck && npm test && npm run build` pass; integration tests run against a staging project
+- [ ] Legal pages reviewed; contact for data requests published
+- [ ] Monitoring/log drain enabled; Supabase backups enabled

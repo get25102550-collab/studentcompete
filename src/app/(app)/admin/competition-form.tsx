@@ -1,0 +1,66 @@
+import { LEVELS } from "@/lib/domain/levels";
+import { COMP_CATEGORIES } from "@/lib/options";
+import type { Tables } from "@/lib/database.types";
+import type { Domain } from "@/lib/data/skills";
+import { ActionForm, Checkbox, Field, FormMessage, Select, SubmitButton, TextInput, Textarea } from "@/components/ui/forms";
+import { saveCompetition } from "./actions";
+
+export function CompetitionForm({ c, reqs = [], catalog }: { c?: Tables<"competitions">; reqs?: { skill_id: number; required_level: number }[]; catalog: Domain[] }) {
+  const req = new Map(reqs.map((r) => [r.skill_id, r.required_level]));
+  const lvl = [{ value: "0", label: "ไม่กำหนด" }, ...LEVELS.map((l) => ({ value: String(l.level), label: `${l.level} · ${l.th}` }))];
+  const years = Array.from({ length: 8 }, (_, i) => ({ value: i + 1, label: String(i + 1) }));
+  return (
+    <ActionForm action={saveCompetition} className="stack">
+      {c && <input type="hidden" name="id" value={c.id} />}
+      <Field label="ชื่อการแข่งขัน" name="title" required><TextInput name="title" defaultValue={c?.title} maxLength={200} /></Field>
+      <div className="form-grid">
+        <Field label="ผู้จัด" name="organizer" required><TextInput name="organizer" defaultValue={c?.organizer} maxLength={200} /></Field>
+        <Field label="หมวด" name="category" required><Select name="category" defaultValue={c?.category ?? ""} placeholder="เลือกหมวด" options={COMP_CATEGORIES.map((x) => ({ value: x, label: x }))} /></Field>
+      </div>
+      <Field label="รายละเอียด" name="description" optional><Textarea name="description" defaultValue={c?.description ?? ""} rows={5} maxLength={4000} /></Field>
+      <div className="form-grid">
+        <Field label="ปิดรับสมัคร" name="deadline" optional><TextInput name="deadline" type="date" defaultValue={c?.deadline ?? ""} /></Field>
+        <Field label="วันเริ่มแข่ง" name="starts_on" optional><TextInput name="starts_on" type="date" defaultValue={c?.starts_on ?? ""} /></Field>
+      </div>
+      <Field label="ระดับการศึกษาที่สมัครได้" name="eligibility_levels" required>
+        <div className="inline-form">
+          <Checkbox name="eligibility_levels" value="high_school" label="มัธยม" defaultChecked={c ? c.eligibility_levels.includes("high_school") : true} />
+          <Checkbox name="eligibility_levels" value="university" label="มหาวิทยาลัย" defaultChecked={c ? c.eligibility_levels.includes("university") : true} />
+        </div>
+      </Field>
+      <div className="form-grid">
+        <Field label="ชั้นปีต่ำสุด" name="min_year" optional><Select name="min_year" defaultValue={c?.min_year ?? ""} placeholder="ไม่จำกัด" options={years} /></Field>
+        <Field label="ชั้นปีสูงสุด" name="max_year" optional><Select name="max_year" defaultValue={c?.max_year ?? ""} placeholder="ไม่จำกัด" options={years} /></Field>
+      </div>
+      <Field label="หมายเหตุคุณสมบัติ" name="eligibility_note" optional><TextInput name="eligibility_note" defaultValue={c?.eligibility_note ?? ""} maxLength={500} /></Field>
+      <div className="form-grid">
+        <Field label="รูปแบบ" name="format" required><Select name="format" defaultValue={c?.format ?? "either"} options={[{ value: "individual", label: "เดี่ยว" }, { value: "team", label: "ทีม" }, { value: "either", label: "เดี่ยวหรือทีม" }]} /></Field>
+        <Field label="ขนาดทีมต่ำสุด" name="team_size_min" optional><TextInput name="team_size_min" type="number" min={1} max={20} defaultValue={c?.team_size_min ?? ""} /></Field>
+        <Field label="ขนาดทีมสูงสุด" name="team_size_max" optional><TextInput name="team_size_max" type="number" min={1} max={20} defaultValue={c?.team_size_max ?? ""} /></Field>
+      </div>
+      <div className="form-grid">
+        <Field label="การจัด" name="location_type" required><Select name="location_type" defaultValue={c?.location_type ?? "online"} options={[{ value: "online", label: "ออนไลน์" }, { value: "onsite", label: "ออนไซต์" }, { value: "hybrid", label: "ไฮบริด" }]} /></Field>
+        <Field label="สถานที่" name="location" optional><TextInput name="location" defaultValue={c?.location ?? ""} maxLength={200} /></Field>
+      </div>
+      <Field label="เว็บไซต์ทางการ" name="official_url" required hint="ต้องเป็นแหล่งข้อมูลจริงของผู้จัด"><TextInput name="official_url" type="url" defaultValue={c?.official_url ?? ""} placeholder="https://" /></Field>
+      <Field label="ลิงก์โปสเตอร์" name="poster_url" optional hint="https:// เท่านั้น ถ้าไม่มีระบบจะแสดงภาพแทน"><TextInput name="poster_url" type="url" defaultValue={c?.poster_url ?? ""} /></Field>
+      <fieldset className="skill-fieldset stack-sm">
+        <legend className="sc-field__label">ทักษะที่แนะนำ (ใช้คำนวณความพร้อม)</legend>
+        <div className="grid-2">
+          {catalog.flatMap((d) => d.skills).map((s) => (
+            <label key={s.id} className="inline-form sc-body-sm" style={{ justifyContent: "space-between" }}>
+              <span>{s.name_th}</span>
+              <select className="mini-select" name={`req_${s.id}`} defaultValue={String(req.get(s.id) ?? 0)}>{lvl.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</select>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div className="form-grid">
+        <Field label="ตรวจสอบกับแหล่งทางการเมื่อ" name="source_checked_at" optional hint="จำเป็นก่อนเผยแพร่"><TextInput name="source_checked_at" type="date" defaultValue={c?.source_checked_at ?? ""} /></Field>
+      </div>
+      <Checkbox name="is_published" label="เผยแพร่ให้นักเรียนเห็น" defaultChecked={c?.is_published ?? false} />
+      <FormMessage />
+      <div><SubmitButton pendingText="กำลังบันทึก">{c ? "บันทึก" : "สร้างการแข่งขัน"}</SubmitButton></div>
+    </ActionForm>
+  );
+}

@@ -1,0 +1,38 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { Lock, Mail, UserRound } from "@/components/ui/icons";
+import { ActionForm, Field, FormMessage, SubmitButton, TextInput } from "@/components/ui/forms";
+import { signUp } from "../actions";
+
+export const metadata: Metadata = { title: "สมัครใช้งาน" };
+
+export default function SignUpPage() {
+  return (
+    <>
+      <div className="stack-sm">
+        <h1 className="sc-h1">สร้างบัญชี StudentCompete</h1>
+        <p className="sc-secondary" style={{ margin: 0 }}>มีบัญชีแล้ว? <Link href="/login">เข้าสู่ระบบ</Link></p>
+      </div>
+      <ActionForm action={signUp} className="stack" refreshOnSuccess={false}>
+        <Field label="ชื่อ-นามสกุล" htmlFor="full_name" name="full_name" required>
+          <TextInput id="full_name" name="full_name" autoComplete="name" icon={UserRound} maxLength={120} required />
+        </Field>
+        <Field label="อีเมล" htmlFor="email" name="email" required>
+          <TextInput id="email" name="email" type="email" autoComplete="email" icon={Mail} placeholder="name@school.ac.th" required />
+        </Field>
+        <Field label="รหัสผ่าน" htmlFor="password" name="password" required hint="อย่างน้อย 8 ตัวอักษร มีทั้งตัวอักษรและตัวเลข">
+          <TextInput id="password" name="password" type="password" autoComplete="new-password" icon={Lock} minLength={8} required />
+        </Field>
+        <Field name="accept">
+          <label className="sc-choice">
+            <input type="checkbox" name="accept" required />
+            <span>ฉันยอมรับ <Link href="/legal/terms" target="_blank">ข้อกำหนดการใช้งาน</Link> และ <Link href="/legal/privacy" target="_blank">นโยบายความเป็นส่วนตัว</Link></span>
+          </label>
+        </Field>
+        <FormMessage />
+        <SubmitButton size="lg" block pendingText="กำลังสร้างบัญชี">สร้างบัญชี</SubmitButton>
+        <p className="sc-body-sm sc-muted" style={{ margin: 0 }}>ข้อมูลส่วนตัวของคุณเป็นส่วนตัวโดยค่าเริ่มต้น คุณเลือกเองได้ว่าจะเปิดเผยอะไร</p>
+      </ActionForm>
+    </>
+  );
+}

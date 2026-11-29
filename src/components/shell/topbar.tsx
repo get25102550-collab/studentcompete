@@ -1,0 +1,142 @@
+"use client";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { Bell, Briefcase, ChevronDown, GraduationCap, LogOut, Menu, School, Search, Settings, UserRound } from "lucide-react";
+import { Avatar, Ico, Wordmark } from "@/components/ui/core";
+import { relative } from "@/lib/format";
+import { Sidebar, NAV_ICONS } from "./sidebar";
+import { MOBILE_NAV, activeHref } from "./nav";
+
+type Notif = { id: string; title: string; body: string | null; link: string | null; read_at: string | null; created_at: string };
+
+function useOutside(ref: React.RefObject<HTMLElement | null>, close: () => void) {
+  useEffect(() => {
+    const h = (e: MouseEvent) => ref.current && !ref.current.contains(e.target as Node) && close();
+    const k = (e: KeyboardEvent) => e.key === "Escape" && close();
+    document.addEventListener("mousedown", h);
+    document.addEventListener("keydown", k);
+    return () => { document.removeEventListener("mousedown", h); document.removeEventListener("keydown", k); };
+  }, [ref, close]);
+}
+
+function Notifications({ items, unread, markAll }: { items: Notif[]; unread: number; markAll: () => Promise<void> }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+  useOutside(ref, () => setOpen(false));
+  return (
+    <div className="sc-menu-wrap" ref={ref}>
+      <button type="button" className="sc-btn sc-btn--ghost sc-iconbtn" aria-label={`การแจ้งเตือน ${unread ? `(${unread} ยังไม่อ่าน)` : ""}`} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)} style={{ position: "relative" }}>
+        <Ico icon={Bell} size={20} />
+        {unread > 0 && <span className="sc-dot" aria-hidden="true" />}
+      </button>
+      {open && (
+        <div className="sc-menu sc-notif" role="menu" style={{ width: 360, maxWidth: "calc(100vw - 24px)" }} data-pop>
+          <div className="sc-notif__head" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 10px" }}>
+            <strong style={{ fontSize: 14 }}>การแจ้งเตือน</strong>
+            {unread > 0 && <button type="button" className="sc-btn sc-btn--ghost sc-btn--sm" onClick={async () => { await markAll(); router.refresh(); }}>อ่านทั้งหมด</button>}
+          </div>
+          {items.length === 0 && <p className="sc-body-sm sc-muted" style={{ padding: "8px 10px 14px", margin: 0 }}>ยังไม่มีการแจ้งเตือน</p>}
+          {items.map((n) => (
+            <Link key={n.id} href={n.link ?? "/notifications"} className="sc-notif__item sc-menu__item" role="menuitem" onClick={() => setOpen(false)}
+              style={{ alignItems: "flex-start", padding: "10px", minHeight: 0, flexDirection: "column", gap: 2 }}>
+              <span style={{ fontSize: 13, fontWeight: n.read_at ? 400 : 600, display: "flex", gap: 6 }}>
+                {!n.read_at && <span className="sc-notif__unread" aria-label="ยังไม่อ่าน" />}{n.title}
+              </span>
+              <span style={{ fontSize: 12, color: "var(--color-text-muted)" }}>{relative(n.created_at)}</span>
+            </Link>
+          ))}
+          <div className="sc-menu__sep" />
+          <Link href="/notifications" className="sc-menu__item" onClick={() => setOpen(false)}>ดูทั้งหมด</Link>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function UserMenu({ name, email, edu, signOut }: { name: string; email: string; edu: string | null; signOut: () => Promise<void> }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useOutside(ref, () => setOpen(false));
+  return (
+    <div className="sc-menu-wrap" ref={ref}>
+      <button type="button" onClick={() => setOpen(!open)} aria-haspopup="menu" aria-expanded={open} aria-label="เมนูบัญชี" className="sc-btn sc-btn--ghost" style={{ padding: "0 6px", gap: 8 }}>
+        <Avatar name={name} size={32} /><Ico icon={ChevronDown} size={14} />
+      </button>
+      {open && (
+        <div className="sc-menu" role="menu" data-pop>
+          <div style={{ padding: "10px 10px 8px", display: "flex", gap: 10, alignItems: "center" }}>
+            <Avatar name={name} size={36} />
+            <div style={{ minWidth: 0 }}>
+              <div style={{ fontWeight: 600, fontSize: 14, color: "var(--color-text-heading)" }}>{name}</div>
+              <div style={{ fontSize: 12, color: "var(--color-text-muted)", overflow: "hidden", textOverflow: "ellipsis" }} data-testid="menu-email">{email}</div>
+            </div>
+          </div>
+          {edu && (
+            <div style={{ padding: "0 10px 8px" }}>
+              <span className="sc-badge sc-badge--neutral sc-badge--sm"><Ico icon={edu === "university" ? GraduationCap : School} size={12} />{edu === "university" ? "นักศึกษามหาวิทยาลัย" : "นักเรียนมัธยม"}</span>
+            </div>
+          )}
+          <div className="sc-menu__sep" />
+          <Link href="/profile" role="menuitem" className="sc-menu__item" onClick={() => setOpen(false)}><Ico icon={UserRound} />โปรไฟล์นักเรียน</Link>
+          <Link href="/portfolio" role="menuitem" className="sc-menu__item" onClick={() => setOpen(false)}><Ico icon={Briefcase} />พอร์ตโฟลิโอ</Link>
+          <Link href="/settings" role="menuitem" className="sc-menu__item" onClick={() => setOpen(false)}><Ico icon={Settings} />ตั้งค่า</Link>
+          <div className="sc-menu__sep" />
+          <form action={signOut}><button type="submit" role="menuitem" className="sc-menu__item" style={{ width: "100%" }}><Ico icon={LogOut} />ออกจากระบบ</button></form>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function TopBar(props: { name: string; email: string; edu: string | null; notifications: Notif[]; unread: number; admin: boolean;
+  signOut: () => Promise<void>; markAll: () => Promise<void>; counts: Record<string, number> }) {
+  // The drawer remembers the path it was opened on, so it closes itself after navigation.
+  const [drawerPath, setDrawerPath] = useState<string | null>(null);
+  const pathname = usePathname();
+  const drawer = drawerPath === pathname;
+  const setDrawer = (open: boolean) => setDrawerPath(open ? pathname : null);
+  return (
+    <>
+      <header className="sc-topnav">
+        <button type="button" className="sc-btn sc-btn--ghost sc-iconbtn show-mobile" aria-label="เปิดเมนู" onClick={() => setDrawer(true)}><Ico icon={Menu} size={20} /></button>
+        <span className="show-mobile"><Wordmark size={16} /></span>
+        <form action="/search" className="sc-topnav__search hide-mobile" role="search">
+          <div className="sc-control">
+            <Ico icon={Search} size={16} />
+            <input name="q" type="search" placeholder="ค้นหาการแข่งขัน ทักษะ ทีม" aria-label="ค้นหา" maxLength={100} />
+          </div>
+        </form>
+        <div className="sc-topnav__actions">
+          <Link href="/search" className="sc-btn sc-btn--ghost sc-iconbtn show-mobile" aria-label="ค้นหา"><Ico icon={Search} size={20} /></Link>
+          <Notifications items={props.notifications} unread={props.unread} markAll={props.markAll} />
+          <UserMenu name={props.name} email={props.email} edu={props.edu} signOut={props.signOut} />
+        </div>
+      </header>
+      {drawer && (
+        <div className="drawer" onClick={() => setDrawer(false)}>
+          <div onClick={(e) => e.stopPropagation()} style={{ height: "100%" }}><Sidebar counts={props.counts} admin={props.admin} onNavigate={() => setDrawer(false)} /></div>
+        </div>
+      )}
+    </>
+  );
+}
+
+export function MobileNav() {
+  const pathname = usePathname();
+  const prefixes: Record<string, string[]> = {
+    dashboard: ["/dashboard"], explore: ["/competitions", "/learn", "/search"], development: ["/profile", "/assessments", "/skills", "/learning-path", "/growth"],
+    teams: ["/teams"], portfolio: ["/portfolio"],
+  };
+  const active = Object.entries(prefixes).find(([, ps]) => activeHref(pathname, ps))?.[0];
+  return (
+    <nav className="sc-mobilenav" aria-label="เมนูหลัก">
+      {MOBILE_NAV.map((m) => (
+        <Link key={m.id} href={m.href} className="sc-mobilenav__item" aria-current={active === m.id ? "page" : undefined}>
+          <Ico icon={NAV_ICONS[m.icon]} size={20} />{m.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}

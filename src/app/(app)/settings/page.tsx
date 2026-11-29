@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import { KeyRound, LogOut, ShieldCheck } from "@/components/ui/icons";
+import { requireOnboardedUser } from "@/lib/auth";
+import { Card } from "@/components/ui/core";
+import { ActionForm, Field, FormMessage, SubmitButton, Switch, TextInput } from "@/components/ui/forms";
+import { Page, PageHeader } from "@/components/ui/page";
+import { signOut } from "@/app/(auth)/actions";
+import { changePassword, updatePrivacy } from "./actions";
+
+export const metadata: Metadata = { title: "ตั้งค่า" };
+
+export default async function SettingsPage() {
+  const { user, profile: p } = await requireOnboardedUser();
+  return (
+    <Page narrow>
+      <PageHeader title="ตั้งค่า" description="ความเป็นส่วนตัว ความปลอดภัยของบัญชี และการออกจากระบบ" />
+      <Card id="privacy" title="ความเป็นส่วนตัว" subtitle="ค่าเริ่มต้นเป็นส่วนตัวทั้งหมด คุณเลือกเองว่าจะเปิดอะไร">
+        <ActionForm action={updatePrivacy} className="stack">
+          <Switch name="is_discoverable" defaultChecked={p.is_discoverable} label="ให้นักเรียนคนอื่นค้นหาโปรไฟล์ของฉันได้"
+            description="แสดงชื่อ สถาบัน ความสนใจ และระดับทักษะที่ประเมินแล้วในหน้า “หาเพื่อนร่วมทีม” และรับคำเชิญเข้าทีมได้" />
+          <Switch name="portfolio_public" defaultChecked={p.portfolio_public} label="เปิด portfolio สาธารณะ"
+            description="ทุกคนที่มีลิงก์เห็นเฉพาะรายการที่คุณตั้งเป็น “แสดงต่อสาธารณะ” ไม่แสดงอีเมล" />
+          <Switch name="show_skills_public" defaultChecked={p.show_skills_public} label="แสดงระดับทักษะที่ประเมินแล้วใน portfolio สาธารณะ" />
+          <Field label="ชื่อลิงก์ portfolio" name="public_handle" hint="a-z, 0-9 และ - ความยาว 3–31 ตัว เช่น nicha-w">
+            <TextInput name="public_handle" defaultValue={p.public_handle ?? ""} maxLength={31} placeholder="nicha-w" />
+          </Field>
+          <FormMessage />
+          <div><SubmitButton icon={ShieldCheck}>บันทึก</SubmitButton></div>
+        </ActionForm>
+      </Card>
+      <Card title="เปลี่ยนรหัสผ่าน">
+        <ActionForm action={changePassword} resetOnSuccess className="stack">
+          <input type="email" name="email" autoComplete="username" value={user.email ?? ""} readOnly hidden />
+          <Field label="รหัสผ่านปัจจุบัน" name="current" required><TextInput name="current" type="password" autoComplete="current-password" /></Field>
+          <Field label="รหัสผ่านใหม่" name="password" required hint="อย่างน้อย 8 ตัว มีตัวอักษรและตัวเลข"><TextInput name="password" type="password" autoComplete="new-password" /></Field>
+          <Field label="ยืนยันรหัสผ่านใหม่" name="confirm" required><TextInput name="confirm" type="password" autoComplete="new-password" /></Field>
+          <FormMessage />
+          <div><SubmitButton icon={KeyRound} pendingText="กำลังเปลี่ยน">เปลี่ยนรหัสผ่าน</SubmitButton></div>
+        </ActionForm>
+      </Card>
+      <Card title="ออกจากระบบ" variant="muted">
+        <p className="sc-body-sm sc-secondary" style={{ marginTop: 0 }}>เข้าสู่ระบบอยู่ในชื่อ {user.email}</p>
+        <form action={signOut}><SubmitButton variant="outline" icon={LogOut}>ออกจากระบบ</SubmitButton></form>
+      </Card>
+    </Page>
+  );
+}

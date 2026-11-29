@@ -1,0 +1,102 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { CalendarClock, CircleAlert, ExternalLink, GraduationCap, MapPin, Users, Info } from "@/components/ui/icons";
+import { requireOnboardedUser } from "@/lib/auth";
+import { createClient } from "@/lib/supabase/server";
+import { describeCompetition, getCompetition, profileForMatch, toMatchInput } from "@/lib/data/competitions";
+import { getMyLevelMap } from "@/lib/data/skills";
+import { matchCompetition } from "@/lib/domain/matching";
+import { matchExplanationSchema } from "@/lib/ai/schemas";
+import { aiConfigured } from "@/lib/ai/gemini";
+import { thDate } from "@/lib/format";
+import { Card, Ico, LinkButton, StatusBadge } from "@/components/ui/core";
+import { Alert } from "@/components/ui/feedback";
+import { PosterPlaceholder, RecommendationLabel, SkillComparison } from "@/components/ui/skill";
+import { Page, PageHeader, TwoCol } from "@/components/ui/page";
+import { BookmarkButton } from "@/components/competitions/bookmark-button";
+import { AiButton } from "@/components/ai/ai-button";
+import { AiBadge, AiDisclaimer } from "@/components/ai/ai-notice";
+import { explainCompetitionMatch } from "../actions";
+
+export const metadata: Metadata = { title: "รายละเอียดการแข่งขัน" };
+
+export default async function CompetitionDetail({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
+  const { user, profile } = await requireOnboardedUser();
+  const c = await getCompetition(id);
+  if (!c) notFound();
+  const supabase = await createClient();
+  const [[input], levels, { data: bm }, { data: ai }, { data: teams }] = await Promise.all([
+    toMatchInput([c]), getMyLevelMap(user.id),
+    supabase.from("competition_bookmarks").select("competition_id").eq("user_id", user.id).eq("competition_id", id).maybeSingle(),
+    supabase.from("ai_insights").select("output").eq("user_id", user.id).eq("kind", "competition_match").eq("subject_id", id).maybeSingle(),
+    supabase.from("teams").select("id,name,capacity,is_recruiting,team_members(user_id)").eq("competition_id", id).eq("is_recruiting", true).limit(6),
+  ]);
+  const m = matchCompetition(profileForMatch(profile), input, levels);
+  const d = describeCompetition(c);
+  const aiP = ai ? matchExplanationSchema.safeParse(ai.output) : null;
+
+  return (
+    <Page>
+      <PageHeader eyebrow={c.category} title={c.title} description={c.organizer}
+        meta={<div className="row" style={{ marginTop: 4 }}><StatusBadge status={m.status} />{m.recommendation && <RecommendationLabel type={m.recommendation} />}{c.is_sample && <span className="sc-badge sc-badge--warning">ตัวอย่างสมมติ ไม่ใช่การแข่งขันจริง</span>}</div>}
+        actions={<><BookmarkButton competitionId={c.id} saved={!!bm} size="md" /><LinkButton href={c.official_url} external iconRight={ExternalLink}>สมัครที่เว็บไซต์ทางการ</LinkButton></>} />
+      <TwoCol side={320}>
+        <div className="stack" style={{ gap: 24, minWidth: 0 }}>
+          <Card title="รายละเอียด">
+            {c.description ? <p style={{ margin: 0, whiteSpace: "pre-line" }}>{c.description}</p> : <p className="sc-muted" style={{ margin: 0 }}>ผู้จัดไม่ได้ให้รายละเอียดเพิ่มเติม</p>}
+            <div className="sc-meta" style={{ flexDirection: "column", gap: 8 }}>
+              {d.deadline && <span><Ico icon={CalendarClock} size={14} />ปิดรับสมัคร {d.deadline}</span>}
+              {c.starts_on && <span><Ico icon={CalendarClock} size={14} />เริ่มแข่งขัน {thDate(c.starts_on)}</span>}
+              <span><Ico icon={Users} size={14} />{d.format}</span>
+              <span><Ico icon={MapPin} size={14} />{d.location}</span>
+              <span><Ico icon={GraduationCap} size={14} />{d.eligibility}{c.min_year || c.max_year ? ` · ชั้นปี ${c.min_year ?? 1}–${c.max_year ?? "ขึ้นไป"}` : ""}</span>
+            </div>
+            {c.eligibility_note && <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>เงื่อนไขเพิ่มเติม: {c.eligibility_note}</p>}
+            <p className="sc-body-sm sc-muted" style={{ margin: 0 }}><Ico icon={Info} size={12} /> ข้อมูลจากผู้จัด{c.source_checked_at ? ` ตรวจสอบล่าสุด ${thDate(c.source_checked_at)}` : ""} รายละเอียดอาจเปลี่ยนแปลง ตรวจสอบที่เว็บไซต์ทางการก่อนสมัคร</p>
+          </Card>
+
+          <Card title="คุณมีสิทธิ์สมัครหรือไม่">
+            {m.eligible ? <Alert tone="success" title="ตรงตามเงื่อนไขพื้นฐาน">ระดับการศึกษาและชั้นปีในโปรไฟล์ตรงกับเงื่อนไขที่ผู้จัดระบุ</Alert>
+              : <Alert tone="warning" title="อาจไม่ตรงตามเงื่อนไข"><ul style={{ margin: 0, paddingLeft: 18 }}>{m.eligibilityIssues.map((x, i) => <li key={i}>{x}</li>)}</ul></Alert>}
+          </Card>
+
+          <Card title="ความพร้อมของคุณ" subtitle="เทียบระดับทักษะที่ประเมินแล้วกับที่การแข่งขันต้องการ">
+            {m.readiness.length ? <SkillComparison rows={m.readiness.map((r) => ({ name: r.name, current: r.current, required: r.required }))} /> : <p className="sc-muted" style={{ margin: 0 }}>ผู้จัดไม่ได้ระบุทักษะที่ต้องการ</p>}
+            <div className="stack-sm">
+              <span className="sc-overline">เหตุผลของคำแนะนำ (คำนวณจากกฎที่โปร่งใส)</span>
+              <ul style={{ margin: 0, paddingLeft: 18 }}>{m.reasons.map((r, i) => <li key={i} className="sc-body-sm">{r}</li>)}</ul>
+            </div>
+            <div className="row"><LinkButton href={`/skills/gaps?competition=${c.id}`} variant="outline" size="sm">วางแผนปิดช่องว่าง</LinkButton></div>
+          </Card>
+
+          <Card title={<span className="row">AI อธิบายการจับคู่ <AiBadge /></span>}>
+            {aiP?.success ? (
+              <div className="stack">
+                <p style={{ margin: 0 }}>{aiP.data.why}</p>
+                {aiP.data.prepare.length > 0 && <div><span className="sc-overline">สิ่งที่ควรเตรียม</span><ul style={{ margin: "4px 0 0", paddingLeft: 18 }}>{aiP.data.prepare.map((p, i) => <li key={i}>{p}</li>)}</ul></div>}
+                <AiDisclaimer />
+              </div>
+            ) : aiConfigured() ? <AiButton action={explainCompetitionMatch.bind(null, c.id)}>ให้ AI อธิบาย</AiButton>
+              : <p className="sc-body-sm sc-muted" style={{ margin: 0 }}>AI ยังไม่ได้ตั้งค่า เหตุผลด้านบนคำนวณจากข้อมูลของคุณโดยตรง</p>}
+          </Card>
+        </div>
+        <div className="stack">
+          <div style={{ position: "relative", aspectRatio: "3/4", borderRadius: 8, overflow: "hidden", border: "1px solid var(--color-border)" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {c.poster_url ? <img src={c.poster_url} alt={`โปสเตอร์ทางการ: ${c.title}`} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <PosterPlaceholder category={c.category} />}
+          </div>
+          {c.format !== "individual" && (
+            <Card title="ทีมที่กำลังหาสมาชิก" padding="compact" action={<LinkButton href={`/teams/new?competition=${c.id}`} variant="ghost" size="sm">ตั้งทีม</LinkButton>}>
+              {teams?.length ? (
+                <ul className="list-reset stack-sm">{teams.map((t) => <li key={t.id} className="row" style={{ justifyContent: "space-between" }}><a href={`/teams/${t.id}`}>{t.name}</a><span className="sc-body-sm sc-muted">{t.team_members.length}/{t.capacity} คน</span></li>)}</ul>
+              ) : <p className="sc-body-sm sc-muted" style={{ margin: 0 }}>ยังไม่มีทีมสำหรับการแข่งขันนี้</p>}
+            </Card>
+          )}
+          {!m.eligible && <p className="row sc-body-sm sc-muted"><Ico icon={CircleAlert} size={14} />ตรวจสอบเงื่อนไขกับผู้จัดโดยตรงหากไม่แน่ใจ</p>}
+        </div>
+      </TwoCol>
+    </Page>
+  );
+}

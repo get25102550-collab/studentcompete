@@ -1,0 +1,76 @@
+import type { Metadata } from "next";
+import { GraduationCap, School, Shuffle, Trash2, Upload, UserRound, Users } from "@/components/ui/icons";
+import { requireOnboardedUser } from "@/lib/auth";
+import { createClient } from "@/lib/supabase/server";
+import { CAREERS, COMP_CATEGORIES, INTERESTS, SKILL_GOALS } from "@/lib/options";
+import { Avatar, Card } from "@/components/ui/core";
+import { ActionForm, FileInput, CardChoice, ChipGroup, ConfirmSubmit, Field, FormMessage, SubmitButton, TextInput, Textarea } from "@/components/ui/forms";
+import { Page, PageHeader, TwoCol } from "@/components/ui/page";
+import { YearSelect } from "@/components/onboarding/year-select";
+import { removeAvatar, updateProfile, uploadAvatar } from "./actions";
+
+export const metadata: Metadata = { title: "โปรไฟล์" };
+
+export default async function ProfilePage() {
+  const { user, profile: p } = await requireOnboardedUser();
+  const supabase = await createClient();
+  const avatar = p.avatar_path ? (await supabase.storage.from("avatars").createSignedUrl(p.avatar_path, 600)).data?.signedUrl : null;
+  return (
+    <Page>
+      <PageHeader title="โปรไฟล์" description="ข้อมูลนี้ใช้ปรับคำแนะนำ การจับคู่การแข่งขัน และการจับคู่ทีมให้เหมาะกับคุณ" />
+      <TwoCol side={340}>
+        <Card>
+          <ActionForm action={updateProfile} className="stack">
+            <Field label="ชื่อ-นามสกุล" name="full_name" required><TextInput name="full_name" defaultValue={p.full_name ?? ""} maxLength={120} /></Field>
+            <Field label="ระดับการศึกษา" name="education_level" required>
+              <CardChoice name="education_level" defaultValue={p.education_level ?? undefined} options={[
+                { value: "high_school", title: "นักเรียนมัธยม", icon: School }, { value: "university", title: "นักศึกษามหาวิทยาลัย", icon: GraduationCap },
+              ]} />
+            </Field>
+            <Field label="โรงเรียน / มหาวิทยาลัย" name="institution" required><TextInput name="institution" defaultValue={p.institution ?? ""} maxLength={160} /></Field>
+            <div className="form-grid">
+              <Field label="คณะ / สาขา / แผนการเรียน" name="faculty" optional><TextInput name="faculty" defaultValue={p.faculty ?? ""} maxLength={160} /></Field>
+              <Field label="ชั้นปี" htmlFor="academic_year" name="academic_year" required><YearSelect defaultLevel={p.education_level} defaultYear={p.academic_year} /></Field>
+            </div>
+            <Field label="แนะนำตัว" name="bio" optional hint="แสดงใน portfolio สาธารณะถ้าคุณเปิดไว้"><Textarea name="bio" defaultValue={p.bio ?? ""} rows={3} maxLength={600} /></Field>
+            <Field label="สิ่งที่สนใจ" name="interests" optional><ChipGroup name="interests" label="ความสนใจ" options={INTERESTS} defaultValue={p.interests} max={12} allowCustom /></Field>
+            <Field label="ทักษะที่อยากพัฒนา" name="skills_to_develop" optional><ChipGroup name="skills_to_develop" label="ทักษะที่อยากพัฒนา" options={SKILL_GOALS} defaultValue={p.skills_to_develop} max={12} allowCustom /></Field>
+            <Field label="เป้าหมายการเรียนรู้" name="learning_goals" optional><Textarea name="learning_goals" defaultValue={p.learning_goals ?? ""} rows={2} maxLength={600} /></Field>
+            <Field label="อาชีพหรือสายที่สนใจ" name="career_interests" optional><ChipGroup name="career_interests" label="อาชีพที่สนใจ" options={CAREERS} defaultValue={p.career_interests} max={8} /></Field>
+            <Field label="หมวดการแข่งขันที่สนใจ" name="competition_categories" optional><ChipGroup name="competition_categories" label="หมวดการแข่งขัน" options={COMP_CATEGORIES} defaultValue={p.competition_categories} max={10} /></Field>
+            <Field label="แข่งเดี่ยวหรือเป็นทีม" name="team_preference" required>
+              <CardChoice name="team_preference" columns={3} defaultValue={p.team_preference ?? undefined} options={[
+                { value: "individual", title: "แข่งเดี่ยว", icon: UserRound }, { value: "team", title: "แข่งเป็นทีม", icon: Users }, { value: "either", title: "ได้ทั้งสองแบบ", icon: Shuffle },
+              ]} />
+            </Field>
+            <Field label="ประสบการณ์การแข่งขัน" name="experience_level" required>
+              <CardChoice name="experience_level" columns={3} defaultValue={p.experience_level ?? undefined} options={[
+                { value: "none", title: "ยังไม่เคยแข่ง" }, { value: "some", title: "เคยแข่ง 1–3 ครั้ง" }, { value: "experienced", title: "แข่งมาแล้วหลายครั้ง" },
+              ]} />
+            </Field>
+            <FormMessage />
+            <div><SubmitButton pendingText="กำลังบันทึก">บันทึกโปรไฟล์</SubmitButton></div>
+          </ActionForm>
+        </Card>
+        <div className="stack">
+          <Card title="รูปโปรไฟล์">
+            <div className="stack-sm" style={{ alignItems: "flex-start" }}>
+              <Avatar name={p.full_name} src={avatar} size={88} />
+              <ActionForm action={uploadAvatar} resetOnSuccess className="stack-sm">
+                <Field label="เลือกรูป" name="avatar" hint="JPG, PNG หรือ WebP ไม่เกิน 2 MB"><FileInput name="avatar" accept="image/jpeg,image/png,image/webp" /></Field>
+                <FormMessage />
+                <div><SubmitButton size="sm" variant="secondary" icon={Upload} pendingText="กำลังอัปโหลด">อัปโหลด</SubmitButton></div>
+              </ActionForm>
+              {p.avatar_path && <form action={removeAvatar}><ConfirmSubmit variant="ghost" icon={Trash2} title="ลบรูปโปรไฟล์?" confirmLabel="ลบรูป">ลบรูป</ConfirmSubmit></form>}
+            </div>
+          </Card>
+          <Card title="บัญชี" variant="muted">
+            <p className="sc-body-sm" style={{ margin: 0 }}>อีเมล: <span data-testid="profile-email">{user.email}</span></p>
+            <p className="sc-body-sm sc-secondary">เปลี่ยนรหัสผ่านและการตั้งค่าความเป็นส่วนตัวได้ที่หน้าตั้งค่า</p>
+            <a href="/settings" className="sc-btn sc-btn--outline sc-btn--sm" style={{ textDecoration: "none", width: "fit-content" }}>ไปที่ตั้งค่า</a>
+          </Card>
+        </div>
+      </TwoCol>
+    </Page>
+  );
+}

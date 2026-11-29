@@ -1,0 +1,100 @@
+"use server";
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { requireAdmin } from "@/lib/auth";
+import { fieldErrorsFrom, friendlyDbError, type ActionState } from "@/lib/action";
+import { bool, competitionSchema, list, reviewSchema, str } from "@/lib/validation";
+import { aiConfigured, embed, toPgVector } from "@/lib/ai/gemini";
+import { levelName } from "@/lib/domain/levels";
+
+const nOrNull = (v: string) => (v === "" ? null : v);
+
+export async function saveCompetition(_: ActionState, fd: FormData): Promise<ActionState> {
+  const { user } = await requireAdmin();
+  const id = str(fd, "id");
+  const requirements = [...fd.entries()]
+    .filter(([k, v]) => k.startsWith("req_") && String(v) !== "" && String(v) !== "0")
+    .map(([k, v]) => ({ skill_id: Number(k.slice(4)), required_level: Number(v) }));
+  const parsed = competitionSchema.safeParse({
+    title: str(fd, "title"), organizer: str(fd, "organizer"), category: str(fd, "category"), description: str(fd, "description"),
+    deadline: str(fd, "deadline"), starts_on: str(fd, "starts_on"), eligibility_levels: list(fd, "eligibility_levels"),
+    min_year: nOrNull(str(fd, "min_year")), max_year: nOrNull(str(fd, "max_year")), eligibility_note: str(fd, "eligibility_note"),
+    format: str(fd, "format"), team_size_min: nOrNull(str(fd, "team_size_min")), team_size_max: nOrNull(str(fd, "team_size_max")),
+    location_type: str(fd, "location_type"), location: str(fd, "location"), official_url: str(fd, "official_url"), poster_url: str(fd, "poster_url"),
+    is_published: bool(fd, "is_published"), source_checked_at: str(fd, "source_checked_at"), requirements,
+  });
+  if (!parsed.success) return { fieldErrors: fieldErrorsFrom(parsed.error) };
+  const { requirements: reqs, ...row } = parsed.data;
+  if (row.is_published && !row.source_checked_at) return { fieldErrors: { source_checked_at: "ระบุวันที่ตรวจสอบข้อมูลกับแหล่งทางการก่อนเผยแพร่" } };
+  const supabase = await createClient();
+  const values = { ...row, min_year: row.min_year ?? null, max_year: row.max_year ?? null, team_size_min: row.team_size_min ?? null, team_size_max: row.team_size_max ?? null,
+    description: row.description ?? null, deadline: row.deadline ?? null, starts_on: row.starts_on ?? null, eligibility_note: row.eligibility_note ?? null,
+    location: row.location ?? null, poster_url: row.poster_url ?? null, source_checked_at: row.source_checked_at ?? null };
+  let cid = id;
+  if (id) {
+    const { error } = await supabase.from("competitions").update(values).eq("id", id);
+    if (error) return { error: friendlyDbError(error) };
+  } else {
+    const { data, error } = await supabase.from("competitions").insert({ ...values, created_by: user.id }).select("id").single();
+    if (error || !data) return { error: friendlyDbError(error) };
+    cid = data.id;
+  }
+  await supabase.from("competition_requirements").delete().eq("competition_id", cid);
+  if (reqs.length) {
+    const { error } = await supabase.from("competition_requirements").insert(reqs.map((r) => ({ ...r, competition_id: cid })));
+    if (error) return { error: friendlyDbError(error) };
+  }
+  let note = "";
+  if (aiConfigured()) {
+    const v = await embed(`${row.title}\n${row.category}\n${row.organizer}\n${row.description ?? ""}`);
+    if (v) await supabase.from("competitions").update({ embedding: toPgVector(v) }).eq("id", cid);
+    else note = " (สร้าง embedding ไม่สำเร็จ การค้นหาเชิงความหมายจะใช้ไม่ได้กับรายการนี้จนกว่าจะบันทึกใหม่)";
+  }
+  revalidatePath("/competitions", "layout");
+  revalidatePath("/admin", "layout");
+  if (!id) redirect(`/admin/competitions/${cid}?saved=1`);
+  return { ok: true, message: `บันทึกแล้ว${note}` };
+}
+
+export async function deleteCompetition(fd: FormData) {
+  await requireAdmin();
+  const supabase = await createClient();
+  await supabase.from("competitions").delete().eq("id", str(fd, "id"));
+  revalidatePath("/competitions", "layout");
+  redirect("/admin?deleted=1");
+}
+
+export async function reviewSubmission(_: ActionState, fd: FormData): Promise<ActionState> {
+  const { user } = await requireAdmin();
+  const parsed = reviewSchema.safeParse({ submission_id: str(fd, "submission_id"), decision: str(fd, "decision"), reviewed_level: nOrNull(str(fd, "reviewed_level")) ?? undefined, reviewer_notes: str(fd, "reviewer_notes") });
+  if (!parsed.success) return { fieldErrors: fieldErrorsFrom(parsed.error) };
+  const d = parsed.data;
+  if (d.decision === "reviewed" && !d.reviewed_level) return { fieldErrors: { reviewed_level: "เลือกระดับตามเกณฑ์" } };
+  // Results and reviews are written with the service role after the admin check above.
+  const admin = createAdminClient();
+  const { data: sub } = await admin.from("practical_submissions").select("id,user_id,assessment_id,rubric_version_id,status,assessments(skill_id,title)").eq("id", d.submission_id).maybeSingle();
+  if (!sub) return { error: "ไม่พบงานที่ส่ง" };
+  if (sub.status !== "submitted") return { error: "งานนี้ถูกตรวจไปแล้ว" };
+  if (sub.user_id === user.id) return { error: "ตรวจงานของตัวเองไม่ได้" };
+  const now = new Date().toISOString();
+  const { error } = await admin.from("practical_submissions").update({ status: d.decision, reviewer_id: user.id, reviewed_level: d.decision === "reviewed" ? d.reviewed_level! : null, reviewer_notes: d.reviewer_notes, reviewed_at: now }).eq("id", sub.id).eq("status", "submitted");
+  if (error) return { error: friendlyDbError(error) };
+  const skillId = sub.assessments?.skill_id;
+  if (d.decision === "reviewed" && skillId) {
+    const { error: e2 } = await admin.from("assessment_results").insert({
+      user_id: sub.user_id, skill_id: skillId, rubric_version_id: sub.rubric_version_id, method: "practical_review", status: "assessed", level: d.reviewed_level!,
+      rationale: `ผู้ประเมินตรวจงานปฏิบัติจริง "${sub.assessments?.title}" ตามเกณฑ์ และให้ระดับ${levelName(d.reviewed_level as 1)}: ${d.reviewer_notes}`.slice(0, 2000),
+    });
+    if (e2) return { error: friendlyDbError(e2) };
+  }
+  await admin.from("notifications").insert({
+    user_id: sub.user_id, kind: "practical_review",
+    title: d.decision === "reviewed" ? "งานปฏิบัติจริงได้รับการประเมินแล้ว" : "งานปฏิบัติจริงถูกส่งกลับให้แก้ไข",
+    body: d.decision === "reviewed" ? `${sub.assessments?.title}: ระดับ${levelName(d.reviewed_level as 1)}` : `${sub.assessments?.title}: ${d.reviewer_notes.slice(0, 160)}`,
+    link: skillId ? `/skills/${skillId}` : "/assessments",
+  });
+  revalidatePath("/admin/reviews");
+  return { ok: true, message: d.decision === "reviewed" ? "บันทึกผลประเมินแล้ว" : "ส่งกลับให้แก้ไขแล้ว" };
+}

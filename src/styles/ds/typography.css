@@ -1,0 +1,26 @@
+:root{
+--font-sans:"Inter","IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;
+--font-thai:"IBM Plex Sans Thai","Inter",system-ui,sans-serif;
+--font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+--fw-regular:400; /* @kind font */
+--fw-medium:500; /* @kind font */
+--fw-semibold:600; /* @kind font */
+--fw-bold:700; /* @kind font */
+
+
+--text-display-size:40px;--text-display-lh:48px;--text-display-weight:700;--text-display-ls:-0.02em;
+--text-h1-size:32px;--text-h1-lh:40px;--text-h1-weight:700;--text-h1-ls:-0.015em;
+--text-h2-size:24px;--text-h2-lh:32px;--text-h2-weight:600;--text-h2-ls:-0.01em;
+--text-h3-size:20px;--text-h3-lh:28px;--text-h3-weight:600;--text-h3-ls:-0.005em;
+--text-h4-size:16px;--text-h4-lh:24px;--text-h4-weight:600;--text-h4-ls:0;
+--text-body-lg-size:17px;--text-body-lg-lh:28px;
+--text-body-size:15px;--text-body-lh:24px;
+--text-body-sm-size:13px;--text-body-sm-lh:20px;
+--text-caption-size:12px;--text-caption-lh:16px;--text-caption-weight:500;--text-caption-ls:0.01em;
+--text-label-size:13px;--text-label-lh:16px;--text-label-weight:600;--text-label-ls:0.01em;
+--text-button-size:14px;--text-button-lh:20px;--text-button-weight:600;--text-button-ls:0.005em;
+--text-overline-size:11px;--text-overline-lh:16px;--text-overline-ls:0.08em;
+
+/* Thai: Plex Thai has taller ascenders/vowel marks — add leading, never tighten tracking */
+--thai-lh-boost:1.12; /* @kind font */
+}

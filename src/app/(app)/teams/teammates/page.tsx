@@ -1,0 +1,92 @@
+import type { Metadata } from "next";
+import { Search, Send, Sparkles, UserSearch } from "@/components/ui/icons";
+import { requireOnboardedUser } from "@/lib/auth";
+import { createClient } from "@/lib/supabase/server";
+import { getMyLevelMap } from "@/lib/data/skills";
+import { levelsFor, skillNameMap, TEAM_TABS, toPerson } from "@/lib/data/teams";
+import { matchTeammate } from "@/lib/domain/matching";
+import { EDU_LABEL, EXPERIENCE_LABEL, TEAM_PREF_LABEL, yearLabel } from "@/lib/options";
+import { Avatar, Card, Ico, LinkButton, LinkTabs, Tag } from "@/components/ui/core";
+import { Alert, EmptyState } from "@/components/ui/feedback";
+import { ActionForm, FormMessage, Select, SubmitButton, Textarea } from "@/components/ui/forms";
+import { SkillLevelBadge } from "@/components/ui/skill";
+import { Grid, Page, PageHeader } from "@/components/ui/page";
+import { inviteStudent } from "../actions";
+
+export const metadata: Metadata = { title: "หาเพื่อนร่วมทีม" };
+
+export default async function Teammates({ searchParams }: { searchParams: Promise<{ q?: string; edu?: string }> }) {
+  const sp = await searchParams;
+  const q = (sp.q ?? "").trim().slice(0, 80).replace(/[%,()]/g, "");
+  const { user, profile } = await requireOnboardedUser();
+  const supabase = await createClient();
+  let query = supabase.from("profile_cards").select("*").eq("is_discoverable", true).neq("id", user.id).limit(60);
+  if (q) query = query.or(`full_name.ilike.%${q}%,institution.ilike.%${q}%`);
+  if (sp.edu === "high_school" || sp.edu === "university") query = query.eq("education_level", sp.edu);
+  const [{ data: people }, myLevels, names, { data: owned }] = await Promise.all([
+    query, getMyLevelMap(user.id), skillNameMap(),
+    supabase.from("teams").select("id,name,team_positions(id,title,is_open)").eq("owner_id", user.id),
+  ]);
+  const levels = await levelsFor((people ?? []).map((p) => p.id!).filter(Boolean));
+  const me = toPerson(profile, myLevels);
+  const rows = (people ?? []).map((p) => ({ p, lv: levels.get(p.id!) ?? new Map(), m: matchTeammate(me, toPerson(p, levels.get(p.id!)), names) }))
+    .sort((a, b) => b.m.score - a.m.score);
+  const teamOpts = (owned ?? []).map((t) => ({ value: t.id, label: t.name }));
+
+  return (
+    <Page>
+      <PageHeader title="หาเพื่อนร่วมทีม" description="แสดงเฉพาะนักเรียนที่เปิดให้ค้นหาโปรไฟล์ได้ เรียงตามทักษะที่เสริมคุณและความสนใจที่ตรงกัน" />
+      <LinkTabs tabs={TEAM_TABS} active="teammates" />
+      {!profile.is_discoverable && <Alert tone="info" title="โปรไฟล์ของคุณยังไม่เปิดให้ค้นหา" action={<LinkButton href="/settings" size="sm" variant="outline">ตั้งค่าความเป็นส่วนตัว</LinkButton>}>คนอื่นจะไม่เห็นคุณในหน้านี้และไม่สามารถเชิญคุณเข้าทีมได้</Alert>}
+      {teamOpts.length === 0 && <Alert tone="info" title="ต้องมีทีมก่อนจึงจะเชิญได้" action={<LinkButton href="/teams/new" size="sm">สร้างทีม</LinkButton>}>คุณดูโปรไฟล์ได้เลย แต่การส่งคำเชิญต้องทำในฐานะหัวหน้าทีม</Alert>}
+      <form role="search" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <div className="sc-control" style={{ flex: "1 1 240px" }}><Ico icon={Search} size={16} /><input name="q" defaultValue={sp.q ?? ""} placeholder="ค้นหาชื่อหรือสถาบัน" aria-label="ค้นหานักเรียน" maxLength={80} /></div>
+        <div className="sc-control sc-control--select" style={{ flex: "0 1 200px" }}>
+          <select name="edu" defaultValue={sp.edu ?? ""} aria-label="ระดับการศึกษา"><option value="">ทุกระดับการศึกษา</option><option value="high_school">มัธยม</option><option value="university">มหาวิทยาลัย</option></select>
+        </div>
+        <button type="submit" className="sc-btn sc-btn--secondary sc-btn--sm">ค้นหา</button>
+      </form>
+      {rows.length === 0 ? (
+        <Card><EmptyState icon={UserSearch} title="ยังไม่พบนักเรียนที่เปิดให้ค้นหา" description="เมื่อมีนักเรียนเปิดโปรไฟล์ให้ค้นหาได้ จะปรากฏที่นี่" /></Card>
+      ) : (
+        <Grid min={320}>
+          {rows.map(({ p, lv, m }) => (
+            <Card key={p.id} as="article">
+              <div className="stack-sm">
+                <div className="person-row">
+                  <Avatar name={p.full_name} size={44} />
+                  <div style={{ minWidth: 0 }}>
+                    <h3 className="sc-card__title" style={{ margin: 0 }}>{p.full_name}</h3>
+                    <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>
+                      {[p.education_level && EDU_LABEL[p.education_level], yearLabel(p.education_level, p.academic_year), p.institution].filter(Boolean).join(" · ")}
+                    </p>
+                  </div>
+                </div>
+                {lv.size > 0 ? (
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                    {[...lv.entries()].slice(0, 4).map(([sid, l]) => <span key={sid} style={{ display: "inline-flex", gap: 4, alignItems: "center" }} className="sc-body-sm">{names.get(sid)} <SkillLevelBadge level={l} size="sm" /></span>)}
+                  </div>
+                ) : <span className="sc-body-sm sc-muted">ยังไม่มีผลประเมินทักษะ</span>}
+                {(p.interests ?? []).length > 0 && <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>{(p.interests ?? []).slice(0, 4).map((i) => <Tag key={i}>{i}</Tag>)}</div>}
+                <p className="sc-body-sm sc-muted" style={{ margin: 0 }}>{[p.experience_level && EXPERIENCE_LABEL[p.experience_level], p.team_preference && TEAM_PREF_LABEL[p.team_preference]].filter(Boolean).join(" · ")}</p>
+                <p className="sc-body-sm" style={{ margin: 0, display: "flex", gap: 6, color: "var(--color-text-secondary)" }}><Ico icon={Sparkles} size={14} /><span>{m.reasons.slice(0, 2).join(" · ")}</span></p>
+                {teamOpts.length > 0 && (
+                  <details className="invite-details">
+                    <summary className="sc-btn sc-btn--outline sc-btn--sm" style={{ width: "fit-content" }}><Ico icon={Send} size={14} />เชิญเข้าทีม</summary>
+                    <ActionForm action={inviteStudent} className="stack-sm" style={{ marginTop: 10 }}>
+                      <input type="hidden" name="invitee_id" value={p.id!} />
+                      <Select name="team_id" options={teamOpts} aria-label="เลือกทีม" />
+                      <Textarea name="message" rows={2} maxLength={800} placeholder="ข้อความถึงผู้ได้รับเชิญ (ไม่บังคับ)" aria-label="ข้อความ" />
+                      <FormMessage />
+                      <SubmitButton size="sm" pendingText="กำลังส่ง">ส่งคำเชิญ</SubmitButton>
+                    </ActionForm>
+                  </details>
+                )}
+              </div>
+            </Card>
+          ))}
+        </Grid>
+      )}
+    </Page>
+  );
+}

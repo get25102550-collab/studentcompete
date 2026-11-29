@@ -1,0 +1,58 @@
+import "server-only";
+import { cache } from "react";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import type { Tables } from "@/lib/database.types";
+import { isSupabaseConfigured } from "@/lib/env";
+
+export type Profile = Tables<"profiles">;
+
+/**
+ * Data Access Layer. Identity is always derived from the verified Supabase
+ * session (auth.getUser() validates the JWT with the Auth server); never from
+ * ids sent by the client.
+ */
+export const getSessionUser = cache(async () => {
+  if (!isSupabaseConfigured()) return null;
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.getUser();
+  if (error || !data.user) return null;
+  return data.user;
+});
+
+export async function requireUser() {
+  const user = await getSessionUser();
+  if (!user) redirect("/login");
+  return user;
+}
+
+export const getMyProfile = cache(async (): Promise<Profile | null> => {
+  const user = await getSessionUser();
+  if (!user) return null;
+  const supabase = await createClient();
+  const { data } = await supabase.from("profiles").select("*").eq("id", user.id).single();
+  return data;
+});
+
+/** Signed-in user whose onboarding is finished; otherwise redirect. */
+export async function requireOnboardedUser() {
+  const user = await requireUser();
+  const profile = await getMyProfile();
+  if (!profile) redirect("/login");
+  if (!profile.onboarding_completed_at) redirect("/onboarding");
+  return { user, profile };
+}
+
+export const isAdmin = cache(async () => {
+  const user = await getSessionUser();
+  if (!user) return false;
+  const supabase = await createClient();
+  const { data } = await supabase.from("app_admins").select("user_id").eq("user_id", user.id).maybeSingle();
+  return !!data;
+});
+
+export async function requireAdmin() {
+  const ctx = await requireOnboardedUser();
+  if (!(await isAdmin())) redirect("/dashboard");
+  return ctx;
+}
