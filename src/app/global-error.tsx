@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import Link from "next/link";
 
 // Last-resort boundary for errors thrown in the root layout or shell (outside
 // the per-route error boundaries). Renders its own <html>, as Next requires.
@@ -15,7 +16,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
             {error.message || "Unknown error"}{error.digest ? `\nรหัสอ้างอิง: ${error.digest}` : ""}
           </pre>
           <button type="button" onClick={reset} style={{ padding: "8px 16px", borderRadius: 8, border: 0, background: "#013B55", color: "#fff", cursor: "pointer" }}>ลองอีกครั้ง</button>{" "}
-          <a href="/" style={{ marginLeft: 8 }}>กลับหน้าแรก</a>
+          <Link href="/" style={{ marginLeft: 8 }}>กลับหน้าแรก</Link>
         </main>
       </body>
     </html>
