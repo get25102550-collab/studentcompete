@@ -149,6 +149,7 @@ export function Landing() {
             </nav>
             <div className="lp-nav__actions hide-mobile">
               <LangSwitch lang={lang} setLang={setLang} label={t(COPY.language)} />
+              <Link href="/explore" className="sc-btn sc-btn--ghost sc-btn--sm">{t(COPY.viewComps)}</Link>
               <Link href="/signup" className="sc-btn sc-btn--ghost sc-btn--sm">{t(COPY.signup)}</Link>
               <Link href="/login" className="sc-btn sc-btn--primary sc-btn--sm">{t(COPY.login)}</Link>
             </div>
@@ -165,6 +166,7 @@ export function Landing() {
                 <div className="lp-menu__ctas">
                   <Link href="/login" className="sc-btn sc-btn--primary sc-btn--block">{t(COPY.login)}</Link>
                   <Link href="/signup" className="sc-btn sc-btn--outline sc-btn--block">{t(COPY.signup)}</Link>
+                  <Link href="/explore" className="sc-btn sc-btn--ghost sc-btn--block">{t(COPY.viewComps)}</Link>
                 </div>
               </motion.div>
             )}
@@ -255,7 +257,7 @@ function Hero({ lang, primaryHref, primaryLabel, reduce }: { lang: Lang; primary
           <motion.p className="lp-lead" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE, delay: 0.35 }}>{t(COPY.heroP)}</motion.p>
           <motion.div className="lp-ctas" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE, delay: 0.45 }}>
             <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}><Link href={primaryHref} className="sc-btn sc-btn--primary sc-btn--lg">{primaryLabel}<ArrowRight size={18} aria-hidden /></Link></motion.span>
-            <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}><a href="#platform" className="sc-btn sc-btn--outline sc-btn--lg">{t(COPY.heroCta2)}</a></motion.span>
+            <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}><Link href="/explore" className="sc-btn sc-btn--outline sc-btn--lg"><Trophy size={18} aria-hidden />{t(COPY.viewComps)}</Link></motion.span>
           </motion.div>
           <motion.div className="lp-trust" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.6 }}>
             <span className="sc-avatar-stack">{["Arun P", "Beam K", "Chalisa M", "Dao S"].map((n) => <Avatar key={n} name={n} size={28} />)}</span>

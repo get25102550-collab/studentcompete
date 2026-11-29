@@ -1,0 +1,77 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { CalendarClock, ExternalLink, GraduationCap, Info, Lock, MapPin, Users } from "@/components/ui/icons";
+import { describeCompetition, getCompetition } from "@/lib/data/competitions";
+import { getCatalog } from "@/lib/data/skills";
+import { competitionStatus } from "@/lib/domain/matching";
+import { LEVELS } from "@/lib/domain/levels";
+import { thDate } from "@/lib/format";
+import { Badge, Card, Ico, LinkButton, StatusBadge } from "@/components/ui/core";
+import { PosterPlaceholder } from "@/components/ui/skill";
+import { Page, PageHeader, TwoCol } from "@/components/ui/page";
+
+const UUID = /^[0-9a-f-]{36}$/i;
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  const c = UUID.test(id) ? await getCompetition(id) : null;
+  return { title: c?.title ?? "รายละเอียดการแข่งขัน", description: c ? `${c.organizer} · ${c.category}` : undefined };
+}
+
+export default async function PublicCompetition({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  if (!UUID.test(id)) notFound();
+  // Visitors only see published competitions (row-level security).
+  const [c, catalog] = await Promise.all([getCompetition(id), getCatalog()]);
+  if (!c || !c.is_published) notFound();
+  const d = describeCompetition(c);
+  const status = competitionStatus(c.deadline);
+  const reqs = (c.competition_requirements ?? []).map((r) => ({ name: catalog.byId.get(r.skill_id)?.name_th ?? "ทักษะ", level: LEVELS.find((l) => l.level === r.required_level) }));
+  const next = encodeURIComponent(`/competitions/${c.id}`);
+
+  return (
+    <Page>
+      <PageHeader eyebrow={c.category} title={c.title} description={c.organizer}
+        meta={<div className="row" style={{ marginTop: 4 }}><StatusBadge status={status} />{c.is_sample && <span className="sc-badge sc-badge--warning">ตัวอย่างสมมติ ไม่ใช่การแข่งขันจริง</span>}</div>}
+        actions={<><LinkButton href="/explore" variant="ghost">กลับไปที่รายการ</LinkButton><LinkButton href={c.official_url} external iconRight={ExternalLink}>สมัครที่เว็บไซต์ทางการ</LinkButton></>} />
+      <TwoCol side={320}>
+        <div className="stack" style={{ gap: 24, minWidth: 0 }}>
+          <Card title="รายละเอียด">
+            {c.description ? <p style={{ margin: 0, whiteSpace: "pre-line" }}>{c.description}</p> : <p className="sc-muted" style={{ margin: 0 }}>ผู้จัดไม่ได้ให้รายละเอียดเพิ่มเติม</p>}
+            <div className="sc-meta" style={{ flexDirection: "column", gap: 8 }}>
+              {d.deadline && <span><Ico icon={CalendarClock} size={14} />ปิดรับสมัคร {d.deadline}</span>}
+              {c.starts_on && <span><Ico icon={CalendarClock} size={14} />เริ่มแข่งขัน {thDate(c.starts_on)}</span>}
+              <span><Ico icon={Users} size={14} />{d.format}</span>
+              <span><Ico icon={MapPin} size={14} />{d.location}</span>
+              <span><Ico icon={GraduationCap} size={14} />{d.eligibility}{c.min_year || c.max_year ? ` · ชั้นปี ${c.min_year ?? 1}–${c.max_year ?? "ขึ้นไป"}` : ""}</span>
+            </div>
+            {c.eligibility_note && <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>เงื่อนไขเพิ่มเติม: {c.eligibility_note}</p>}
+            <p className="sc-body-sm sc-muted" style={{ margin: 0 }}><Ico icon={Info} size={12} /> ข้อมูลจากผู้จัด{c.source_checked_at ? ` ตรวจสอบล่าสุด ${thDate(c.source_checked_at)}` : ""} รายละเอียดอาจเปลี่ยนแปลง ตรวจสอบที่เว็บไซต์ทางการก่อนสมัคร</p>
+          </Card>
+
+          <Card title="ทักษะที่ควรมี">
+            {reqs.length ? (
+              <ul className="list-reset stack-sm">
+                {reqs.map((r) => <li key={r.name} className="row" style={{ justifyContent: "space-between" }}><span>{r.name}</span>{r.level && <Badge size="sm" tone="info">{`ระดับ ${r.level.level} · ${r.level.th}`}</Badge>}</li>)}
+              </ul>
+            ) : <p className="sc-muted" style={{ margin: 0 }}>ผู้จัดไม่ได้ระบุทักษะที่ต้องการ</p>}
+          </Card>
+
+          <Card title={<span className="inline-form"><Lock size={18} aria-hidden /> ความพร้อมของคุณ</span>} variant="muted">
+            <p style={{ margin: 0 }}>เข้าสู่ระบบเพื่อเทียบทักษะของคุณกับที่การแข่งขันต้องการ ตรวจสิทธิ์สมัคร บันทึกการแข่งขัน และหาเพื่อนร่วมทีม</p>
+            <div className="row">
+              <LinkButton href={`/login?next=${next}`}>เข้าสู่ระบบ</LinkButton>
+              <LinkButton href="/signup" variant="outline">สมัครใช้งานฟรี</LinkButton>
+            </div>
+          </Card>
+        </div>
+        <div className="stack">
+          <div style={{ position: "relative", aspectRatio: "3/4", borderRadius: 8, overflow: "hidden", border: "1px solid var(--color-border)" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {c.poster_url ? <img src={c.poster_url} alt={`โปสเตอร์ทางการ: ${c.title}`} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <PosterPlaceholder category={c.category} />}
+          </div>
+        </div>
+      </TwoCol>
+    </Page>
+  );
+}

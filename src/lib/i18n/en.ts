@@ -1244,7 +1244,14 @@ export const EN_EXACT: Record<string, string> = {
  "ให้ AI เสนอ": "Ask AI to propose",
  "ให้ AI เสนอรายการใหม่": "Ask AI for new entries",
  "ให้ AI เสนอรายการใหม่ในอาชีพที่สนใจ ทักษะที่อยากพัฒนา หมวดการแข่งขัน และคลังทักษะที่ใช้คำนวณความพร้อม AI ตรวจรายการซ้ำหรือคล้ายกับของเดิมทุกครั้ง และทุกรายการต้องผ่านการอนุมัติของคุณก่อนนักเรียนจะเห็น": "Let AI propose new careers, skills to develop, competition categories and catalog skills used for readiness. AI checks every entry for duplicates or near-duplicates, and each one needs your approval before students see it",
- "อนุมัติแล้ว": "Approved"
+ "อนุมัติแล้ว": "Approved",
+ "สมัครฟรีเพื่อดูความพร้อมของคุณ": "Sign up free to see your readiness",
+ "สำหรับนักเรียนมัธยม": "For high school students",
+ "สำหรับนักศึกษามหาวิทยาลัย": "For university students",
+ "กลับไปที่รายการ": "Back to the list",
+ "ทักษะที่ควรมี": "Recommended skills",
+ "เข้าสู่ระบบเพื่อเทียบทักษะของคุณกับที่การแข่งขันต้องการ ตรวจสิทธิ์สมัคร บันทึกการแข่งขัน และหาเพื่อนร่วมทีม": "Log in to compare your skills with what this competition needs, check eligibility, save competitions and find teammates",
+ "การแข่งขันสำหรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัย จากผู้จัดอย่างเป็นทางการ": "Competitions for high school and university students, from official organizers"
 };
 
 /** Templates: {} is a value (number, name, date). Longest literal text first. */

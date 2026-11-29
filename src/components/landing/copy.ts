@@ -6,6 +6,7 @@ export const pick = (p: Pair, l: Lang) => (l === "th" ? p[1] : p[0]);
 
 export const COPY = {
   nav: { platform: P("Platform", "แพลตฟอร์ม"), how: P("How It Works", "วิธีการทำงาน"), students: P("For Students", "สำหรับนักเรียน"), competitions: P("Competitions", "การแข่งขัน") },
+  viewComps: P("View competitions", "ดูการแข่งขัน"),
   login: P("Log in", "เข้าสู่ระบบ"), start: P("Get started", "เริ่มต้นใช้งาน"), signup: P("Sign up", "สมัครสมาชิก"),
   heroCta: P("Get Started — It's Free", "เริ่มต้นใช้งานฟรี"), heroCta2: P("Explore the Platform", "สำรวจแพลตฟอร์ม"),
   tagline: P("Learn · Assess · Compete · Grow", "เรียนรู้ · ประเมิน · แข่งขัน · เติบโต"),

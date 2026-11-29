@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import type { Database } from "@/lib/database.types";
 
-const PUBLIC_PREFIXES = ["/", "/login", "/signup", "/forgot-password", "/reset-password", "/auth", "/p/", "/legal", "/admin/login"];
+const PUBLIC_PREFIXES = ["/", "/login", "/signup", "/forgot-password", "/reset-password", "/auth", "/p/", "/legal", "/admin/login", "/explore"];
 
 function isPublic(pathname: string) {
   if (pathname === "/") return true;
@@ -46,6 +46,15 @@ export async function updateSession(request: NextRequest) {
   const user = data?.claims?.sub ? data.claims : null;
 
   const { pathname, search } = request.nextUrl;
+  // Competition browsing is open to visitors: logged-out visitors get the public
+  // view, signed-in users the full one (readiness, bookmarks, teams).
+  const comp = pathname.match(/^\/competitions(\/[0-9a-f-]{36})?\/?$/i);
+  const pub = pathname.match(/^\/explore(\/[0-9a-f-]{36})?\/?$/i);
+  if ((!user && comp) || (user && pub)) {
+    const dest = request.nextUrl.clone();
+    dest.pathname = `${user ? "/competitions" : "/explore"}${(comp ?? pub)![1] ?? ""}`;
+    return NextResponse.redirect(dest);
+  }
   if (!user && !isPublic(pathname)) {
     const login = request.nextUrl.clone();
     login.pathname = pathname.startsWith("/admin") ? "/admin/login" : "/login";
