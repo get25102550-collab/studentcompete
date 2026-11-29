@@ -101,7 +101,7 @@ function setLang(l: Lang) {
 
 /* ---------- page ---------- */
 
-export function Landing({ signedIn }: { signedIn: boolean }) {
+export function Landing() {
   const lang = useSyncExternalStore(subscribeLang, readLang, () => "th" as Lang);
   const t = (p: readonly [string, string]) => pick(p, lang);
   const reduce = useReducedMotion();
@@ -123,8 +123,9 @@ export function Landing({ signedIn }: { signedIn: boolean }) {
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
 
-  const primaryHref = signedIn ? "/dashboard" : "/signup";
-  const primaryLabel = signedIn ? t(COPY.dashboard) : t(COPY.heroCta);
+  // Signed-in visitors who click these are sent on to /dashboard by the proxy.
+  const primaryHref = "/signup";
+  const primaryLabel = t(COPY.heroCta);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -148,10 +149,8 @@ export function Landing({ signedIn }: { signedIn: boolean }) {
             </nav>
             <div className="lp-nav__actions hide-mobile">
               <LangSwitch lang={lang} setLang={setLang} label={t(COPY.language)} />
-              {signedIn ? <Link href="/dashboard" className="sc-btn sc-btn--primary sc-btn--sm">{t(COPY.dashboard)}</Link> : <>
-                <Link href="/login" className="sc-btn sc-btn--ghost sc-btn--sm">{t(COPY.login)}</Link>
-                <Link href="/signup" className="sc-btn sc-btn--primary sc-btn--sm">{t(COPY.start)}</Link>
-              </>}
+              <Link href="/signup" className="sc-btn sc-btn--ghost sc-btn--sm">{t(COPY.signup)}</Link>
+              <Link href="/login" className="sc-btn sc-btn--primary sc-btn--sm">{t(COPY.login)}</Link>
             </div>
             <button type="button" className="sc-btn sc-btn--outline sc-btn--sm show-mobile lp-nav__burger" aria-expanded={menu} aria-controls="lp-menu"
               aria-label={menu ? "Close menu" : "Open menu"} onClick={() => setMenu((m) => !m)}>
@@ -164,10 +163,8 @@ export function Landing({ signedIn }: { signedIn: boolean }) {
                 {NAV_IDS.map((id) => <a key={id} href={`#${id}`} onClick={() => setMenu(false)} className="lp-menu__link">{t(COPY.nav[id])}<ArrowRight size={16} /></a>)}
                 <div className="lp-menu__row"><span className="sc-body-sm sc-secondary">{t(COPY.language)}</span><LangSwitch lang={lang} setLang={setLang} label={t(COPY.language)} /></div>
                 <div className="lp-menu__ctas">
-                  {signedIn ? <Link href="/dashboard" className="sc-btn sc-btn--primary sc-btn--block">{t(COPY.dashboard)}</Link> : <>
-                    <Link href="/login" className="sc-btn sc-btn--outline sc-btn--block">{t(COPY.login)}</Link>
-                    <Link href="/signup" className="sc-btn sc-btn--primary sc-btn--block">{t(COPY.start)}</Link>
-                  </>}
+                  <Link href="/login" className="sc-btn sc-btn--primary sc-btn--block">{t(COPY.login)}</Link>
+                  <Link href="/signup" className="sc-btn sc-btn--outline sc-btn--block">{t(COPY.signup)}</Link>
                 </div>
               </motion.div>
             )}
@@ -184,7 +181,7 @@ export function Landing({ signedIn }: { signedIn: boolean }) {
           <TeamsSection lang={lang} />
           <PortfolioSection lang={lang} />
           <Audience lang={lang} />
-          <FinalCta lang={lang} primaryHref={primaryHref} reduce={!!reduce} signedIn={signedIn} />
+          <FinalCta lang={lang} primaryHref={primaryHref} reduce={!!reduce} />
         </main>
         <Footer lang={lang} />
       </div>
@@ -698,7 +695,7 @@ function Audience({ lang }: { lang: Lang }) {
 
 /* ---------- FINAL CTA ---------- */
 
-function FinalCta({ lang, primaryHref, reduce, signedIn }: { lang: Lang; primaryHref: string; reduce: boolean; signedIn: boolean }) {
+function FinalCta({ lang, primaryHref, reduce }: { lang: Lang; primaryHref: string; reduce: boolean }) {
   const t = (p: readonly [string, string]) => pick(p, lang);
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
@@ -712,7 +709,7 @@ function FinalCta({ lang, primaryHref, reduce, signedIn }: { lang: Lang; primary
         <h2>{t(COPY.ctaH)}</h2>
         <p>{t(COPY.ctaP)}</p>
         <div className="lp-ctas" style={{ justifyContent: "center" }}>
-          <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}><Link href={primaryHref} className="sc-btn sc-btn--primary sc-btn--lg">{signedIn ? t(COPY.dashboard) : t(COPY.ctaBtn)}<ArrowRight size={18} aria-hidden /></Link></motion.span>
+          <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}><Link href={primaryHref} className="sc-btn sc-btn--primary sc-btn--lg">{t(COPY.ctaBtn)}<ArrowRight size={18} aria-hidden /></Link></motion.span>
           <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}><a href="#platform" className="sc-btn sc-btn--lg lp-btn-ghost-light">{t(COPY.ctaBtn2)}</a></motion.span>
         </div>
       </Reveal>

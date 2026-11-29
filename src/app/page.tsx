@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { getSessionUser } from "@/lib/auth";
 import { Landing } from "@/components/landing/landing";
 
 export const metadata: Metadata = {
@@ -7,7 +6,6 @@ export const metadata: Metadata = {
   description: "แพลตฟอร์มประเมินทักษะ วางเส้นทางการเรียนรู้ ค้นหาการแข่งขัน หาทีม และสร้าง portfolio ที่มีหลักฐานรองรับ สำหรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัย",
 };
 
-export default async function Home() {
-  const user = await getSessionUser();
-  return <Landing signedIn={!!user} />;
+export default function Home() {
+  return <Landing />;
 }
