@@ -231,6 +231,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"competition_imports": {
+                  Row: {
+                    "competition_id": string | null,"created_at": string,"created_by": string | null,"data": NonNullable<Json>,"decided_at": string | null,"decided_by": string | null,"error": string | null,"id": string,"model": string | null,"query": string | null,"skill_suggestions": NonNullable<Json>,"source_kind": string,"source_url": string,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "competition_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"data"?: NonNullable<Json>,"decided_at"?: string | null,"decided_by"?: string | null,"error"?: string | null,"id"?: string,"model"?: string | null,"query"?: string | null,"skill_suggestions"?: NonNullable<Json>,"source_kind": string,"source_url": string,"status"?: string
+                  }
+                  Update: {
+                    "competition_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"data"?: NonNullable<Json>,"decided_at"?: string | null,"decided_by"?: string | null,"error"?: string | null,"id"?: string,"model"?: string | null,"query"?: string | null,"skill_suggestions"?: NonNullable<Json>,"source_kind"?: string,"source_url"?: string,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "competition_imports_competition_id_fkey"
+      columns: ["competition_id"]
+isOneToOne: false
+      referencedRelation: "competitions"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"competition_requirements": {
                   Row: {
                     "competition_id": string,"required_level": number,"skill_id": number
@@ -251,6 +271,38 @@ isOneToOne: false
       referencedColumns: ["id"]
     },{
       foreignKeyName: "competition_requirements_skill_id_fkey"
+      columns: ["skill_id"]
+isOneToOne: false
+      referencedRelation: "skills"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"competition_skill_suggestions": {
+                  Row: {
+                    "competition_id": string,"created_at": string,"decided_at": string | null,"decided_by": string | null,"id": string,"model": string | null,"new_description_th": string | null,"new_domain_id": number | null,"new_name_en": string | null,"new_name_th": string | null,"reason": string,"required_level": number,"skill_id": number | null,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "competition_id": string,"created_at"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"id"?: string,"model"?: string | null,"new_description_th"?: string | null,"new_domain_id"?: number | null,"new_name_en"?: string | null,"new_name_th"?: string | null,"reason": string,"required_level": number,"skill_id"?: number | null,"status"?: string
+                  }
+                  Update: {
+                    "competition_id"?: string,"created_at"?: string,"decided_at"?: string | null,"decided_by"?: string | null,"id"?: string,"model"?: string | null,"new_description_th"?: string | null,"new_domain_id"?: number | null,"new_name_en"?: string | null,"new_name_th"?: string | null,"reason"?: string,"required_level"?: number,"skill_id"?: number | null,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "competition_skill_suggestions_competition_id_fkey"
+      columns: ["competition_id"]
+isOneToOne: false
+      referencedRelation: "competitions"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "competition_skill_suggestions_new_domain_id_fkey"
+      columns: ["new_domain_id"]
+isOneToOne: false
+      referencedRelation: "skill_domains"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "competition_skill_suggestions_skill_id_fkey"
       columns: ["skill_id"]
 isOneToOne: false
       referencedRelation: "skills"

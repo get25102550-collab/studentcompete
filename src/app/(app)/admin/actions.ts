@@ -8,6 +8,9 @@ import { fieldErrorsFrom, friendlyDbError, type ActionState } from "@/lib/action
 import { bool, competitionSchema, list, reviewSchema, str } from "@/lib/validation";
 import { aiConfigured, embed, toPgVector } from "@/lib/ai/gemini";
 import { levelName } from "@/lib/domain/levels";
+import { getCatalog } from "@/lib/data/skills";
+import { analyzeCompetitionSkills } from "@/lib/ai/competitions";
+import { storeSkillSuggestions } from "./ai-store";
 
 const nOrNull = (v: string) => (v === "" ? null : v);
 
@@ -33,7 +36,10 @@ export async function saveCompetition(_: ActionState, fd: FormData): Promise<Act
     description: row.description ?? null, deadline: row.deadline ?? null, starts_on: row.starts_on ?? null, eligibility_note: row.eligibility_note ?? null,
     location: row.location ?? null, poster_url: row.poster_url ?? null, source_checked_at: row.source_checked_at ?? null };
   let cid = id;
+  let contentChanged = !id;
   if (id) {
+    const { data: before } = await supabase.from("competitions").select("title,organizer,category,description").eq("id", id).maybeSingle();
+    contentChanged = !before || before.title !== values.title || before.organizer !== values.organizer || before.category !== values.category || (before.description ?? null) !== values.description;
     const { error } = await supabase.from("competitions").update(values).eq("id", id);
     if (error) return { error: friendlyDbError(error) };
   } else {
@@ -51,6 +57,15 @@ export async function saveCompetition(_: ActionState, fd: FormData): Promise<Act
     const v = await embed(`${row.title}\n${row.category}\n${row.organizer}\n${row.description ?? ""}`);
     if (v) await supabase.from("competitions").update({ embedding: toPgVector(v) }).eq("id", cid);
     else note = " (สร้าง embedding ไม่สำเร็จ การค้นหาเชิงความหมายจะใช้ไม่ได้กับรายการนี้จนกว่าจะบันทึกใหม่)";
+    // AI reads the competition and proposes recommended skills; an admin approves them on the edit page.
+    if (contentChanged) {
+      const { domains } = await getCatalog();
+      const a = await analyzeCompetitionSkills(user.id, values, domains);
+      if (a.ok) {
+        const st = await storeSkillSuggestions(supabase, cid, a.data, a.model);
+        if (st.count) note += ` · AI เสนอทักษะที่แนะนำ ${st.count} รายการ รออนุมัติด้านล่าง`;
+      } else note += " · AI วิเคราะห์ทักษะไม่สำเร็จ กดวิเคราะห์ใหม่ได้ด้านล่าง";
+    }
   }
   revalidatePath("/competitions", "layout");
   revalidatePath("/admin", "layout");

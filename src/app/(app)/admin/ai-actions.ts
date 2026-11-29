@@ -1,0 +1,195 @@
+"use server";
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { createClient } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/auth";
+import { getCatalog } from "@/lib/data/skills";
+import { friendlyDbError, type ActionState } from "@/lib/action";
+import { str } from "@/lib/validation";
+import { AI_FAILURE_TEXT, aiConfigured } from "@/lib/ai/gemini";
+import { analyzeCompetitionSkills, extractCompetition, searchCompetitions, type CleanSuggestions, type ExtractedCompetition } from "@/lib/ai/competitions";
+import { fetchPage } from "@/lib/fetch-page";
+import { storeSkillSuggestions } from "./ai-store";
+
+const UUID = /^[0-9a-f-]{36}$/i;
+
+/* ----------------------------- skill suggestions ----------------------------- */
+
+export async function reanalyzeCompetition(_: ActionState, fd: FormData): Promise<ActionState> {
+  const { user } = await requireAdmin();
+  const id = str(fd, "competition_id");
+  if (!UUID.test(id)) return { error: "ไม่พบการแข่งขัน" };
+  if (!aiConfigured()) return { error: AI_FAILURE_TEXT.not_configured };
+  const supabase = await createClient();
+  const { data: c } = await supabase.from("competitions").select("id,title,organizer,category,description,eligibility_levels,eligibility_note,format,team_size_min,team_size_max").eq("id", id).maybeSingle();
+  if (!c) return { error: "ไม่พบการแข่งขัน" };
+  const { domains } = await getCatalog();
+  const res = await analyzeCompetitionSkills(user.id, c, domains);
+  if (!res.ok) return { error: AI_FAILURE_TEXT[res.reason] };
+  const n = await storeSkillSuggestions(supabase, id, res.data, res.model);
+  revalidatePath(`/admin/competitions/${id}`);
+  return n.error ? { error: n.error } : { ok: true, message: n.count ? `AI เสนอทักษะ ${n.count} รายการ รอคุณอนุมัติด้านล่าง` : "AI ไม่พบทักษะเพิ่มเติมที่ต่างจากที่กำหนดไว้แล้ว" };
+}
+
+async function applySuggestion(supabase: Awaited<ReturnType<typeof createClient>>, userId: string, id: string, level?: number) {
+  const { data: s } = await supabase.from("competition_skill_suggestions").select("*").eq("id", id).eq("status", "pending").maybeSingle();
+  if (!s) return "คำแนะนำนี้ถูกตัดสินไปแล้ว";
+  const required = level && level >= 1 && level <= 4 ? level : s.required_level;
+  let skillId = s.skill_id;
+  if (!skillId) {
+    // Approved new skill: add it to the catalog first.
+    const [{ data: sameEn }, { data: sameTh }] = await Promise.all([
+      supabase.from("skills").select("id").ilike("name_en", s.new_name_en!.replace(/[\\%_]/g, (c) => "\\" + c)).limit(1),
+      supabase.from("skills").select("id").eq("name_th", s.new_name_th!).limit(1),
+    ]);
+    const same = [...(sameEn ?? []), ...(sameTh ?? [])];
+    if (same.length) skillId = same[0].id;
+    else {
+      const d = s.new_domain_id!;
+      const { data: last } = await supabase.from("skills").select("id").eq("domain_id", d).order("id", { ascending: false }).limit(1);
+      const next = (last?.[0]?.id ?? d * 100) + 1;
+      if (next >= d * 100 + 100) return "หมวดทักษะนี้เต็มแล้ว";
+      const slug = s.new_name_en!.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40) || "skill";
+      const { error } = await supabase.from("skills").insert({
+        id: next, domain_id: d, code: `${slug}_${next}`, name_th: s.new_name_th!, name_en: s.new_name_en!,
+        description_th: s.new_description_th, methods: ["evidence"], sort: 100 + (next % 100),
+      });
+      if (error) return friendlyDbError(error);
+      skillId = next;
+    }
+  }
+  const { count } = await supabase.from("competition_requirements").select("skill_id", { count: "exact", head: true }).eq("competition_id", s.competition_id);
+  const { data: existing } = await supabase.from("competition_requirements").select("skill_id").eq("competition_id", s.competition_id).eq("skill_id", skillId).maybeSingle();
+  if (!existing && (count ?? 0) >= 10) return "กำหนดทักษะได้ไม่เกิน 10 ทักษะต่อการแข่งขัน";
+  const { error } = await supabase.from("competition_requirements").upsert({ competition_id: s.competition_id, skill_id: skillId, required_level: required }, { onConflict: "competition_id,skill_id" });
+  if (error) return friendlyDbError(error);
+  await supabase.from("competition_skill_suggestions").update({ status: "approved", decided_by: userId, decided_at: new Date().toISOString(), skill_id: skillId, required_level: required }).eq("id", id);
+  return null;
+}
+
+export async function decideSuggestion(_: ActionState, fd: FormData): Promise<ActionState> {
+  const { user } = await requireAdmin();
+  const id = str(fd, "suggestion_id");
+  const decision = str(fd, "decision");
+  if (!UUID.test(id)) return { error: "ไม่พบคำแนะนำ" };
+  const supabase = await createClient();
+  const { data: s } = await supabase.from("competition_skill_suggestions").select("competition_id").eq("id", id).maybeSingle();
+  if (!s) return { error: "ไม่พบคำแนะนำ" };
+  if (decision === "reject") {
+    await supabase.from("competition_skill_suggestions").update({ status: "rejected", decided_by: user.id, decided_at: new Date().toISOString() }).eq("id", id).eq("status", "pending");
+  } else {
+    const err = await applySuggestion(supabase, user.id, id, Number(str(fd, "required_level")) || undefined);
+    if (err) return { error: err };
+  }
+  revalidatePath(`/admin/competitions/${s.competition_id}`);
+  revalidatePath("/competitions", "layout");
+  return { ok: true, message: decision === "reject" ? "ไม่ใช้คำแนะนำนี้แล้ว" : "เพิ่มเป็นทักษะที่แนะนำแล้ว" };
+}
+
+export async function approveAllSuggestions(_: ActionState, fd: FormData): Promise<ActionState> {
+  const { user } = await requireAdmin();
+  const cid = str(fd, "competition_id");
+  if (!UUID.test(cid)) return { error: "ไม่พบการแข่งขัน" };
+  const supabase = await createClient();
+  const { data: list } = await supabase.from("competition_skill_suggestions").select("id").eq("competition_id", cid).eq("status", "pending").order("created_at");
+  const errors: string[] = [];
+  for (const s of list ?? []) { const e = await applySuggestion(supabase, user.id, s.id); if (e) errors.push(e); }
+  revalidatePath(`/admin/competitions/${cid}`);
+  revalidatePath("/competitions", "layout");
+  return errors.length ? { error: `อนุมัติได้ ${(list?.length ?? 0) - errors.length} รายการ ไม่สำเร็จ: ${[...new Set(errors)].join(", ")}` } : { ok: true, message: `อนุมัติ ${list?.length ?? 0} รายการแล้ว` };
+}
+
+/* --------------------------------- imports --------------------------------- */
+
+async function importOne(userId: string, url: string, kind: "url" | "search", query: string | null) {
+  const supabase = await createClient();
+  const page = await fetchPage(url);
+  if (!page.ok) {
+    await supabase.from("competition_imports").insert({ source_url: url, source_kind: kind, query, status: "failed", error: page.error, created_by: userId });
+    return { ok: false as const, error: page.error };
+  }
+  const { domains } = await getCatalog();
+  const res = await extractCompetition(userId, page, domains);
+  if (!res.ok) {
+    await supabase.from("competition_imports").insert({ source_url: page.url, source_kind: kind, query, status: "failed", error: AI_FAILURE_TEXT[res.reason], created_by: userId });
+    return { ok: false as const, error: AI_FAILURE_TEXT[res.reason] };
+  }
+  if (!res.data.is_competition) {
+    await supabase.from("competition_imports").insert({ source_url: page.url, source_kind: kind, query, status: "failed", error: "AI อ่านแล้วเห็นว่าหน้านี้ไม่ใช่ประกาศการแข่งขัน", created_by: userId });
+    return { ok: false as const, error: "หน้านี้ไม่ใช่ประกาศการแข่งขัน" };
+  }
+  const { error } = await supabase.from("competition_imports").insert({
+    source_url: page.url, source_kind: kind, query, status: "pending", data: res.data.fields as never, skill_suggestions: res.data.suggestions as never, model: res.model, created_by: userId,
+  });
+  if (error) return { ok: false as const, error: friendlyDbError(error) };
+  return { ok: true as const };
+}
+
+export async function importFromUrl(_: ActionState, fd: FormData): Promise<ActionState> {
+  const { user } = await requireAdmin();
+  if (!aiConfigured()) return { error: AI_FAILURE_TEXT.not_configured };
+  const url = str(fd, "url");
+  if (!/^https?:\/\/\S+$/i.test(url)) return { fieldErrors: { url: "ใส่ลิงก์ที่ขึ้นต้นด้วย http:// หรือ https://" } };
+  const r = await importOne(user.id, url, "url", null);
+  revalidatePath("/admin/import");
+  return r.ok ? { ok: true, message: "AI อ่านหน้าเว็บและกรอกข้อมูลแล้ว ตรวจสอบและอนุมัติด้านล่าง" } : { error: r.error };
+}
+
+export async function searchAndImport(_: ActionState, fd: FormData): Promise<ActionState> {
+  const { user } = await requireAdmin();
+  if (!aiConfigured()) return { error: AI_FAILURE_TEXT.not_configured };
+  const query = str(fd, "query").slice(0, 200);
+  if (query.length < 2) return { fieldErrors: { query: "พิมพ์หัวข้อที่ต้องการค้นหา" } };
+  const level = (["high_school", "university"].includes(str(fd, "level")) ? str(fd, "level") : "any") as "high_school" | "university" | "any";
+  const found = await searchCompetitions(user.id, query, level, 5);
+  if (!found.ok) return { error: AI_FAILURE_TEXT[found.reason] };
+  const supabase = await createClient();
+  // Skip pages we already have as competitions or pending imports.
+  const [{ data: comps }, { data: imps }] = await Promise.all([
+    supabase.from("competitions").select("official_url,title"),
+    supabase.from("competition_imports").select("source_url").in("status", ["pending", "approved"]),
+  ]);
+  const known = new Set([...(comps ?? []).map((c) => c.official_url), ...(imps ?? []).map((i) => i.source_url)].map((u) => u.replace(/\/$/, "")));
+  const knownTitles = new Set((comps ?? []).map((c) => c.title.trim().toLowerCase()));
+  const urls = found.candidates.filter((c) => c.url && !known.has(c.url.replace(/\/$/, "")) && !knownTitles.has(c.title.trim().toLowerCase())).map((c) => c.url);
+  const fallback = found.sources.map((s) => s.url).filter((u) => !urls.includes(u));
+  const targets = (urls.length ? urls : fallback).slice(0, 5);
+  if (!targets.length) return { ok: true, message: "ไม่พบการแข่งขันใหม่ที่ยังไม่มีในระบบ ลองเปลี่ยนคำค้น" };
+  const results = await Promise.all(targets.map((u) => importOne(user.id, u, "search", query)));
+  const ok = results.filter((r) => r.ok).length;
+  revalidatePath("/admin/import");
+  return { ok: true, message: `พบ ${targets.length} หน้า AI กรอกข้อมูลได้ ${ok} รายการ${ok < targets.length ? ` (อ่านไม่สำเร็จ ${targets.length - ok} รายการ ดูเหตุผลด้านล่าง)` : ""} ทั้งหมดรอคุณตรวจสอบและอนุมัติ` };
+}
+
+export async function approveImport(fd: FormData) {
+  const { user } = await requireAdmin();
+  const id = str(fd, "import_id");
+  if (!UUID.test(id)) redirect("/admin/import");
+  const supabase = await createClient();
+  const { data: imp } = await supabase.from("competition_imports").select("*").eq("id", id).eq("status", "pending").maybeSingle();
+  if (!imp) redirect("/admin/import?error=gone");
+  const f = imp.data as unknown as ExtractedCompetition["fields"];
+  const title = (f.title ?? "").slice(0, 200);
+  if (title.length < 3 || !(f.organizer ?? "").trim()) redirect(`/admin/import?error=incomplete`);
+  const { data: c, error } = await supabase.from("competitions").insert({
+    title, organizer: f.organizer.slice(0, 200), category: f.category, description: f.description, deadline: f.deadline, starts_on: f.starts_on,
+    eligibility_levels: f.eligibility_levels, min_year: f.min_year, max_year: f.min_year && f.max_year && f.max_year < f.min_year ? null : f.max_year,
+    eligibility_note: f.eligibility_note, format: f.format, team_size_min: f.team_size_min, team_size_max: f.team_size_max,
+    location_type: f.location_type, location: f.location, official_url: f.official_url, poster_url: f.poster_url,
+    is_published: false, created_by: user.id,
+  }).select("id").single();
+  if (error || !c) { console.error("[import-approve]", error?.message); redirect(`/admin/import?error=save`); }
+  await storeSkillSuggestions(supabase, c.id, imp.skill_suggestions as unknown as CleanSuggestions, imp.model);
+  await supabase.from("competition_imports").update({ status: "approved", competition_id: c.id, decided_by: user.id, decided_at: new Date().toISOString() }).eq("id", id);
+  revalidatePath("/admin", "layout");
+  redirect(`/admin/competitions/${c.id}?imported=1`);
+}
+
+export async function rejectImport(fd: FormData) {
+  const { user } = await requireAdmin();
+  const id = str(fd, "import_id");
+  if (!UUID.test(id)) return;
+  const supabase = await createClient();
+  await supabase.from("competition_imports").update({ status: "rejected", decided_by: user.id, decided_at: new Date().toISOString() }).eq("id", id).in("status", ["pending", "failed"]);
+  revalidatePath("/admin/import");
+}

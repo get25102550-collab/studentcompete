@@ -10,10 +10,12 @@ import { ConfirmSubmit } from "@/components/ui/forms";
 import { Page, PageHeader } from "@/components/ui/page";
 import { CompetitionForm } from "../../competition-form";
 import { deleteCompetition } from "../../actions";
+import { SkillSuggestions } from "../../skill-suggestions";
+import { aiConfigured } from "@/lib/ai/gemini";
 
 export const metadata: Metadata = { title: "แก้ไขการแข่งขัน" };
 
-export default async function EditCompetition({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string }> }) {
+export default async function EditCompetition({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string; imported?: string }> }) {
   const { id } = await params;
   const sp = await searchParams;
   await requireAdmin();
@@ -28,15 +30,18 @@ export default async function EditCompetition({ params, searchParams }: { params
   }
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const supabase = await createClient();
-  const [{ data: c }, { data: reqs }] = await Promise.all([
+  const [{ data: c }, { data: reqs }, { data: suggestions }] = await Promise.all([
     supabase.from("competitions").select("*").eq("id", id).maybeSingle(),
     supabase.from("competition_requirements").select("skill_id,required_level").eq("competition_id", id),
+    supabase.from("competition_skill_suggestions").select("*").eq("competition_id", id).eq("status", "pending").order("created_at"),
   ]);
   if (!c) notFound();
   return (
     <Page narrow>
       <PageHeader title={c.title} eyebrow="แก้ไขการแข่งขัน" actions={<div className="inline-form"><LinkButton href={`/competitions/${id}`} variant="outline">ดูหน้าที่นักเรียนเห็น</LinkButton><LinkButton href="/admin" variant="ghost">กลับ</LinkButton></div>} />
-      {sp.saved && <Alert tone="success">สร้างการแข่งขันแล้ว</Alert>}
+      {sp.saved && <Alert tone="success">สร้างการแข่งขันแล้ว{suggestions?.length ? " AI เสนอทักษะที่แนะนำไว้ด้านล่าง กดอนุมัติเพื่อใช้คำนวณความพร้อม" : ""}</Alert>}
+      {sp.imported && <Alert tone="info" title="สร้างฉบับร่างจากข้อมูลที่ AI ดึงมาแล้ว">ยังไม่เผยแพร่ ตรวจสอบทุกช่องกับเว็บไซต์ทางการ ใส่วันที่ตรวจสอบ แล้วจึงติ๊ก “เผยแพร่”</Alert>}
+      <SkillSuggestions competitionId={id} suggestions={suggestions ?? []} current={new Map((reqs ?? []).map((r) => [r.skill_id, r.required_level]))} catalog={catalog.domains} aiReady={aiConfigured()} />
       <Card><CompetitionForm c={c} reqs={reqs ?? []} catalog={catalog.domains} /></Card>
       <Card title="ลบการแข่งขัน" variant="muted">
         <p className="sc-body-sm sc-secondary" style={{ marginTop: 0 }}>บุ๊กมาร์กของนักเรียนจะหายไป ทีมที่ผูกกับการแข่งขันนี้จะยังอยู่แต่ไม่มีการแข่งขันกำกับ</p>

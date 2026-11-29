@@ -5,6 +5,9 @@
  */
 import {
   ArrowRight as ArrowRightIcon,
+  RefreshCw as RefreshCwIcon,
+  Link2 as Link2Icon,
+  Languages as LanguagesIcon,
   Award as AwardIcon,
   Bell as BellIcon,
   BookOpen as BookOpenIcon,
@@ -124,3 +127,6 @@ export const UserRound = UserRoundIcon;
 export const UserSearch = UserSearchIcon;
 export const Users = UsersIcon;
 export const X = XIcon;
+export const RefreshCw = RefreshCwIcon;
+export const Link2 = Link2Icon;
+export const Languages = LanguagesIcon;

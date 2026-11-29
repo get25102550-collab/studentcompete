@@ -14,7 +14,22 @@ export const AI_FAILURE_TEXT: Record<AiFailure, string> = {
   invalid_output: "AI ตอบกลับในรูปแบบที่ตรวจสอบไม่ผ่าน จึงไม่ได้บันทึก",
 };
 
-const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+// Google retires model versions for new keys, and busy models answer 503.
+// Try each model in turn; GEMINI_MODEL (if set) goes first.
+const MODELS = [...new Set([process.env.GEMINI_MODEL, "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-latest"].filter(Boolean) as string[])];
+const retryable = (e: unknown) => { const st = (e as { status?: number }).status; return st === 404 || st === 429 || st === 500 || st === 503 || (e as Error).name === "AbortError" || /timed? ?out/i.test((e as Error).message ?? ""); };
+
+async function withModels<T>(run: (model: string) => Promise<T>): Promise<{ value: T; model: string }> {
+  let last: unknown;
+  for (const model of MODELS) {
+    try { return { value: await run(model), model }; } catch (e) {
+      last = e;
+      console.warn("[gemini] model", model, "failed:", (e as { status?: number }).status ?? "", (e as Error).message?.slice(0, 120));
+      if (!retryable(e)) break;
+    }
+  }
+  throw last;
+}
 const EMBED_MODEL = process.env.GEMINI_EMBEDDING_MODEL || "gemini-embedding-001";
 const LIMIT = Number(process.env.AI_RATE_LIMIT_PER_HOUR || 30);
 
@@ -65,8 +80,8 @@ export async function generateStructured<T extends z.ZodType>(opts: {
   if (!(await underRateLimit(opts.userId))) return { ok: false, reason: "rate_limited" };
 
   try {
-    const res = await g.models.generateContent({
-      model: MODEL,
+    const { value: res, model } = await withModels((model) => g.models.generateContent({
+      model,
       contents: [{ role: "user", parts: [{ text: `${opts.instruction}\n\nINPUT (JSON):\n${JSON.stringify(opts.input)}` }] }],
       config: {
         systemInstruction: SYSTEM_RULES,
@@ -76,7 +91,7 @@ export async function generateStructured<T extends z.ZodType>(opts: {
         maxOutputTokens: 2048,
         httpOptions: { timeout: 25_000 },
       },
-    });
+    }));
     const text = res.text ?? "";
     let parsed: unknown;
     try {
@@ -88,7 +103,7 @@ export async function generateStructured<T extends z.ZodType>(opts: {
     const checked = opts.schema.safeParse(parsed);
     await logUsage(opts.userId, opts.feature, checked.success);
     if (!checked.success) return { ok: false, reason: "invalid_output" };
-    return { ok: true, data: checked.data, model: MODEL };
+    return { ok: true, data: checked.data, model };
   } catch (e) {
     const status = (e as { status?: number }).status;
     console.error("[gemini]", opts.feature, status ?? "", (e as Error).message?.slice(0, 200));
@@ -120,3 +135,32 @@ export async function embed(text: string, task: "RETRIEVAL_DOCUMENT" | "RETRIEVA
 
 export const toPgVector = (v: number[]) => `[${v.join(",")}]`;
 export const hashInput = (x: unknown) => createHash("sha256").update(JSON.stringify(x)).digest("hex").slice(0, 32);
+
+/**
+ * Free-text answer grounded with Google Search. Used only by admins to find
+ * competitions on other websites. Returns the text plus the web sources the
+ * model cited, so every candidate can be traced to a real page.
+ */
+export async function generateGroundedText(opts: { userId: string; feature: string; prompt: string }): Promise<
+  { ok: true; text: string; sources: { url: string; title: string }[]; model: string } | { ok: false; reason: AiFailure }
+> {
+  const g = ai();
+  if (!g) return { ok: false, reason: "not_configured" };
+  if (!(await underRateLimit(opts.userId))) return { ok: false, reason: "rate_limited" };
+  try {
+    const { value: res, model } = await withModels((model) => g.models.generateContent({
+      model,
+      contents: [{ role: "user", parts: [{ text: opts.prompt }] }],
+      config: { tools: [{ googleSearch: {} }], temperature: 0.2, maxOutputTokens: 4096, httpOptions: { timeout: 45_000 } },
+    }));
+    const chunks = res.candidates?.[0]?.groundingMetadata?.groundingChunks ?? [];
+    const sources = chunks.flatMap((c) => (c.web?.uri ? [{ url: c.web.uri, title: c.web.title ?? "" }] : []));
+    await logUsage(opts.userId, opts.feature, true);
+    return { ok: true, text: res.text ?? "", sources, model };
+  } catch (e) {
+    const status = (e as { status?: number }).status;
+    console.error("[gemini-grounded]", status ?? "", (e as Error).message?.slice(0, 200));
+    await logUsage(opts.userId, opts.feature, false);
+    return { ok: false, reason: status === 429 ? "rate_limited" : "error" };
+  }
+}
