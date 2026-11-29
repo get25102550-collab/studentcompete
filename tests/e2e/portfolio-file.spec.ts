@@ -72,5 +72,16 @@ test("find teammates links to a student's public portfolio", async ({ page, brow
   await other.goto(`/teams/teammates?q=${encodeURIComponent(`เพื่อนมีพอร์ต ${id}`)}`);
   const card = other.locator("article", { hasText: `เพื่อนมีพอร์ต ${id}` });
   await expect(card.getByRole("link", { name: "ดู portfolio ฉบับเต็ม" })).toHaveAttribute("href", `/p/tm-${id}`);
+
+  // A team owner can invite a discoverable student.
+  await other.goto("/teams/new");
+  await other.getByLabel("ชื่อทีม").fill(`ทีมเชิญ ${id}`);
+  await other.getByLabel(/คำอธิบายทีม/).fill("ทีมสำหรับทดสอบคำเชิญ");
+  await other.getByRole("button", { name: "สร้างทีม" }).click();
+  await other.waitForURL(/\/manage\?created=1/);
+  await other.goto(`/teams/teammates?q=${encodeURIComponent(`เพื่อนมีพอร์ต ${id}`)}`);
+  await card.getByText("เชิญเข้าทีม").click();
+  await card.getByRole("button", { name: "ส่งคำเชิญ" }).click();
+  await expect(card.getByText("ส่งคำเชิญแล้ว")).toBeVisible();
   await ctx.close();
 });
