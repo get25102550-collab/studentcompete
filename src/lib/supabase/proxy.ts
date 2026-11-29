@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import type { Database } from "@/lib/database.types";
 
-const PUBLIC_PREFIXES = ["/", "/login", "/signup", "/forgot-password", "/reset-password", "/auth", "/p/", "/legal"];
+const PUBLIC_PREFIXES = ["/", "/login", "/signup", "/forgot-password", "/reset-password", "/auth", "/p/", "/legal", "/admin/login"];
 
 function isPublic(pathname: string) {
   if (pathname === "/") return true;
@@ -48,7 +48,7 @@ export async function updateSession(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   if (!user && !isPublic(pathname)) {
     const login = request.nextUrl.clone();
-    login.pathname = "/login";
+    login.pathname = pathname.startsWith("/admin") ? "/admin/login" : "/login";
     login.search = `?next=${encodeURIComponent(pathname + search)}`;
     return NextResponse.redirect(login);
   }

@@ -1,7 +1,10 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { requireOnboardedUser } from "@/lib/auth";
+import { redirect } from "next/navigation";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { requireOnboardedUser, requireUser } from "@/lib/auth";
+import { DELETE_CONFIRM_WORD } from "@/lib/accounts-shared";
 import { fieldErrorsFrom, friendlyDbError, type ActionState } from "@/lib/action";
 import { bool, newPasswordSchema, privacySchema, str } from "@/lib/validation";
 
@@ -30,4 +33,40 @@ export async function changePassword(_: ActionState, fd: FormData): Promise<Acti
   const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
   if (error) return { error: /same|different/i.test(error.message) ? "รหัสผ่านใหม่ต้องไม่ซ้ำรหัสเดิม" : "เปลี่ยนรหัสผ่านไม่สำเร็จ ลองใหม่อีกครั้ง" };
   return { ok: true, message: "เปลี่ยนรหัสผ่านแล้ว" };
+}
+
+
+/**
+ * Permanently delete the signed-in user's account. Requires the current
+ * password and a typed confirmation. Personal data is removed through
+ * ON DELETE CASCADE from auth.users; shared team records keep their content
+ * with the author cleared. Teams the user owns are deleted with the account.
+ */
+export async function deleteAccount(_: ActionState, fd: FormData): Promise<ActionState> {
+  const user = await requireUser();
+  if (str(fd, "confirm_text") !== DELETE_CONFIRM_WORD) return { fieldErrors: { confirm_text: `พิมพ์คำว่า “${DELETE_CONFIRM_WORD}” ให้ตรงเพื่อยืนยัน` } };
+  const password = str(fd, "password");
+  if (!password) return { fieldErrors: { password: "กรอกรหัสผ่านเพื่อยืนยันว่าเป็นคุณ" } };
+  const supabase = await createClient();
+  const check = await supabase.auth.signInWithPassword({ email: user.email!, password });
+  if (check.error) return { fieldErrors: { password: "รหัสผ่านไม่ถูกต้อง" } };
+
+  let admin;
+  try { admin = createAdminClient(); } catch { return { error: "ระบบยังไม่พร้อมลบบัญชี กรุณาติดต่อผู้ดูแล" }; }
+
+  // Remove the user's own files (stored under <user id>/ in each private bucket).
+  for (const bucket of ["avatars", "portfolio"] as const) {
+    const { data: files } = await admin.storage.from(bucket).list(user.id, { limit: 1000 });
+    if (files?.length) await admin.storage.from(bucket).remove(files.map((f) => `${user.id}/${f.name}`));
+  }
+
+  const { error } = await admin.auth.admin.deleteUser(user.id);
+  if (error) {
+    console.error("[delete-account]", error.message);
+    return { error: "ลบบัญชีไม่สำเร็จ กรุณาลองใหม่อีกครั้ง หรือติดต่อผู้ดูแล" };
+  }
+  // The session is now invalid; just clear the cookies on this browser.
+  await supabase.auth.signOut({ scope: "local" });
+  revalidatePath("/", "layout");
+  redirect("/login?account_deleted=1");
 }

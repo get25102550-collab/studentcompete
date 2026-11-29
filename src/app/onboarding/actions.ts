@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { requireUser } from "@/lib/auth";
-import { fieldErrorsFrom, friendlyDbError, type ActionState } from "@/lib/action";
+import { fieldErrorsFrom, friendlyDbError, isNameConflict, NAME_IN_USE, type ActionState } from "@/lib/action";
 import { list, onboardingStep1, onboardingStep2, onboardingStep3, str } from "@/lib/validation";
 
 export async function saveStep1(_: ActionState, fd: FormData): Promise<ActionState> {
@@ -15,7 +15,7 @@ export async function saveStep1(_: ActionState, fd: FormData): Promise<ActionSta
   if (!parsed.success) return { fieldErrors: fieldErrorsFrom(parsed.error) };
   const supabase = await createClient();
   const { error } = await supabase.from("profiles").update({ ...parsed.data, onboarding_step: 2 }).eq("id", user.id);
-  if (error) return { error: friendlyDbError(error) };
+  if (error) return isNameConflict(error) ? { fieldErrors: { full_name: NAME_IN_USE } } : { error: friendlyDbError(error) };
   redirect("/onboarding?step=2");
 }
 

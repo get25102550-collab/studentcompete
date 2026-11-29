@@ -43,7 +43,8 @@ export async function requireOnboardedUser() {
   // missing). Redirecting to /login would loop, because /login sends signed-in
   // users back to /dashboard. Show an explanation instead.
   if (!profile) redirect("/setup?reason=profile");
-  if (!profile.onboarding_completed_at) redirect("/onboarding");
+  // Admin accounts may skip the student onboarding.
+  if (!profile.onboarding_completed_at && !(await isAdmin())) redirect("/onboarding");
   return { user, profile };
 }
 
@@ -56,6 +57,7 @@ export const isAdmin = cache(async () => {
 });
 
 export async function requireAdmin() {
+  if (!(await getSessionUser())) redirect("/admin/login");
   const ctx = await requireOnboardedUser();
   if (!(await isAdmin())) redirect("/dashboard");
   return ctx;

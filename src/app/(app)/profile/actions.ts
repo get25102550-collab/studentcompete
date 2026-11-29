@@ -2,7 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { requireOnboardedUser } from "@/lib/auth";
-import { fieldErrorsFrom, friendlyDbError, type ActionState } from "@/lib/action";
+import { fieldErrorsFrom, friendlyDbError, isNameConflict, NAME_IN_USE, type ActionState } from "@/lib/action";
 import { list, profileSchema, str } from "@/lib/validation";
 import { validateUpload } from "@/lib/uploads";
 
@@ -17,7 +17,7 @@ export async function updateProfile(_: ActionState, fd: FormData): Promise<Actio
   if (!parsed.success) return { fieldErrors: fieldErrorsFrom(parsed.error) };
   const supabase = await createClient();
   const { error } = await supabase.from("profiles").update(parsed.data).eq("id", user.id);
-  if (error) return { error: friendlyDbError(error) };
+  if (error) return isNameConflict(error) ? { fieldErrors: { full_name: NAME_IN_USE } } : { error: friendlyDbError(error) };
   revalidatePath("/", "layout");
   return { ok: true, message: "บันทึกโปรไฟล์แล้ว" };
 }

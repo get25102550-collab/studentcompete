@@ -18,6 +18,13 @@ export function fieldErrorsFrom(error: z.ZodError): Record<string, string> {
   return out;
 }
 
+export const NAME_IN_USE = "ชื่อ-นามสกุลนี้มีบัญชีอื่นใช้อยู่แล้ว";
+
+/** The unique index that allows one account per full name. */
+export function isNameConflict(err: { message?: string; code?: string } | null | undefined) {
+  return err?.code === "23505" && /profiles_full_name_unique/.test(err.message ?? "");
+}
+
 /** Map Postgres/PostgREST errors to safe, user-facing Thai messages. */
 export function friendlyDbError(err: { message?: string; code?: string } | null | undefined): string {
   if (!err) return "เกิดข้อผิดพลาด กรุณาลองอีกครั้ง";

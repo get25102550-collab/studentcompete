@@ -663,14 +663,14 @@ isOneToOne: false
                   ]
                 },"team_tasks": {
                   Row: {
-                    "assignee_id": string | null,"created_at": string,"created_by": string,"description": string | null,"due_date": string | null,"id": string,"milestone_id": string | null,"status": Database["public"]['Enums']["task_status"],"team_id": string,"title": string,"updated_at": string
+                    "assignee_id": string | null,"created_at": string,"created_by": string | null,"description": string | null,"due_date": string | null,"id": string,"milestone_id": string | null,"status": Database["public"]['Enums']["task_status"],"team_id": string,"title": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "assignee_id"?: string | null,"created_at"?: string,"created_by": string,"description"?: string | null,"due_date"?: string | null,"id"?: string,"milestone_id"?: string | null,"status"?: Database["public"]['Enums']["task_status"],"team_id": string,"title": string,"updated_at"?: string
+                    "assignee_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"due_date"?: string | null,"id"?: string,"milestone_id"?: string | null,"status"?: Database["public"]['Enums']["task_status"],"team_id": string,"title": string,"updated_at"?: string
                   }
                   Update: {
-                    "assignee_id"?: string | null,"created_at"?: string,"created_by"?: string,"description"?: string | null,"due_date"?: string | null,"id"?: string,"milestone_id"?: string | null,"status"?: Database["public"]['Enums']["task_status"],"team_id"?: string,"title"?: string,"updated_at"?: string
+                    "assignee_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"description"?: string | null,"due_date"?: string | null,"id"?: string,"milestone_id"?: string | null,"status"?: Database["public"]['Enums']["task_status"],"team_id"?: string,"title"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -749,14 +749,14 @@ isOneToOne: false
                   ]
                 },"workspace_resources": {
                   Row: {
-                    "created_at": string,"file_path": string | null,"file_size": number | null,"id": string,"team_id": string,"title": string,"uploaded_by": string,"url": string | null
+                    "created_at": string,"file_path": string | null,"file_size": number | null,"id": string,"team_id": string,"title": string,"uploaded_by": string | null,"url": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"file_path"?: string | null,"file_size"?: number | null,"id"?: string,"team_id": string,"title": string,"uploaded_by": string,"url"?: string | null
+                    "created_at"?: string,"file_path"?: string | null,"file_size"?: number | null,"id"?: string,"team_id": string,"title": string,"uploaded_by"?: string | null,"url"?: string | null
                   }
                   Update: {
-                    "created_at"?: string,"file_path"?: string | null,"file_size"?: number | null,"id"?: string,"team_id"?: string,"title"?: string,"uploaded_by"?: string,"url"?: string | null
+                    "created_at"?: string,"file_path"?: string | null,"file_size"?: number | null,"id"?: string,"team_id"?: string,"title"?: string,"uploaded_by"?: string | null,"url"?: string | null
                   }
                   Relationships: [
                     {
@@ -885,6 +885,9 @@ isOneToOne: false
 { Args: { "p_count"?: number,"p_embedding": string }; Returns: {
               "id": number,"similarity": number
             }[]
+                           },
+"normalize_name":
+{ Args: { "n": string }; Returns: string
                            },
 "notify":
 { Args: { "p_body": string,"p_kind": string,"p_link": string,"p_title": string,"p_user": string }; Returns: undefined

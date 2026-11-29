@@ -3,6 +3,7 @@ import { Inter, IBM_Plex_Sans_Thai, JetBrains_Mono } from "next/font/google";
 import { Suspense } from "react";
 import "./globals.css";
 import { NavProgress } from "@/components/shell/nav-progress";
+import { RevealOnScroll } from "@/components/motion/reveal";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const plexThai = IBM_Plex_Sans_Thai({ subsets: ["thai", "latin"], weight: ["400", "500", "600", "700"], variable: "--font-plex-thai", display: "swap" });
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="th" className={`${inter.variable} ${plexThai.variable} ${mono.variable}`}>
       <body>
         <Suspense fallback={null}><NavProgress /></Suspense>
+        <RevealOnScroll />
         {children}
       </body>
     </html>

@@ -16,6 +16,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <p className="sc-secondary" style={{ margin: 0 }}>ยังไม่มีบัญชี? <Link href="/signup">สมัครใช้งานฟรี</Link></p>
       </div>
       {sp.signed_out && <Alert tone="success" title="ออกจากระบบแล้ว" />}
+      {sp.account_deleted && <Alert tone="success" title="ลบบัญชีเรียบร้อยแล้ว">ข้อมูลของคุณถูกลบออกจากระบบแล้ว ขอบคุณที่ใช้ StudentCompete</Alert>}
       {sp.error === "link" && <Alert tone="error" title="ลิงก์ไม่ถูกต้องหรือหมดอายุ">ขอลิงก์ใหม่ได้จากหน้าลืมรหัสผ่าน หรือเข้าสู่ระบบอีกครั้ง</Alert>}
       <ActionForm action={signIn} className="stack" refreshOnSuccess={false}>
         <input type="hidden" name="next" value={sp.next ?? ""} />
@@ -29,6 +30,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <FormMessage />
         <SubmitButton size="lg" block pendingText="กำลังเข้าสู่ระบบ">เข้าสู่ระบบ</SubmitButton>
       </ActionForm>
+      <p className="sc-body-sm sc-muted" style={{ margin: 0, textAlign: "center" }}><Link href="/admin/login">เข้าสู่ระบบสำหรับผู้ดูแลระบบ</Link></p>
     </>
   );
 }

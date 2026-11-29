@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
-import { KeyRound, LogOut, ShieldCheck } from "@/components/ui/icons";
+import { KeyRound, LogOut, ShieldCheck, Trash2 } from "@/components/ui/icons";
+import { createClient } from "@/lib/supabase/server";
+import { Alert } from "@/components/ui/feedback";
 import { requireOnboardedUser } from "@/lib/auth";
 import { Card } from "@/components/ui/core";
 import { ActionForm, Field, FormMessage, SubmitButton, Switch, TextInput } from "@/components/ui/forms";
 import { Page, PageHeader } from "@/components/ui/page";
 import { signOut } from "@/app/(auth)/actions";
-import { changePassword, updatePrivacy } from "./actions";
+import { changePassword, deleteAccount, updatePrivacy } from "./actions";
+import { DELETE_CONFIRM_WORD } from "@/lib/accounts-shared";
 
 export const metadata: Metadata = { title: "ตั้งค่า" };
 
 export default async function SettingsPage() {
   const { user, profile: p } = await requireOnboardedUser();
+  const supabase = await createClient();
+  const { data: ownedTeams } = await supabase.from("teams").select("id,name").eq("owner_id", user.id);
   return (
     <Page narrow>
       <PageHeader title="ตั้งค่า" description="ความเป็นส่วนตัว ความปลอดภัยของบัญชี และการออกจากระบบ" />
@@ -41,6 +46,28 @@ export default async function SettingsPage() {
       <Card title="ออกจากระบบ" variant="muted">
         <p className="sc-body-sm sc-secondary" style={{ marginTop: 0 }}>เข้าสู่ระบบอยู่ในชื่อ {user.email}</p>
         <form action={signOut}><SubmitButton variant="outline" icon={LogOut}>ออกจากระบบ</SubmitButton></form>
+      </Card>
+      <Card id="delete" title="ลบบัญชี" subtitle="ลบถาวร กู้คืนไม่ได้">
+        <div className="stack">
+          <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>
+            ระบบจะลบโปรไฟล์ ผลการประเมิน เส้นทางการเรียนรู้ portfolio ไฟล์ที่อัปโหลด การบันทึกการแข่งขัน และการแจ้งเตือนของคุณทั้งหมด
+            งานและไฟล์ที่คุณเคยเพิ่มในพื้นที่ทำงานของทีมคนอื่นจะยังอยู่ แต่จะไม่แสดงชื่อคุณ
+          </p>
+          {!!ownedTeams?.length && (
+            <Alert tone="warning" title={`ทีมที่คุณเป็นหัวหน้า ${ownedTeams.length} ทีมจะถูกลบไปด้วย`}>
+              {ownedTeams.map((t) => t.name).join(", ")} ถ้าอยากให้ทีมอยู่ต่อ ให้ลบทีมหรือคุยกับสมาชิกก่อนลบบัญชี
+            </Alert>
+          )}
+          <ActionForm action={deleteAccount} className="stack" refreshOnSuccess={false}>
+            <input type="email" name="email" autoComplete="username" value={user.email ?? ""} readOnly hidden />
+            <Field label="รหัสผ่านปัจจุบัน" name="password" required><TextInput name="password" type="password" autoComplete="current-password" /></Field>
+            <Field label={`พิมพ์ “${DELETE_CONFIRM_WORD}” เพื่อยืนยัน`} name="confirm_text" required>
+              <TextInput name="confirm_text" autoComplete="off" placeholder={DELETE_CONFIRM_WORD} />
+            </Field>
+            <FormMessage />
+            <div><SubmitButton variant="destructive" icon={Trash2} pendingText="กำลังลบบัญชี">ลบบัญชีถาวร</SubmitButton></div>
+          </ActionForm>
+        </div>
       </Card>
     </Page>
   );

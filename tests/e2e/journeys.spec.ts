@@ -2,8 +2,8 @@ import { expect, test, type Browser } from "@playwright/test";
 import { PASSWORD, login, logout, onboard, signUp, uniq } from "./helpers";
 
 const id = uniq();
-const owner = { name: "เจ้าของทีม ทดสอบ", email: `owner-${id}@example.test` };
-const member = { name: "สมาชิก ทดสอบ", email: `member-${id}@example.test` };
+const owner = { name: `เจ้าของทีม ทดสอบ ${id.slice(-5)}`, email: `owner-${id}@example.test` };
+const member = { name: `สมาชิก ทดสอบ ${id.slice(-5)}`, email: `member-${id}@example.test` };
 
 test.describe.configure({ mode: "serial" });
 

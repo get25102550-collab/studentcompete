@@ -6,12 +6,18 @@ import { fieldErrorsFrom, type ActionState } from "@/lib/action";
 import { newPasswordSchema, resetRequestSchema, signInSchema, signUpSchema, str } from "@/lib/validation";
 import { safeNext } from "@/lib/safe-redirect";
 import { SITE_URL } from "@/lib/env";
+import { isFullNameTaken } from "@/lib/accounts";
+
+const NAME_TAKEN = "ชื่อ-นามสกุลนี้มีบัญชีอยู่แล้ว ถ้าเป็นบัญชีของคุณ ให้เข้าสู่ระบบหรือรีเซ็ตรหัสผ่าน";
+const ADMIN_DENIED = "อีเมลหรือรหัสผ่านไม่ถูกต้อง หรือบัญชีนี้ไม่มีสิทธิ์ผู้ดูแลระบบ";
+const EMAIL_TAKEN = "อีเมลนี้มีบัญชีอยู่แล้ว ลองเข้าสู่ระบบหรือรีเซ็ตรหัสผ่าน";
 
 function authMessage(msg: string): string {
   if (/invalid login credentials/i.test(msg)) return "อีเมลหรือรหัสผ่านไม่ถูกต้อง";
   if (/email not confirmed/i.test(msg)) return "กรุณายืนยันอีเมลจากลิงก์ที่เราส่งให้ก่อนเข้าสู่ระบบ";
-  if (/already registered|already been registered/i.test(msg)) return "อีเมลนี้ลงทะเบียนแล้ว ลองเข้าสู่ระบบหรือรีเซ็ตรหัสผ่าน";
+  if (/already registered|already been registered|already exists/i.test(msg)) return EMAIL_TAKEN;
   if (/rate limit|too many/i.test(msg)) return "ลองหลายครั้งเกินไป กรุณารอสักครู่แล้วลองใหม่";
+  if (/database error saving new user/i.test(msg)) return NAME_TAKEN;
   if (/weak|pwned|password should/i.test(msg)) return "รหัสผ่านนี้ไม่ปลอดภัยพอ ลองใช้รหัสผ่านที่ยาวและเดายากกว่านี้";
   console.error("[auth]", msg);
   return "ดำเนินการไม่สำเร็จ กรุณาลองใหม่อีกครั้ง";
@@ -20,13 +26,21 @@ function authMessage(msg: string): string {
 export async function signUp(_: ActionState, fd: FormData): Promise<ActionState> {
   const parsed = signUpSchema.safeParse({ full_name: str(fd, "full_name"), email: str(fd, "email"), password: str(fd, "password"), accept: fd.get("accept") ?? undefined });
   if (!parsed.success) return { fieldErrors: fieldErrorsFrom(parsed.error) };
+  // One account per person: refuse a name that is already registered.
+  if (await isFullNameTaken(parsed.data.full_name)) return { fieldErrors: { full_name: NAME_TAKEN } };
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
     options: { data: { full_name: parsed.data.full_name }, emailRedirectTo: `${SITE_URL}/auth/callback?next=/onboarding` },
   });
-  if (error) return { error: authMessage(error.message) };
+  if (error) {
+    const m = authMessage(error.message);
+    return m === NAME_TAKEN ? { fieldErrors: { full_name: m } } : m === EMAIL_TAKEN ? { fieldErrors: { email: m } } : { error: m };
+  }
+  // With email confirmation on, Supabase answers a repeat sign-up for an
+  // existing email with a user that has no identities instead of an error.
+  if (data.user && data.user.identities?.length === 0) return { fieldErrors: { email: EMAIL_TAKEN } };
   if (data.session) { revalidatePath("/", "layout"); redirect("/onboarding"); }
   return { ok: true, message: "เราส่งลิงก์ยืนยันไปที่อีเมลของคุณแล้ว เปิดอีเมลแล้วกดลิงก์เพื่อเริ่มใช้งาน" };
 }
@@ -69,4 +83,26 @@ export async function updatePassword(_: ActionState, fd: FormData): Promise<Acti
   const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
   if (error) return { error: authMessage(error.message) };
   redirect("/dashboard?password_updated=1");
+}
+
+/**
+ * Admin sign-in. Same credentials check as signIn, then the account must be
+ * listed in public.app_admins; otherwise it is signed out again with a generic
+ * message (no hint about which part failed).
+ */
+export async function adminSignIn(_: ActionState, fd: FormData): Promise<ActionState> {
+  const parsed = signInSchema.safeParse({ email: str(fd, "email"), password: str(fd, "password") });
+  if (!parsed.success) return { fieldErrors: fieldErrorsFrom(parsed.error) };
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
+  if (error) return { error: /rate limit|too many/i.test(error.message) ? authMessage(error.message) : ADMIN_DENIED };
+  const { data: row } = await supabase.from("app_admins").select("user_id").eq("user_id", data.user.id).maybeSingle();
+  if (!row) {
+    await supabase.auth.signOut();
+    console.warn("[admin-login] non-admin sign-in attempt");
+    return { error: ADMIN_DENIED };
+  }
+  revalidatePath("/", "layout");
+  const next = safeNext(str(fd, "next"));
+  redirect(next.startsWith("/admin") ? next : "/admin");
 }

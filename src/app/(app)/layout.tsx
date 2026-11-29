@@ -2,7 +2,6 @@ import { requireOnboardedUser, isAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { Sidebar } from "@/components/shell/sidebar";
 import { MobileNav, TopBar } from "@/components/shell/topbar";
-import { RevealOnScroll } from "@/components/motion/reveal";
 import { signOut } from "@/app/(auth)/actions";
 import { markAllNotificationsRead } from "./shared-actions";
 
@@ -36,7 +35,6 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         <main className="app-content" id="main">{children}</main>
         <div className="app-shell__mobile"><MobileNav /></div>
       </div>
-      <RevealOnScroll />
     </div>
   );
 }

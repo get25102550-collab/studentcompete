@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useActionState, useContext, useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
+import { createContext, startTransition, useActionState, useContext, useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import { useRouter } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
@@ -12,13 +12,16 @@ const FormCtx = createContext<ActionState>({});
 export const useFormResult = () => useContext(FormCtx);
 
 /** Form bound to a server action; shows errors and success feedback. */
+/** Pending state of the surrounding ActionForm (useFormStatus does not see manual submits). */
+const PendingCtx = createContext(false);
+
 export function ActionForm({
   action, children, className, style, resetOnSuccess, successRedirect, refreshOnSuccess = true, id, encType,
 }: {
   action: Action; children: ReactNode; className?: string; style?: React.CSSProperties; resetOnSuccess?: boolean;
   successRedirect?: string; refreshOnSuccess?: boolean; id?: string; encType?: string;
 }) {
-  const [state, formAction] = useActionState(action, {});
+  const [state, formAction, isPending] = useActionState(action, {});
   const ref = useRef<HTMLFormElement>(null);
   const router = useRouter();
   useEffect(() => {
@@ -30,9 +33,18 @@ export function ActionForm({
   }, [state, resetOnSuccess, successRedirect, refreshOnSuccess, router]);
   return (
     <FormCtx.Provider value={state}>
-      <form ref={ref} action={formAction} className={className} style={style} noValidate id={id} encType={encType}>
+     <PendingCtx.Provider value={isPending}>
+      {/* Submit through onSubmit instead of the action prop: React 19 resets a
+          form after an action runs, which would wipe what the user typed when
+          the server answers with an error. resetOnSuccess still clears it. */}
+      <form ref={ref} action={formAction} onSubmit={(e) => {
+        e.preventDefault();
+        const fd = new FormData(e.currentTarget, (e.nativeEvent as SubmitEvent).submitter);
+        startTransition(() => formAction(fd));
+      }} className={className} style={style} noValidate id={id} encType={encType}>
         {children}
       </form>
+     </PendingCtx.Provider>
     </FormCtx.Provider>
   );
 }
@@ -221,7 +233,9 @@ export function CardChoice({ name, options, defaultValue, multi = false, columns
 }
 
 export function SubmitButton({ children, pendingText, ...rest }: ComponentProps<typeof Button> & { pendingText?: string }) {
-  const { pending } = useFormStatus();
+  const status = useFormStatus();
+  const formPending = useContext(PendingCtx);
+  const pending = status.pending || formPending;
   return (
     <Button type="submit" loading={pending} disabled={pending || rest.disabled} {...rest}>
       {pending && pendingText ? pendingText : children}
@@ -236,7 +250,9 @@ export function ConfirmSubmit({ children, title, description, confirmLabel = "à¸
 }) {
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
-  const { pending } = useFormStatus();
+  const status = useFormStatus();
+  const formPending = useContext(PendingCtx);
+  const pending = status.pending || formPending;
   useEffect(() => {
     if (!open) return;
     const k = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);

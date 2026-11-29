@@ -430,3 +430,53 @@ a, button, [role="button"], input[type="submit"] { touch-action: manipulation; }
   .sc-btn:active:not(:disabled) { transform: none; }
   .nav-progress--loading { transition: opacity 80ms; transform: scaleX(1); }
 }
+
+/* ---------------------------------------------------------------------------
+   Site-wide motion (src/components/motion/reveal.tsx)
+   ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Scroll reveal */
+  .rv { opacity: 0; transform: translateY(16px) scale(0.985); }
+  .rv.rv-in {
+    opacity: 1; transform: none;
+    transition: opacity 520ms cubic-bezier(.2,0,0,1) var(--rv-delay, 0ms), transform 620ms cubic-bezier(.2,.8,.2,1) var(--rv-delay, 0ms);
+  }
+
+  /* Pointer spotlight on cards */
+  .sc-card, .sc-comp { transition: border-color 160ms, box-shadow 220ms var(--ease-standard), transform 220ms var(--ease-standard); }
+  .sc-card.is-lit, .sc-comp.is-lit {
+    background-image: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(22,149,75,.07), transparent 65%);
+    border-color: var(--sc-green-200, #b7e4c7);
+  }
+  .sc-card--interactive.is-lit, .sc-comp.is-lit {
+    transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-3px);
+    box-shadow: 0 10px 28px -12px rgba(16, 42, 67, .22);
+  }
+
+  /* Button press ripple */
+  .sc-btn.is-rippling { overflow: hidden; isolation: isolate; }
+  .sc-btn.is-rippling::after {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    left: var(--rip-x, 50%); top: var(--rip-y, 50%); width: 12px; height: 12px; margin: -6px 0 0 -6px;
+    border-radius: 50%; background: currentColor; opacity: .22;
+    animation: sc-ripple 560ms cubic-bezier(.2,0,0,1) forwards;
+  }
+  @keyframes sc-ripple { to { transform: scale(28); opacity: 0; } }
+
+  /* Rows and links respond to hover */
+  .list-row { transition: background 140ms; border-radius: 8px; }
+  .list-row:hover { background: var(--color-surface-muted, rgba(16,42,67,.03)); }
+  .sc-card a:not(.sc-btn) { transition: color 120ms; }
+
+  /* Auth and onboarding cards rise in */
+  .auth-card { animation: auth-in 420ms cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes auth-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .auth-card > * { animation: auth-in 420ms cubic-bezier(.2,.8,.2,1) both; }
+  .auth-card > *:nth-child(2) { animation-delay: 60ms; }
+  .auth-card > *:nth-child(3) { animation-delay: 120ms; }
+  .auth-card > *:nth-child(4) { animation-delay: 180ms; }
+
+  /* Inputs: focus lift */
+  .sc-control { transition: box-shadow 160ms, border-color 160ms, transform 160ms; }
+  .sc-control:focus-within { transform: translateY(-1px); }
+}
