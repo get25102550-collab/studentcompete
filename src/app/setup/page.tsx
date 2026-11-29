@@ -3,7 +3,7 @@ import Link from "next/link";
 import { signOut } from "@/app/(auth)/actions";
 import { isSupabaseConfigured } from "@/lib/env";
 
-export const metadata: Metadata = { title: "ยังไม่ได้ตั้งค่าระบบ · StudentCompete", robots: { index: false } };
+export const metadata: Metadata = { title: "ยังไม่ได้ตั้งค่าระบบ", robots: { index: false } };
 
 export default async function SetupRequired({ searchParams }: { searchParams: Promise<{ reason?: string }> }) {
   const { reason } = await searchParams;

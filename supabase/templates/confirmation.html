@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ยืนยันอีเมลเพื่อเริ่มใช้งาน StudentCompete</title>
+</head>
+<body style="margin:0;padding:0;background:#f3f6f7;font-family:'IBM Plex Sans Thai','Segoe UI',Tahoma,Arial,sans-serif;color:#1d2a30;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f6f7;padding:32px 12px;">
+    <tr><td align="center">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:12px;border:1px solid #dde4e7;overflow:hidden;">
+        <tr><td style="background:#013B55;padding:22px 32px;">
+          <span style="font-size:20px;font-weight:700;color:#ffffff;letter-spacing:.2px;">Student<span style="color:#2FA662;">Compete</span></span>
+        </td></tr>
+        <tr><td style="padding:32px 32px 8px;">
+          <h1 style="margin:0 0 12px;font-size:22px;line-height:1.4;color:#013B55;">ยืนยันอีเมลเพื่อเริ่มใช้งาน StudentCompete</h1>
+          <p style="margin:0 0 24px;font-size:15px;line-height:1.7;color:#3c4b52;">ขอบคุณที่สมัครสมาชิก StudentCompete กรุณายืนยันว่าอีเมลนี้เป็นของคุณ เพื่อเปิดใช้งานบัญชีและเริ่มตั้งค่าโปรไฟล์</p>
+          <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:8px;background:#2FA662;">
+            <a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:13px 28px;font-size:16px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:8px;">ยืนยันอีเมล</a>
+          </td></tr></table>
+          <p style="margin:24px 0 0;font-size:13px;line-height:1.7;color:#5f6e75;">ลิงก์นี้ใช้ได้ครั้งเดียวและจะหมดอายุภายใน 1 ชั่วโมง หากคุณไม่ได้สมัครสมาชิก ไม่ต้องดำเนินการใด ๆ บัญชีจะไม่ถูกเปิดใช้งาน</p>
+          <p style="margin:12px 0 0;font-size:12px;line-height:1.6;color:#7b8a91;word-break:break-all;">หากปุ่มกดไม่ได้ ให้คัดลอกลิงก์นี้ไปเปิดในเบราว์เซอร์:<br><a href="{{ .ConfirmationURL }}" style="color:#01628c;">{{ .ConfirmationURL }}</a></p>
+        </td></tr>
+        <tr><td style="padding:24px 32px 8px;"><hr style="border:0;border-top:1px solid #e6ecee;margin:0;"></td></tr>
+        <tr><td style="padding:8px 32px 28px;">
+          <p style="margin:0 0 6px;font-size:14px;font-weight:600;color:#013B55;">Confirm your email address</p>
+          <p style="margin:0;font-size:13px;line-height:1.6;color:#5f6e75;">Thank you for joining StudentCompete. Please confirm your email address to activate your account: <a href="{{ .ConfirmationURL }}" style="color:#01628c;">Confirm email</a>. This link can be used once and expires in 1 hour. If you did not sign up, you can safely ignore this email.</p>
+        </td></tr>
+        <tr><td style="background:#f7f9fa;padding:18px 32px;border-top:1px solid #e6ecee;">
+          <p style="margin:0;font-size:12px;line-height:1.6;color:#7b8a91;">อีเมลนี้ส่งโดยอัตโนมัติจาก StudentCompete กรุณาอย่าตอบกลับ · This is an automated message, please do not reply.<br>StudentCompete จะไม่ขอรหัสผ่านของคุณทางอีเมลหรือโทรศัพท์</p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>

@@ -418,3 +418,15 @@ html { scroll-behavior: smooth; }
 .lp-footer__col a:hover { color: var(--sc-green-700); }
 .lp-footer__bottom { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--color-border); }
 a.sc-chip[aria-current="true"] { background: var(--color-secondary); border-color: var(--color-secondary); color: #fff; }
+
+/* ---- Responsiveness: instant press feedback + navigation progress ---- */
+.sc-btn { transition: background var(--duration-fast) var(--ease-standard), border-color var(--duration-fast), color var(--duration-fast), transform 80ms ease-out; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.sc-btn:active:not(:disabled) { transform: scale(0.97); }
+a, button, [role="button"], input[type="submit"] { touch-action: manipulation; }
+.nav-progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 9999; pointer-events: none; transform-origin: left; transform: scaleX(0); opacity: 0; background: var(--sc-green-400, #3fbf7f); box-shadow: 0 0 8px rgba(63, 191, 127, .6); }
+.nav-progress--loading { opacity: 1; transform: scaleX(0.85); transition: transform 8s cubic-bezier(.1, .7, .2, 1), opacity 80ms; }
+.nav-progress--done { opacity: 0; transform: scaleX(1); transition: transform 180ms ease-out, opacity 220ms ease 120ms; }
+@media (prefers-reduced-motion: reduce) {
+  .sc-btn:active:not(:disabled) { transform: none; }
+  .nav-progress--loading { transition: opacity 80ms; transform: scaleX(1); }
+}

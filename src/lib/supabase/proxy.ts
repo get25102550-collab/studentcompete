@@ -37,10 +37,13 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  // Do not run code between createServerClient and getUser().
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // Do not run code between createServerClient and getClaims().
+  // getClaims() verifies the JWT signature locally (cached JWKS) when the project
+  // uses asymmetric signing keys, so most navigations skip a round trip to the
+  // Auth server. It still refreshes an expired session. Pages verify again with
+  // getUser() in the data access layer.
+  const { data } = await supabase.auth.getClaims();
+  const user = data?.claims?.sub ? data.claims : null;
 
   const { pathname, search } = request.nextUrl;
   if (!user && !isPublic(pathname)) {

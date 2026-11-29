@@ -282,13 +282,18 @@
       //   "sender_name": "Admin"
       // },
 
-      // Uncomment to customize email template
-      // "template": {
-      //   "invite": {
-      //     "subject": "You have been invited",
-      //     "content_path": "./supabase/templates/invite.html"
-      //   }
-      // },
+      // Branded templates (also paste these into the hosted project:
+      // Dashboard -> Authentication -> Emails -> Templates).
+      "template": {
+        "confirmation": {
+          "subject": "ยืนยันอีเมลของคุณ · StudentCompete",
+          "content_path": "./supabase/templates/confirmation.html"
+        },
+        "recovery": {
+          "subject": "ตั้งรหัสผ่านใหม่ · StudentCompete",
+          "content_path": "./supabase/templates/recovery.html"
+        }
+      },
 
       // Uncomment to customize notification email template
       // "notification": {
