@@ -509,6 +509,20 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"rate_limits": {
+                  Row: {
+                    "hits": number,"key": string,"window_start": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "hits"?: number,"key": string,"window_start": string
+                  }
+                  Update: {
+                    "hits"?: number,"key"?: string,"window_start"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"rubric_versions": {
                   Row: {
                     "created_at": string,"descriptors": NonNullable<Json>,"effective_from": string,"id": number,"is_current": boolean,"scoring": NonNullable<Json>,"skill_id": number,"version": string
@@ -972,6 +986,9 @@ isOneToOne: false
                            },
 "portfolio_is_public":
 { Args: { "p_user": string }; Returns: boolean
+                           },
+"rate_limit_hit":
+{ Args: { "p_key": string,"p_max": number,"p_window_seconds": number }; Returns: boolean
                            },
 "remove_member":
 { Args: { "p_team": string,"p_user": string }; Returns: undefined

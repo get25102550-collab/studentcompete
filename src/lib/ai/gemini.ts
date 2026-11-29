@@ -140,6 +140,15 @@ export async function embed(text: string, task: "RETRIEVAL_DOCUMENT" | "RETRIEVA
   }
 }
 
+/** Embedding for text a user typed (semantic search): counts toward their hourly AI limit. */
+export async function embedForUser(userId: string, text: string, feature: string) {
+  if (!ai()) return null;
+  if (!(await underRateLimit(userId))) return null;
+  const v = await embed(text.slice(0, 200), "RETRIEVAL_QUERY");
+  await logUsage(userId, feature, !!v);
+  return v;
+}
+
 /** Embeddings for several short texts in one call (unit length), or null when AI is unavailable. Never throws. */
 export async function embedMany(texts: string[], task: "SEMANTIC_SIMILARITY" | "RETRIEVAL_DOCUMENT" = "SEMANTIC_SIMILARITY"): Promise<number[][] | null> {
   const g = ai();

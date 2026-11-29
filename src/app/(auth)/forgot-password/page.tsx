@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Mail } from "@/components/ui/icons";
 import { ActionForm, Field, FormMessage, SubmitButton, TextInput } from "@/components/ui/forms";
 import { requestPasswordReset } from "../actions";
+import { Captcha } from "@/components/security/captcha";
 
 export const metadata: Metadata = { title: "ลืมรหัสผ่าน" };
 
@@ -17,6 +18,7 @@ export default function ForgotPage() {
         <Field label="อีเมล" htmlFor="email" name="email" required>
           <TextInput id="email" name="email" type="email" autoComplete="email" icon={Mail} required />
         </Field>
+        <Captcha />
         <FormMessage />
         <SubmitButton size="lg" block pendingText="กำลังส่ง">ส่งลิงก์ตั้งรหัสผ่านใหม่</SubmitButton>
       </ActionForm>

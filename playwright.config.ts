@@ -18,5 +18,5 @@ export default defineConfig({
     screenshot: "only-on-failure",
     launchOptions: chrome ? { executablePath: chrome } : undefined,
   },
-  webServer: process.env.E2E_BASE_URL ? undefined : { command: "npm run start", url: "http://localhost:3000", reuseExistingServer: true, timeout: 120_000 },
+  webServer: process.env.E2E_BASE_URL ? undefined : { command: "npm run start", url: "http://localhost:3000", reuseExistingServer: true, timeout: 120_000, env: { RATE_LIMIT_IP_SCALE: "1000" } },
 });

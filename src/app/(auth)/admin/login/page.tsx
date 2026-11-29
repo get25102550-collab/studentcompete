@@ -7,6 +7,7 @@ import { Alert } from "@/components/ui/feedback";
 import { Badge } from "@/components/ui/core";
 import { getSessionUser, isAdmin } from "@/lib/auth";
 import { adminSignIn, signOut } from "../../actions";
+import { Captcha } from "@/components/security/captcha";
 
 export const metadata: Metadata = { title: "เข้าสู่ระบบผู้ดูแล", robots: { index: false, follow: false } };
 
@@ -35,6 +36,7 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
           <Field label="รหัสผ่าน" htmlFor="password" name="password" required>
             <TextInput id="password" name="password" type="password" autoComplete="current-password" icon={Lock} required />
           </Field>
+          <Captcha />
           <FormMessage />
           <SubmitButton size="lg" block icon={ShieldCheck} pendingText="กำลังตรวจสอบสิทธิ์">เข้าสู่ระบบผู้ดูแล</SubmitButton>
           <p className="sc-body-sm sc-muted" style={{ margin: 0 }}>สิทธิ์ผู้ดูแลกำหนดโดยเจ้าของระบบเท่านั้น สมัครเองไม่ได้</p>

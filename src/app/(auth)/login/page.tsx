@@ -4,6 +4,7 @@ import { Mail, Lock } from "@/components/ui/icons";
 import { ActionForm, Field, FormMessage, SubmitButton, TextInput } from "@/components/ui/forms";
 import { Alert } from "@/components/ui/feedback";
 import { signIn } from "../actions";
+import { Captcha } from "@/components/security/captcha";
 
 export const metadata: Metadata = { title: "เข้าสู่ระบบ" };
 
@@ -27,6 +28,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <TextInput id="password" name="password" type="password" autoComplete="current-password" icon={Lock} required />
         </Field>
         <div style={{ display: "flex", justifyContent: "flex-end" }}><Link href="/forgot-password" style={{ fontSize: 14 }}>ลืมรหัสผ่าน?</Link></div>
+        <Captcha />
         <FormMessage />
         <SubmitButton size="lg" block pendingText="กำลังเข้าสู่ระบบ">เข้าสู่ระบบ</SubmitButton>
       </ActionForm>

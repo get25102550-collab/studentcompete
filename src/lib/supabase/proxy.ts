@@ -61,6 +61,17 @@ export async function updateSession(request: NextRequest) {
     login.search = `?next=${encodeURIComponent(pathname + search)}`;
     return NextResponse.redirect(login);
   }
+  // Admin area: a second, early check against public.app_admins (a table only
+  // the service role can write). Pages and actions still check again themselves.
+  if (user && (pathname === "/admin" || pathname.startsWith("/admin/")) && pathname !== "/admin/login") {
+    const { data: row } = await supabase.from("app_admins").select("user_id").eq("user_id", user.sub as string).maybeSingle();
+    if (!row) {
+      const dest = request.nextUrl.clone();
+      dest.pathname = "/dashboard";
+      dest.search = "";
+      return NextResponse.redirect(dest);
+    }
+  }
   if (user && (pathname === "/login" || pathname === "/signup")) {
     const dest = request.nextUrl.clone();
     dest.pathname = "/dashboard";

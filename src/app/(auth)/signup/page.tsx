@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Lock, Mail, UserRound } from "@/components/ui/icons";
 import { ActionForm, Field, FormMessage, SubmitButton, TextInput } from "@/components/ui/forms";
 import { signUp } from "../actions";
+import { Captcha } from "@/components/security/captcha";
 
 export const metadata: Metadata = { title: "สมัครใช้งาน" };
 
@@ -29,6 +30,7 @@ export default function SignUpPage() {
             <span>ฉันยอมรับ <Link href="/legal/terms" target="_blank">ข้อกำหนดการใช้งาน</Link> และ <Link href="/legal/privacy" target="_blank">นโยบายความเป็นส่วนตัว</Link></span>
           </label>
         </Field>
+        <Captcha />
         <FormMessage />
         <SubmitButton size="lg" block pendingText="กำลังสร้างบัญชี">สร้างบัญชี</SubmitButton>
         <p className="sc-body-sm sc-muted" style={{ margin: 0 }}>ข้อมูลส่วนตัวของคุณเป็นส่วนตัวโดยค่าเริ่มต้น คุณเลือกเองได้ว่าจะเปิดเผยอะไร</p>

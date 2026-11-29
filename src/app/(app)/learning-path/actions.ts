@@ -19,9 +19,9 @@ export async function toggleStep(fd: FormData) {
 }
 
 export async function archivePath(fd: FormData) {
-  await requireOnboardedUser();
+  const { user } = await requireOnboardedUser();
   const supabase = await createClient();
-  await supabase.from("learning_paths").update({ archived_at: new Date().toISOString() }).eq("id", str(fd, "path_id"));
+  await supabase.from("learning_paths").update({ archived_at: new Date().toISOString() }).eq("id", str(fd, "path_id")).eq("user_id", user.id);
   revalidatePath("/learning-path");
 }
 

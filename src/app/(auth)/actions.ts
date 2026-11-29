@@ -7,6 +7,16 @@ import { newPasswordSchema, resetRequestSchema, signInSchema, signUpSchema, str 
 import { safeNext } from "@/lib/safe-redirect";
 import { SITE_URL } from "@/lib/env";
 import { isFullNameTaken } from "@/lib/accounts";
+import { clientIp, RATE_LIMITED, withinLimits, type LimitName } from "@/lib/security/rate-limit";
+import { CAPTCHA_FAILED, verifyCaptcha } from "@/lib/security/captcha";
+
+/** Rate limits first (cheap, stops floods), then the CAPTCHA. Returns an error message or null. */
+async function guard(fd: FormData, checks: (ip: string) => [LimitName, string][]): Promise<string | null> {
+  const ip = await clientIp();
+  if (!(await withinLimits(checks(ip)))) return RATE_LIMITED;
+  if (!(await verifyCaptcha(fd, ip))) return CAPTCHA_FAILED;
+  return null;
+}
 
 const NAME_TAKEN = "ชื่อ-นามสกุลนี้มีบัญชีอยู่แล้ว ถ้าเป็นบัญชีของคุณ ให้เข้าสู่ระบบหรือรีเซ็ตรหัสผ่าน";
 const ADMIN_DENIED = "อีเมลหรือรหัสผ่านไม่ถูกต้อง หรือบัญชีนี้ไม่มีสิทธิ์ผู้ดูแลระบบ";
@@ -26,6 +36,8 @@ function authMessage(msg: string): string {
 export async function signUp(_: ActionState, fd: FormData): Promise<ActionState> {
   const parsed = signUpSchema.safeParse({ full_name: str(fd, "full_name"), email: str(fd, "email"), password: str(fd, "password"), accept: fd.get("accept") ?? undefined });
   if (!parsed.success) return { fieldErrors: fieldErrorsFrom(parsed.error) };
+  const blocked = await guard(fd, (ip) => [["signup_ip", ip]]);
+  if (blocked) return { error: blocked };
   // One account per person: refuse a name that is already registered.
   if (await isFullNameTaken(parsed.data.full_name)) return { fieldErrors: { full_name: NAME_TAKEN } };
   const supabase = await createClient();
@@ -48,6 +60,8 @@ export async function signUp(_: ActionState, fd: FormData): Promise<ActionState>
 export async function signIn(_: ActionState, fd: FormData): Promise<ActionState> {
   const parsed = signInSchema.safeParse({ email: str(fd, "email"), password: str(fd, "password") });
   if (!parsed.success) return { fieldErrors: fieldErrorsFrom(parsed.error) };
+  const blocked = await guard(fd, (ip) => [["login_ip", ip], ["login_email", parsed.data.email]]);
+  if (blocked) return { error: blocked };
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
   if (error) return { error: authMessage(error.message) };
@@ -65,6 +79,8 @@ export async function signOut() {
 export async function requestPasswordReset(_: ActionState, fd: FormData): Promise<ActionState> {
   const parsed = resetRequestSchema.safeParse({ email: str(fd, "email") });
   if (!parsed.success) return { fieldErrors: fieldErrorsFrom(parsed.error) };
+  const blocked = await guard(fd, (ip) => [["reset_ip", ip], ["reset_email", parsed.data.email]]);
+  if (blocked) return { error: blocked };
   const supabase = await createClient();
   const { error } = await supabase.auth.resetPasswordForEmail(parsed.data.email, {
     redirectTo: `${SITE_URL}/auth/callback?next=/reset-password`,
@@ -93,6 +109,8 @@ export async function updatePassword(_: ActionState, fd: FormData): Promise<Acti
 export async function adminSignIn(_: ActionState, fd: FormData): Promise<ActionState> {
   const parsed = signInSchema.safeParse({ email: str(fd, "email"), password: str(fd, "password") });
   if (!parsed.success) return { fieldErrors: fieldErrorsFrom(parsed.error) };
+  const blocked = await guard(fd, (ip) => [["admin_login_ip", ip], ["login_email", parsed.data.email]]);
+  if (blocked) return { error: blocked };
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
   if (error) return { error: /rate limit|too many/i.test(error.message) ? authMessage(error.message) : ADMIN_DENIED };

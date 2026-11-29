@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { describeCompetition, listCompetitions, profileForMatch, toMatchInput } from "@/lib/data/competitions";
 import { getMyLevelMap } from "@/lib/data/skills";
 import { matchCompetition, type CompetitionStatus } from "@/lib/domain/matching";
-import { aiConfigured, embed, toPgVector } from "@/lib/ai/gemini";
+import { aiConfigured, embedForUser, toPgVector } from "@/lib/ai/gemini";
 import { getOptionLists } from "@/lib/catalog/options";
 import { Card, Ico, LinkButton } from "@/components/ui/core";
 import { Alert, EmptyState } from "@/components/ui/feedback";
@@ -25,7 +25,7 @@ export default async function CompetitionsPage({ searchParams }: { searchParams:
   let similarity = new Map<string, number>();
   let rows;
   if (q && sp.mode === "semantic") {
-    const v = aiConfigured() ? await embed(q, "RETRIEVAL_QUERY") : null;
+    const v = aiConfigured() ? await embedForUser(user.id, q, "semantic_search") : null;
     if (v) {
       const { data } = await supabase.rpc("match_competitions", { p_embedding: toPgVector(v), p_count: 30 });
       similarity = new Map((data ?? []).map((d) => [d.id, d.similarity]));
