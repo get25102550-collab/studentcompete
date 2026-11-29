@@ -30,7 +30,8 @@ export const getMyProfile = cache(async (): Promise<Profile | null> => {
   const user = await getSessionUser();
   if (!user) return null;
   const supabase = await createClient();
-  const { data } = await supabase.from("profiles").select("*").eq("id", user.id).single();
+  const { data, error } = await supabase.from("profiles").select("*").eq("id", user.id).maybeSingle();
+  if (error) console.error("[profile]", error.code, error.message);
   return data;
 });
 
@@ -38,7 +39,10 @@ export const getMyProfile = cache(async (): Promise<Profile | null> => {
 export async function requireOnboardedUser() {
   const user = await requireUser();
   const profile = await getMyProfile();
-  if (!profile) redirect("/login");
+  // Signed in but no profile row: the database is not set up (or the row is
+  // missing). Redirecting to /login would loop, because /login sends signed-in
+  // users back to /dashboard. Show an explanation instead.
+  if (!profile) redirect("/setup?reason=profile");
   if (!profile.onboarding_completed_at) redirect("/onboarding");
   return { user, profile };
 }

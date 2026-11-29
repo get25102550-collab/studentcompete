@@ -16,7 +16,7 @@ const STEPS = ["ข้อมูลพื้นฐาน", "ความสนใ
 export default async function OnboardingPage({ searchParams }: { searchParams: Promise<{ step?: string }> }) {
   await requireUser();
   const p = await getMyProfile();
-  if (!p) redirect("/login");
+  if (!p) redirect("/setup?reason=profile");
   if (p.onboarding_completed_at) redirect("/dashboard");
   const sp = await searchParams;
   const maxStep = Math.min(p.onboarding_step, 3);
