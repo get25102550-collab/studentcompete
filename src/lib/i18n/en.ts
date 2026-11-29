@@ -1222,8 +1222,8 @@ export const EN_EXACT: Record<string, string> = {
  "กรุงเทพฯ": "Bangkok",
  "งานปฏิบัติ: ออกแบบและทดสอบหน้าจอ": "Practical task: design and test screens",
  "งานปฏิบัติ: พิตช์ 3 นาที": "Practical task: 3-minute pitch",
- "ค้นหาอัตโนมัติไม่ได้: คีย์ Gemini นี้ไม่มีโควตาสำหรับการค้นหาผ่าน Google (ต้องเปิด billing ใน Google AI Studio) ระหว่างนี้ใช้ \"นำเข้าจากลิงก์\" แทนได้": "Automatic search is unavailable: this Gemini key has no quota for Google Search (turn on billing in Google AI Studio). Use the \"From link\" box for now",
- "ค้นหาอัตโนมัติไม่สำเร็จ ลองใหม่อีกครั้ง หรือใช้ \"นำเข้าจากลิงก์\" แทน": "Automatic search failed. Try again, or use the \"From link\" box instead"
+ "ค้นหาอัตโนมัติไม่ได้: คีย์ Gemini นี้ไม่มีโควตาสำหรับการค้นหาผ่าน Google (ต้องเปิด billing ใน Google AI Studio) ระหว่างนี้ใช้ช่อง \"จากลิงก์\" แทนได้": "Automatic search is unavailable: this Gemini key has no quota for Google Search (turn on billing in Google AI Studio). Use the \"From link\" box for now",
+ "ค้นหาอัตโนมัติไม่สำเร็จ ลองใหม่อีกครั้ง หรือใช้ช่อง \"จากลิงก์\" แทน": "Automatic search failed. Try again, or use the \"From link\" box instead"
 };
 
 /** Templates: {} is a value (number, name, date). Longest literal text first. */
