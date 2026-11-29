@@ -21,7 +21,7 @@ export default async function ExploreLayout({ children }: { children: React.Reac
           <Link href="/login?next=/competitions" className="sc-btn sc-btn--primary sc-btn--sm" style={{ textDecoration: "none" }}>เข้าสู่ระบบ</Link>
         </span>
       </header>
-      {children}
+      <main className="app-content" style={{ maxWidth: 1280, margin: "0 auto", width: "100%" }}>{children}</main>
     </div>
   );
 }

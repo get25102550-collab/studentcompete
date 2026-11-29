@@ -486,3 +486,37 @@ html[data-locale="en"]:not([data-i18n-ready]) body { visibility: hidden; }
 .lang-switch { gap: 6px; font-weight: 600; }
 .auth-main { position: relative; }
 .auth-lang { position: absolute; top: 16px; right: 16px; z-index: 2; }
+
+/* ---- Phone & tablet layout fixes ---------------------------------------- */
+@media (max-width: 767px) {
+  /* Top bar: menu, logo, search, language, bell, avatar must fit 320–430px. */
+  .sc-topnav { gap: var(--space-2); padding: 0 var(--space-3); }
+  .sc-topnav > .show-mobile:has(.sc-wordmark) { min-width: 0; overflow: hidden; }
+  .sc-topnav__actions { gap: 2px; flex: none; }
+  .sc-topnav__actions .sc-menu-wrap > .sc-btn .lucide-chevron-down { display: none; }
+  .sc-topnav__actions .sc-menu-wrap > .sc-btn { padding: 0 4px !important; }
+  .sc-topnav__actions .lang-switch { padding-inline: 8px; }
+  .sc-topnav__actions .lang-switch svg { display: none; }
+}
+@media (max-width: 767px) {
+  /* Tabs: tighter spacing, and a fade on the right edge shows there is more to scroll. */
+  .sc-tabs { gap: var(--space-4); scrollbar-width: none; mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+  .sc-tabs::-webkit-scrollbar { display: none; }
+  .sc-tabs > :last-child { margin-right: 24px; }
+}
+
+/* Page header: actions move under the title when they don't fit beside it
+   (iPad portrait, admin pages with several buttons). */
+.sc-pagehead-row { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.sc-pagehead-row > :first-child { flex: 1 1 340px; }
+.sc-pagehead-row > :nth-child(2) { flex: 0 1 auto; }
+
+/* Landing nav: the full link row needs ~1100px; tablets get the menu button. */
+@media (max-width: 1099px) and (min-width: 768px) {
+  .lp-nav__links.hide-mobile, .lp-nav__actions.hide-mobile { display: none !important; }
+  .lp-nav__burger.show-mobile { display: inline-flex !important; }
+  .lp-menu.show-mobile { display: flex !important; }
+}
+.sc-topnav a:has(> .sc-wordmark) { text-decoration: none; }
+/* Phone: a full-width 3:4 poster fills the screen; show a wide crop instead. */
+@media (max-width: 599px) { .sc-comp > .sc-comp__poster { aspect-ratio: 16 / 9; } }
