@@ -1,14 +1,12 @@
 "use server";
-import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireOnboardedUser, requireUser } from "@/lib/auth";
 import { DELETE_CONFIRM_WORD } from "@/lib/accounts-shared";
-import { withinLimits } from "@/lib/security/rate-limit";
 import { fieldErrorsFrom, friendlyDbError, type ActionState } from "@/lib/action";
-import { bool, newPasswordSchema, portfolioAttachmentSchema, privacySchema, str } from "@/lib/validation";
+import { bool, newPasswordSchema, privacySchema, str } from "@/lib/validation";
 
 export async function updatePrivacy(_: ActionState, fd: FormData): Promise<ActionState> {
   const { user } = await requireOnboardedUser();
@@ -71,64 +69,4 @@ export async function deleteAccount(_: ActionState, fd: FormData): Promise<Actio
   await supabase.auth.signOut({ scope: "local" });
   revalidatePath("/", "layout");
   redirect("/login?account_deleted=1");
-}
-
-// ---------------------------------------------------------------------------
-// Full portfolio attachment (external link and/or PDF)
-// ---------------------------------------------------------------------------
-const PDF_MAX = 10 * 1024 * 1024;
-const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
-
-/**
- * Step 1 of a PDF upload: hand the browser a one-time signed upload URL for a
- * fresh path inside the signed-in user's own folder. The file goes straight to
- * Storage, so it isn't limited by the serverless request size.
- */
-export async function startPortfolioPdfUpload(size: number): Promise<{ path: string; token: string } | { error: string }> {
-  const { user } = await requireOnboardedUser();
-  if (!Number.isFinite(size) || size <= 0) return { error: "เลือกไฟล์ PDF" };
-  if (size > PDF_MAX) return { error: "ไฟล์ PDF ต้องมีขนาดไม่เกิน 10 MB" };
-  if (!(await withinLimits([["portfolio_upload_user", user.id]]))) return { error: "อัปโหลดบ่อยเกินไป ลองใหม่ในอีกสักครู่" };
-  const supabase = await createClient();
-  const path = `${user.id}/${randomUUID()}.pdf`;
-  const { data, error } = await supabase.storage.from("portfolio").createSignedUploadUrl(path);
-  if (error || !data) return { error: "เริ่มอัปโหลดไม่สำเร็จ ลองใหม่อีกครั้ง" };
-  return { path: data.path, token: data.token };
-}
-
-/** Step 2: save the link and/or the uploaded PDF on the profile. */
-export async function savePortfolioAttachment(_: ActionState, fd: FormData): Promise<ActionState> {
-  const { user, profile } = await requireOnboardedUser();
-  const parsed = portfolioAttachmentSchema.safeParse({ portfolio_url: str(fd, "portfolio_url") });
-  if (!parsed.success) return { fieldErrors: fieldErrorsFrom(parsed.error) };
-  const supabase = await createClient();
-  const current = (profile as { portfolio_file_path?: string | null }).portfolio_file_path ?? null;
-  const uploaded = str(fd, "uploaded_path");
-  const removeFile = bool(fd, "remove_file");
-  let nextPath = removeFile ? null : current;
-
-  if (uploaded) {
-    // Only accept a path in the user's own folder in the exact shape step 1 creates.
-    if (!new RegExp(`^${user.id}/${UUID}\\.pdf$`).test(uploaded)) return { fieldErrors: { file: "ไฟล์ไม่ถูกต้อง อัปโหลดใหม่อีกครั้ง" } };
-    const { data: blob, error: dlErr } = await supabase.storage.from("portfolio").download(uploaded);
-    if (dlErr || !blob) return { fieldErrors: { file: "ไม่พบไฟล์ที่อัปโหลด ลองใหม่อีกครั้ง" } };
-    const head = new Uint8Array(await blob.slice(0, 5).arrayBuffer());
-    const isPdf = head[0] === 0x25 && head[1] === 0x50 && head[2] === 0x44 && head[3] === 0x46; // %PDF
-    if (!isPdf || blob.size > PDF_MAX) {
-      await supabase.storage.from("portfolio").remove([uploaded]);
-      return { fieldErrors: { file: isPdf ? "ไฟล์ PDF ต้องมีขนาดไม่เกิน 10 MB" : "ไฟล์นี้ไม่ใช่ PDF" } };
-    }
-    nextPath = uploaded;
-  }
-
-  const { error } = await supabase.from("profiles")
-    .update({ portfolio_url: parsed.data.portfolio_url ?? null, portfolio_file_path: nextPath })
-    .eq("id", user.id);
-  if (error) {
-    if (uploaded) await supabase.storage.from("portfolio").remove([uploaded]);
-    return { error: friendlyDbError(error) };
-  }
-  if (current && current !== nextPath) await supabase.storage.from("portfolio").remove([current]);
-  revalidatePath("/", "layout");
-  return { ok: true, message: "บันทึก portfolio ฉบับเต็มแล้ว" };
 }

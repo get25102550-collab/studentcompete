@@ -94,16 +94,6 @@ export const privacySchema = z.object({
     .refine((v) => v == null || /^[a-z0-9][a-z0-9-]{2,30}$/.test(v), "ใช้ a-z, 0-9 และ - ความยาว 3–31 ตัว ขึ้นต้นด้วยตัวอักษรหรือตัวเลข"),
 });
 
-export const portfolioAttachmentSchema = z.object({
-  portfolio_url: z
-    .string()
-    .trim()
-    .max(500, "ลิงก์ยาวเกินไป")
-    .transform((v) => (v === "" ? null : v))
-    .nullable()
-    .refine((v) => v == null || /^https:\/\/[^\s]+$/i.test(v), "ใส่ลิงก์ที่ขึ้นต้นด้วย https:// เช่น ลิงก์ Google Drive"),
-});
-
 export const selfSkillSchema = z.object({
   skill_id: z.coerce.number().int().positive(),
   self_level: z.coerce.number().int().min(0).max(4),

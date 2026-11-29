@@ -10,13 +10,10 @@ import { Button, Ico, cx } from "./core";
 type Action = (prev: ActionState, fd: FormData) => Promise<ActionState>;
 const FormCtx = createContext<ActionState>({});
 export const useFormResult = () => useContext(FormCtx);
-/** For custom forms that run client steps (e.g. a direct upload) before the server action. */
-export const FormResultProvider = FormCtx.Provider;
 
 /** Form bound to a server action; shows errors and success feedback. */
 /** Pending state of the surrounding ActionForm (useFormStatus does not see manual submits). */
 const PendingCtx = createContext(false);
-export const FormPendingProvider = PendingCtx.Provider;
 
 export function ActionForm({
   action, children, className, style, resetOnSuccess, successRedirect, refreshOnSuccess = true, id, encType,

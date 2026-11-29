@@ -45,13 +45,9 @@ export default async function PublicPortfolio({ params }: Params) {
     supabase.from("skills").select("id,name_th"),
     p.show_skills_public ? supabase.from("public_skill_levels").select("skill_id,level,status,method").eq("user_id", uid) : Promise.resolve({ data: [] as { skill_id: number | null; level: number | null; status: string | null; method: string | null }[] }),
   ]);
-  // The database only accepts a portfolio file inside the owner's folder; check again before signing.
-  const fullFile = p.portfolio_file_path && p.portfolio_file_path.startsWith(`${uid}/`) ? p.portfolio_file_path : null;
-  const urls = await signPublic([...(projects ?? []).map((x) => x.image_path), ...(certs ?? []).map((x) => x.file_path), fullFile]);
-  const fullFileUrl = fullFile ? urls.get(fullFile) : undefined;
-  const fullLink = p.portfolio_url && /^https:\/\//i.test(p.portfolio_url) ? p.portfolio_url : null;
+  const urls = await signPublic([...(projects ?? []).map((x) => x.image_path), ...(certs ?? []).map((x) => x.file_path)]);
   const name = new Map((skills ?? []).map((s) => [s.id, s.name_th]));
-  const empty = !fullFileUrl && !fullLink && !projects?.length && !entries?.length && !achievements?.length && !certs?.length && !levels?.length;
+  const empty = !projects?.length && !entries?.length && !achievements?.length && !certs?.length && !levels?.length;
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--color-background)" }}>
@@ -66,14 +62,6 @@ export default async function PublicPortfolio({ params }: Params) {
             {p.bio && <p className="sc-body" style={{ margin: "8px 0 0", whiteSpace: "pre-wrap" }}>{p.bio}</p>}
           </div>
         </section>
-        {(fullFileUrl || fullLink) && (
-          <Card title={<span style={{ display: "inline-flex", gap: 8 }}><Ico icon={FileBadge} size={18} />Portfolio ฉบับเต็ม</span>}>
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              {fullFileUrl && <a href={fullFileUrl} target="_blank" rel="noopener noreferrer" className="sc-btn sc-btn--primary sc-btn--sm" style={{ textDecoration: "none" }}><Download size={16} aria-hidden /> เปิดไฟล์ PDF</a>}
-              {fullLink && <a href={fullLink} target="_blank" rel="noopener noreferrer nofollow" className="sc-btn sc-btn--outline sc-btn--sm" style={{ textDecoration: "none" }}><ExternalLink size={16} aria-hidden /> เปิดลิงก์ portfolio</a>}
-            </div>
-          </Card>
-        )}
         {empty && <Card><p className="sc-secondary" style={{ margin: 0 }}>ยังไม่มีรายการที่เปิดเผยต่อสาธารณะ</p></Card>}
         {!!levels?.length && (
           <Card title="ทักษะที่ประเมินแล้ว" subtitle="ประเมินผ่านแบบทดสอบหรืองานปฏิบัติจริงบน StudentCompete">

@@ -16,7 +16,6 @@ export const LIMITS = {
   reset_ip: { window: 3600, max: 10 },
   reset_email: { window: 3600, max: 3 },
   admin_login_ip: { window: 900, max: 10 },
-  portfolio_upload_user: { window: 3600, max: 20 },
 } as const;
 export type LimitName = keyof typeof LIMITS;
 
