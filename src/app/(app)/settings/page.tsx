@@ -7,7 +7,9 @@ import { Card } from "@/components/ui/core";
 import { ActionForm, Field, FormMessage, SubmitButton, Switch, TextInput } from "@/components/ui/forms";
 import { Page, PageHeader } from "@/components/ui/page";
 import { signOut } from "@/app/(auth)/actions";
-import { changePassword, deleteAccount, updatePrivacy } from "./actions";
+import { changePassword, deleteAccount, savePortfolioAttachment, startPortfolioPdfUpload, updatePrivacy } from "./actions";
+import { PortfolioAttachmentForm } from "@/components/portfolio/attachment-form";
+import { signOwn } from "@/lib/data/portfolio";
 import { DELETE_CONFIRM_WORD } from "@/lib/accounts-shared";
 
 export const metadata: Metadata = { title: "ตั้งค่า" };
@@ -16,6 +18,8 @@ export default async function SettingsPage() {
   const { user, profile: p } = await requireOnboardedUser();
   const supabase = await createClient();
   const { data: ownedTeams } = await supabase.from("teams").select("id,name").eq("owner_id", user.id);
+  const portfolioFile = p.portfolio_file_path ?? null;
+  const fileUrl = portfolioFile ? (await signOwn([portfolioFile])).get(portfolioFile) ?? null : null;
   return (
     <Page narrow>
       <PageHeader title="ตั้งค่า" description="ความเป็นส่วนตัว ความปลอดภัยของบัญชี และการออกจากระบบ" />
@@ -32,6 +36,9 @@ export default async function SettingsPage() {
           <FormMessage />
           <div><SubmitButton icon={ShieldCheck}>บันทึก</SubmitButton></div>
         </ActionForm>
+      </Card>
+      <Card id="portfolio-file" title="Portfolio ฉบับเต็ม" subtitle="แนบลิงก์ (เช่น Google Drive) หรือไฟล์ PDF ให้คนที่เปิดลิงก์ portfolio ของคุณกดดูได้">
+        <PortfolioAttachmentForm save={savePortfolioAttachment} start={startPortfolioPdfUpload} url={p.portfolio_url ?? null} fileUrl={fileUrl} />
       </Card>
       <Card title="เปลี่ยนรหัสผ่าน">
         <ActionForm action={changePassword} resetOnSuccess className="stack">
