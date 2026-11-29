@@ -1,0 +1,23 @@
+"use client";
+import { useEffect } from "react";
+
+// Last-resort boundary for errors thrown in the root layout or shell (outside
+// the per-route error boundaries). Renders its own <html>, as Next requires.
+export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+  useEffect(() => { console.error(error); }, [error]);
+  return (
+    <html lang="th">
+      <body style={{ fontFamily: "system-ui, sans-serif", background: "#f6f8f9", margin: 0 }}>
+        <main style={{ maxWidth: 520, margin: "80px auto", padding: 24, background: "#fff", borderRadius: 12, border: "1px solid #dde3e6" }}>
+          <h1 style={{ fontSize: 22, margin: "0 0 8px" }}>เกิดข้อผิดพลาด</h1>
+          <p style={{ color: "#4b5a61", margin: "0 0 16px" }}>หน้านี้โหลดไม่สำเร็จ ลองโหลดใหม่อีกครั้ง หากยังไม่ได้ ให้แจ้งผู้ดูแลระบบพร้อมข้อความด้านล่าง</p>
+          <pre style={{ whiteSpace: "pre-wrap", fontSize: 12, background: "#f1f4f5", padding: 12, borderRadius: 8, margin: "0 0 16px" }}>
+            {error.message || "Unknown error"}{error.digest ? `\nรหัสอ้างอิง: ${error.digest}` : ""}
+          </pre>
+          <button type="button" onClick={reset} style={{ padding: "8px 16px", borderRadius: 8, border: 0, background: "#013B55", color: "#fff", cursor: "pointer" }}>ลองอีกครั้ง</button>{" "}
+          <a href="/" style={{ marginLeft: 8 }}>กลับหน้าแรก</a>
+        </main>
+      </body>
+    </html>
+  );
+}
