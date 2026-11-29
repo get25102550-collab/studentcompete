@@ -1,6 +1,7 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { generateStructured, hashInput, type AiFailure } from "./gemini";
+import { getLocale } from "@/lib/i18n/server";
 import { profileInsightSchema, resultExplanationSchema, matchExplanationSchema, taskBreakdownSchema, pathTipsSchema } from "./schemas";
 import type { z } from "zod";
 
@@ -9,7 +10,9 @@ type Saved<T> = { ok: true; data: T; cached: boolean } | { ok: false; reason: Ai
 /** Generate (or reuse) an insight. Results are cached per user/kind/subject and input hash. */
 async function cachedInsight<S extends z.ZodType>(userId: string, kind: string, subject: string, input: unknown, instruction: string, schema: S, force = false): Promise<Saved<z.infer<S>>> {
   const supabase = await createClient();
-  const h = hashInput(input);
+  const language = await getLocale();
+  // Include the language so switching languages produces a fresh answer.
+  const h = hashInput(language === "en" ? { input, language } : input);
   if (!force) {
     const { data } = await supabase.from("ai_insights").select("output,input_hash").eq("user_id", userId).eq("kind", kind).eq("subject_id", subject).maybeSingle();
     if (data && data.input_hash === h) {
@@ -17,7 +20,7 @@ async function cachedInsight<S extends z.ZodType>(userId: string, kind: string, 
       if (ok.success) return { ok: true, data: ok.data, cached: true };
     }
   }
-  const res = await generateStructured({ userId, feature: kind, instruction, input, schema });
+  const res = await generateStructured({ userId, feature: kind, instruction, input, schema, language });
   if (!res.ok) return res;
   await supabase.from("ai_insights").upsert(
     { user_id: userId, kind, subject_id: subject, input_hash: h, output: res.data as never, model: res.model, created_at: new Date().toISOString() },
@@ -51,8 +54,8 @@ export function pathTips(userId: string, pathId: string, input: unknown) {
 }
 
 export function suggestTasks(userId: string, teamId: string, input: unknown) {
-  return generateStructured({
-    userId, feature: "workspace_tasks", schema: taskBreakdownSchema, input,
+  return getLocale().then((language) => generateStructured({
+    userId, feature: "workspace_tasks", schema: taskBreakdownSchema, input, language,
     instruction: "เสนอการแบ่งงานสำหรับทีมแข่งขันนี้ 5–8 งาน ตามภาพรวมโครงการและหมุดหมายที่มี เป็นงานที่ทำได้จริงและวัดผลได้ ห้ามแต่งกติกาการแข่งขัน",
-  }).then((r) => (r.ok ? { ok: true as const, data: r.data, teamId } : r));
+  })).then((r) => (r.ok ? { ok: true as const, data: r.data, teamId } : r));
 }

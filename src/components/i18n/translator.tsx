@@ -1,0 +1,101 @@
+"use client";
+import { useEffect } from "react";
+import { addTranslations, toEnglish } from "@/lib/i18n/translate";
+import { readClientLocale } from "@/lib/i18n/locale";
+
+/**
+ * English mode for every page. The app renders in Thai; when the visitor picks
+ * English this swaps UI text, placeholders, labels and the tab title for their
+ * English versions after React has hydrated, and keeps doing so as pages change.
+ * User content (posts, team names, competition descriptions) is never touched
+ * because only known UI strings are translated. The landing page has its own
+ * bilingual copy and is skipped.
+ */
+const SKIP = "script,style,noscript,textarea,code,pre,[contenteditable],[data-no-translate],.lp";
+// Attributes (placeholder, aria-label…) are translated on form fields too.
+const SKIP_ATTR = "[data-no-translate],.lp";
+const ATTRS = ["placeholder", "title", "aria-label", "alt"] as const;
+
+function translateText(node: Text) {
+  const p = node.parentElement;
+  if (!p || p.closest(SKIP)) return;
+  const v = node.nodeValue;
+  if (!v) return;
+  const t = toEnglish(v);
+  if (t != null && t !== v) node.nodeValue = t;
+}
+function translateAttrs(el: Element) {
+  if (el.closest(SKIP_ATTR)) return;
+  for (const a of ATTRS) {
+    const v = el.getAttribute(a);
+    if (!v) continue;
+    const t = toEnglish(v);
+    if (t != null && t !== v) el.setAttribute(a, t);
+  }
+}
+function translateTree(root: Node) {
+  if (root.nodeType === Node.TEXT_NODE) return translateText(root as Text);
+  if (root.nodeType !== Node.ELEMENT_NODE) return;
+  const el = root as Element;
+  translateAttrs(el);
+  if (el.closest(SKIP)) return;
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
+    acceptNode: (n) => (n.nodeType === Node.ELEMENT_NODE && (n as Element).matches(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+  });
+  for (let n = w.nextNode(); n; n = w.nextNode()) {
+    if (n.nodeType === Node.TEXT_NODE) translateText(n as Text);
+    else translateAttrs(n as Element);
+  }
+  // Form fields are rejected by the walker (their text is user input) but their labels are UI.
+  el.querySelectorAll("textarea[placeholder],textarea[aria-label]").forEach(translateAttrs);
+}
+
+// Set once the page has hydrated and the first pass has run. Before that,
+// touching the DOM would break React's hydration of streamed sections.
+let started = false;
+
+/** Re-run over the whole page, e.g. after adding runtime translations. */
+export function retranslate() {
+  if (started && readClientLocale() === "en") translateTree(document.body);
+}
+
+/** Skill and domain names from the database (admins can add skills), registered at runtime. */
+export function ExtraTranslations({ pairs }: { pairs: Record<string, string> }) {
+  useEffect(() => { addTranslations(pairs); retranslate(); }, [pairs]);
+  return null;
+}
+
+export function Translator({ extra }: { extra?: Record<string, string> }) {
+  useEffect(() => {
+    if (extra) addTranslations(extra);
+    if (readClientLocale() !== "en") return;
+    const html = document.documentElement;
+    // Wait until React has finished hydrating (streamed sections hydrate after
+    // the layout): changing text React has not hydrated yet causes a mismatch.
+    let mo: MutationObserver | null = null;
+    let cancelled = false;
+    const start = () => {
+      if (cancelled) return;
+      started = true;
+      translateTree(document.body);
+      const title = document.querySelector("title");
+      if (title) translateTree(title);
+      html.setAttribute("data-i18n-ready", "");
+      mo = new MutationObserver(onMutations);
+      mo.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: [...ATTRS] });
+      if (title?.parentNode) mo.observe(title.parentNode, { subtree: true, childList: true, characterData: true });
+    };
+    const idle = () => ("requestIdleCallback" in window ? window.requestIdleCallback(start, { timeout: 400 }) : setTimeout(start, 50));
+    if (document.readyState === "complete") idle(); else window.addEventListener("load", idle, { once: true });
+    return () => { cancelled = true; started = false; window.removeEventListener("load", idle); mo?.disconnect(); };
+  }, [extra]);
+  return null;
+}
+
+function onMutations(list: MutationRecord[]) {
+  for (const m of list) {
+    if (m.type === "characterData") translateText(m.target as Text);
+    else if (m.type === "attributes") translateAttrs(m.target as Element);
+    else m.addedNodes.forEach(translateTree);
+  }
+}

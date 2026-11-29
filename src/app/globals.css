@@ -480,3 +480,9 @@ a, button, [role="button"], input[type="submit"] { touch-action: manipulation; }
   .sc-control { transition: box-shadow 160ms, border-color 160ms, transform 160ms; }
   .sc-control:focus-within { transform: translateY(-1px); }
 }
+
+/* English mode: hide the Thai first paint until the translator has run (max 1.5 s, see LOCALE_BOOT_SCRIPT). */
+html[data-locale="en"]:not([data-i18n-ready]) body { visibility: hidden; }
+.lang-switch { gap: 6px; font-weight: 600; }
+.auth-main { position: relative; }
+.auth-lang { position: absolute; top: 16px; right: 16px; z-index: 2; }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LanguageSwitch } from "@/components/i18n/language-switch";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { GraduationCap, School, UserRound, Users, Shuffle } from "@/components/ui/icons";
@@ -24,7 +25,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--color-background)" }}>
-      <header className="sc-topnav"><Wordmark size={18} /><span className="sc-topnav__actions sc-body-sm sc-muted">บันทึกความคืบหน้าอัตโนมัติทุกขั้น</span></header>
+      <header className="sc-topnav"><Wordmark size={18} /><span className="sc-topnav__actions sc-body-sm sc-muted"><span className="hide-mobile">บันทึกความคืบหน้าอัตโนมัติทุกขั้น</span><LanguageSwitch compact /></span></header>
       <main style={{ maxWidth: 760, margin: "0 auto", padding: "32px 16px 64px", display: "flex", flexDirection: "column", gap: 24 }}>
         <StepIndicator steps={STEPS} current={step - 1} />
         <section className="sc-card" style={{ gap: 24 }} data-pop key={step}>

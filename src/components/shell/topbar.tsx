@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { LanguageSwitch } from "@/components/i18n/language-switch";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Bell, Briefcase, ChevronDown, GraduationCap, LogOut, Menu, School, Search, Settings, UserRound } from "lucide-react";
@@ -110,6 +111,7 @@ export function TopBar(props: { name: string; email: string; edu: string | null;
         </form>
         <div className="sc-topnav__actions">
           <Link href="/search" className="sc-btn sc-btn--ghost sc-iconbtn show-mobile" aria-label="ค้นหา"><Ico icon={Search} size={20} /></Link>
+          <LanguageSwitch compact />
           <Notifications items={props.notifications} unread={props.unread} markAll={props.markAll} />
           <UserMenu name={props.name} email={props.email} edu={props.edu} signOut={props.signOut} />
         </div>

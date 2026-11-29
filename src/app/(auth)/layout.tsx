@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LanguageSwitch } from "@/components/i18n/language-switch";
 import { Wordmark } from "@/components/ui/core";
 import { AuthSideArt } from "@/components/landing/auth-art";
 
@@ -12,6 +13,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       </aside>
       <main className="auth-main">
         <Link href="/" className="auth-mobile-brand" aria-label="หน้าแรก StudentCompete"><Wordmark size={20} /></Link>
+        <div className="auth-lang"><LanguageSwitch /></div>
         <div className="auth-card">{children}</div>
       </main>
     </div>

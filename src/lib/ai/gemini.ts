@@ -74,6 +74,8 @@ export async function generateStructured<T extends z.ZodType>(opts: {
   instruction: string;
   input: unknown;
   schema: T;
+  /** Language of the answer. Admin curation stays Thai (it is stored as site content). */
+  language?: "th" | "en";
 }): Promise<AiResult<z.infer<T>>> {
   const g = ai();
   if (!g) return { ok: false, reason: "not_configured" };
@@ -84,7 +86,9 @@ export async function generateStructured<T extends z.ZodType>(opts: {
       model,
       contents: [{ role: "user", parts: [{ text: `${opts.instruction}\n\nINPUT (JSON):\n${JSON.stringify(opts.input)}` }] }],
       config: {
-        systemInstruction: SYSTEM_RULES,
+        systemInstruction: opts.language === "en"
+          ? SYSTEM_RULES.replace("- ตอบเป็นภาษาไทย กระชับ", "- Answer in clear, concise English. Level names: Beginner, Basic, Intermediate, Advanced")
+          : SYSTEM_RULES,
         responseMimeType: "application/json",
         responseJsonSchema: z.toJSONSchema(opts.schema),
         temperature: 0.3,

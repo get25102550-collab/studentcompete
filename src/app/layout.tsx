@@ -4,6 +4,8 @@ import { Suspense } from "react";
 import "./globals.css";
 import { NavProgress } from "@/components/shell/nav-progress";
 import { RevealOnScroll } from "@/components/motion/reveal";
+import { Translator } from "@/components/i18n/translator";
+import { LOCALE_BOOT_SCRIPT } from "@/lib/i18n/locale";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const plexThai = IBM_Plex_Sans_Thai({ subsets: ["thai", "latin"], weight: ["400", "500", "600", "700"], variable: "--font-plex-thai", display: "swap" });
@@ -17,8 +19,12 @@ export const viewport: Viewport = { themeColor: "#013B55", width: "device-width"
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="th" className={`${inter.variable} ${plexThai.variable} ${mono.variable}`}>
+    <html lang="th" suppressHydrationWarning className={`${inter.variable} ${plexThai.variable} ${mono.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LOCALE_BOOT_SCRIPT }} />
+      </head>
       <body>
+        <Translator />
         <Suspense fallback={null}><NavProgress /></Suspense>
         <RevealOnScroll />
         {children}

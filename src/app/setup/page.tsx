@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LanguageSwitch } from "@/components/i18n/language-switch";
 import Link from "next/link";
 import { signOut } from "@/app/(auth)/actions";
 import { isSupabaseConfigured } from "@/lib/env";
@@ -10,6 +11,7 @@ export default async function SetupRequired({ searchParams }: { searchParams: Pr
   const missingProfile = reason === "profile" && isSupabaseConfigured();
   return (
     <main style={{ maxWidth: 560, margin: "80px auto", padding: "0 20px" }}>
+      <div style={{ display: "flex", justifyContent: "flex-end" }}><LanguageSwitch /></div>
       <div className="sc-card">
         <h1 className="sc-h3">ระบบยังไม่พร้อมใช้งาน</h1>
         {missingProfile ? (

@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { LOCALE_EVENT, readClientLocale, writeClientLocale } from "@/lib/i18n/locale";
 import {
   AnimatePresence, LayoutGroup, MotionConfig, animate, motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform,
 } from "motion/react";
@@ -85,9 +86,9 @@ function Avatar({ name, size = 32 }: { name: string; size?: number }) {
 }
 
 /* ---------- language preference (persisted, SSR-safe) ---------- */
-const LANG_EVENT = "sc-lang-change";
+const LANG_EVENT = LOCALE_EVENT;
 function readLang(): Lang {
-  try { return window.localStorage.getItem("sc-lang") === "en" ? "en" : "th"; } catch { return "th"; }
+  return readClientLocale();
 }
 function subscribeLang(cb: () => void) {
   window.addEventListener(LANG_EVENT, cb);
@@ -95,8 +96,7 @@ function subscribeLang(cb: () => void) {
   return () => { window.removeEventListener(LANG_EVENT, cb); window.removeEventListener("storage", cb); };
 }
 function setLang(l: Lang) {
-  try { window.localStorage.setItem("sc-lang", l); } catch { /* private mode */ }
-  window.dispatchEvent(new Event(LANG_EVENT));
+  writeClientLocale(l);
 }
 
 /* ---------- page ---------- */

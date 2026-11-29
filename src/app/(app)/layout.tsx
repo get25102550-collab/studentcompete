@@ -3,17 +3,23 @@ import { createClient } from "@/lib/supabase/server";
 import { Sidebar } from "@/components/shell/sidebar";
 import { MobileNav, TopBar } from "@/components/shell/topbar";
 import { signOut } from "@/app/(auth)/actions";
+import { getCatalog } from "@/lib/data/skills";
+import { ExtraTranslations } from "@/components/i18n/translator";
 import { markAllNotificationsRead } from "./shared-actions";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const { user, profile } = await requireOnboardedUser();
   const supabase = await createClient();
-  const [notifs, unread, invites, admin] = await Promise.all([
+  const [notifs, unread, invites, admin, catalog] = await Promise.all([
     supabase.from("notifications").select("id,title,body,link,read_at,created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(6),
     supabase.from("notifications").select("id", { count: "exact", head: true }).eq("user_id", user.id).is("read_at", null),
     supabase.from("team_invitations").select("id", { count: "exact", head: true }).eq("invitee_id", user.id).eq("status", "pending"),
     isAdmin(),
+    getCatalog(),
   ]);
+  // Skill and domain names live in the database (admins can add skills): give the English translator their names.
+  const names: Record<string, string> = {};
+  for (const d of catalog.domains) { names[d.name_th] = d.name_en; for (const s of d.skills) names[s.name_th] = s.name_en; }
   // pending applications to teams I own
   const { data: owned } = await supabase.from("teams").select("id").eq("owner_id", user.id);
   let apps = 0;
@@ -25,6 +31,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   return (
     <div className="app-shell">
+      <ExtraTranslations pairs={names} />
       <div className="app-shell__side"><Sidebar counts={counts} admin={admin} /></div>
       <div className="app-shell__main">
         <div className="app-shell__top">
