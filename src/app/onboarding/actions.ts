@@ -1,5 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { requireUser } from "@/lib/auth";
 import { fieldErrorsFrom, friendlyDbError, type ActionState } from "@/lib/action";
@@ -46,5 +47,8 @@ export async function saveStep3(_: ActionState, fd: FormData): Promise<ActionSta
     .update({ ...parsed.data, onboarding_step: 4, onboarding_completed_at: new Date().toISOString() })
     .eq("id", user.id);
   if (error) return { error: friendlyDbError(error) };
+  // Drop cached route results (e.g. an earlier /dashboard -> /onboarding redirect)
+  // so the browser does not bounce between the two pages.
+  revalidatePath("/", "layout");
   redirect("/dashboard?welcome=1");
 }

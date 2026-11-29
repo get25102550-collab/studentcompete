@@ -1,5 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { fieldErrorsFrom, type ActionState } from "@/lib/action";
 import { newPasswordSchema, resetRequestSchema, signInSchema, signUpSchema, str } from "@/lib/validation";
@@ -26,7 +27,7 @@ export async function signUp(_: ActionState, fd: FormData): Promise<ActionState>
     options: { data: { full_name: parsed.data.full_name }, emailRedirectTo: `${SITE_URL}/auth/callback?next=/onboarding` },
   });
   if (error) return { error: authMessage(error.message) };
-  if (data.session) redirect("/onboarding");
+  if (data.session) { revalidatePath("/", "layout"); redirect("/onboarding"); }
   return { ok: true, message: "เราส่งลิงก์ยืนยันไปที่อีเมลของคุณแล้ว เปิดอีเมลแล้วกดลิงก์เพื่อเริ่มใช้งาน" };
 }
 
@@ -36,12 +37,14 @@ export async function signIn(_: ActionState, fd: FormData): Promise<ActionState>
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
   if (error) return { error: authMessage(error.message) };
+  revalidatePath("/", "layout");
   redirect(safeNext(str(fd, "next")));
 }
 
 export async function signOut() {
   const supabase = await createClient();
   await supabase.auth.signOut();
+  revalidatePath("/", "layout");
   redirect("/login?signed_out=1");
 }
 
