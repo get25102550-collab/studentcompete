@@ -18,6 +18,11 @@ export function fieldErrorsFrom(error: z.ZodError): Record<string, string> {
   return out;
 }
 
+/** True when the database does not have the column yet (migration not applied). */
+export function isMissingColumn(err: { message?: string; code?: string } | null | undefined, column: string) {
+  return !!err && (err.code === "42703" || err.code === "PGRST204") && (err.message ?? "").includes(column);
+}
+
 export const NAME_IN_USE = "ชื่อ-นามสกุลนี้มีบัญชีอื่นใช้อยู่แล้ว";
 
 /** The unique index that allows one account per full name. */
