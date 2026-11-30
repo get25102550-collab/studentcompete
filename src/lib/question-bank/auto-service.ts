@@ -16,6 +16,8 @@ import { approveVersion, generateAndValidate } from "./generation-service";
  */
 export const AUTO_LEVELS = [1, 2, 3] as const;
 const BATCH = 8;
+/** Keep at least this many questions per difficulty in each skill + level, so tests vary between students and retakes. */
+export const BANK_TARGET_PER_DIFFICULTY = 10;
 const STD_DIST: Record<string, number> = { "1": 4, "2": 5, "3": 5, "4": 4, "5": 2 };
 const PRACTICE_DIST: Record<string, number> = { "1": 2, "2": 2, "3": 2, "4": 2, "5": 2 };
 
@@ -84,6 +86,7 @@ export async function questionNeeds(admin: Admin): Promise<Need[]> {
     const { have, perObjective } = await supply(admin, skillId, level);
     const short: Record<number, number> = {};
     let total = 0;
+    for (const d of [1, 2, 3, 4, 5]) w.need[d] = Math.max(w.need[d] ?? 0, BANK_TARGET_PER_DIFFICULTY);
     for (const [d, n] of Object.entries(w.need)) { const s = Math.max(0, n - (have[Number(d)] ?? 0)); if (s) { short[Number(d)] = s; total += s; } }
     out.push({ skillId, level, short, total, objectiveIds, perObjective });
   }

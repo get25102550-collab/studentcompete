@@ -54,8 +54,9 @@ describe.skipIf(!run)("question bank automatic mode", () => {
     const { data: bps } = await admin.from("assessment_blueprints").select("mode,total_questions,is_active").eq("skill_id", SKILL).order("mode");
     expect(bps).toEqual([{ mode: "practice", total_questions: 10, is_active: true }, { mode: "standardized", total_questions: 20, is_active: true }]);
     const need = (await questionNeeds(admin)).find((n) => n.skillId === SKILL)!;
-    expect(need.short).toEqual({ 1: 4, 2: 5, 3: 5, 4: 4, 5: 2 });
-    expect(need.total).toBe(20);
+    // Target: 10 per difficulty in the bank (more than the 4/5/5/4/2 a test uses).
+    expect(need.short).toEqual({ 1: 10, 2: 10, 3: 10, 4: 10, 5: 10 });
+    expect(need.total).toBe(50);
   });
 
   it("counts waiting questions as supply and approve-all publishes only fully checked ones", async () => {
@@ -66,14 +67,14 @@ describe.skipIf(!run)("question bank automatic mode", () => {
     await storeVersion(admin, actor, { ...base, draft: draft(2, 1, "AU1.A"), status: "needs_review" });
     await storeVersion(admin, actor, { ...base, draft: draft(3, 1, "AU1.A"), status: "rejected" });
     const need = (await questionNeeds(admin)).find((n) => n.skillId === SKILL)!;
-    expect(need.short[1]).toBe(2);
+    expect(need.short[1]).toBe(8);
     expect(need.perObjective.get(objective.id)).toBe(2);
 
     await approveAllValidated(admin, actor);
     const { data: bank } = await admin.from("question_bank").select("id,current_version_id").eq("skill_id", SKILL);
     const { data: vs } = await admin.from("question_versions").select("status").in("question_id", bank!.map((b) => b.id));
     expect(vs!.map((v) => v.status).sort()).toEqual(["approved", "needs_review", "rejected"]);
-    expect((await questionNeeds(admin)).find((n) => n.skillId === SKILL)!.short[1]).toBe(2);
+    expect((await questionNeeds(admin)).find((n) => n.skillId === SKILL)!.short[1]).toBe(8);
   });
 
   it("a rejected proposal is never used", async () => {
