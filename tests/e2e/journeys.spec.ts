@@ -77,7 +77,7 @@ test("journey 3: discover competitions, filter, view readiness and bookmark", as
   await bm.click();
   await expect(page.getByRole("button", { name: /บันทึกแล้ว|เลิกบันทึก/ }).first()).toBeVisible();
   await page.goto("/competitions/matches");
-  await expect(page.getByRole("heading", { name: "จับคู่การแข่งขันสำหรับคุณ" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "การแข่งขันที่เหมาะกับคุณ" })).toBeVisible();
 });
 
 test("journey 4: create a team, another student applies, owner accepts, they collaborate in the workspace", async ({ page, browser }) => {

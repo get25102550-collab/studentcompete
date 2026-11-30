@@ -5,7 +5,7 @@ export const NAV: NavNode[] = [
   { id: "dashboard", label: "แดชบอร์ด", icon: "dashboard", href: "/dashboard" },
   { id: "explore", label: "สำรวจ", icon: "compass", children: [
     { href: "/competitions", label: "ค้นหาการแข่งขัน" },
-    { href: "/competitions/matches", label: "AI จับคู่การแข่งขัน" },
+    { href: "/competitions/matches", label: "การแข่งขันที่เหมาะกับคุณ" },
     { href: "/learn", label: "แหล่งเรียนรู้" },
   ] },
   { id: "development", label: "การพัฒนาของฉัน", icon: "sprout", children: [

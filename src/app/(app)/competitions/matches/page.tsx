@@ -9,7 +9,7 @@ import { Alert, EmptyState } from "@/components/ui/feedback";
 import { CompetitionCard } from "@/components/ui/skill";
 import { Grid, Page, PageHeader, SectionTitle } from "@/components/ui/page";
 
-export const metadata: Metadata = { title: "AI จับคู่การแข่งขัน" };
+export const metadata: Metadata = { title: "การแข่งขันที่เหมาะกับคุณ" };
 const SECTIONS: { type: RecommendationType; title: string; desc: string; icon: typeof Flag }[] = [
   { type: "ready", title: "พร้อมท้าทาย", desc: "ทักษะที่ประเมินแล้วถึงเกณฑ์ที่การแข่งขันต้องการ", icon: CircleCheckBig },
   { type: "growth", title: "โอกาสเติบโต", desc: "ขาดอีกเล็กน้อย หรือมีบางทักษะที่ยังไม่ได้ประเมิน เหมาะใช้เป็นเป้าหมายพัฒนา", icon: TrendingUp },
@@ -24,7 +24,7 @@ export default async function MatchesPage() {
 
   return (
     <Page>
-      <PageHeader title="จับคู่การแข่งขันสำหรับคุณ" description="คำนวณจากระดับการศึกษา ชั้นปี ระดับทักษะที่ประเมินแล้ว และความสนใจของคุณ ทุกคำแนะนำมีเหตุผลกำกับ" />
+      <PageHeader title="การแข่งขันที่เหมาะกับคุณ" description="คำนวณจากระดับการศึกษา ชั้นปี ระดับทักษะที่ประเมินแล้ว และความสนใจของคุณ ทุกคำแนะนำมีเหตุผลกำกับ" />
       {results.size === 0 && <Alert tone="info" title="ยังไม่มีผลประเมินทักษะ" action={<LinkButton href="/assessments" size="sm">ทำแบบประเมิน</LinkButton>}>ตอนนี้ระบบจับคู่จากเงื่อนไขการสมัครและความสนใจเท่านั้น ผลประเมินจะทำให้จัดหมวดความพร้อมได้แม่นยำขึ้น</Alert>}
       {all.length === 0 && <Card><EmptyState title="ยังไม่มีการแข่งขันที่ตรงกับคุณ" description="ยังไม่มีการแข่งขันที่เปิดรับและตรงกับระดับการศึกษาของคุณ" primary={<LinkButton href="/competitions" variant="outline" size="sm">ดูทั้งหมด</LinkButton>} /></Card>}
       {SECTIONS.map((s) => {

@@ -1434,6 +1434,9 @@ export const EN_EXACT: Record<string, string> = {
  "พิมพ์ชื่อเต็มอย่างน้อย 3 ตัวอักษร ถ้าต้องการเพิ่มสถาบันที่ไม่มีในรายการ": "Type at least 3 letters of the full name to add a place that is not in the list",
  "ยังไม่ได้เลือกจากรายการ เปิดรายชื่อเพื่อเลือก หรือกด “เพิ่ม” ถ้าไม่มีในรายการ": "Not picked from the list yet. Open the list to pick one, or press “Add” if it is not there",
  "เพิ่มโดยนักเรียน": "Added by a student",
+ "ดูงานแข่งที่เหมาะสมกับคุณ": "See competitions that suit you",
+ "วิเคราะห์ตัวตนของคุณ": "About you: AI analysis",
+ "AI วิเคราะห์แนวทางการแข่งขัน": "AI analysis of how to approach this competition",
 };
 
 /** Templates: {} is a value (number, name, date). Longest literal text first. */

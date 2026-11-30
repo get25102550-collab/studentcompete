@@ -62,7 +62,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         title={`สวัสดี ${profile.full_name?.split(" ")[0] ?? ""}`}
         description="สรุปทักษะ การแข่งขัน และทีมของคุณในสัปดาห์นี้"
         meta={<div className="row" style={{ marginTop: 4 }}><Badge icon={profile.education_level === "university" ? GraduationCap : School}>{profile.education_level === "university" ? "นักศึกษามหาวิทยาลัย" : "นักเรียนมัธยม"} · {yearLabel(profile.education_level, profile.academic_year)}</Badge>{profile.institution && <span className="sc-body-sm sc-muted">{profile.institution}</span>}</div>}
-        actions={<><LinkButton href="/assessments" variant="outline" icon={ClipboardCheck}>ทำแบบประเมิน</LinkButton><LinkButton href="/competitions/matches" icon={Sparkles}>ดูการจับคู่</LinkButton></>}
+        actions={<><LinkButton href="/assessments" variant="outline" icon={ClipboardCheck}>ทำแบบประเมิน</LinkButton><LinkButton href="/competitions/matches" icon={Sparkles}>ดูงานแข่งที่เหมาะสมกับคุณ</LinkButton></>}
       />
       {sp.welcome && <Alert tone="success" title="ตั้งค่าโปรไฟล์เสร็จแล้ว">ขั้นต่อไปคือทำแบบประเมินทักษะ เพื่อให้คำแนะนำอิงจากความสามารถจริงของคุณ</Alert>}
       {sp.password_updated && <Alert tone="success" title="เปลี่ยนรหัสผ่านแล้ว" />}
@@ -83,7 +83,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
             <div><LinkButton href={next.href} size="sm">{next.cta}</LinkButton></div>
           </section>
 
-          <Card title={<span className="row">วิเคราะห์โปรไฟล์ <AiBadge /></span>} subtitle="สรุปจากข้อมูลในบัญชีของคุณเท่านั้น">
+          <Card title={<span className="row">วิเคราะห์ตัวตนของคุณ <AiBadge /></span>} subtitle="สรุปจากข้อมูลในบัญชีของคุณเท่านั้น">
             {parsedInsight?.success ? (
               <div className="stack">
                 <p style={{ margin: 0 }}>{parsedInsight.data.summary}</p>
@@ -102,7 +102,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
             )}
           </Card>
 
-          <SectionTitle action={<LinkButton href="/competitions/matches" variant="ghost" size="sm" iconRight={ArrowRight}>การจับคู่ทั้งหมด</LinkButton>}>การแข่งขันที่เหมาะกับคุณ</SectionTitle>
+          <SectionTitle action={<LinkButton href="/competitions/matches" variant="ghost" size="sm" iconRight={ArrowRight}>ดูทั้งหมด</LinkButton>}>การแข่งขันที่เหมาะกับคุณ</SectionTitle>
           {matches.length ? (
             <Grid min={220}>
               {matches.map(({ c, m }) => {

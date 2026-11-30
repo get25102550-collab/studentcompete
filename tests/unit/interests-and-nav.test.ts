@@ -30,7 +30,7 @@ describe("skillRelevance", () => {
 
 describe("sectionTitle", () => {
   it("names the current page for the mobile top bar", () => {
-    expect(sectionTitle("/competitions/matches")).toBe("AI จับคู่การแข่งขัน");
+    expect(sectionTitle("/competitions/matches")).toBe("การแข่งขันที่เหมาะกับคุณ");
     expect(sectionTitle("/competitions/abc")).toBe("ค้นหาการแข่งขัน");
     expect(sectionTitle("/settings")).toBe("ตั้งค่า");
     expect(sectionTitle("/teams/123/workspace")).toBe("ทีม");

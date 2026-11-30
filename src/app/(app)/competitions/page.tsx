@@ -55,17 +55,11 @@ export default async function CompetitionsPage({ searchParams }: { searchParams:
   return (
     <Page>
       <PageHeader title="ค้นหาการแข่งขัน" description="ข้อมูลการแข่งขันมาจากผู้จัดอย่างเป็นทางการ ตรวจสอบรายละเอียดล่าสุดที่เว็บไซต์ผู้จัดก่อนสมัครเสมอ"
-        actions={<LinkButton href="/competitions/matches" icon={Sparkles}>ดูการจับคู่สำหรับคุณ</LinkButton>} />
+        actions={<LinkButton href="/competitions/matches" icon={Sparkles}>ดูงานแข่งที่เหมาะสมกับคุณ</LinkButton>} />
       <form className="row" role="search" action="/competitions" style={{ gap: 8 }}>
         <div className="sc-control" style={{ flex: "1 1 280px" }}>
           <Ico icon={Search} size={16} />
           <input name="q" defaultValue={q} placeholder="ชื่อการแข่งขัน ผู้จัด หรือหัวข้อ" aria-label="คำค้นหา" maxLength={100} />
-        </div>
-        <div className="sc-control sc-control--select" style={{ flex: "0 0 auto", minWidth: 180 }}>
-          <select name="mode" defaultValue={sp.mode ?? "keyword"} aria-label="วิธีค้นหา">
-            <option value="keyword">ค้นหาด้วยคำ</option>
-            <option value="semantic">ค้นหาตามความหมาย (AI)</option>
-          </select>
         </div>
         {sp.category && <input type="hidden" name="category" value={sp.category} />}
         <button type="submit" className="sc-btn sc-btn--secondary">ค้นหา</button>

@@ -82,7 +82,7 @@ export default async function CompetitionDetail({ params }: { params: Promise<{ 
             <div className="row"><LinkButton href={`/skills/gaps?competition=${c.id}`} variant="outline" size="sm">วางแผนปิดช่องว่าง</LinkButton></div>
           </Card>
 
-          <Card title={<span className="row">AI อธิบายการจับคู่ <AiBadge /></span>}>
+          <Card title={<span className="row">AI วิเคราะห์แนวทางการแข่งขัน <AiBadge /></span>}>
             {aiP?.success ? (
               <div className="stack">
                 <p style={{ margin: 0 }}>{aiP.data.why}</p>
