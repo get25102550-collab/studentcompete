@@ -50,20 +50,21 @@ export async function GET(req: Request) {
   const todo = fresh.slice(0, MAX_PAGES);
 
   const added: string[] = [];
-  let skipped = 0, failed = 0, stopped: string | undefined;
+  let skipped = 0, closed = 0, failed = 0, stopped: string | undefined;
   for (const [n, lead] of todo.entries()) {
     if (Date.now() - started > 240_000) { stopped = "time"; break; }
     if (n > 0) await new Promise((r) => setTimeout(r, GAP_MS));
     const r = await importCompetitionPage(db, null, lead.url, "search", "อัตโนมัติ: ค้นหาประจำวัน", { aiUserId: actor, aiDb: db, rateLimit: AI_LIMIT, isKnown, auto: true });
     if (r.ok) { added.push(r.title); remember(lead.url, r.title); remember(r.url, r.title); }
     else if ("duplicate" in r) skipped++;
+    else if ("closed" in r) closed++;
     else {
       failed++;
       console.warn("[cron discover-competitions] read failed:", lead.url, r.error);
       if ("reason" in r && (r.reason === "rate_limited" || r.reason === "not_configured")) { stopped = r.reason; break; }
     }
   }
-  const summary = { leads: leads.leads.length, new: fresh.length, added, skipped, failed, waiting: fresh.length - todo.length, stopped };
+  const summary = { leads: leads.leads.length, new: fresh.length, added, skipped, closed, failed, waiting: fresh.length - todo.length, stopped };
 
   if (added.length > 0 && admins?.length) {
     await db.from("notifications").insert(admins.map((a) => ({

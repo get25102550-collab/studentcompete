@@ -21,7 +21,7 @@ export async function importCompetitionPage(db: AiDb, userId: string | null, url
   // pages that are not competitions or already closed are stored as "rejected" so they are never read again.
   const skip = async (source_url: string, error: string) => {
     if (ai.auto) await db.from("competition_imports").insert({ source_url, source_kind: kind, query, status: "rejected", error, created_by: userId });
-    return { ok: false as const, error };
+    return { ok: false as const, closed: true as const, error };
   };
   const page = await fetchPage(url);
   if (ai.auto && !page.ok) return { ok: false as const, error: page.error };
