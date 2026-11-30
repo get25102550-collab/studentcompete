@@ -40,6 +40,7 @@ insert into public.app_admins (user_id) select id from auth.users where email = 
 | `GEMINI_MODEL` | server | Default `gemini-2.5-flash` |
 | `GEMINI_EMBEDDING_MODEL` | server | Default `gemini-embedding-001` (768 dims) |
 | `AI_RATE_LIMIT_PER_HOUR` | server | Per-user AI calls per hour (default 30) |
+| `AI_QUESTION_RATE_LIMIT_PER_HOUR` | server | AI calls per hour for question bank work by reviewers (default 120), so automatic mode can fill assessments |
 | `CRON_SECRET` | **server only** | Random string. Vercel Cron sends it to `/api/cron/calibration` (daily question statistics). Without it the daily job is refused; admins can still run the analysis by hand |
 
 ## Deploying (Vercel + Supabase)
@@ -78,6 +79,7 @@ If Playwright can't download its browser, point it at an installed Chrome: `PW_C
 Admin area: `/admin/questions` (admins, plus users listed in `public.question_reviewers`). Students see bank-based tests on `/assessments` once a blueprint is active. The original fixed tests are unchanged and keep working side by side.
 
 - **Scope first.** Every question belongs to a versioned learning objective (`learning_objectives`) with allowed topics, excluded topics and forbidden terms. Python Level 1 ships as a starter scope; add others in *กรอบสมรรถนะ*.
+- **Automatic mode** (`auto-service.ts`, needs migration `20261130000014`): on the question bank home page an admin presses *ให้ AI เริ่มทำงาน*. Step by step, Gemini proposes learning objectives for every skill at levels 1–3 (kept inactive until approved), approved scopes get default blueprints (20-question level test, 10-question practice), and Gemini writes questions for whichever assessment is most short until each has enough. The admin only approves: scopes per skill or all at once, and every fully checked question with one button. Questions the AI review was unsure about still need to be opened one by one. Steps run while the page is open (about a minute each).
 - **Generation** (`src/lib/question-bank/ai.ts`, Gemini): one call writes questions for one objective + difficulty (D1–D5 inside a proficiency level); a second, independent call solves each question without the key and judges scope, level and ambiguity.
 - **Validation** (`validation.ts`): 8 stages. Deterministic checks (structure, answer key present, forbidden terms, difficulty, ambiguity patterns, exact/near/semantic duplicates) can only be made stricter by the AI review. Outcome: rejected / needs human review / validated. Nothing reaches students until a person approves it (auto-approve is an explicit, off-by-default setting).
 - **Selection** (`selection.ts`): standardized tests fill the blueprint's difficulty distribution exactly, balance objectives, avoid questions the student saw recently, and are seeded by attempt id (reproducible). If the bank cannot fill a blueprint the test is not served and a shortfall is recorded for admins. Practice mode adapts difficulty (two right → harder, wrong → easier) and targets weak sub-skills; it never changes a skill level.

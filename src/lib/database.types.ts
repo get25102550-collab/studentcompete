@@ -527,14 +527,14 @@ isOneToOne: false
                   ]
                 },"learning_objectives": {
                   Row: {
-                    "allowed_topics": (string)[],"code": string,"created_at": string,"created_by": string | null,"description_th": string,"excluded_topics": (string)[],"forbidden_terms": (string)[],"id": number,"is_active": boolean,"proficiency_level": number,"skill_id": number,"subskill_code": string,"subskill_name_th": string,"supersedes_id": number | null,"version": number
+                    "allowed_topics": (string)[],"code": string,"created_at": string,"created_by": string | null,"description_th": string,"excluded_topics": (string)[],"forbidden_terms": (string)[],"id": number,"is_active": boolean,"proficiency_level": number,"proposal_status": string | null,"skill_id": number,"subskill_code": string,"subskill_name_th": string,"supersedes_id": number | null,"version": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "allowed_topics": (string)[],"code": string,"created_at"?: string,"created_by"?: string | null,"description_th": string,"excluded_topics"?: (string)[],"forbidden_terms"?: (string)[],"id"?: number,"is_active"?: boolean,"proficiency_level": number,"skill_id": number,"subskill_code": string,"subskill_name_th": string,"supersedes_id"?: number | null,"version"?: number
+                    "allowed_topics": (string)[],"code": string,"created_at"?: string,"created_by"?: string | null,"description_th": string,"excluded_topics"?: (string)[],"forbidden_terms"?: (string)[],"id"?: number,"is_active"?: boolean,"proficiency_level": number,"proposal_status"?: string | null,"skill_id": number,"subskill_code": string,"subskill_name_th": string,"supersedes_id"?: number | null,"version"?: number
                   }
                   Update: {
-                    "allowed_topics"?: (string)[],"code"?: string,"created_at"?: string,"created_by"?: string | null,"description_th"?: string,"excluded_topics"?: (string)[],"forbidden_terms"?: (string)[],"id"?: number,"is_active"?: boolean,"proficiency_level"?: number,"skill_id"?: number,"subskill_code"?: string,"subskill_name_th"?: string,"supersedes_id"?: number | null,"version"?: number
+                    "allowed_topics"?: (string)[],"code"?: string,"created_at"?: string,"created_by"?: string | null,"description_th"?: string,"excluded_topics"?: (string)[],"forbidden_terms"?: (string)[],"id"?: number,"is_active"?: boolean,"proficiency_level"?: number,"proposal_status"?: string | null,"skill_id"?: number,"subskill_code"?: string,"subskill_name_th"?: string,"supersedes_id"?: number | null,"version"?: number
                   }
                   Relationships: [
                     {

@@ -61,6 +61,13 @@ test("student takes a standardized bank assessment; admin sees the bank and cali
     await expect(page.getByText(text).first()).toBeVisible();
     await page.screenshot({ path: `test-results/qb-admin-${path.split("/").pop()}.png`, fullPage: true });
   }
+  // Automatic mode: without an AI key the first step stops with a clear message.
+  await page.goto("/admin/questions");
+  await expect(page.getByText("ให้ AI ทำให้")).toBeVisible();
+  await page.getByRole("button", { name: "ให้ AI เริ่มทำงาน" }).click();
+  await expect(page.getByRole("button", { name: "ให้ AI เริ่มทำงาน" })).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator("li").filter({ hasText: /AI/ }).first()).toBeVisible();
+  await page.screenshot({ path: "test-results/qb-auto.png", fullPage: true });
   await page.goto("/admin/questions/calibration");
   await page.getByRole("button", { name: "วิเคราะห์ตอนนี้" }).click();
   await expect(page.getByText(/วิเคราะห์ \d+ ข้อ/)).toBeVisible();

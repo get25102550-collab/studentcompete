@@ -18,7 +18,10 @@ const SEMANTIC_DUP = 0.93;
  * Nothing becomes visible to students here unless the settings explicitly allow
  * auto-approval of questions that passed every stage.
  */
-export async function generateAndValidate(admin: Admin, actorId: string, req: { objectiveId: number; difficulty: number; count: number }): Promise<{ ok: true; summary: GenerationSummary } | { ok: false; error: string }> {
+export async function generateAndValidate(admin: Admin, actorId: string, req: { objectiveId: number; difficulty?: number; count?: number; plan?: number[] }): Promise<{ ok: true; summary: GenerationSummary } | { ok: false; error: string }> {
+  // plan: difficulty of each question; the manual form asks for one difficulty × count.
+  const plan = req.plan?.length ? req.plan : Array.from({ length: req.count ?? 0 }, () => req.difficulty ?? 1);
+  if (!plan.length || plan.length > 8) return { ok: false, error: "เลือกจุดประสงค์ ระดับความยาก และจำนวนข้อ (1-8)" };
   const objective = await getObjective(admin, req.objectiveId);
   if (!objective || (objective as Objective & { is_active?: boolean }).is_active === false) return { ok: false, error: "ไม่พบจุดประสงค์การเรียนรู้ที่ใช้งานอยู่" };
   const { data: skill } = await admin.from("skills").select("id,name_th,name_en,domain_id,skill_domains(name_th)").eq("id", objective.skill_id).single();
@@ -32,7 +35,7 @@ export async function generateAndValidate(admin: Admin, actorId: string, req: { 
     levelDescriptor: descriptor,
     objective,
   };
-  const gen = await generateQuestionsAi(actorId, { ...spec, difficulty: req.difficulty, count: req.count, avoid: existing.map((e) => e.prompt) });
+  const gen = await generateQuestionsAi(actorId, { ...spec, plan, avoid: existing.map((e) => e.prompt) });
   if (!gen.ok) return { ok: false, error: AI_FAILURE_TEXT[gen.reason] };
   const drafts = gen.data;
 
@@ -46,7 +49,9 @@ export async function generateAndValidate(admin: Admin, actorId: string, req: { 
 
   for (let i = 0; i < drafts.length; i++) {
     const q = drafts[i];
-    const det = deterministicChecks(q, { objective, requested: { skill_id: objective.skill_id, proficiency_level: objective.proficiency_level, difficulty: req.difficulty }, existing, batch: drafts });
+    // A question may come back in any order; it must have one of the planned difficulties.
+    const wanted = plan.includes(q.difficulty) ? q.difficulty : plan[i] ?? plan[0];
+    const det = deterministicChecks(q, { objective, requested: { skill_id: objective.skill_id, proficiency_level: objective.proficiency_level, difficulty: wanted }, existing, batch: drafts });
     const v = vectors?.[i];
     if (v) {
       const { data: near } = await admin.rpc("nearest_question_embeddings", { p_skill: objective.skill_id, p_embedding: toPgVector(v), p_limit: 1 });
@@ -66,7 +71,7 @@ export async function generateAndValidate(admin: Admin, actorId: string, req: { 
     else summary.rejected++;
     existing.push({ id: "new", prompt: `${q.prompt}${q.code ?? ""}`, hash: contentHash(q) });
   }
-  await audit(admin, actorId, "generate_questions", "learning_objective", objective.id, { difficulty: req.difficulty, requested: req.count, ...summary });
+  await audit(admin, actorId, "generate_questions", "learning_objective", objective.id, { plan, requested: plan.length, ...summary });
   return { ok: true, summary };
 }
 

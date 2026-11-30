@@ -488,6 +488,7 @@
    "app/(app)/admin/catalog/page.tsx",
    "app/(app)/admin/competition-form.tsx",
    "app/(app)/admin/questions/calibration/page.tsx",
+   "app/(app)/admin/questions/page.tsx",
    "app/(app)/admin/skill-suggestions.tsx",
    "app/(app)/assessments/bank/[attemptId]/page.tsx",
    "app/(app)/portfolio/projects/page.tsx",
@@ -570,6 +571,7 @@
   "kind": "jsx",
   "files": [
    "app/(app)/admin/catalog/page.tsx",
+   "app/(app)/admin/questions/page.tsx",
    "app/(app)/admin/skill-suggestions.tsx",
    "lib/i18n/en.ts"
   ]
@@ -669,6 +671,7 @@
   "files": [
    "app/(app)/admin/catalog/page.tsx",
    "app/(app)/admin/questions/calibration/page.tsx",
+   "app/(app)/admin/questions/page.tsx",
    "app/(app)/admin/skill-suggestions.tsx",
    "lib/i18n/en.ts"
   ]
@@ -1580,98 +1583,112 @@
   "th": ", อนุมัติอัตโนมัติ {}",
   "kind": "tpl",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "(ตรวจด้วย AI ไม่สำเร็จ: {} ทุกข้อจึงต้องให้คนตรวจ)",
   "kind": "tpl",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "(ไม่สำเร็จ {} ข้อ: {})",
   "kind": "tpl",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "(เวอร์ชันเดิมถูกเก็บไว้ในประวัติ)",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "AI วิเคราะห์แล้ว ข้อเสนออยู่ในรายการด้านล่าง รอคุณตัดสิน",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "กรอกชื่อทักษะย่อย",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "กรอกตัวเลือก",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "การเปลี่ยนแปลงสำคัญต้องให้ผู้ดูแลระบบ (admin) อนุมัติ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เกณฑ์ต้องเรียงจากน้อยไปมาก",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "แก้การตั้งค่าได้เฉพาะผู้ดูแลระบบ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "แก้ไข blueprint ได้เฉพาะผู้ดูแลระบบ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "แก้ไขกรอบสมรรถนะได้เฉพาะผู้ดูแลระบบ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ค่าที่กรอกไม่ถูกต้อง",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "คำสั่งไม่ถูกต้อง",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -1679,6 +1696,7 @@
   "kind": "str",
   "files": [
    "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts",
    "lib/question-bank/validation.ts"
   ]
  },
@@ -1686,75 +1704,94 @@
   "th": "เฉลยต้องเป็นตัวเลือกที่มีข้อความ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เช่น PY2.LOOP",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ใช้ a-z, 0-9, _ (2-40 ตัว)",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ตั้งชื่อ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "บันทึก blueprint เวอร์ชัน {} แล้ว{}",
   "kind": "tpl",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "บันทึกการตั้งค่าแล้ว",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "บันทึกไม่สำเร็จ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/auto-service.ts"
   ]
  },
  {
   "th": "ปฏิเสธข้อเสนอแล้ว",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ปฏิเสธแล้ว",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เพิ่มจุดประสงค์การเรียนรู้แล้ว",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "มีรหัสนี้อยู่แล้ว",
   "kind": "str",
+  "files": [
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
+  ]
+ },
+ {
+  "th": "ไม่ใช้ขอบเขต {} หัวข้อ",
+  "kind": "tpl",
   "files": [
    "app/(app)/admin/questions/actions.ts"
   ]
@@ -1765,6 +1802,7 @@
   "files": [
    "app/(app)/admin/questions/actions.ts",
    "app/(app)/admin/questions/bank/page.tsx",
+   "lib/i18n/en-question-bank.ts",
    "lib/question-bank/calibration-service.ts",
    "lib/question-bank/generation-service.ts"
   ]
@@ -1773,7 +1811,8 @@
   "th": "ไม่พบข้อเสนอ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -1781,6 +1820,7 @@
   "kind": "str",
   "files": [
    "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts",
    "lib/question-bank/calibration-service.ts"
   ]
  },
@@ -1788,35 +1828,41 @@
   "th": "ยังไม่ได้ติดตั้งตารางคลังข้อสอบในฐานข้อมูล (รัน SQL migration ก่อน)",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "รวมทั้งหมดต้องอยู่ระหว่าง 3-60 ข้อ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เลิกใช้ข้อนี้แล้ว ผลการประเมินเดิมยังอยู่ครบ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เลือกข้ออย่างน้อย 1 ข้อ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เลือกจุดประสงค์ ระดับความยาก และจำนวนข้อ (1-8)",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/generation-service.ts"
   ]
  },
  {
@@ -1832,32 +1878,44 @@
   "th": "วิเคราะห์ {} ข้อ จากคำตอบ {} รายการ: ข้อมูลไม่พอ {}, เบื้องต้น {}, พร้อมปรับเทียบ {} ข้อ, ข้อเสนอใหม่ {}",
   "kind": "tpl",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "วิเคราะห์ไม่สำเร็จ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "สร้าง {} ข้อ: ผ่านการตรวจรออนุมัติ {}, ต้องให้คนตรวจ {}, ไม่ผ่าน {}{}{}",
   "kind": "tpl",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "สร้างจุดประสงค์เวอร์ชันใหม่แล้ว",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ใส่หัวข้อที่อนุญาตอย่างน้อย 1 หัวข้อ",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
+  ]
+ },
+ {
+  "th": "โหมดอัตโนมัติใช้ได้เฉพาะผู้ดูแลระบบ และต้องรัน SQL ก่อน",
   "kind": "str",
   "files": [
    "app/(app)/admin/questions/actions.ts"
@@ -1867,18 +1925,35 @@
   "th": "อธิบายจุดประสงค์",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "อธิบายเฉลยอย่างน้อย 20 ตัวอักษร",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "อนุมัติ {} ข้อ{}",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
+  ]
+ },
+ {
+  "th": "อนุมัติ {} ข้อแล้ว นักเรียนใช้ได้ทันที",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/admin/questions/actions.ts"
+  ]
+ },
+ {
+  "th": "อนุมัติขอบเขต {} หัวข้อแล้ว กดให้ AI เริ่มทำงานเพื่อออกข้อสอบ",
   "kind": "tpl",
   "files": [
    "app/(app)/admin/questions/actions.ts"
@@ -1888,49 +1963,91 @@
   "th": "อนุมัติแบบกลุ่ม",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "อนุมัติแล้ว ข้อนี้จะใช้ในแบบประเมินครั้งถัดไป",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "อนุมัติแล้ว เวอร์ชันใหม่ใช้กับแบบประเมินครั้งถัดไป ผลเดิมไม่เปลี่ยน",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/actions.ts"
+   "app/(app)/admin/questions/actions.ts",
+   "lib/i18n/en-question-bank.ts"
+  ]
+ },
+ {
+  "th": "AI กำลังทำงาน รอบละประมาณ 1 นาที เปิดหน้านี้ค้างไว้",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/admin/questions/auto-runner.tsx"
+  ]
+ },
+ {
+  "th": "การเชื่อมต่อขาด กดเริ่มอีกครั้งเพื่อทำต่อจากเดิม",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/questions/auto-runner.tsx"
+  ]
+ },
+ {
+  "th": "หยุดไว้ก่อน: AI ออกข้อสอบที่ผ่านการตรวจไม่ได้ 3 รอบติดกัน ลองดูขอบเขตเนื้อหาของทักษะนั้น",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/questions/auto-runner.tsx"
+  ]
+ },
+ {
+  "th": "หยุดหลังจบงานนี้",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/admin/questions/auto-runner.tsx"
+  ]
+ },
+ {
+  "th": "ให้ AI เริ่มทำงาน",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/admin/questions/auto-runner.tsx"
   ]
  },
  {
   "th": "· ข้อนี้เลิกใช้แล้ว",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/bank/page.tsx"
+   "app/(app)/admin/questions/bank/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "· เวอร์ชันปัจจุบัน",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/bank/page.tsx"
+   "app/(app)/admin/questions/bank/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "(เวอร์ชันเก่า)",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/bank/page.tsx"
+   "app/(app)/admin/questions/bank/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "กรอง",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/bank/page.tsx"
+   "app/(app)/admin/questions/bank/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -1938,6 +2055,7 @@
   "kind": "str",
   "files": [
    "app/(app)/admin/questions/bank/page.tsx",
+   "app/(app)/admin/questions/page.tsx",
    "app/(app)/admin/skill-suggestions.tsx",
    "lib/i18n/en.ts"
   ]
@@ -1947,14 +2065,16 @@
   "kind": "str",
   "files": [
    "app/(app)/admin/questions/bank/page.tsx",
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ค้นหาในโจทย์",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/bank/page.tsx"
+   "app/(app)/admin/questions/bank/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -1962,7 +2082,8 @@
   "kind": "str",
   "files": [
    "app/(app)/admin/questions/bank/page.tsx",
-   "app/(app)/admin/questions/page.tsx"
+   "app/(app)/admin/questions/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -1970,7 +2091,8 @@
   "kind": "str",
   "files": [
    "app/(app)/admin/questions/bank/page.tsx",
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -1988,6 +2110,7 @@
   "kind": "jsx",
   "files": [
    "app/(app)/admin/questions/bank/page.tsx",
+   "lib/i18n/en-question-bank.ts",
    "lib/question-bank/types.ts"
   ]
  },
@@ -1995,7 +2118,8 @@
   "th": "ตรวจและอนุมัติข้อสอบ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/bank/page.tsx"
+   "app/(app)/admin/questions/bank/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -2004,6 +2128,7 @@
   "files": [
    "app/(app)/admin/questions/bank/page.tsx",
    "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts",
    "lib/question-bank/types.ts"
   ]
  },
@@ -2012,7 +2137,8 @@
   "kind": "jsx",
   "files": [
    "app/(app)/admin/questions/bank/page.tsx",
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -2026,14 +2152,16 @@
    "app/explore/[id]/page.tsx",
    "lib/data/competitions.ts",
    "lib/domain/matching.ts",
-   "lib/i18n/en.ts"
+   "lib/i18n/en.ts",
+   "lib/question-bank/auto-service.ts"
   ]
  },
  {
   "th": "ทักษะ / จุดประสงค์",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/bank/page.tsx"
+   "app/(app)/admin/questions/bank/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -2041,21 +2169,24 @@
   "kind": "str",
   "files": [
    "app/(app)/admin/questions/bank/page.tsx",
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ที่มา",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/bank/page.tsx"
+   "app/(app)/admin/questions/bank/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ทุกความยาก",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/bank/page.tsx"
+   "app/(app)/admin/questions/bank/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -2071,28 +2202,32 @@
   "th": "ทุกทักษะย่อย",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/bank/page.tsx"
+   "app/(app)/admin/questions/bank/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ทุกระดับ",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/bank/page.tsx"
+   "app/(app)/admin/questions/bank/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ทุกสถานะ",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/bank/page.tsx"
+   "app/(app)/admin/questions/bank/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "นักเรียนเห็นเฉพาะข้อที่อนุมัติแล้ว ถ้าต้องแก้ข้อไหน ระบบจะเก็บฉบับเดิมไว้และสร้างฉบับใหม่ให้อนุมัติอีกครั้ง",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/bank/page.tsx"
+   "app/(app)/admin/questions/bank/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -2100,7 +2235,8 @@
   "kind": "str",
   "files": [
    "app/(app)/admin/questions/bank/page.tsx",
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -2108,6 +2244,7 @@
   "kind": "jsx",
   "files": [
    "app/(app)/admin/questions/bank/page.tsx",
+   "lib/i18n/en-question-bank.ts",
    "lib/question-bank/types.ts"
   ]
  },
@@ -2117,6 +2254,7 @@
   "files": [
    "app/(app)/admin/questions/bank/page.tsx",
    "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts",
    "lib/question-bank/types.ts"
   ]
  },
@@ -2124,7 +2262,8 @@
   "th": "รอคนอนุมัติ (ทั้งหมด)",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/bank/page.tsx"
+   "app/(app)/admin/questions/bank/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -2133,6 +2272,7 @@
   "files": [
    "app/(app)/admin/questions/bank/page.tsx",
    "app/(app)/admin/questions/framework/page.tsx",
+   "app/(app)/admin/questions/page.tsx",
    "app/(app)/admin/skill-suggestions.tsx",
    "app/(app)/teams/[id]/page.tsx",
    "lib/i18n/en.ts"
@@ -2142,14 +2282,16 @@
   "th": "ลองเปลี่ยนตัวกรอง หรือสร้างข้อสอบด้วย AI",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/bank/page.tsx"
+   "app/(app)/admin/questions/bank/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ล้าง",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/bank/page.tsx"
+   "app/(app)/admin/questions/bank/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -2158,6 +2300,7 @@
   "files": [
    "app/(app)/admin/questions/bank/page.tsx",
    "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts",
    "lib/question-bank/stats.ts",
    "lib/question-bank/types.ts"
   ]
@@ -2168,7 +2311,8 @@
   "files": [
    "app/(app)/admin/questions/bank/page.tsx",
    "app/(app)/admin/questions/framework/page.tsx",
-   "app/(app)/admin/questions/shared.tsx"
+   "app/(app)/admin/questions/shared.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -2186,126 +2330,144 @@
   "th": "อนุมัติข้อที่เลือก",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/bank/page.tsx"
+   "app/(app)/admin/questions/bank/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "อนุมัติได้เฉพาะข้อที่ไม่มีขั้นการตรวจที่ “ห้ามเผยแพร่” ควรเปิดดูข้อที่ “ต้องให้คนตรวจ” ก่อน",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/bank/page.tsx"
+   "app/(app)/admin/questions/bank/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "· นักเรียน",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "(สร้างเป็นเวอร์ชันใหม่ เมื่ออนุมัติ)",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "{} ข้อ, {} คำตอบ, ข้อเสนอใหม่ {}",
   "kind": "tpl",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "กฎสถิติ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "กด “ขอข้อเสนอจาก AI” ถ้าอยากให้ AI ช่วยดูว่าควรแก้ข้อนั้นอย่างไร",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "การตัดสินล่าสุด",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "การเปลี่ยนแปลงเล็กน้อย",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "การเปลี่ยนแปลงสำคัญ (ต้องให้ admin อนุมัติ)",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "การอนุมัติจะสร้างเวอร์ชันใหม่สำหรับแบบประเมินครั้งถัดไป เวอร์ชันเดิม คำตอบเดิม และคะแนนเดิมของนักเรียนยังอยู่เหมือนเดิม",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "กำลังทำงาน",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "กำลังวิเคราะห์",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เกณฑ์เหล่านี้เป็นค่าตั้งต้นเพื่อการทำงาน ไม่ใช่หลักฐานความเที่ยงตรงทางสถิติ ปรับได้ในแท็บตั้งค่าขอบเขต",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ขอข้อเสนอจาก AI",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ข้อจำกัดของหลักฐาน:",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ข้อที่ข้อมูลพอให้ปรับปรุง ({})",
   "kind": "tpl",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ข้อที่ข้อมูลยังน้อย ({})",
   "kind": "tpl",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -2313,21 +2475,24 @@
   "kind": "jsx",
   "files": [
    "app/(app)/admin/questions/calibration/page.tsx",
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ข้อเสนอจะเกิดเมื่อข้อสอบมีข้อมูลถึงเกณฑ์และพบสัญญาณที่ควรตรวจ หรือเมื่อคุณขอให้ AI วิเคราะห์",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ข้อเสนอที่รอคุณตัดสิน (",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -2343,35 +2508,40 @@
   "th": "คน · ตอบถูก",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ฉบับเสนอ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ฉบับเสนอ v",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ดูแนวโน้มได้ แต่ยังไม่ใช้ปรับข้อสอบ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ดูผลการตรวจของฉบับนี้",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -2379,14 +2549,16 @@
   "kind": "jsx",
   "files": [
    "app/(app)/admin/questions/calibration/page.tsx",
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ทำไมระบบเสนอแบบนี้",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -2405,14 +2577,16 @@
   "th": "นับนักเรียนต่างคนที่เห็นข้อนั้นเป็นครั้งแรก: ต่ำกว่า {} คน = ข้อมูลไม่พอ, {}-{} = เบื้องต้น, {}-{} = พร้อมพิจารณาปรับเทียบ, {}+ = เชื่อถือได้มากขึ้น",
   "kind": "tpl",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เนื้อหาเดิม เปลี่ยนเฉพาะระดับความยากเป็น D",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -2430,28 +2604,32 @@
   "th": "ปรับปรุงข้อสอบจากผลจริง",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ปัจจุบัน v{}",
   "kind": "tpl",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เปิดข้อสอบ",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ผู้ตรวจปฏิเสธได้ แต่การอนุมัติการเปลี่ยนแปลงสำคัญต้องเป็น admin",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -2459,7 +2637,8 @@
   "kind": "str",
   "files": [
    "app/(app)/admin/questions/calibration/page.tsx",
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -2467,7 +2646,8 @@
   "kind": "str",
   "files": [
    "app/(app)/admin/questions/calibration/page.tsx",
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -2475,7 +2655,8 @@
   "kind": "str",
   "files": [
    "app/(app)/admin/questions/calibration/page.tsx",
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -2483,7 +2664,8 @@
   "kind": "str",
   "files": [
    "app/(app)/admin/questions/calibration/page.tsx",
-   "app/(app)/admin/questions/page.tsx"
+   "app/(app)/admin/questions/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -2491,63 +2673,72 @@
   "kind": "jsx",
   "files": [
    "app/(app)/admin/questions/calibration/page.tsx",
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ยังไม่มีข้อที่ข้อมูลพอ ระบบจะไม่ปรับเทียบจนกว่าจะถึงเกณฑ์",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ยังไม่มีข้อเสนอ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ระดับข้อมูล",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ระบบดูผลจากคำตอบของนักเรียนวันละครั้ง ถ้าข้อไหนดูง่ายหรือยากผิดปกติ จะเสนอวิธีแก้ให้คุณตัดสิน ไม่มีอะไรเปลี่ยนจนกว่าคุณจะอนุมัติ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ระบบตัดสินว่าข้อมูลพอได้อย่างไร",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "รับทราบ/อนุมัติ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ล้มเหลว: {}",
   "kind": "tpl",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "วิเคราะห์ตอนนี้",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -2555,210 +2746,240 @@
   "kind": "tpl",
   "files": [
    "app/(app)/admin/questions/calibration/page.tsx",
-   "app/(app)/admin/questions/page.tsx"
+   "app/(app)/admin/questions/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "วิเคราะห์แล้ว",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ศูนย์ปรับเทียบ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "สั่งเอง",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "สัญญาณ",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "สาเหตุที่เป็นไปได้:",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "หมายเหตุของผู้ตัดสิน",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "หลักฐาน: ตอบถูก",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "อนุมัติและเผยแพร่เวอร์ชันใหม่",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "อนุมัติและเลิกใช้",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "อัตโนมัติ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "· มีผลตั้งแต่",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "· ระบบ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "(ใช้อยู่)",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "AI ออกข้อสอบได้เฉพาะหัวข้อที่อนุญาต การแก้ขอบเขตต้องสร้างเวอร์ชันใหม่ ข้อสอบเดิมยังผูกกับขอบเขตเดิม",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "Blueprint ของแบบประเมิน",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "rubric ใช้กำหนดความหมายของแต่ละระดับ แก้ไม่ได้ ต้องสร้างเวอร์ชันใหม่ด้วย SQL โดยผู้เชี่ยวชาญ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "กรอบสมรรถนะและ blueprint",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "กำหนดว่า AI ออกข้อสอบเรื่องอะไรได้บ้าง และแต่ละแบบประเมินมีกี่ข้อ ความยากแค่ไหน การแก้ทุกครั้งเก็บประวัติไว้",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เกณฑ์การปรับเทียบ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เกณฑ์ผ่าน (%)",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "แก้หรือลบไม่ได้",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ข้อสังเกต",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ความครอบคลุมของจุดประสงค์การเรียนรู้",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "คำต้องห้าม (บรรทัดละคำ พบในข้อสอบเมื่อไรจะปฏิเสธทันที)",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "จำนวนข้อที่ใช้งานได้ต่อระดับความยาก และอัตราตอบถูกเฉลี่ย (แสดงเมื่อมีนักเรียนอย่างน้อย {} คน)",
   "kind": "tpl",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "จุดประสงค์",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "จุดประสงค์การเรียนรู้",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "จุดประสงค์การเรียนรู้และขอบเขตเนื้อหา",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "จุดประสงค์ที่ต้องครอบคลุม (ไม่เลือก = ทุกจุดประสงค์ของทักษะและระดับนี้)",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -2774,49 +2995,56 @@
   "th": "ชื่อทักษะย่อย",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ชื่อที่นักเรียนเห็น",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เช่น class , def , import (ใส่ช่องว่างท้ายคำเพื่อไม่ให้ชนคำอื่น)",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เช่น loops",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เช่น PY2.LOOP (เวอร์ชันใหม่ใช้รหัสเดิม)",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เชื่อถือได้มากขึ้น ตั้งแต่",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ใช้งาน",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -2824,7 +3052,8 @@
   "kind": "str",
   "files": [
    "app/(app)/admin/questions/framework/page.tsx",
-   "app/(app)/admin/questions/shared.tsx"
+   "app/(app)/admin/questions/shared.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -2838,63 +3067,72 @@
   "th": "ทุกจุดประสงค์ของระดับนี้",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "แทนที่เวอร์ชันเดิม",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "นอกขอบเขต",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "บันทึก blueprint",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "บันทึกการเปลี่ยนแปลงล่าสุด",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "บันทึกเกณฑ์",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "บันทึกจุดประสงค์",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เบื้องต้น ตั้งแต่ (คน)",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "แบบมาตรฐาน: ทุกคนได้จำนวนข้อต่อระดับความยากเท่ากัน และครอบคลุมจุดประสงค์ใกล้เคียงกัน · แบบฝึก: ปรับความยากตามคำตอบ ไม่ให้ระดับทักษะ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -2911,14 +3149,16 @@
   "th": "ปิด/เวอร์ชันเก่า",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ปิดไว้เป็นค่าเริ่มต้น: ทุกข้อต้องให้คนอนุมัติ ข้อที่ต้องให้คนตรวจหรือฉบับปรับปรุงจากการปรับเทียบต้องให้คนอนุมัติเสมอ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -2937,63 +3177,72 @@
   "files": [
    "app/(app)/admin/questions/framework/page.tsx",
    "app/(app)/admin/questions/q/[id]/page.tsx",
-   "app/(app)/assessments/bank-section.tsx"
+   "app/(app)/assessments/bank-section.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ฝึกแบบปรับระดับ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "พร้อมปรับเทียบ ตั้งแต่",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เพิ่มจุดประสงค์ หรือสร้างเวอร์ชันใหม่ของจุดประสงค์เดิม",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ไม่ใช่ (สร้างใหม่)",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ไม่ให้ข้อซ้ำภายใน (วัน)",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "รหัส",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "รหัสจุดประสงค์",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "รหัสทักษะย่อย",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -3010,98 +3259,112 @@
   "th": "เวลา (นาที)",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เวอร์ชันของ rubric",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "สร้าง blueprint ใหม่ (หรือเวอร์ชันใหม่ของทักษะ + ระดับ + โหมดเดิม)",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "สัดส่วนนักเรียนต่างคนขั้นต่ำ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "หัวข้อที่อนุญาต",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "หัวข้อที่อนุญาต (บรรทัดละหัวข้อ)",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "หัวข้อนอกขอบเขต (บรรทัดละหัวข้อ)",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "โหมด",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "อนุมัติข้อสอบใหม่ที่ผ่านการตรวจครบทุกขั้นโดยอัตโนมัติ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/framework/page.tsx"
+   "app/(app)/admin/questions/framework/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": ", ผ่าน",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": ", ไม่ผ่าน",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": ", ให้คนตรวจ",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": ": สร้าง",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "· ขาด",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -3116,35 +3379,40 @@
   "kind": "tpl",
   "files": [
    "app/(app)/admin/questions/generate/page.tsx",
-   "app/(app)/admin/questions/page.tsx"
+   "app/(app)/admin/questions/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "การสร้างล่าสุด",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "กำลังสร้างและตรวจ (ประมาณ 30-60 วินาที)",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "กำหนดขอบเขตเนื้อหาก่อนในแท็บกรอบสมรรถนะ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เกิดขึ้นเมื่อนักเรียนเริ่มแบบประเมินแล้วคลังเติม blueprint ไม่ครบ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -3164,131 +3432,165 @@
   "th": "ข้อกำหนดของข้อสอบ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ขอบเขตที่อนุมัติ: {}",
   "kind": "tpl",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ครั้งละ 1-8 ข้อ ใช้ AI 2 ครั้ง (สร้าง + ตรวจ) นับรวมในโควตา 30 ครั้งต่อชั่วโมง",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "คำที่ถ้าพบในข้อสอบจะถูกปฏิเสธทันที:",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "จำนวนข้อ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ใช้ได้:",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "app/(app)/admin/questions/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ทักษะ / ระดับ / ทักษะย่อย / จุดประสงค์",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "แบบประเมินที่ข้อสอบไม่พอ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ประเภท: ปรนัยตัวเลือกเดียว (4 ตัวเลือก) ให้คะแนนอัตโนมัติ",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ไปกรอบสมรรถนะ",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ยังไม่มีจุดประสงค์การเรียนรู้",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ระดับความยาก (ภายในระดับความสามารถเดียวกัน)",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เลือกหัวข้อและความยาก AI จะออกข้อสอบเฉพาะในหัวข้อนั้น แล้วระบบตรวจให้อัตโนมัติ ข้อที่ได้ต้องให้คนอนุมัติก่อนนักเรียนจะเห็น",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "สร้าง",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "สร้างข้อสอบด้วย AI",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "สร้างและตรวจข้อสอบ",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ห้ามใช้:",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "· ถูก {}%",
   "kind": "tpl",
   "files": [
-   "app/(app)/admin/questions/page.tsx"
+   "app/(app)/admin/questions/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "{} คำตอบ{}",
   "kind": "tpl",
+  "files": [
+   "app/(app)/admin/questions/page.tsx",
+   "lib/i18n/en-question-bank.ts"
+  ]
+ },
+ {
+  "th": "AI กำหนดขอบเขตเนื้อหาของทุกทักษะ (ระดับ 1-3) แล้วออกข้อสอบจนทุกแบบประเมินมีข้อพอ คุณแค่กดอนุมัติ นักเรียนเห็นเฉพาะสิ่งที่คุณอนุมัติแล้ว",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/questions/page.tsx"
+  ]
+ },
+ {
+  "th": "AI จะออกข้อสอบได้เฉพาะหัวข้อในขอบเขตที่คุณอนุมัติ",
+  "kind": "str",
   "files": [
    "app/(app)/admin/questions/page.tsx"
   ]
@@ -3297,19 +3599,29 @@
   "th": "AI ช่วยออกข้อสอบ คนอนุมัติก่อนนักเรียนเห็น แล้วระบบดูผลจากคำตอบจริงเพื่อเสนอการปรับปรุง",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/page.tsx"
+   "app/(app)/admin/questions/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ข้อ · ข้อมูลพอให้ปรับปรุง",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/page.tsx"
+   "app/(app)/admin/questions/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ข้อที่ผลดูผิดปกติ",
   "kind": "str",
+  "files": [
+   "app/(app)/admin/questions/page.tsx",
+   "lib/i18n/en-question-bank.ts"
+  ]
+ },
+ {
+  "th": "ขอบเขตเนื้อหาที่ AI เสนอ รอคุณอนุมัติ ({} ทักษะ)",
+  "kind": "tpl",
   "files": [
    "app/(app)/admin/questions/page.tsx"
   ]
@@ -3318,6 +3630,14 @@
   "th": "ข้อมูลยังน้อย",
   "kind": "jsx",
   "files": [
+   "app/(app)/admin/questions/page.tsx",
+   "lib/i18n/en-question-bank.ts"
+  ]
+ },
+ {
+  "th": "ข้อสอบที่ AI ไม่แน่ใจ ต้องให้คนดูทีละข้อ",
+  "kind": "str",
+  "files": [
    "app/(app)/admin/questions/page.tsx"
   ]
  },
@@ -3325,18 +3645,19 @@
   "th": "ข้อสอบที่นักเรียนใช้อยู่",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/page.tsx"
+   "app/(app)/admin/questions/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
-  "th": "ข้อสอบใหม่ที่รอคนอนุมัติ",
+  "th": "ข้อสอบที่ผ่านการตรวจครบ รอคุณอนุมัติ",
   "kind": "str",
   "files": [
    "app/(app)/admin/questions/page.tsx"
   ]
  },
  {
-  "th": "ข้อเสนอปรับปรุงข้อสอบที่รอตัดสิน",
+  "th": "ข้อเสนอปรับปรุงข้อสอบจากผลจริง",
   "kind": "str",
   "files": [
    "app/(app)/admin/questions/page.tsx"
@@ -3346,60 +3667,111 @@
   "th": "คลังข้อสอบและการปรับเทียบ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/page.tsx"
+   "app/(app)/admin/questions/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "คำตอบทั้งหมด",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/page.tsx"
+   "app/(app)/admin/questions/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "จำนวนข้อที่ใช้อยู่ แยกตามความยาก",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/page.tsx"
+   "app/(app)/admin/questions/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "จำนวนคำตอบต่อสัปดาห์ และอัตราตอบถูกเฉลี่ย",
   "kind": "str",
   "files": [
+   "app/(app)/admin/questions/page.tsx",
+   "lib/i18n/en-question-bank.ts"
+  ]
+ },
+ {
+  "th": "ดูก่อน",
+  "kind": "jsx",
+  "files": [
    "app/(app)/admin/questions/page.tsx"
   ]
  },
  {
   "th": "ดูข้อเสนอ",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/admin/questions/page.tsx",
+   "lib/i18n/en-question-bank.ts"
+  ]
+ },
+ {
+  "th": "ดูทีละข้อ",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/admin/questions/page.tsx"
+  ]
+ },
+ {
+  "th": "ดูหัวข้อที่ AI เสนอ",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/admin/questions/page.tsx"
+  ]
+ },
+ {
+  "th": "ตอนนี้ยังขาดข้อสอบ {} ข้อ ใน {} แบบประเมิน",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/admin/questions/page.tsx"
+  ]
+ },
+ {
+  "th": "ทุกแบบประเมินที่เปิดอยู่มีข้อสอบพอแล้ว (นับรวมข้อที่รออนุมัติ)",
   "kind": "str",
   "files": [
    "app/(app)/admin/questions/page.tsx"
   ]
  },
  {
-  "th": "ตรวจข้อสอบ",
-  "kind": "str",
+  "th": "นอกขอบเขต:",
+  "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/page.tsx"
+   "app/(app)/admin/questions/page.tsx",
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "นักเรียนที่ตอบ (8 สัปดาห์)",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/page.tsx"
+   "app/(app)/admin/questions/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "แนวโน้ม 8 สัปดาห์",
   "kind": "str",
   "files": [
+   "app/(app)/admin/questions/page.tsx",
+   "lib/i18n/en-question-bank.ts"
+  ]
+ },
+ {
+  "th": "ใน Supabase SQL Editor หนึ่งครั้ง แล้วรีเฟรชหน้านี้",
+  "kind": "jsx",
+  "files": [
    "app/(app)/admin/questions/page.tsx"
   ]
  },
  {
-  "th": "แบบประเมินที่ข้อสอบยังไม่พอ",
+  "th": "เปิดโหมดอัตโนมัติ",
   "kind": "str",
   "files": [
    "app/(app)/admin/questions/page.tsx"
@@ -3409,26 +3781,52 @@
   "th": "ไม่มีค้าง",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/page.tsx"
+   "app/(app)/admin/questions/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ยังไม่มีข้อที่ถูกแจ้งเตือน (หรือข้อมูลยังไม่พอ)",
   "kind": "jsx",
   "files": [
+   "app/(app)/admin/questions/page.tsx",
+   "lib/i18n/en-question-bank.ts"
+  ]
+ },
+ {
+  "th": "รันไฟล์ SQL",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/admin/questions/page.tsx",
+   "app/(app)/admin/questions/shared.tsx",
+   "lib/i18n/en-question-bank.ts"
+  ]
+ },
+ {
+  "th": "สิ่งที่ต้องทำตอนนี้",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/questions/page.tsx",
+   "lib/i18n/en-question-bank.ts"
+  ]
+ },
+ {
+  "th": "หัวข้อ · ระดับ",
+  "kind": "jsx",
+  "files": [
    "app/(app)/admin/questions/page.tsx"
   ]
  },
  {
-  "th": "สร้างข้อสอบ",
+  "th": "ให้ AI ทำให้",
   "kind": "str",
   "files": [
    "app/(app)/admin/questions/page.tsx"
   ]
  },
  {
-  "th": "สิ่งที่ต้องทำตอนนี้",
-  "kind": "str",
+  "th": "อนุมัติทั้งหมด",
+  "kind": "jsx",
   "files": [
    "app/(app)/admin/questions/page.tsx"
   ]
@@ -3437,14 +3835,16 @@
   "th": "· ใช้งานอยู่",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "(หน้านี้)",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -3458,70 +3858,80 @@
   "th": "กำลังตรวจ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "แก้ไขเป็นเวอร์ชันใหม่",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ข้อนี้จะไม่ถูกเลือกในแบบประเมินใหม่ ผลและคำตอบเดิมยังเก็บไว้ครบ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ข้อนี้ไม่ผ่านขั้นที่ห้ามเผยแพร่ จึงอนุมัติไม่ได้ ให้แก้เป็นเวอร์ชันใหม่หรือปฏิเสธ",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ข้อนี้เลิกใช้แล้ว ไม่ถูกเลือกในแบบประเมินใหม่ ผลการประเมินเดิมยังอยู่ครบ",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ขอบเขตที่อนุมัติ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ข้อสอบ v{}",
   "kind": "tpl",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "คำนวณ {} ({})",
   "kind": "tpl",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "คำอธิบายเฉลย",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "โค้ด",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -3529,168 +3939,184 @@
   "kind": "str",
   "files": [
    "app/(app)/admin/questions/q/[id]/page.tsx",
-   "app/(app)/admin/questions/shared.tsx"
+   "app/(app)/admin/questions/shared.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ตัดสิน",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ตัวเลือก {}",
   "kind": "tpl",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
-  ]
- },
- {
-  "th": "นอกขอบเขต:",
-  "kind": "jsx",
-  "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เนื้อหาข้อสอบ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "บันทึกเป็นเวอร์ชันใหม่",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "แบบมาตรฐาน",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ประวัติเวอร์ชัน",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ผลการตรวจก่อนเผยแพร่",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ผู้ตรวจ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ไม่เขียนทับของเดิม เวอร์ชันใหม่จะถูกตรวจทุกขั้นและรออนุมัติ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ไม่ได้ตรวจด้วย AI",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เลิกใช้ข้อนี้",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เลิกใช้ข้อนี้?",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เวอร์ชันเดิม v{}",
   "kind": "tpl",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เวอร์ชันเดิมยังอยู่และยังใช้อยู่จนกว่าคุณจะอนุมัติเวอร์ชันนี้",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เวอร์ชันนี้ v{}",
   "kind": "tpl",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "สถิติจากคำตอบจริง",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "สร้างโดย {} · ตรวจความหมายโดย {}",
   "kind": "tpl",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "สร้างเวอร์ชันใหม่แล้ว",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "หมายเหตุ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "หัวข้อที่อนุญาต:",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เหตุผล",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เหตุผลของตัวลวง",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -3698,6 +4124,7 @@
   "kind": "str",
   "files": [
    "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts",
    "lib/question-bank/assessment-service.ts"
   ]
  },
@@ -3705,84 +4132,96 @@
   "th": "อนุมัติให้ใช้งาน",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "(ข้าม",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/shared.tsx"
+   "app/(app)/admin/questions/shared.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "(เฉลย)",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/shared.tsx"
+   "app/(app)/admin/questions/shared.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "{} วิ",
   "kind": "tpl",
   "files": [
-   "app/(app)/admin/questions/shared.tsx"
+   "app/(app)/admin/questions/shared.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "1. ภาพรวม",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/shared.tsx"
+   "app/(app)/admin/questions/shared.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "2. สร้างข้อสอบ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/shared.tsx"
+   "app/(app)/admin/questions/shared.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "3. ตรวจและอนุมัติ",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/shared.tsx"
+   "app/(app)/admin/questions/shared.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "4. ปรับปรุงจากผลจริง",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/shared.tsx"
+   "app/(app)/admin/questions/shared.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "Difficulty index (สัดส่วนตอบถูก)",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/shared.tsx"
+   "app/(app)/admin/questions/shared.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "กลุ่มต่ำ",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/shared.tsx"
+   "app/(app)/admin/questions/shared.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "กลุ่มสูง",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/shared.tsx"
+   "app/(app)/admin/questions/shared.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "คำตอบที่ใช้ได้ / ทั้งหมด",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/shared.tsx"
+   "app/(app)/admin/questions/shared.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -3790,49 +4229,56 @@
   "kind": "jsx",
   "files": [
    "app/(app)/admin/questions/shared.tsx",
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ดัชนีกลุ่มสูง-กลุ่มต่ำ (27%)",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/shared.tsx"
+   "app/(app)/admin/questions/shared.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ตัวเลือก",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/shared.tsx"
+   "app/(app)/admin/questions/shared.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "นักเรียนต่างคน",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/shared.tsx"
+   "app/(app)/admin/questions/shared.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ใน Supabase SQL Editor ก่อน แล้วรีเฟรชหน้านี้ ส่วนอื่นของเว็บทำงานตามปกติ",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/shared.tsx"
+   "app/(app)/admin/questions/shared.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ยังไม่ได้ติดตั้งคลังข้อสอบในฐานข้อมูล",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/shared.tsx"
+   "app/(app)/admin/questions/shared.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ยังไม่ประเมิน",
   "kind": "str",
   "files": [
-   "app/(app)/admin/questions/shared.tsx"
+   "app/(app)/admin/questions/shared.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -3840,6 +4286,8 @@
   "kind": "tpl",
   "files": [
    "app/(app)/admin/questions/shared.tsx",
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/auto-service.ts",
    "lib/question-bank/db.ts",
    "lib/question-bank/scoring.ts"
   ]
@@ -3848,21 +4296,16 @@
   "th": "ระดับของผู้ตอบ",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/shared.tsx"
-  ]
- },
- {
-  "th": "รันไฟล์ SQL",
-  "kind": "jsx",
-  "files": [
-   "app/(app)/admin/questions/shared.tsx"
+   "app/(app)/admin/questions/shared.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เวลาตอบ เฉลี่ย / มัธยฐาน (P25-P75)",
   "kind": "jsx",
   "files": [
-   "app/(app)/admin/questions/shared.tsx"
+   "app/(app)/admin/questions/shared.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -4416,6 +4859,7 @@
   "kind": "str",
   "files": [
    "app/(app)/assessments/bank-actions.ts",
+   "lib/i18n/en-question-bank.ts",
    "lib/question-bank/assessment-service.ts"
   ]
  },
@@ -4423,42 +4867,48 @@
   "th": "ระบบนี้ยังไม่เปิดใช้งาน",
   "kind": "str",
   "files": [
-   "app/(app)/assessments/bank-actions.ts"
+   "app/(app)/assessments/bank-actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เลือกคำตอบ หรือกด \"ข้าม\"",
   "kind": "str",
   "files": [
-   "app/(app)/assessments/bank-actions.ts"
+   "app/(app)/assessments/bank-actions.ts",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "· {} นาที",
   "kind": "tpl",
   "files": [
-   "app/(app)/assessments/bank-section.tsx"
+   "app/(app)/assessments/bank-section.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "กำลังเตรียม",
   "kind": "str",
   "files": [
-   "app/(app)/assessments/bank-section.tsx"
+   "app/(app)/assessments/bank-section.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ครั้งล่าสุด",
   "kind": "jsx",
   "files": [
-   "app/(app)/assessments/bank-section.tsx"
+   "app/(app)/assessments/bank-section.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ความยากปรับตามคำตอบ เห็นเฉลยทันที ไม่มีผลต่อระดับ",
   "kind": "str",
   "files": [
-   "app/(app)/assessments/bank-section.tsx"
+   "app/(app)/assessments/bank-section.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -4474,140 +4924,160 @@
   "th": "ทำอีกครั้ง",
   "kind": "str",
   "files": [
-   "app/(app)/assessments/bank-section.tsx"
+   "app/(app)/assessments/bank-section.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ผ่านแล้วได้ระดับนี้",
   "kind": "str",
   "files": [
-   "app/(app)/assessments/bank-section.tsx"
+   "app/(app)/assessments/bank-section.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ฝึกทำ ระดับ {}",
   "kind": "tpl",
   "files": [
-   "app/(app)/assessments/bank-section.tsx"
+   "app/(app)/assessments/bank-section.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ยังไม่ผ่าน",
   "kind": "str",
   "files": [
-   "app/(app)/assessments/bank-section.tsx"
+   "app/(app)/assessments/bank-section.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เริ่มฝึก",
   "kind": "str",
   "files": [
-   "app/(app)/assessments/bank-section.tsx"
+   "app/(app)/assessments/bank-section.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "เริ่มสอบ",
   "kind": "str",
   "files": [
-   "app/(app)/assessments/bank-section.tsx"
+   "app/(app)/assessments/bank-section.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "สอบวัดระดับ {}",
   "kind": "tpl",
   "files": [
-   "app/(app)/assessments/bank-section.tsx"
+   "app/(app)/assessments/bank-section.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": ": ตอบถูก",
   "kind": "jsx",
   "files": [
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "· เวลาแนะนำ {} นาที",
   "kind": "tpl",
   "files": [
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "% จาก",
   "kind": "jsx",
   "files": [
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "กลับไปหน้าแบบประเมิน",
   "kind": "jsx",
   "files": [
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "กำลังสรุปผล",
   "kind": "str",
   "files": [
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ข้อ {} จาก {}",
   "kind": "tpl",
   "files": [
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ข้อถัดไปจะง่ายขึ้นหรือยากขึ้นตามคำตอบของคุณ และเลือกทักษะย่อยที่คุณยังอ่อนมาให้ฝึกบ่อยขึ้น",
   "kind": "str",
   "files": [
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ข้อที่แล้ว: ข้าม (เฉลยคือ {})",
   "kind": "tpl",
   "files": [
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ข้อที่แล้ว: ถูกต้อง",
   "kind": "str",
   "files": [
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ข้อที่แล้ว: ยังไม่ถูก (เฉลยคือ {})",
   "kind": "tpl",
   "files": [
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ข้าม",
   "kind": "jsx",
   "files": [
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "คะแนนฝึกใช้ดูจุดที่ควรฝึกเพิ่มเท่านั้น ไม่เปลี่ยนระดับทักษะของคุณ ถ้าต้องการยืนยันระดับ ให้ทำแบบประเมินมาตรฐาน",
   "kind": "jsx",
   "files": [
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "คำตอบของคุณ",
   "kind": "jsx",
   "files": [
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -4624,28 +5094,32 @@
   "th": "ถูก",
   "kind": "jsx",
   "files": [
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ทบทวนคำตอบ",
   "kind": "str",
   "files": [
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ทักษะย่อยที่ควรฝึกเพิ่ม",
   "kind": "str",
   "files": [
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ทุกคนที่ทำแบบประเมินนี้ได้จำนวนข้อแต่ละระดับความยากเท่ากัน ตอบได้ครั้งเดียวต่อข้อ ข้ามได้ (นับเป็นไม่ถูก){}",
   "kind": "tpl",
   "files": [
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -4653,6 +5127,7 @@
   "kind": "jsx",
   "files": [
    "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts",
    "lib/question-bank/assessment-service.ts"
   ]
  },
@@ -4660,35 +5135,40 @@
   "th": "ผ่าน {}%",
   "kind": "tpl",
   "files": [
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ผิด",
   "kind": "jsx",
   "files": [
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ฝึกทำ: ไม่นับเป็นระดับทักษะ",
   "kind": "jsx",
   "files": [
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ฝึกเสร็จแล้ว ตอบถูก {}/{} ข้อ ({}%)",
   "kind": "tpl",
   "files": [
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ยังไม่ผ่าน {}%",
   "kind": "tpl",
   "files": [
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -4696,6 +5176,7 @@
   "kind": "jsx",
   "files": [
    "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts",
    "lib/question-bank/types.ts"
   ]
  },
@@ -4703,14 +5184,16 @@
   "th": "รีเฟรชหน้านี้อีกครั้ง",
   "kind": "jsx",
   "files": [
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
   "th": "ส่งคำตอบและดูผล",
   "kind": "str",
   "files": [
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -4796,7 +5279,8 @@
   "th": "เลือกทักษะ แล้วกดเริ่มทำแบบประเมิน ทำซ้ำได้ ผลเดิมเก็บไว้ในประวัติการเติบโต",
   "kind": "str",
   "files": [
-   "app/(app)/assessments/page.tsx"
+   "app/(app)/assessments/page.tsx",
+   "lib/i18n/en-question-bank.ts"
   ]
  },
  {
@@ -12865,6 +13349,1093 @@
   ]
  },
  {
+  "th": "(ฉบับปรับปรุงที่ AI เสนอไม่ผ่านการตรวจ ต้องแก้เอง)",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/calibration-service.ts"
+  ]
+ },
+ {
+  "th": "(สร้างฉบับปรับปรุงไม่สำเร็จ: {})",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/calibration-service.ts"
+  ]
+ },
+ {
+  "th": "{} \"{}\" มีข้อสอบ D{} ไม่พอ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/assessment-service.ts"
+  ]
+ },
+ {
+  "th": "{} ผ่านเกณฑ์ จึงยืนยันระดับ {} ({}) ครอบคลุมจุดประสงค์ {}/{} ข้อ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/scoring.ts"
+  ]
+ },
+ {
+  "th": "{} ผ่านแล้ว แต่ระดับ 4 ต้องยืนยันด้วยงานปฏิบัติที่ผ่านการตรวจ แบบทดสอบอย่างเดียวยืนยันไม่ได้",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/scoring.ts"
+  ]
+ },
+ {
+  "th": "{} ผ่านแล้ว ระดับปัจจุบันของคุณ (ระดับ {}) สูงกว่าหรือเท่ากันอยู่แล้วจึงไม่เปลี่ยน",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/scoring.ts"
+  ]
+ },
+ {
+  "th": "{} ยังไม่ผ่าน ระดับทักษะเดิมของคุณไม่เปลี่ยน",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/scoring.ts"
+  ]
+ },
+ {
+  "th": "AI แก้โจทย์เองได้ {} แต่เฉลยคือ {}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "AI แก้โจทย์เองได้คำตอบตรงกับเฉลย",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "AI ประเมินว่า D{}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "กำกวม: {}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "ข้อนี้ถูกเลิกใช้แล้ว",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/generation-service.ts"
+  ]
+ },
+ {
+  "th": "ข้อนี้ไม่ผ่านการตรวจขั้นที่ห้ามเผยแพร่",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/generation-service.ts"
+  ]
+ },
+ {
+  "th": "ข้อนี้ยังแยกนักเรียนได้ไม่ดี ปรับตัวลวงอาจช่วยได้",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "ข้อมูลเพียงพอสำหรับสถิติที่น่าเชื่อถือขึ้น",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "ข้อมูลไม่พอ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "ข้อมูลยังไม่ถึงเกณฑ์ปรับเทียบ (ต้องมีนักเรียนต่างคนอย่างน้อยเท่าเกณฑ์ \"พร้อมพิจารณาปรับเทียบ\")",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/calibration-service.ts"
+  ]
+ },
+ {
+  "th": "ข้อสอบใหม่ที่รอคนอนุมัติ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts"
+  ]
+ },
+ {
+  "th": "ข้อเสนอนี้ถูกตัดสินไปแล้ว",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/calibration-service.ts"
+  ]
+ },
+ {
+  "th": "ข้อเสนอนี้ไม่ได้ระบุระดับความยากใหม่",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/calibration-service.ts"
+  ]
+ },
+ {
+  "th": "ข้อเสนอปรับเทียบถูกปฏิเสธ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/calibration-service.ts"
+  ]
+ },
+ {
+  "th": "ข้อเสนอปรับปรุงข้อสอบที่รอตัดสิน",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts"
+  ]
+ },
+ {
+  "th": "ข้ามข้อนี้บ่อย",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "เขียนโจทย์ใหม่ให้ชัด",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "คงไว้",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "คนที่ได้คะแนนรวมสูงตอบผิดมากกว่า (อาจเฉลยผิดหรือกำกวม)",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "คนที่ได้คะแนนรวมสูงเลือกตัวลวงมากกว่าคำตอบที่เฉลย อาจเฉลยผิดหรือมีมากกว่าหนึ่งคำตอบที่ถูก ต้องให้คนตรวจเฉลยก่อน",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "คลังข้อสอบของแบบประเมินนี้ยังมีไม่พอตามโครงสร้างที่กำหนด จึงยังเปิดให้ทำไม่ได้ ระบบแจ้งผู้ดูแลให้เพิ่มข้อสอบแล้ว",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/assessment-service.ts"
+  ]
+ },
+ {
+  "th": "คลังข้อสอบสำหรับฝึกยังมีไม่พอ ระบบแจ้งผู้ดูแลให้เพิ่มข้อสอบแล้ว",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/assessment-service.ts"
+  ]
+ },
+ {
+  "th": "คล้ายข้อเดิม {}%: \"{}\"",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "ความหมายคล้ายข้อเดิม {}%: \"{}\"",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/generation-service.ts"
+  ]
+ },
+ {
+  "th": "ค่าเกณฑ์จำนวนตัวอย่างเป็นค่าตั้งต้นเพื่อการทำงาน ไม่ใช่หลักฐานความเที่ยงตรงทางสถิติ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "ค่าอำนาจจำแนกติดลบ: คนเก่งตอบผิดมากกว่าคนอ่อน ต้องตรวจว่าโจทย์กำกวมหรือเฉลยมีปัญหา",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "คำตอบส่วนใหญ่มาจากนักเรียนกลุ่มเล็ก",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "คำนวณค่าอำนาจจำแนกไม่ได้ (ข้อมูลคะแนนรวมไม่แปรผันพอ)",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "คำอธิบายเฉลยสั้นเกินไป",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "โครงสร้างข้อสอบ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/types.ts"
+  ]
+ },
+ {
+  "th": "โครงสร้างถูกต้อง",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "ง่าย",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/types.ts"
+  ]
+ },
+ {
+  "th": "ง่ายมาก",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/types.ts"
+  ]
+ },
+ {
+  "th": "จำนวนข้อต้องเป็นจำนวนเต็มไม่ติดลบ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/selection.ts"
+  ]
+ },
+ {
+  "th": "จำแนกหรือรู้จักแนวคิดในตัวอย่างที่คุ้นเคย",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/types.ts"
+  ]
+ },
+ {
+  "th": "จำหรือระบุแนวคิดเดียวโดยตรง",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/types.ts"
+  ]
+ },
+ {
+  "th": "โจทย์หรือตัวลวงอาจทำให้คนที่เข้าใจดีสับสน ควรเขียนให้ชัดขึ้น",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "เฉลยถูกต้อง",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/types.ts"
+  ]
+ },
+ {
+  "th": "เฉลยไม่อยู่ในตัวเลือก",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "ใช้คำเด็ดขาด always/never",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "ใช้คำเด็ดขาด เสมอ/ไม่เคย",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "ใช้เวลาตอบนานมาก (อาจกำกวมหรือคำนวณมาก)",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "ใช้เวลาตอบสั้นมาก (อาจตรงไปตรงมาเกินไป)",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "ซ้ำกับข้อที่มีอยู่แล้วทุกตัวอักษร",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "ตรงกับจุดประสงค์",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "ตรงกับจุดประสงค์การเรียนรู้",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/types.ts"
+  ]
+ },
+ {
+  "th": "ตรงกับทักษะ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/types.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "ตรงกับระดับความสามารถ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/types.ts"
+  ]
+ },
+ {
+  "th": "ตรวจ/แก้เฉลย",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "ตรวจข้อสอบ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts"
+  ]
+ },
+ {
+  "th": "ต้องมี 3-5 ตัวเลือก",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "ตอบถูก {}/{} ข้อ ({}%) เกณฑ์ผ่านคือ {}% ของแบบประเมินมาตรฐานระดับ {} ({})",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/scoring.ts"
+  ]
+ },
+ {
+  "th": "ตอบถูกเกือบทุกคน อาจง่ายเกินไปสำหรับระดับที่ตั้งไว้",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "ตอบถูกเฉลี่ย {}%: ข้อสอบกลุ่มนี้อาจง่ายเกินไปสำหรับระดับนี้",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/calibration-service.ts"
+  ]
+ },
+ {
+  "th": "ตอบถูกน้อยมาก ยังสรุปไม่ได้ว่ายากเกินไป อาจเกิดจากโจทย์กำกวม เฉลยผิด เนื้อหานอกขอบเขต หรือเป็นช่องว่างความรู้จริง",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "ตอบถูกน้อยมาก: อาจยากเกิน หรือข้อสอบ/เฉลยมีปัญหา",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "ตัวลวงดึงคนที่ได้คะแนนสูงมากกว่าคำตอบถูก",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "ตัวเลือกไม่ถูกต้อง",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/assessment-service.ts"
+  ]
+ },
+ {
+  "th": "ตีความหรืออ่านผลลัพธ์ของตัวอย่างสั้น ๆ 1-2 ขั้นตอน",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/types.ts"
+  ]
+ },
+ {
+  "th": "ถามแบบปฏิเสธซ้อน",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "ถูกแทนที่ด้วยเวอร์ชันใหม่",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/types.ts"
+  ]
+ },
+ {
+  "th": "ท้าทาย",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/types.ts"
+  ]
+ },
+ {
+  "th": "ท้าทายมาก",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/types.ts"
+  ]
+ },
+ {
+  "th": "แทนด้วยข้อใหม่",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "นอกขอบเขต: {}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "นักเรียนตอบถูกเฉลี่ย {}%: อาจเป็นจุดที่นักเรียนส่วนใหญ่ยังอ่อน หรือข้อสอบกลุ่มนี้มีปัญหา",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/calibration-service.ts"
+  ]
+ },
+ {
+  "th": "บันทึกคำตอบไม่สำเร็จ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/assessment-service.ts"
+  ]
+ },
+ {
+  "th": "บันทึกเวอร์ชันใหม่ไม่สำเร็จ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/generation-service.ts"
+  ]
+ },
+ {
+  "th": "แบบประเมินที่ข้อสอบยังไม่พอ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts"
+  ]
+ },
+ {
+  "th": "แบบประเมินนี้จบแล้ว",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/assessment-service.ts"
+  ]
+ },
+ {
+  "th": "แบบประเมินนี้ยังไม่มีจุดประสงค์การเรียนรู้",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/assessment-service.ts"
+  ]
+ },
+ {
+  "th": "แบบประเมินมาตรฐานจากคลังข้อสอบ: {} ระดับ 4 (ขั้นสูง) ต้องมีงานปฏิบัติที่ผ่านการตรวจตามเกณฑ์",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/assessment-service.ts"
+  ]
+ },
+ {
+  "th": "ปฏิเสธได้เฉพาะข้อที่ยังไม่เผยแพร่",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/generation-service.ts"
+  ]
+ },
+ {
+  "th": "ประยุกต์แนวคิดในสถานการณ์สั้น ๆ หลายขั้นตอน",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/types.ts"
+  ]
+ },
+ {
+  "th": "ปรับความยากจาก D{} เป็น D{} ตามข้อเสนอการปรับเทียบ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/calibration-service.ts"
+  ]
+ },
+ {
+  "th": "ปรับตัวเลือก",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "ปรับระดับความยาก",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "เป็นการวิเคราะห์เบื้องต้น ยังไม่ควรใช้ปรับข้อสอบ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "ผลรวมของแต่ละระดับ ({}) ต้องเท่ากับจำนวนข้อทั้งหมด ({})",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/selection.ts"
+  ]
+ },
+ {
+  "th": "ผู้ตอบมีระดับความสามารถใกล้กันมาก (อาจมีอคติจากกลุ่มตัวอย่าง)",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "ผู้ตอบส่วนใหญ่อยู่ระดับเดียวกัน ผลอาจไม่สะท้อนนักเรียนทุกระดับ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "พบเนื้อหานอกขอบเขต: {}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "พร้อมพิจารณาปรับเทียบ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "มีคำตอบ {} ครั้ง แต่มาจากนักเรียน {} คน (ทำซ้ำหลายครั้ง) นับเฉพาะครั้งแรกของแต่ละคน",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "มีคำตอบที่ใช้ได้จากนักเรียนต่างคน {} คน ต่ำกว่าเกณฑ์ {} จึงยังไม่วิเคราะห์",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "มีตัวลวงที่แทบไม่มีใครเลือก",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "มีตัวลวงที่ไม่มีใครเลือกและข้อนี้แยกคนเก่ง/อ่อนได้ไม่ดี ควรปรับตัวลวงให้สมเหตุสมผลขึ้น",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "มีตัวเลือก \"ถูกทุกข้อ/ผิดทุกข้อ\"",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "มีตัวเลือกซ้ำกัน",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "มีตัวเลือกว่าง",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "ไม่กำกวม",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/types.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "ไม่ซ้ำกับข้อเดิม",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/types.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "ไม่ตรงกับจุดประสงค์",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "ไม่ตรงกับทักษะ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "ไม่พบข้อสอบหรือเลิกใช้ไปแล้ว",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/generation-service.ts"
+  ]
+ },
+ {
+  "th": "ไม่พบคำถามข้อนี้",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/assessment-service.ts"
+  ]
+ },
+ {
+  "th": "ไม่พบคำนอกขอบเขต (หัวข้อที่ AI ระบุแต่ไม่ตรงรายการ: {})",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "ไม่พบคำหรือหัวข้อนอกขอบเขต",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "ไม่พบจุดประสงค์การเรียนรู้",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/generation-service.ts"
+  ]
+ },
+ {
+  "th": "ไม่พบจุดประสงค์การเรียนรู้ที่ใช้งานอยู่",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/generation-service.ts"
+  ]
+ },
+ {
+  "th": "ไม่พบทักษะ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/auto-service.ts",
+   "lib/question-bank/generation-service.ts"
+  ]
+ },
+ {
+  "th": "ไม่พบรูปแบบที่กำกวม",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "ไม่มีข้อ D{} ที่ blueprint ต้องใช้",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/calibration-service.ts"
+  ]
+ },
+ {
+  "th": "ไม่เหมาะกับระดับที่กำหนด",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "ไม่อยู่ใน blueprint ใด",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/calibration-service.ts"
+  ]
+ },
+ {
+  "th": "ยังไม่ได้ตรวจโดย AI ต้องให้คนตรวจ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "ยังไม่มีข้อสอบที่ใช้งานได้ (ยังไม่ถูกวัด)",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/calibration-service.ts"
+  ]
+ },
+ {
+  "th": "ยังไม่มีฉบับปรับปรุง ให้แก้ข้อสอบเองในหน้าข้อสอบ หรือขอข้อเสนอจาก AI ก่อน",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/calibration-service.ts"
+  ]
+ },
+ {
+  "th": "แยกคนเก่ง/อ่อนได้ไม่ดี",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "รหัสตัวเลือกต้องเรียง a, b, c, ...",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "ระดับความยาก D{} ไม่ตรงกับที่ขอ D{}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "ระดับความยากต้องเป็น D1-D5",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/selection.ts"
+  ]
+ },
+ {
+  "th": "เริ่มแบบประเมินไม่สำเร็จ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/assessment-service.ts"
+  ]
+ },
+ {
+  "th": "วิเคราะห์การผสมแนวคิดในขอบเขตเดียวกันหลายขั้นตอน โดยไม่เพิ่มแนวคิดขั้นสูงใหม่",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/types.ts"
+  ]
+ },
+ {
+  "th": "วิเคราะห์ด้วย AI จากสถิติชุดนี้ไปแล้ว",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/calibration-service.ts"
+  ]
+ },
+ {
+  "th": "วิเคราะห์เบื้องต้น",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "ส่งผู้เชี่ยวชาญตรวจ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "สร้างข้อสอบ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts"
+  ]
+ },
+ {
+  "th": "เหมาะกับระดับ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "อนุมัติได้เฉพาะข้อที่ผ่านการตรวจหรือรอคนตรวจ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/generation-service.ts"
+  ]
+ },
+ {
+  "th": "อนุมัติไม่สำเร็จ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/generation-service.ts"
+  ]
+ },
+ {
+  "th": "อยู่ในขอบเขต",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "อยู่ในขอบเขตเนื้อหา",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/types.ts"
+  ]
+ },
+ {
+  "th": "อัตราตอบถูก {}% ใกล้กับช่วงของ D{} มากกว่า D{} ที่ตั้งไว้",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "อัตราตอบถูกไม่ตรงกับระดับความยากที่ตั้งไว้",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
+  "th": "อ้างจุดประสงค์ {}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "อ้างจุดประสงค์ {} ไม่ใช่ {}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "อาจกำกวม: {}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "อาจง่ายเกินไป (ตอบถูกเกือบทุกคน)",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/stats.ts"
+  ]
+ },
+ {
   "th": "{} (ตัวอย่าง)",
   "kind": "str",
   "files": [
@@ -14465,7 +16036,21 @@
   ]
  },
  {
+  "th": "- {} ({}) {} ข้อ: {}",
+  "kind": "tpl",
+  "files": [
+   "lib/question-bank/ai.ts"
+  ]
+ },
+ {
   "th": "คุณเป็นนักวัดผลการศึกษาที่ช่วยผู้ดูแลตีความสถิติข้อสอบ - สถิติทุกตัวคำนวณมาแล้วด้วยโค้ด ห้ามคำนวณใหม่หรือแต่งตัวเลขเพิ่ม อ้างอิงตัวเลขจาก INPUT เท่านั้น - อย่าสรุปว่าตอบถูกน้อย = ยากเกินไป ให้พิจารณาสาเหตุอื่นก่อน: ถ้อยคำกำกวม เฉลยผิด จุดประสงค์ไม่ชัด เนื้อหานอกขอบเขต โครงสร้างข้อสอบไม่ดี หรือเป็นช่องว่างความรู้จริง - ระบุข้อจำกัดของหลักฐานเสมอ (จำนวนตัวอย่าง อคติของกลุ่มตัวอย่าง) - ถ้าเสนอข้อสอบฉบับปรับปรุง ต้องอยู่ในจุดประสงค์และ allowed_topics เดิม และระดับความสามารถเดิมเท่านั้น - ตอบเป็นภาษาไทย เป็น JSON ตาม schema",
+  "kind": "str",
+  "files": [
+   "lib/question-bank/ai.ts"
+  ]
+ },
+ {
+  "th": "คุณเป็นผู้เชี่ยวชาญด้านหลักสูตรและการวัดผล ช่วยกำหนดขอบเขตเนื้อหาของแบบประเมินทักษะสำหรับนักเรียนมัธยมปลายและนักศึกษาไทย - แบ่งทักษะเป็นจุดประสงค์การเรียนรู้ย่อยของแต่ละระดับ (ระดับ 1 = เริ่มต้น, 2 = พื้นฐาน, 3 = กลาง) ให้ตรงกับคำอธิบายระดับ (can_do) ที่ให้มา - แต่ละจุดประสงค์ต้องวัดได้ด้วยข้อสอบปรนัยตัวเลือกเดียว ถ้าทักษะส่วนใดวัดด้วยข้อสอบปรนัยไม่ได้ ให้เลือกเฉพาะส่วนความรู้และการตัดสินใจที่วัดได้ - allowed_topics คือหัวข้อที่ข้อสอบใช้ได้ ต้องเจาะจงและอยู่ในระดับนั้นเท่านั้น - excluded_topics คือหัวข้อที่เกินระดับหรือนอกขอบเขต ที่ผู้ออกข้อสอบมักเผลอใช้ - forbidden_terms คือคำสั้น ๆ ตัวพิมพ์เล็ก ที่ถ้าพบในข้อสอบแปลว่าออกนอกขอบเขตแน่นอน (เช่น คำสั่งโปรแกรมขั้นสูง) ใส่เฉพาะคำที่ไม่ชนกับคำทั่วไป ถ้าไม่มีให้เป็นรายการว่าง - ระดับที่สูงกว่าใช้หัวข้อของระดับที่ต่ำกว่าได้ แต่ระดับที่ต่ำกว่าห้ามใช้หัวข้อของระดับที่สูงกว่า - ห้ามซ้ำกับจุดประสงค์ที่มีอยู่แล้วใน INPUT.existing_objectives - ตอบเป็นภาษาไทย ชื่อเฉพาะทางเทคนิคใช้ภาษาอังกฤษได้ ตอบเป็น JSON ตาม schema เท่านั้น",
   "kind": "str",
   "files": [
    "lib/question-bank/ai.ts"
@@ -14507,930 +16092,80 @@
   ]
  },
  {
-  "th": "ออกข้อสอบ {} ข้อ ตามข้อกำหนดใน INPUT ทุกข้อต้องมี difficulty = {} และ objective_code = \"{}\" ระดับความยาก {} ({}) หมายถึง: {} topics_used ให้ระบุหัวข้อจาก allowed_topics ที่ข้อนั้นใช้",
+  "th": "เสนอจุดประสงค์การเรียนรู้ระดับละ 2-4 ข้อ สำหรับระดับ {} ของทักษะใน INPUT subskill_code ใช้ตัวอักษรอังกฤษพิมพ์เล็ก ตัวเลข และ _ เท่านั้น (เช่น variables_types)",
   "kind": "tpl",
   "files": [
    "lib/question-bank/ai.ts"
   ]
  },
  {
-  "th": "{} \"{}\" มีข้อสอบ D{} ไม่พอ",
+  "th": "ออกข้อสอบ {} ข้อ ตามข้อกำหนดใน INPUT ทุกข้อต้องมี objective_code = \"{}\" จำนวนข้อต่อระดับความยาก (ใส่ค่า difficulty เป็นตัวเลข 1-5 ให้ตรงกับระดับของข้อนั้น): {} topics_used ให้ระบุหัวข้อจาก allowed_topics ที่ข้อนั้นใช้",
   "kind": "tpl",
   "files": [
-   "lib/question-bank/assessment-service.ts"
+   "lib/question-bank/ai.ts"
   ]
  },
  {
-  "th": "คลังข้อสอบของแบบประเมินนี้ยังมีไม่พอตามโครงสร้างที่กำหนด จึงยังเปิดให้ทำไม่ได้ ระบบแจ้งผู้ดูแลให้เพิ่มข้อสอบแล้ว",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/assessment-service.ts"
-  ]
- },
- {
-  "th": "คลังข้อสอบสำหรับฝึกยังมีไม่พอ ระบบแจ้งผู้ดูแลให้เพิ่มข้อสอบแล้ว",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/assessment-service.ts"
-  ]
- },
- {
-  "th": "ตัวเลือกไม่ถูกต้อง",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/assessment-service.ts"
-  ]
- },
- {
-  "th": "บันทึกคำตอบไม่สำเร็จ",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/assessment-service.ts"
-  ]
- },
- {
-  "th": "แบบประเมินนี้จบแล้ว",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/assessment-service.ts"
-  ]
- },
- {
-  "th": "แบบประเมินนี้ยังไม่มีจุดประสงค์การเรียนรู้",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/assessment-service.ts"
-  ]
- },
- {
-  "th": "แบบประเมินมาตรฐานจากคลังข้อสอบ: {} ระดับ 4 (ขั้นสูง) ต้องมีงานปฏิบัติที่ผ่านการตรวจตามเกณฑ์",
+  "th": "{} ระดับ {}: {}",
   "kind": "tpl",
   "files": [
-   "lib/question-bank/assessment-service.ts"
+   "lib/question-bank/auto-service.ts"
   ]
  },
  {
-  "th": "ไม่พบคำถามข้อนี้",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/assessment-service.ts"
-  ]
- },
- {
-  "th": "เริ่มแบบประเมินไม่สำเร็จ",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/assessment-service.ts"
-  ]
- },
- {
-  "th": "(ฉบับปรับปรุงที่ AI เสนอไม่ผ่านการตรวจ ต้องแก้เอง)",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/calibration-service.ts"
-  ]
- },
- {
-  "th": "(สร้างฉบับปรับปรุงไม่สำเร็จ: {})",
+  "th": "{} ระดับ {}: สร้าง {} ข้อ (ผ่านการตรวจ {}, ต้องให้คนดู {}, ไม่ผ่าน {}) ยังขาดอีก {} ข้อ",
   "kind": "tpl",
   "files": [
-   "lib/question-bank/calibration-service.ts"
+   "lib/question-bank/auto-service.ts"
   ]
  },
  {
-  "th": "ข้อมูลยังไม่ถึงเกณฑ์ปรับเทียบ (ต้องมีนักเรียนต่างคนอย่างน้อยเท่าเกณฑ์ \"พร้อมพิจารณาปรับเทียบ\")",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/calibration-service.ts"
-  ]
- },
- {
-  "th": "ข้อเสนอนี้ถูกตัดสินไปแล้ว",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/calibration-service.ts"
-  ]
- },
- {
-  "th": "ข้อเสนอนี้ไม่ได้ระบุระดับความยากใหม่",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/calibration-service.ts"
-  ]
- },
- {
-  "th": "ข้อเสนอปรับเทียบถูกปฏิเสธ",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/calibration-service.ts"
-  ]
- },
- {
-  "th": "ตอบถูกเฉลี่ย {}%: ข้อสอบกลุ่มนี้อาจง่ายเกินไปสำหรับระดับนี้",
+  "th": "{}: AI เสนอขอบเขตเนื้อหา {} หัวข้อ (ระดับ {}) รอคุณอนุมัติ",
   "kind": "tpl",
   "files": [
-   "lib/question-bank/calibration-service.ts"
+   "lib/question-bank/auto-service.ts"
   ]
  },
  {
-  "th": "นักเรียนตอบถูกเฉลี่ย {}%: อาจเป็นจุดที่นักเรียนส่วนใหญ่ยังอ่อน หรือข้อสอบกลุ่มนี้มีปัญหา",
+  "th": "ครบแล้ว ทุกแบบประเมินมีข้อสอบพอ (นับรวมข้อที่รออนุมัติ)",
+  "kind": "str",
+  "files": [
+   "lib/question-bank/auto-service.ts"
+  ]
+ },
+ {
+  "th": "ทักษะ {}",
   "kind": "tpl",
   "files": [
-   "lib/question-bank/calibration-service.ts"
+   "lib/question-bank/auto-service.ts"
   ]
  },
  {
-  "th": "ปรับความยากจาก D{} เป็น D{} ตามข้อเสนอการปรับเทียบ",
+  "th": "ฝึกทำ",
+  "kind": "str",
+  "files": [
+   "lib/question-bank/auto-service.ts"
+  ]
+ },
+ {
+  "th": "รอคุณอนุมัติขอบเขตเนื้อหาอีก {} หัวข้อ เมื่ออนุมัติแล้วกดเริ่มอีกครั้ง AI จะออกข้อสอบให้",
   "kind": "tpl",
   "files": [
-   "lib/question-bank/calibration-service.ts"
+   "lib/question-bank/auto-service.ts"
   ]
  },
  {
-  "th": "ไม่มีข้อ D{} ที่ blueprint ต้องใช้",
-  "kind": "tpl",
-  "files": [
-   "lib/question-bank/calibration-service.ts"
-  ]
- },
- {
-  "th": "ไม่อยู่ใน blueprint ใด",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/calibration-service.ts"
-  ]
- },
- {
-  "th": "ยังไม่มีข้อสอบที่ใช้งานได้ (ยังไม่ถูกวัด)",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/calibration-service.ts"
-  ]
- },
- {
-  "th": "ยังไม่มีฉบับปรับปรุง ให้แก้ข้อสอบเองในหน้าข้อสอบ หรือขอข้อเสนอจาก AI ก่อน",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/calibration-service.ts"
-  ]
- },
- {
-  "th": "วิเคราะห์ด้วย AI จากสถิติชุดนี้ไปแล้ว",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/calibration-service.ts"
-  ]
- },
- {
-  "th": "ข้อนี้ถูกเลิกใช้แล้ว",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/generation-service.ts"
-  ]
- },
- {
-  "th": "ข้อนี้ไม่ผ่านการตรวจขั้นที่ห้ามเผยแพร่",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/generation-service.ts"
-  ]
- },
- {
-  "th": "ความหมายคล้ายข้อเดิม {}%: \"{}\"",
-  "kind": "tpl",
-  "files": [
-   "lib/question-bank/generation-service.ts"
-  ]
- },
- {
-  "th": "บันทึกเวอร์ชันใหม่ไม่สำเร็จ",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/generation-service.ts"
-  ]
- },
- {
-  "th": "ปฏิเสธได้เฉพาะข้อที่ยังไม่เผยแพร่",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/generation-service.ts"
-  ]
- },
- {
-  "th": "ไม่พบข้อสอบหรือเลิกใช้ไปแล้ว",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/generation-service.ts"
-  ]
- },
- {
-  "th": "ไม่พบจุดประสงค์การเรียนรู้",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/generation-service.ts"
-  ]
- },
- {
-  "th": "ไม่พบจุดประสงค์การเรียนรู้ที่ใช้งานอยู่",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/generation-service.ts"
-  ]
- },
- {
-  "th": "ไม่พบทักษะ",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/generation-service.ts"
-  ]
- },
- {
-  "th": "อนุมัติได้เฉพาะข้อที่ผ่านการตรวจหรือรอคนตรวจ",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/generation-service.ts"
-  ]
- },
- {
-  "th": "อนุมัติไม่สำเร็จ",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/generation-service.ts"
-  ]
- },
- {
-  "th": "{} ผ่านเกณฑ์ จึงยืนยันระดับ {} ({}) ครอบคลุมจุดประสงค์ {}/{} ข้อ",
-  "kind": "tpl",
-  "files": [
-   "lib/question-bank/scoring.ts"
-  ]
- },
- {
-  "th": "{} ผ่านแล้ว แต่ระดับ 4 ต้องยืนยันด้วยงานปฏิบัติที่ผ่านการตรวจ แบบทดสอบอย่างเดียวยืนยันไม่ได้",
-  "kind": "tpl",
-  "files": [
-   "lib/question-bank/scoring.ts"
-  ]
- },
- {
-  "th": "{} ผ่านแล้ว ระดับปัจจุบันของคุณ (ระดับ {}) สูงกว่าหรือเท่ากันอยู่แล้วจึงไม่เปลี่ยน",
-  "kind": "tpl",
-  "files": [
-   "lib/question-bank/scoring.ts"
-  ]
- },
- {
-  "th": "{} ยังไม่ผ่าน ระดับทักษะเดิมของคุณไม่เปลี่ยน",
-  "kind": "tpl",
-  "files": [
-   "lib/question-bank/scoring.ts"
-  ]
- },
- {
-  "th": "ตอบถูก {}/{} ข้อ ({}%) เกณฑ์ผ่านคือ {}% ของแบบประเมินมาตรฐานระดับ {} ({})",
-  "kind": "tpl",
-  "files": [
-   "lib/question-bank/scoring.ts"
-  ]
- },
- {
-  "th": "จำนวนข้อต้องเป็นจำนวนเต็มไม่ติดลบ",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/selection.ts"
-  ]
- },
- {
-  "th": "ผลรวมของแต่ละระดับ ({}) ต้องเท่ากับจำนวนข้อทั้งหมด ({})",
-  "kind": "tpl",
-  "files": [
-   "lib/question-bank/selection.ts"
-  ]
- },
- {
-  "th": "ระดับความยากต้องเป็น D1-D5",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/selection.ts"
-  ]
- },
- {
-  "th": "ข้อนี้ยังแยกนักเรียนได้ไม่ดี ปรับตัวลวงอาจช่วยได้",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "ข้อมูลเพียงพอสำหรับสถิติที่น่าเชื่อถือขึ้น",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "ข้อมูลไม่พอ",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "ข้ามข้อนี้บ่อย",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "เขียนโจทย์ใหม่ให้ชัด",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "คงไว้",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "คนที่ได้คะแนนรวมสูงตอบผิดมากกว่า (อาจเฉลยผิดหรือกำกวม)",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "คนที่ได้คะแนนรวมสูงเลือกตัวลวงมากกว่าคำตอบที่เฉลย อาจเฉลยผิดหรือมีมากกว่าหนึ่งคำตอบที่ถูก ต้องให้คนตรวจเฉลยก่อน",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "ค่าเกณฑ์จำนวนตัวอย่างเป็นค่าตั้งต้นเพื่อการทำงาน ไม่ใช่หลักฐานความเที่ยงตรงทางสถิติ",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "ค่าอำนาจจำแนกติดลบ: คนเก่งตอบผิดมากกว่าคนอ่อน ต้องตรวจว่าโจทย์กำกวมหรือเฉลยมีปัญหา",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "คำตอบส่วนใหญ่มาจากนักเรียนกลุ่มเล็ก",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "คำนวณค่าอำนาจจำแนกไม่ได้ (ข้อมูลคะแนนรวมไม่แปรผันพอ)",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "โจทย์หรือตัวลวงอาจทำให้คนที่เข้าใจดีสับสน ควรเขียนให้ชัดขึ้น",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "ใช้เวลาตอบนานมาก (อาจกำกวมหรือคำนวณมาก)",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "ใช้เวลาตอบสั้นมาก (อาจตรงไปตรงมาเกินไป)",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "ตรวจ/แก้เฉลย",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "ตอบถูกเกือบทุกคน อาจง่ายเกินไปสำหรับระดับที่ตั้งไว้",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "ตอบถูกน้อยมาก ยังสรุปไม่ได้ว่ายากเกินไป อาจเกิดจากโจทย์กำกวม เฉลยผิด เนื้อหานอกขอบเขต หรือเป็นช่องว่างความรู้จริง",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "ตอบถูกน้อยมาก: อาจยากเกิน หรือข้อสอบ/เฉลยมีปัญหา",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "ตัวลวงดึงคนที่ได้คะแนนสูงมากกว่าคำตอบถูก",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "แทนด้วยข้อใหม่",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "ปรับตัวเลือก",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "ปรับระดับความยาก",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "เป็นการวิเคราะห์เบื้องต้น ยังไม่ควรใช้ปรับข้อสอบ",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "ผู้ตอบมีระดับความสามารถใกล้กันมาก (อาจมีอคติจากกลุ่มตัวอย่าง)",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "ผู้ตอบส่วนใหญ่อยู่ระดับเดียวกัน ผลอาจไม่สะท้อนนักเรียนทุกระดับ",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "พร้อมพิจารณาปรับเทียบ",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "มีคำตอบ {} ครั้ง แต่มาจากนักเรียน {} คน (ทำซ้ำหลายครั้ง) นับเฉพาะครั้งแรกของแต่ละคน",
-  "kind": "tpl",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "มีคำตอบที่ใช้ได้จากนักเรียนต่างคน {} คน ต่ำกว่าเกณฑ์ {} จึงยังไม่วิเคราะห์",
-  "kind": "tpl",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "มีตัวลวงที่แทบไม่มีใครเลือก",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "มีตัวลวงที่ไม่มีใครเลือกและข้อนี้แยกคนเก่ง/อ่อนได้ไม่ดี ควรปรับตัวลวงให้สมเหตุสมผลขึ้น",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "แยกคนเก่ง/อ่อนได้ไม่ดี",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "วิเคราะห์เบื้องต้น",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "ส่งผู้เชี่ยวชาญตรวจ",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "อัตราตอบถูก {}% ใกล้กับช่วงของ D{} มากกว่า D{} ที่ตั้งไว้",
-  "kind": "tpl",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "อัตราตอบถูกไม่ตรงกับระดับความยากที่ตั้งไว้",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "อาจง่ายเกินไป (ตอบถูกเกือบทุกคน)",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/stats.ts"
-  ]
- },
- {
-  "th": "โครงสร้างข้อสอบ",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/types.ts"
-  ]
- },
- {
-  "th": "ง่าย",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/types.ts"
-  ]
- },
- {
-  "th": "ง่ายมาก",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/types.ts"
-  ]
- },
- {
-  "th": "จำแนกหรือรู้จักแนวคิดในตัวอย่างที่คุ้นเคย",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/types.ts"
-  ]
- },
- {
-  "th": "จำหรือระบุแนวคิดเดียวโดยตรง",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/types.ts"
-  ]
- },
- {
-  "th": "เฉลยถูกต้อง",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/types.ts"
-  ]
- },
- {
-  "th": "ตรงกับจุดประสงค์การเรียนรู้",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/types.ts"
-  ]
- },
- {
-  "th": "ตรงกับทักษะ",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/types.ts",
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "ตรงกับระดับความสามารถ",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/types.ts"
-  ]
- },
- {
-  "th": "ตีความหรืออ่านผลลัพธ์ของตัวอย่างสั้น ๆ 1-2 ขั้นตอน",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/types.ts"
-  ]
- },
- {
-  "th": "ถูกแทนที่ด้วยเวอร์ชันใหม่",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/types.ts"
-  ]
- },
- {
-  "th": "ท้าทาย",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/types.ts"
-  ]
- },
- {
-  "th": "ท้าทายมาก",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/types.ts"
-  ]
- },
- {
-  "th": "ประยุกต์แนวคิดในสถานการณ์สั้น ๆ หลายขั้นตอน",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/types.ts"
-  ]
- },
- {
-  "th": "ไม่กำกวม",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/types.ts",
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "ไม่ซ้ำกับข้อเดิม",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/types.ts",
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "วิเคราะห์การผสมแนวคิดในขอบเขตเดียวกันหลายขั้นตอน โดยไม่เพิ่มแนวคิดขั้นสูงใหม่",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/types.ts"
-  ]
- },
- {
-  "th": "อยู่ในขอบเขตเนื้อหา",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/types.ts"
-  ]
- },
- {
-  "th": "AI แก้โจทย์เองได้ {} แต่เฉลยคือ {}",
-  "kind": "tpl",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "AI แก้โจทย์เองได้คำตอบตรงกับเฉลย",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "AI ประเมินว่า D{}",
-  "kind": "tpl",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "กำกวม: {}",
-  "kind": "tpl",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "คล้ายข้อเดิม {}%: \"{}\"",
-  "kind": "tpl",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "คำอธิบายเฉลยสั้นเกินไป",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "โครงสร้างถูกต้อง",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "เฉลยไม่อยู่ในตัวเลือก",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "ใช้คำเด็ดขาด always/never",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "ใช้คำเด็ดขาด เสมอ/ไม่เคย",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "ซ้ำกับข้อที่มีอยู่แล้วทุกตัวอักษร",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "ตรงกับจุดประสงค์",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "ต้องมี 3-5 ตัวเลือก",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "ถามแบบปฏิเสธซ้อน",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "นอกขอบเขต: {}",
-  "kind": "tpl",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "พบเนื้อหานอกขอบเขต: {}",
-  "kind": "tpl",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "มีตัวเลือก \"ถูกทุกข้อ/ผิดทุกข้อ\"",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "มีตัวเลือกซ้ำกัน",
+  "th": "สอบวัดระดับ",
   "kind": "str",
   "files": [
-   "lib/question-bank/validation.ts"
+   "lib/question-bank/auto-service.ts"
   ]
  },
  {
-  "th": "มีตัวเลือกว่าง",
+  "th": "อนุมัติทั้งหมดที่ผ่านการตรวจ",
   "kind": "str",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "ไม่ตรงกับจุดประสงค์",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "ไม่ตรงกับทักษะ",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "ไม่พบคำนอกขอบเขต (หัวข้อที่ AI ระบุแต่ไม่ตรงรายการ: {})",
-  "kind": "tpl",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "ไม่พบคำหรือหัวข้อนอกขอบเขต",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "ไม่พบรูปแบบที่กำกวม",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "ไม่เหมาะกับระดับที่กำหนด",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "ยังไม่ได้ตรวจโดย AI ต้องให้คนตรวจ",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "รหัสตัวเลือกต้องเรียง a, b, c, ...",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "ระดับความยาก D{} ไม่ตรงกับที่ขอ D{}",
-  "kind": "tpl",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "เหมาะกับระดับ",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "อยู่ในขอบเขต",
-  "kind": "str",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "อ้างจุดประสงค์ {}",
-  "kind": "tpl",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "อ้างจุดประสงค์ {} ไม่ใช่ {}",
-  "kind": "tpl",
-  "files": [
-   "lib/question-bank/validation.ts"
-  ]
- },
- {
-  "th": "อาจกำกวม: {}",
-  "kind": "tpl",
   "files": [
-   "lib/question-bank/validation.ts"
+   "lib/question-bank/auto-service.ts"
   ]
  },
  {

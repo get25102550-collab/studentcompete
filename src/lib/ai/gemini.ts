@@ -54,7 +54,7 @@ export const SYSTEM_RULES = `คุณเป็นที่ปรึกษาก
 - น้ำเสียงแบบพี่เลี้ยง ตรงไปตรงมา ให้กำลังใจโดยไม่เกินจริง ไม่ใช้อีโมจิ
 - ตอบเป็นภาษาไทย กระชับ`;
 
-async function underRateLimit(userId: string) {
+async function underRateLimit(userId: string, limit = LIMIT) {
   const supabase = await createClient();
   const since = new Date(Date.now() - 3600_000).toISOString();
   const { count } = await supabase
@@ -62,7 +62,7 @@ async function underRateLimit(userId: string) {
     .select("id", { count: "exact", head: true })
     .eq("user_id", userId)
     .gte("created_at", since);
-  return (count ?? 0) < LIMIT;
+  return (count ?? 0) < limit;
 }
 
 async function logUsage(userId: string, feature: string, ok: boolean) {
@@ -97,10 +97,12 @@ export async function generateStructured<T extends z.ZodType>(opts: {
    * limit on the answer before it is used.
    */
   looseSchema?: boolean;
+  /** Calls per hour for this user, counting every AI feature. Default: AI_RATE_LIMIT_PER_HOUR (30). */
+  rateLimit?: number;
 }): Promise<AiResult<z.infer<T>>> {
   const g = ai();
   if (!g) return { ok: false, reason: "not_configured" };
-  if (!(await underRateLimit(opts.userId))) return { ok: false, reason: "rate_limited" };
+  if (!(await underRateLimit(opts.userId, opts.rateLimit))) return { ok: false, reason: "rate_limited" };
 
   try {
     const { value: res, model } = await withModels((model) => g.models.generateContent({

@@ -11,6 +11,7 @@ import { audit, bankReady, requireReviewer } from "@/lib/question-bank/db";
 import { approveVersion, createEditedVersion, generateAndValidate, rejectVersion, retireQuestion } from "@/lib/question-bank/generation-service";
 import { decideRecommendation, requestAiRecommendation, runCalibration } from "@/lib/question-bank/calibration-service";
 import { validateDistribution } from "@/lib/question-bank/selection";
+import { approveAllValidated, autoReady, autoStep, decideScope, type AutoResult } from "@/lib/question-bank/auto-service";
 import type { Choice, DraftQuestion } from "@/lib/question-bank/types";
 
 const UUID = /^[0-9a-f-]{36}$/i;
@@ -264,4 +265,38 @@ export async function updateSettingsAction(_: ActionState, fd: FormData): Promis
   if (error) return { error: "บันทึกไม่สำเร็จ" };
   await audit(c.admin, c.user.id, "update_settings", "calibration_settings", "1", { ...p.data, auto_approve_validated: auto });
   return done(["/admin/questions/framework"], "บันทึกการตั้งค่าแล้ว");
+}
+
+/* ------------------------------- automatic mode ------------------------------- */
+
+async function adminCtx() {
+  const c = await ctx();
+  if (!c || !(await isAdmin()) || !(await autoReady())) return null;
+  return c;
+}
+
+/** One small piece of automatic work; the page calls it repeatedly and shows each message. */
+export async function autoStepAction(): Promise<AutoResult> {
+  const c = await adminCtx();
+  if (!c) return { state: "error", message: "โหมดอัตโนมัติใช้ได้เฉพาะผู้ดูแลระบบ และต้องรัน SQL ก่อน", progressed: false };
+  if (!aiConfigured()) return { state: "error", message: AI_FAILURE_TEXT.not_configured, progressed: false };
+  const r = await autoStep(c.admin, c.user.id);
+  revalidatePath("/admin/questions");
+  return r;
+}
+
+export async function decideScopeAction(_: ActionState, fd: FormData): Promise<ActionState> {
+  const c = await adminCtx();
+  if (!c) return { error: "แก้ไขกรอบสมรรถนะได้เฉพาะผู้ดูแลระบบ" };
+  const skill = str(fd, "skill_id");
+  const res = await decideScope(c.admin, c.user.id, skill === "all" ? null : Number(skill) || null, str(fd, "decision") === "approve");
+  if ("error" in res) return { error: res.error };
+  return done(["/admin/questions", "/admin/questions/framework"], str(fd, "decision") === "approve" ? `อนุมัติขอบเขต ${res.count} หัวข้อแล้ว กดให้ AI เริ่มทำงานเพื่อออกข้อสอบ` : `ไม่ใช้ขอบเขต ${res.count} หัวข้อ`);
+}
+
+export async function approveAllValidatedAction(): Promise<ActionState> {
+  const c = await ctx();
+  if (!c) return { error: NOT_READY };
+  const n = await approveAllValidated(c.admin, c.user.id);
+  return done(["/admin/questions", "/admin/questions/bank"], `อนุมัติ ${n} ข้อแล้ว นักเรียนใช้ได้ทันที`);
 }
