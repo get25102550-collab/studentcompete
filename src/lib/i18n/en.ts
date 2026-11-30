@@ -1492,6 +1492,11 @@ export const EN_EXACT: Record<string, string> = {
  "กรอกชื่อการสอบแข่งขันหรือรางวัล": "Enter the exam competition or award name",
  "กรอกชื่อโครงงาน": "Enter the project name",
  "เมื่อคุณใช้ฟีเจอร์อัปโหลดไฟล์พอร์ตโฟลิโอ ระบบจะส่งไฟล์ที่คุณเลือก (PDF หรือรูปภาพ) ไปให้ Google Gemini อ่าน เพื่อแยกเป็นรายการโครงงาน การแข่งขัน ความสำเร็จ ใบประกาศ และหลักฐานพิสูจน์ทักษะ ไฟล์อาจมีข้อมูลส่วนบุคคลอื่น เช่น ชื่อ รูปถ่าย หรือชื่อโรงเรียน ควรตัดข้อมูลที่ไม่ต้องการส่งออกก่อนอัปโหลด เช่น เลขบัตรประชาชน ที่อยู่ หรือเบอร์โทร": "When you upload a portfolio file, the files you choose (PDF or images) are sent to Google Gemini to be split into projects, competitions, exam competitions, certificates and proof of skills. Files may contain other personal data such as your name, photo or school. Remove anything you do not want to send before uploading, such as your ID number, address or phone number",
+ "เลือกทักษะ แล้วกดเริ่มทำแบบประเมิน ทำซ้ำได้ ผลเดิมเก็บไว้ในประวัติ กด “เลือกพัฒนาทักษะนี้” เพื่อให้ระบบสร้างเส้นทางการเรียนรู้ ว่าต้องศึกษาอะไรก่อนจึงจะพร้อมทำแบบประเมินระดับถัดไป พร้อมแหล่งเรียนรู้ฟรีและติดตามความคืบหน้าได้": "Choose a skill and start an assessment. You can retake it; earlier results stay in your history. Press “Develop this skill” to get a learning path of what to study before the next assessment level, with free resources and progress tracking",
+ "เอาออก": "Remove",
+ "เมื่อเรียนจบ คุณจะ": "When you finish, you will be able to: ",
+ "เรียนเพื่อไประดับ": "Study to reach level",
+ "เรียนเพื่อเตรียมทำแบบประเมินระดับ": "Study to get ready for the level",
 };
 
 /** Templates: {} is a value (number, name, date). Longest literal text first. */

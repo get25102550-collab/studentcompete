@@ -102,3 +102,12 @@ export async function submitPractical(_: ActionState, fd: FormData): Promise<Act
   revalidatePath(`/assessments/${a.id}`);
   return { ok: true, message: "ส่งงานแล้ว ผู้ตรวจจะประเมินตามเกณฑ์และแจ้งผลในการแจ้งเตือน" };
 }
+
+/** Stop developing a skill: the learning path is archived (kept in history), not deleted. */
+export async function stopDeveloping(fd: FormData) {
+  const { user } = await requireOnboardedUser();
+  const supabase = await createClient();
+  await supabase.from("learning_paths").update({ archived_at: new Date().toISOString() }).eq("id", str(fd, "path_id")).eq("user_id", user.id);
+  revalidatePath("/assessments");
+  revalidatePath("/learning-path");
+}

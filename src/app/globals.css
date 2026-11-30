@@ -605,6 +605,6 @@ html { -webkit-tap-highlight-color: transparent; text-size-adjust: 100%; }
 
 /* ---------------- Develop this skill ---------------- */
 .develop-choice { display: flex; flex-direction: column; gap: 6px; padding-top: 10px; margin-top: 2px; border-top: 1px dashed var(--color-border-strong); }
-.develop-choice--on { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; color: var(--color-primary-text); }
+.develop-choice--on > .row > .row:first-child { color: var(--color-primary-text); }
 .sc-control--sm { height: 32px; min-height: 32px; padding-inline: 8px; }
 .sc-control--sm select { font-size: 13px; }

@@ -23,6 +23,7 @@ export async function archivePath(fd: FormData) {
   const supabase = await createClient();
   await supabase.from("learning_paths").update({ archived_at: new Date().toISOString() }).eq("id", str(fd, "path_id")).eq("user_id", user.id);
   revalidatePath("/learning-path");
+  revalidatePath("/assessments");
 }
 
 export async function generatePathTips(pathId: string): Promise<ActionState> {

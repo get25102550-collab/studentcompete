@@ -22,9 +22,11 @@ export default async function AssessmentsPage() {
     getCatalog(), getMyLatestResults(user.id), loadBankRows(user.id),
     supabase.from("assessments").select("id,skill_id,kind,title,description,time_limit_minutes").eq("is_published", true).order("id"),
     supabase.from("practical_submissions").select("assessment_id,status,created_at").eq("user_id", user.id),
-    supabase.from("learning_paths").select("skill_id,target_level").eq("user_id", user.id).is("archived_at", null),
+    supabase.from("learning_paths").select("id,skill_id,target_level").eq("user_id", user.id).is("archived_at", null),
   ]);
-  const developing = new Map((paths ?? []).map((p) => [p.skill_id, p.target_level]));
+  const developing = new Map((paths ?? []).map((p) => [p.skill_id, { id: p.id, target: p.target_level }]));
+  const { data: rubrics } = await supabase.from("rubric_versions").select("skill_id,descriptors").eq("is_current", true);
+  const canDo = new Map((rubrics ?? []).map((r) => [r.skill_id, r.descriptors as Record<string, { can_do?: string }>]));
   type Skill = (typeof domains)[number]["skills"][number];
   const card = (s: Skill, because?: string[]) => {
               const r = results.get(s.id);
@@ -54,8 +56,9 @@ export default async function AssessmentsPage() {
                       <span className="row sc-body-sm sc-muted"><Ico icon={FolderCheck} size={14} />ทักษะนี้ประเมินจากหลักฐานในพอร์ตโฟลิโอ <Link href="/portfolio/evidence">เพิ่มหลักฐาน</Link></span>
                     )}
                     {r && <span className="row sc-body-sm sc-muted"><Ico icon={BookOpenCheck} size={14} />ประเมินล่าสุด {thDate(r.created_at)}</span>}
-                    <DevelopChoice skillId={s.id} current={numericLevel(toLevelState(r))} target={developing.get(s.id)}
-                      levels={bankRows.filter((x) => x.blueprint.mode === "standardized").map((x) => x.blueprint.proficiency_level)} />
+                    <DevelopChoice skillId={s.id} current={numericLevel(toLevelState(r))} path={developing.get(s.id)}
+                      levels={bankRows.filter((x) => x.blueprint.mode === "standardized").map((x) => x.blueprint.proficiency_level)}
+                      canDo={canDo.get(s.id)} />
                   </div>
                 </Card>
               );
@@ -67,7 +70,7 @@ export default async function AssessmentsPage() {
   const ordered = [...domains].sort((a, b) => Math.max(0, ...b.skills.map((s) => relevance.get(s.id)?.score ?? 0)) - Math.max(0, ...a.skills.map((s) => relevance.get(s.id)?.score ?? 0)));
   return (
     <Page>
-      <PageHeader title="แบบประเมินทักษะ" description="เลือกทักษะ แล้วกดเริ่มทำแบบประเมิน ทำซ้ำได้ ผลเดิมเก็บไว้ในประวัติการเติบโต" />
+      <PageHeader title="แบบประเมินทักษะ" description="เลือกทักษะ แล้วกดเริ่มทำแบบประเมิน ทำซ้ำได้ ผลเดิมเก็บไว้ในประวัติ กด “เลือกพัฒนาทักษะนี้” เพื่อให้ระบบสร้างเส้นทางการเรียนรู้ ว่าต้องศึกษาอะไรก่อนจึงจะพร้อมทำแบบประเมินระดับถัดไป พร้อมแหล่งเรียนรู้ฟรีและติดตามความคืบหน้าได้" />
       <section className="stack" data-reveal data-testid="for-you">
         <h2 className="sc-h3">แนะนำตามความสนใจของคุณ</h2>
         {forYou.length ? (
