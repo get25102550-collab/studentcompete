@@ -5,6 +5,7 @@ import { describeCompetition, getCompetition, type CompetitionRow } from "@/lib/
 import { PUBLIC_BASE_URL } from "@/lib/env";
 import { DEFAULT_OG_IMAGE, SITE_NAME, absoluteUrl, excerpt, jsonLdHtml } from "@/lib/seo";
 import { getCatalog } from "@/lib/data/skills";
+import { getAiSuggestedSkills } from "@/lib/data/ai-competition-skills";
 import { competitionStatus } from "@/lib/domain/matching";
 import { LEVELS } from "@/lib/domain/levels";
 import { thDate } from "@/lib/format";
@@ -89,6 +90,8 @@ export default async function PublicCompetition({ params }: { params: Promise<{ 
   const d = describeCompetition(c);
   const status = competitionStatus(c.deadline);
   const reqs = (c.competition_requirements ?? []).map((r) => ({ name: catalog.byId.get(r.skill_id)?.name_th ?? "ทักษะ", level: LEVELS.find((l) => l.level === r.required_level) }));
+  // No listed skills: show the AI's suggestions if a signed-in visitor already had them made (never generated here).
+  const aiSkills = reqs.length ? [] : await getAiSuggestedSkills(c.id);
   const next = encodeURIComponent(`/competitions/${c.id}`);
 
   return (
@@ -117,6 +120,13 @@ export default async function PublicCompetition({ params }: { params: Promise<{ 
               <ul className="list-reset stack-sm">
                 {reqs.map((r) => <li key={r.name} className="row" style={{ justifyContent: "space-between" }}><span>{r.name}</span>{r.level && <Badge size="sm" tone="info">{`ระดับ ${r.level.level} · ${r.level.th}`}</Badge>}</li>)}
               </ul>
+            ) : aiSkills.length ? (
+              <div className="estimate-box">
+                <p className="sc-body-sm" style={{ margin: 0, color: "var(--color-info-text)" }}>ผู้จัดไม่ได้ระบุทักษะ รายการนี้ AI วิเคราะห์จากรายละเอียดการแข่งขัน ใช้เป็นแนวทางเตรียมตัวเท่านั้น</p>
+                <ul className="list-reset stack-sm">
+                  {aiSkills.map((s) => { const l = LEVELS.find((x) => x.level === s.required); return <li key={s.skillId} className="row" style={{ justifyContent: "space-between" }}><span>{s.name}</span>{l && <Badge size="sm" tone="info">{`ระดับ ${l.level} · ${l.th}`}</Badge>}</li>; })}
+                </ul>
+              </div>
             ) : <p className="sc-muted" style={{ margin: 0 }}>ผู้จัดไม่ได้ระบุทักษะที่ต้องการ</p>}
           </Card>
 

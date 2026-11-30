@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { getAiSuggestedSkills } from "@/lib/data/ai-competition-skills";
+import type { CompetitionForAi } from "@/lib/ai/competitions";
+import type { LevelState } from "@/lib/domain/levels";
 import { notFound } from "next/navigation";
 import { CalendarClock, CircleAlert, ExternalLink, GraduationCap, MapPin, Users, Info } from "@/components/ui/icons";
 import { requireOnboardedUser } from "@/lib/auth";
@@ -63,7 +67,14 @@ export default async function CompetitionDetail({ params }: { params: Promise<{ 
           </Card>
 
           <Card title="ความพร้อมของคุณ" subtitle="เทียบระดับทักษะที่ประเมินแล้วกับที่การแข่งขันต้องการ">
-            {m.readiness.length ? <SkillComparison rows={m.readiness.map((r) => ({ name: r.name, current: r.current, required: r.required }))} /> : <p className="sc-muted" style={{ margin: 0 }}>ผู้จัดไม่ได้ระบุทักษะที่ต้องการ</p>}
+            {m.readiness.length ? <SkillComparison rows={m.readiness.map((r) => ({ name: r.name, current: r.current, required: r.required }))} /> : (
+              <Suspense fallback={<div className="estimate-box" aria-busy="true"><span className="sc-overline">ทักษะที่ AI แนะนำ</span><p className="sc-body-sm" style={{ margin: 0 }}>ผู้จัดไม่ได้ระบุทักษะที่ต้องการ AI กำลังวิเคราะห์จากรายละเอียดการแข่งขัน…</p></div>}>
+                <AiSkillReadiness competitionId={c.id} userId={user.id} levels={levels} competition={{
+                  title: c.title, organizer: c.organizer, category: c.category, description: c.description, eligibility_levels: c.eligibility_levels ?? [],
+                  eligibility_note: c.eligibility_note, format: c.format, team_size_min: c.team_size_min, team_size_max: c.team_size_max,
+                }} />
+              </Suspense>
+            )}
             <div className="stack-sm">
               <span className="sc-overline">เหตุผลของคำแนะนำ (คำนวณจากกฎที่โปร่งใส)</span>
               <ul style={{ margin: 0, paddingLeft: 18 }}>{m.reasons.map((r, i) => <li key={i} className="sc-body-sm">{r}</li>)}</ul>
@@ -98,5 +109,25 @@ export default async function CompetitionDetail({ params }: { params: Promise<{ 
         </div>
       </TwoCol>
     </Page>
+  );
+}
+
+/**
+ * When the organizer listed no skills: the skills AI suggests from the competition
+ * details, compared with the student's assessed levels. Labelled as an AI
+ * suggestion; it does not change the official requirements or the recommendation.
+ */
+async function AiSkillReadiness({ competitionId, userId, levels, competition }: {
+  competitionId: string; userId: string; levels: Map<number, LevelState>; competition: CompetitionForAi;
+}) {
+  const skills = await getAiSuggestedSkills(competitionId, { competition, generateFor: userId });
+  if (!skills.length) return <p className="sc-muted" style={{ margin: 0 }}>ผู้จัดไม่ได้ระบุทักษะที่ต้องการ</p>;
+  return (
+    <div className="estimate-box">
+      <span className="sc-overline">ทักษะที่ AI แนะนำ <AiBadge>AI วิเคราะห์</AiBadge></span>
+      <p className="sc-body-sm" style={{ margin: 0, color: "var(--color-info-text)" }}>ผู้จัดไม่ได้ระบุทักษะที่ต้องการ AI จึงวิเคราะห์จากรายละเอียดการแข่งขัน ใช้เป็นแนวทางเตรียมตัวเท่านั้น ยังไม่ผ่านการตรวจโดยผู้ดูแล และไม่ใช้คำนวณหมวดคำแนะนำ</p>
+      <SkillComparison rows={skills.map((s) => ({ name: s.name, current: levels.get(s.skillId) ?? "none", required: s.required }))} />
+      <ul style={{ margin: 0, paddingLeft: 18 }}>{skills.map((s) => <li key={s.skillId} className="sc-body-sm"><strong>{s.name}:</strong> {s.reason}</li>)}</ul>
+    </div>
   );
 }

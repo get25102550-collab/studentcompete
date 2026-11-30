@@ -1386,7 +1386,11 @@ export const EN_EXACT: Record<string, string> = {
  "ยังไม่ได้ประเมิน ทำแบบประเมินเพื่อให้ระบบระบุระดับ": "Not assessed yet. Take an assessment so the system can set your level",
  "นี่เป็นการคาดการณ์ ยังไม่ใช่ระดับจริง ต้องทำแบบประเมิน เพื่อยืนยันระดับ และไม่ใช้ในการจับคู่การแข่งขันหรือทีม": "This is an estimate, not your actual level. Take an assessment to confirm it. It is not used for competition or team matching",
  "นี่เป็นการคาดการณ์ ยังไม่ใช่ระดับจริง ต้องทำแบบประเมินหรือส่งงานปฏิบัติ เพื่อยืนยันระดับ และไม่ใช้ในการจับคู่การแข่งขันหรือทีม": "This is an estimate, not your actual level. Take an assessment or submit a practical task to confirm it. It is not used for competition or team matching",
- "ระดับสีฟ้าเส้นประที่เขียนว่า “คาดการณ์” คือระดับที่ AI ประมาณจากหลักฐานใน portfolio ยังไม่ใช่ระดับจริง ทำแบบประเมินเพื่อยืนยัน แล้วระดับจริงจะแสดงแทน": "Dashed blue levels marked “Estimate” are AI estimates from your portfolio evidence, not actual levels. Take an assessment to confirm, and your actual level will replace the estimate"
+ "ระดับสีฟ้าเส้นประที่เขียนว่า “คาดการณ์” คือระดับที่ AI ประมาณจากหลักฐานใน portfolio ยังไม่ใช่ระดับจริง ทำแบบประเมินเพื่อยืนยัน แล้วระดับจริงจะแสดงแทน": "Dashed blue levels marked “Estimate” are AI estimates from your portfolio evidence, not actual levels. Take an assessment to confirm, and your actual level will replace the estimate",
+ "AI วิเคราะห์": "AI analysis",
+ "ผู้จัดไม่ได้ระบุทักษะที่ต้องการ AI กำลังวิเคราะห์จากรายละเอียดการแข่งขัน…": "The organizer did not list required skills. AI is analysing the competition details…",
+ "ผู้จัดไม่ได้ระบุทักษะที่ต้องการ AI จึงวิเคราะห์จากรายละเอียดการแข่งขัน ใช้เป็นแนวทางเตรียมตัวเท่านั้น ยังไม่ผ่านการตรวจโดยผู้ดูแล และไม่ใช้คำนวณหมวดคำแนะนำ": "The organizer did not list required skills, so AI analysed the competition details. Use this only as a guide to prepare. It has not been checked by an admin and is not used to set the recommendation",
+ "ผู้จัดไม่ได้ระบุทักษะ รายการนี้ AI วิเคราะห์จากรายละเอียดการแข่งขัน ใช้เป็นแนวทางเตรียมตัวเท่านั้น": "The organizer did not list skills. AI analysed the competition details to make this list. Use it only as a guide to prepare"
 };
 
 /** Templates: {} is a value (number, name, date). Longest literal text first. */
