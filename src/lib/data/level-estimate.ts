@@ -1,35 +1,56 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { aiConfigured } from "@/lib/ai/gemini";
-import { cachedLevelEstimate, estimateLevel } from "@/lib/ai/features";
+import { estimateLevels } from "@/lib/ai/features";
 import type { LevelEstimate } from "@/lib/ai/schemas";
 
-/** What the AI is given to estimate a level: the skill's current rubric and the student's evidence for it. */
-async function estimateInput(userId: string, skill: { id: number; name_th: string }, educationLevel: string | null) {
-  const supabase = await createClient();
-  const [{ data: ev }, { data: rubric }] = await Promise.all([
-    supabase.from("skill_evidence")
-      .select("kind,title,description,url,projects(title,description,role),certificates(title,issuer),competition_entries(competition_name,result,team_name)")
-      .eq("user_id", userId).eq("skill_id", skill.id).order("created_at").limit(20),
-    supabase.from("rubric_versions").select("descriptors").eq("skill_id", skill.id).eq("is_current", true).maybeSingle(),
-  ]);
-  return { skill: skill.name_th, rubric_descriptors: rubric?.descriptors ?? null, education_level: educationLevel, evidence: ev ?? [] };
-}
-
-export type EstimateOutcome = { ok: true; data: LevelEstimate } | { ok: false; reason: "failed" | "not_generated" };
+type SkillRef = { id: number; name_th: string };
 
 /**
- * Level estimated from portfolio evidence (only meaningful before any assessment).
- * With generate=false only a cached estimate for the current evidence is returned.
+ * What the AI is given to estimate each skill's level: the current rubric and the
+ * student's evidence for that skill. Built the same way for one or many skills so
+ * the cache key matches everywhere.
  */
-export async function getLevelEstimate(userId: string, skill: { id: number; name_th: string }, educationLevel: string | null, generate: boolean): Promise<EstimateOutcome> {
-  if (!aiConfigured()) return { ok: false, reason: "not_generated" };
-  const input = await estimateInput(userId, skill, educationLevel);
-  if (!input.evidence.length) return { ok: false, reason: "not_generated" };
-  if (!generate) {
-    const cached = await cachedLevelEstimate(userId, skill.id, input);
-    return cached ? { ok: true, data: cached } : { ok: false, reason: "not_generated" };
+async function estimateInputs(userId: string, skills: SkillRef[], educationLevel: string | null) {
+  if (!skills.length) return [];
+  const supabase = await createClient();
+  const ids = skills.map((s) => s.id);
+  const [{ data: ev }, { data: rubrics }] = await Promise.all([
+    supabase.from("skill_evidence")
+      .select("skill_id,kind,title,description,url,projects(title,description,role),certificates(title,issuer),competition_entries(competition_name,result,team_name)")
+      .eq("user_id", userId).in("skill_id", ids).order("created_at").order("id"),
+    supabase.from("rubric_versions").select("skill_id,descriptors").in("skill_id", ids).eq("is_current", true),
+  ]);
+  const bySkill = new Map<number, Omit<NonNullable<typeof ev>[number], "skill_id">[]>();
+  for (const { skill_id, ...row } of ev ?? []) {
+    const list = bySkill.get(skill_id) ?? [];
+    if (list.length < 20) list.push(row);
+    bySkill.set(skill_id, list);
   }
-  const res = await estimateLevel(userId, skill.id, input);
-  return res.ok ? { ok: true, data: res.data } : { ok: false, reason: "failed" };
+  const rubricOf = new Map((rubrics ?? []).map((r) => [r.skill_id, r.descriptors]));
+  return skills
+    .map((s) => ({ skillId: s.id, input: { skill: s.name_th, rubric_descriptors: rubricOf.get(s.id) ?? null, education_level: educationLevel, evidence: bySkill.get(s.id) ?? [] } }))
+    .filter((e) => e.input.evidence.length > 0);
+}
+
+/**
+ * Levels estimated from portfolio evidence for the given (not yet assessed) skills.
+ * Cached estimates are reused; all missing ones are made in one AI call and saved.
+ */
+export async function getLevelEstimates(userId: string, skills: SkillRef[], educationLevel: string | null): Promise<Map<number, LevelEstimate>> {
+  if (!aiConfigured() || !skills.length) return new Map();
+  try {
+    return await estimateLevels(userId, await estimateInputs(userId, skills, educationLevel));
+  } catch (e) {
+    console.error("[level-estimate]", (e as Error).message);
+    return new Map();
+  }
+}
+
+export type EstimateOutcome = { ok: true; data: LevelEstimate } | { ok: false };
+
+export async function getLevelEstimate(userId: string, skill: SkillRef, educationLevel: string | null): Promise<EstimateOutcome> {
+  const m = await getLevelEstimates(userId, [skill], educationLevel);
+  const e = m.get(skill.id);
+  return e ? { ok: true, data: e } : { ok: false };
 }

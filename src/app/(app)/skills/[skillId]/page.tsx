@@ -165,7 +165,7 @@ export default async function SkillReport({ params, searchParams }: { params: Pr
 async function LevelEstimateBox({ userId, skillId, skillName, educationLevel, hasLevelTest }: {
   userId: string; skillId: number; skillName: string; educationLevel: string | null; hasLevelTest: boolean;
 }) {
-  const res = await getLevelEstimate(userId, { id: skillId, name_th: skillName }, educationLevel, true);
+  const res = await getLevelEstimate(userId, { id: skillId, name_th: skillName }, educationLevel);
   if (!res.ok) return <div className="estimate-box"><span className="sc-overline">ระดับคาดการณ์</span><p className="sc-body-sm" style={{ margin: 0 }}>AI ประเมินระดับคาดการณ์ไม่สำเร็จตอนนี้ ลองเปิดหน้านี้ใหม่ภายหลัง</p></div>;
   const e = res.data;
   const CONF = { low: "หลักฐานยังน้อย", medium: "หลักฐานพอใช้", high: "หลักฐานชัดเจน" } as const;

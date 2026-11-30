@@ -3,7 +3,8 @@ import { createClient } from "@/lib/supabase/server";
 import { generateStructured, hashInput, type AiFailure } from "./gemini";
 import { getLocale } from "@/lib/i18n/server";
 import { levelEstimateSchema, profileInsightSchema, resultExplanationSchema, matchExplanationSchema, taskBreakdownSchema, pathTipsSchema } from "./schemas";
-import type { z } from "zod";
+import { z } from "zod";
+import type { LevelEstimate } from "./schemas";
 
 type Saved<T> = { ok: true; data: T; cached: boolean } | { ok: false; reason: AiFailure };
 
@@ -75,6 +76,8 @@ export function suggestTasks(userId: string, teamId: string, input: unknown) {
   })).then((r) => (r.ok ? { ok: true as const, data: r.data, teamId } : r));
 }
 
+const LEVEL_ESTIMATE_RULES = "ประมาณระดับทักษะ (1-3) จากหลักฐานใน portfolio เทียบกับคำอธิบายระดับใน rubric เท่านั้น ใช้เฉพาะสิ่งที่หลักฐานแสดงจริง ถ้าหลักฐานน้อยหรือไม่เกี่ยวกับทักษะโดยตรง ให้ estimated_level = 0 ห้ามให้ระดับ 4 (ต้องมีงานปฏิบัติที่ผ่านการตรวจ) confidence บอกว่าหลักฐานชัดแค่ไหน reasoning อธิบายสั้น ๆ ว่าหลักฐานชิ้นไหนบอกอะไร to_confirm บอกว่าควรทำแบบประเมินหรือหลักฐานอะไรเพิ่มเพื่อยืนยันระดับ";
+
 /**
  * Estimate a level from portfolio evidence when the student has no assessment
  * result yet. Shown as an estimate only; it never becomes an assessment result.
@@ -82,11 +85,55 @@ export function suggestTasks(userId: string, teamId: string, input: unknown) {
  */
 export function estimateLevel(userId: string, skillId: number, input: unknown) {
   return cachedInsight(userId, "level_estimate", String(skillId), input,
-    "ประมาณระดับทักษะนี้ (1-3) จากหลักฐานใน portfolio เทียบกับคำอธิบายระดับใน rubric เท่านั้น ใช้เฉพาะสิ่งที่หลักฐานแสดงจริง ถ้าหลักฐานน้อยหรือไม่เกี่ยวกับทักษะโดยตรง ให้ estimated_level = 0 ห้ามให้ระดับ 4 (ต้องมีงานปฏิบัติที่ผ่านการตรวจ) confidence บอกว่าหลักฐานชัดแค่ไหน reasoning อธิบายสั้น ๆ ว่าหลักฐานชิ้นไหนบอกอะไร to_confirm บอกว่าควรทำแบบประเมินหรือหลักฐานอะไรเพิ่มเพื่อยืนยันระดับ",
+    "สำหรับทักษะนี้ " + LEVEL_ESTIMATE_RULES,
     levelEstimateSchema);
 }
 
 /** The cached level estimate for this evidence, without calling the AI. */
 export function cachedLevelEstimate(userId: string, skillId: number, input: unknown) {
   return readCachedInsight(userId, "level_estimate", String(skillId), input, levelEstimateSchema);
+}
+
+const levelEstimateBatchSchema = z.object({
+  items: z.array(levelEstimateSchema.extend({ skill_id: z.number().int() })).max(15),
+});
+
+/**
+ * Estimates for many skills with one AI call per 12 skills. Each result is cached
+ * under its own skill (same key and hash as estimateLevel), so later visits and the
+ * single-skill page reuse it until that skill's evidence changes.
+ */
+export async function estimateLevels(userId: string, entries: { skillId: number; input: unknown }[]): Promise<Map<number, LevelEstimate>> {
+  const out = new Map<number, LevelEstimate>();
+  if (!entries.length) return out;
+  const supabase = await createClient();
+  const language = await getLocale();
+  const hashes = new Map(await Promise.all(entries.map(async (e) => [e.skillId, await insightHash(e.input)] as const)));
+  const { data: rows } = await supabase.from("ai_insights").select("subject_id,output,input_hash").eq("user_id", userId).eq("kind", "level_estimate")
+    .in("subject_id", entries.map((e) => String(e.skillId)));
+  for (const r of rows ?? []) {
+    const id = Number(r.subject_id);
+    const ok = levelEstimateSchema.safeParse(r.output);
+    if (ok.success && hashes.get(id) === r.input_hash) out.set(id, ok.data);
+  }
+  const missing = entries.filter((e) => !out.has(e.skillId));
+  for (let i = 0; i < missing.length; i += 12) {
+    const chunk = missing.slice(i, i + 12);
+    const res = await generateStructured({
+      userId, feature: "level_estimate", language, schema: levelEstimateBatchSchema, maxOutputTokens: 8192, timeoutMs: 40_000,
+      input: chunk.map((c) => ({ skill_id: c.skillId, ...(c.input as object) })),
+      instruction: "สำหรับแต่ละทักษะใน INPUT (แยกกันทีละทักษะ ใช้ skill_id เดิม) " + LEVEL_ESTIMATE_RULES + " ตอบครบทุก skill_id",
+    });
+    if (!res.ok) break;
+    const wanted = new Set(chunk.map((c) => c.skillId));
+    for (const { skill_id, ...est } of res.data.items) {
+      if (!wanted.has(skill_id) || out.has(skill_id)) continue;
+      out.set(skill_id, est);
+      await supabase.from("ai_insights").upsert(
+        { user_id: userId, kind: "level_estimate", subject_id: String(skill_id), input_hash: hashes.get(skill_id)!, output: est as never, model: res.model, created_at: new Date().toISOString() },
+        { onConflict: "user_id,kind,subject_id" },
+      );
+    }
+  }
+  return out;
 }
