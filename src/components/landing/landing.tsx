@@ -13,7 +13,7 @@ import { Wordmark } from "@/components/ui/core";
 import { COPY, pick, type Lang } from "./copy";
 
 const EASE = [0.2, 0, 0, 1] as const;
-const NAV_IDS = ["platform", "how", "students", "competitions"] as const;
+const NAV_IDS = ["platform", "how", "competitions", "students"] as const;
 
 /* ---------- small building blocks ---------- */
 
