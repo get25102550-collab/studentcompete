@@ -6,11 +6,11 @@ import { FLAG_LABELS, TIER_LABELS, type Flag, type Tier } from "@/lib/question-b
 export function QbTabs({ active }: { active: string }) {
   return (
     <LinkTabs active={active} tabs={[
-      { id: "overview", href: "/admin/questions", label: "ภาพรวมและสถิติ" },
-      { id: "bank", href: "/admin/questions/bank", label: "คลังข้อสอบ" },
-      { id: "generate", href: "/admin/questions/generate", label: "สร้างข้อสอบด้วย AI" },
-      { id: "calibration", href: "/admin/questions/calibration", label: "ศูนย์ปรับเทียบ" },
-      { id: "framework", href: "/admin/questions/framework", label: "กรอบสมรรถนะ" },
+      { id: "overview", href: "/admin/questions", label: "1. ภาพรวม" },
+      { id: "generate", href: "/admin/questions/generate", label: "2. สร้างข้อสอบ" },
+      { id: "bank", href: "/admin/questions/bank", label: "3. ตรวจและอนุมัติ" },
+      { id: "calibration", href: "/admin/questions/calibration", label: "4. ปรับปรุงจากผลจริง" },
+      { id: "framework", href: "/admin/questions/framework", label: "ตั้งค่าขอบเขต" },
     ]} />
   );
 }

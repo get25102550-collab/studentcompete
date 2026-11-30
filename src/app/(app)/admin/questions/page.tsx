@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import type { ReactNode } from "react";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { bankReady, requireReviewer } from "@/lib/question-bank/db";
 import { FLAG_LABELS, type Flag } from "@/lib/question-bank/stats";
 import { thDateTime } from "@/lib/format";
 import { Card, StatCard, LinkButton } from "@/components/ui/core";
-import { Alert, ProgressBar } from "@/components/ui/feedback";
+import { ProgressBar } from "@/components/ui/feedback";
 import { Grid, Page, PageHeader } from "@/components/ui/page";
 import { NotReady, QbTabs } from "./shared";
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "คลังข้อสอบแล
 
 export default async function QuestionBankOverview() {
   await requireReviewer();
-  const header = <PageHeader title="คลังข้อสอบและการปรับเทียบ" description="สร้างข้อสอบด้วย AI ภายในขอบเขตที่อนุมัติ ตรวจก่อนเผยแพร่ วิเคราะห์ผลจากคำตอบจริง และปรับปรุงโดยมีคนอนุมัติทุกครั้ง" />;
+  const header = <PageHeader title="คลังข้อสอบ" description="AI ช่วยออกข้อสอบ คนอนุมัติก่อนนักเรียนเห็น แล้วระบบดูผลจากคำตอบจริงเพื่อเสนอการปรับปรุง" />;
   if (!(await bankReady())) return <Page>{header}<NotReady /></Page>;
   const admin = createAdminClient();
 
@@ -37,35 +37,37 @@ export default async function QuestionBankOverview() {
   const { data: stats } = lastRun ? await admin.from("question_performance_statistics").select("question_version_id,flags,sample_tier,valid_responses").eq("run_id", lastRun.id) : { data: [] };
   const flagCount = new Map<Flag, number>();
   for (const s of stats ?? []) for (const f of s.flags as Flag[]) flagCount.set(f, (flagCount.get(f) ?? 0) + 1);
-  const validTotal = (stats ?? []).reduce((s, x) => s + x.valid_responses, 0);
   const tierCount = (t: string) => (stats ?? []).filter((s) => s.sample_tier === t).length;
 
   return (
     <Page>
       {header}
       <QbTabs active="overview" />
-      {!!openRequests && <Alert tone="warning" title={`มีแบบประเมินที่ข้อสอบไม่พอ ${openRequests} รายการ`} action={<LinkButton href="/admin/questions/generate" size="sm">ไปสร้างข้อสอบ</LinkButton>}>นักเรียนเริ่มแบบประเมินมาตรฐานไม่ได้จนกว่าคลังจะมีข้อสอบครบตาม blueprint</Alert>}
+      <Card title="สิ่งที่ต้องทำตอนนี้">
+        <div className="stack-sm">
+          <TodoRow n={openRequests ?? 0} text="แบบประเมินที่ข้อสอบยังไม่พอ" href="/admin/questions/generate" cta="สร้างข้อสอบ" />
+          <TodoRow n={pending.length} text="ข้อสอบใหม่ที่รอคนอนุมัติ" href="/admin/questions/bank?status=pending" cta="ตรวจข้อสอบ" />
+          <TodoRow n={openRecs ?? 0} text="ข้อเสนอปรับปรุงข้อสอบที่รอตัดสิน" href="/admin/questions/calibration" cta="ดูข้อเสนอ" />
+        </div>
+      </Card>
       <Grid min={200}>
-        <StatCard label="ข้อสอบที่ใช้งานอยู่" value={active.length} caption={`ทั้งหมด ${vs.length} เวอร์ชัน`} />
-        <StatCard label="รอคนตรวจ/อนุมัติ" value={pending.length} caption="ยังไม่เข้าแบบประเมิน" />
-        <StatCard label="คำตอบทั้งหมด" value={totalResponses ?? 0} caption={`ใช้วิเคราะห์ได้ ${validTotal} (รอบล่าสุด)`} />
+        <StatCard label="ข้อสอบที่นักเรียนใช้อยู่" value={active.length} />
+        <StatCard label="คำตอบทั้งหมด" value={totalResponses ?? 0} />
         <StatCard label="นักเรียนที่ตอบ (8 สัปดาห์)" value={students} />
-        <StatCard label="ข้อเสนอปรับเทียบที่รอตัดสิน" value={openRecs ?? 0} />
       </Grid>
       <Grid min={320}>
-        <Card title="การกระจายความยากของข้อที่ใช้งาน">
+        <Card title="จำนวนข้อที่ใช้อยู่ แยกตามความยาก">
           <div className="stack-sm">
             {byD.map((n, i) => <ProgressBar key={i} label={`D${i + 1}`} value={n} max={Math.max(1, ...byD)} valueText={`${n} ข้อ`} size="sm" />)}
           </div>
         </Card>
-        <Card title="ข้อที่ต้องตรวจจากสถิติ" subtitle={lastRun ? `วิเคราะห์ล่าสุด ${thDateTime(lastRun.finished_at!)}` : "ยังไม่เคยวิเคราะห์"}>
+        <Card title="ข้อที่ผลดูผิดปกติ" subtitle={lastRun ? `วิเคราะห์ล่าสุด ${thDateTime(lastRun.finished_at!)}` : "ยังไม่เคยวิเคราะห์"}>
           {!flagCount.size ? <p className="sc-body-sm sc-muted" style={{ margin: 0 }}>ยังไม่มีข้อที่ถูกแจ้งเตือน (หรือข้อมูลยังไม่พอ)</p> : (
             <div className="stack-sm">
               {[...flagCount].sort((a, b) => b[1] - a[1]).map(([f, n]) => <div key={f} className="row" style={{ justifyContent: "space-between" }}><span className="sc-body-sm">{FLAG_LABELS[f]}</span><strong>{n}</strong></div>)}
             </div>
           )}
-          <p className="sc-body-sm sc-muted" style={{ margin: 0 }}>ข้อมูลไม่พอ {tierCount("insufficient")} · เบื้องต้น {tierCount("preliminary")} · พร้อมปรับเทียบ {tierCount("candidate") + tierCount("reliable")} ข้อ</p>
-          <Link href="/admin/questions/calibration" className="sc-body-sm">ไปศูนย์ปรับเทียบ</Link>
+          <p className="sc-body-sm sc-muted" style={{ margin: 0 }}>ข้อมูลยังน้อย {tierCount("insufficient") + tierCount("preliminary")} ข้อ · ข้อมูลพอให้ปรับปรุง {tierCount("candidate") + tierCount("reliable")} ข้อ</p>
         </Card>
         <Card title="แนวโน้ม 8 สัปดาห์" subtitle="จำนวนคำตอบต่อสัปดาห์ และอัตราตอบถูกเฉลี่ย">
           <div className="stack-sm">
@@ -90,4 +92,13 @@ async function weeklyTrend(admin: ReturnType<typeof createAdminClient>) {
     return { label: new Date(start).toLocaleDateString("th-TH", { day: "numeric", month: "short" }), n: rows.length, acc: answered.length ? answered.filter((r) => r.is_correct).length / answered.length : null };
   });
   return { students, weeks };
+}
+
+function TodoRow({ n, text, href, cta }: { n: number; text: ReactNode; href: string; cta: string }) {
+  return (
+    <div className="row" style={{ justifyContent: "space-between" }}>
+      <span className="row sc-body-sm" style={{ gap: 8 }}><strong style={{ fontSize: 18, minWidth: 24, color: n ? "var(--color-text-heading)" : "var(--color-text-muted)" }}>{n}</strong>{text}</span>
+      {n ? <LinkButton href={href} size="sm">{cta}</LinkButton> : <span className="sc-body-sm sc-muted">ไม่มีค้าง</span>}
+    </div>
+  );
 }

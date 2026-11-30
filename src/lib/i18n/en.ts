@@ -1,6 +1,9 @@
+import { QB_EXACT, QB_PATTERNS } from "./en-question-bank";
+
 // Generated from the Thai UI strings in src/ (scripts/i18n-extract). Thai text is the key.
 // Edit translations here; add new Thai strings by re-running the extractor.
 export const EN_EXACT: Record<string, string> = {
+  ...QB_EXACT,
  "· AI วิเคราะห์ทักษะไม่สำเร็จ กดวิเคราะห์ใหม่ได้ด้านล่าง": "· AI skill analysis failed. You can run it again below",
  "(สร้าง embedding ไม่สำเร็จ การค้นหาเชิงความหมายจะใช้ไม่ได้กับรายการนี้จนกว่าจะบันทึกใหม่)": "(Could not create the embedding, so semantic search will not work for this item until you save it again)",
  "งานนี้ถูกตรวจไปแล้ว": "This submission has already been reviewed",
@@ -1813,5 +1816,6 @@ export const EN_PATTERNS: [string, string][] = [
  [
   "ม.{}",
   "M.{}"
- ]
+ ],
+  ...QB_PATTERNS
 ];

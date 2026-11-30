@@ -17,7 +17,7 @@ type SP = { skill?: string; level?: string; d?: string; status?: string; objecti
 export default async function BankPage({ searchParams }: { searchParams: Promise<SP> }) {
   await requireReviewer();
   const sp = await searchParams;
-  const header = <PageHeader title="คลังข้อสอบ" description="ทุกเวอร์ชันของทุกข้อ เวอร์ชันที่เผยแพร่แล้วแก้ไม่ได้ การแก้จะสร้างเวอร์ชันใหม่เสมอ" />;
+  const header = <PageHeader title="ตรวจและอนุมัติข้อสอบ" description="นักเรียนเห็นเฉพาะข้อที่อนุมัติแล้ว ถ้าต้องแก้ข้อไหน ระบบจะเก็บฉบับเดิมไว้และสร้างฉบับใหม่ให้อนุมัติอีกครั้ง" />;
   if (!(await bankReady())) return <Page>{header}<NotReady /></Page>;
   const admin = createAdminClient();
   const { skills } = await getCatalog();
@@ -27,14 +27,14 @@ export default async function BankPage({ searchParams }: { searchParams: Promise
   if (sp.skill) bq = bq.eq("skill_id", Number(sp.skill));
   if (sp.level) bq = bq.eq("proficiency_level", Number(sp.level));
   if (sp.objective) bq = bq.eq("objective_id", Number(sp.objective));
-  const { data: bank } = await bq.limit(2000);
+  const { data: bank } = await bq.order("created_at", { ascending: false }).limit(2000);
   const bankById = new Map((bank ?? []).map((b) => [b.id, b]));
   const ids = [...bankById.keys()];
   let rows: { id: string; question_id: string; version: number; prompt: string; difficulty: number; status: string; source: string; created_at: string }[] = [];
-  for (let i = 0; i < ids.length && rows.length < 300; i += 200) {
-    let vq = admin.from("question_versions").select("id,question_id,version,prompt,difficulty,status,source,created_at").in("question_id", ids.slice(i, i + 200));
+  for (let i = 0; i < ids.length && rows.length < 300; i += 100) {
+    let vq = admin.from("question_versions").select("id,question_id,version,prompt,difficulty,status,source,created_at").in("question_id", ids.slice(i, i + 100));
     if (sp.d) vq = vq.eq("difficulty", Number(sp.d));
-    if (sp.status) vq = vq.eq("status", sp.status);
+    if (sp.status === "pending") vq = vq.in("status", ["validated", "needs_review"]); else if (sp.status) vq = vq.eq("status", sp.status);
     if (sp.q) vq = vq.ilike("prompt", `%${sp.q.replace(/[%_]/g, "")}%`);
     const { data } = await vq.order("created_at", { ascending: false }).limit(300);
     rows = rows.concat(data ?? []);
@@ -54,7 +54,7 @@ export default async function BankPage({ searchParams }: { searchParams: Promise
           <select name="objective" defaultValue={sp.objective ?? ""} aria-label="ทักษะย่อย"><option value="">ทุกทักษะย่อย</option>{(objectives ?? []).map((o) => <option key={o.id} value={o.id}>{o.code} {o.subskill_name_th}{o.is_active ? "" : " (เวอร์ชันเก่า)"}</option>)}</select>
           <select name="d" defaultValue={sp.d ?? ""} aria-label="ความยาก"><option value="">ทุกความยาก</option>{[1, 2, 3, 4, 5].map((d) => <option key={d} value={d}>D{d}</option>)}</select>
           <select name="status" defaultValue={sp.status ?? ""} aria-label="สถานะ">
-            <option value="">ทุกสถานะ</option><option value="needs_review">ต้องให้คนตรวจ</option><option value="validated">ผ่านการตรวจ รออนุมัติ</option><option value="approved">ใช้งานอยู่</option><option value="rejected">ไม่ผ่าน</option><option value="superseded">ถูกแทนที่</option><option value="retired">เลิกใช้</option>
+            <option value="">ทุกสถานะ</option><option value="pending">รอคนอนุมัติ (ทั้งหมด)</option><option value="needs_review">ต้องให้คนตรวจ</option><option value="validated">ผ่านการตรวจ รออนุมัติ</option><option value="approved">ใช้งานอยู่</option><option value="rejected">ไม่ผ่าน</option><option value="superseded">ถูกแทนที่</option><option value="retired">เลิกใช้</option>
           </select>
           <input name="q" defaultValue={sp.q ?? ""} placeholder="ค้นหาในโจทย์" />
           <button className="sc-btn sc-btn--outline sc-btn--sm" type="submit">กรอง</button>

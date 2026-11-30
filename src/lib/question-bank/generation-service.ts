@@ -75,8 +75,8 @@ async function existingPrompts(admin: Admin, skillId: number) {
   const ids = (bank ?? []).map((b) => b.id);
   if (!ids.length) return [];
   const out: { id: string; prompt: string; hash: string }[] = [];
-  for (let i = 0; i < ids.length; i += 200) {
-    const { data } = await admin.from("question_versions").select("id,prompt,code,content_hash,status").in("question_id", ids.slice(i, i + 200)).neq("status", "rejected");
+  for (let i = 0; i < ids.length; i += 100) {
+    const { data } = await admin.from("question_versions").select("id,prompt,code,content_hash,status").in("question_id", ids.slice(i, i + 100)).neq("status", "rejected");
     for (const v of data ?? []) out.push({ id: v.id, prompt: `${v.prompt}${v.code ?? ""}`, hash: v.content_hash });
   }
   return out;

@@ -35,9 +35,8 @@ test("student takes a standardized bank assessment; admin sees the bank and cali
   await signUp(page, `นักเรียนคลัง ${id.slice(-6)}`, `qb-${id}@example.test`);
   await onboard(page);
   await page.goto("/assessments");
-  await expect(page.getByRole("heading", { name: /แบบประเมินตามระดับ/ })).toBeVisible();
-  const card = page.locator("section.sc-card", { hasText: "การเขียนโปรแกรม Python" }).filter({ hasText: "มาตรฐาน" }).first();
-  await card.locator("form", { hasText: "เริ่ม" }).first().getByRole("button").click();
+  const card = page.locator("section.sc-card", { hasText: "การเขียนโปรแกรม Python" }).filter({ hasText: "สอบวัดระดับ 1" }).first();
+  await card.getByRole("button", { name: "เริ่มสอบ" }).click();
   await page.waitForURL(/\/assessments\/bank\/[0-9a-f-]{36}$/);
   await page.screenshot({ path: "test-results/qb-take.png", fullPage: true });
 
@@ -57,7 +56,7 @@ test("student takes a standardized bank assessment; admin sees the bank and cali
   // Make this account an admin and look at the admin pages.
   const [prof] = await (await request.get(rest(`profiles?select=id&full_name=eq.${encodeURIComponent(`นักเรียนคลัง ${id.slice(-6)}`)}`), { headers: H })).json();
   await request.post(rest("app_admins"), { headers: H, data: { user_id: prof.id } });
-  for (const [path, text] of [["/admin/questions", "ข้อสอบที่ใช้งานอยู่"], ["/admin/questions/bank", id], ["/admin/questions/generate", "ขอบเขตที่อนุมัติ"], ["/admin/questions/calibration", "วิเคราะห์ตอนนี้"], ["/admin/questions/framework", "ความครอบคลุมของจุดประสงค์"]] as const) {
+  for (const [path, text] of [["/admin/questions", "สิ่งที่ต้องทำตอนนี้"], ["/admin/questions/bank", id], ["/admin/questions/generate", "ขอบเขตที่อนุมัติ"], ["/admin/questions/calibration", "วิเคราะห์ตอนนี้"], ["/admin/questions/framework", "ความครอบคลุมของจุดประสงค์"]] as const) {
     await page.goto(path);
     await expect(page.getByText(text).first()).toBeVisible();
     await page.screenshot({ path: `test-results/qb-admin-${path.split("/").pop()}.png`, fullPage: true });
@@ -70,4 +69,15 @@ test("student takes a standardized bank assessment; admin sees the bank and cali
   await expect(page.getByText("ประวัติเวอร์ชัน")).toBeVisible();
   await expect(page.getByText("สถิติจากคำตอบจริง")).toBeVisible();
   await page.screenshot({ path: "test-results/qb-admin-question.png", fullPage: true });
+
+  // English mode translates the new pages too.
+  await page.goto("/admin/questions");
+  await page.getByRole("button", { name: "Switch to English" }).click();
+  await expect(page.getByText("To do now")).toBeVisible();
+  await expect(page.getByText("สิ่งที่ต้องทำตอนนี้")).toHaveCount(0);
+  await page.goto("/admin/questions/calibration");
+  await expect(page.getByRole("button", { name: "Analyze now" })).toBeVisible();
+  await page.goto("/assessments");
+  await expect(page.getByText("Level 1 test").first()).toBeVisible();
+  await page.screenshot({ path: "test-results/qb-assessments-en.png", fullPage: true });
 });

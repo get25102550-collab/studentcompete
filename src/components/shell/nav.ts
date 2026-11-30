@@ -6,13 +6,13 @@ export const NAV: NavNode[] = [
   { id: "explore", label: "สำรวจ", icon: "compass", children: [
     { href: "/competitions", label: "ค้นหาการแข่งขัน" },
     { href: "/competitions/matches", label: "AI จับคู่การแข่งขัน" },
+    { href: "/skills/gaps", label: "ช่องว่างทักษะ" },
     { href: "/learn", label: "แหล่งเรียนรู้" },
   ] },
   { id: "development", label: "การพัฒนาของฉัน", icon: "sprout", children: [
     { href: "/profile", label: "โปรไฟล์นักเรียน" },
     { href: "/assessments", label: "แบบประเมินทักษะ" },
     { href: "/skills", label: "รายงานทักษะ" },
-    { href: "/skills/gaps", label: "ช่องว่างทักษะ" },
     { href: "/learning-path", label: "เส้นทางการเรียนรู้" },
     { href: "/growth", label: "ติดตามการเติบโต" },
   ] },

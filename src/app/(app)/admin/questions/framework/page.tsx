@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "กรอบสมรรถนะแ
 
 export default async function FrameworkPage() {
   await requireReviewer();
-  const header = <PageHeader title="กรอบสมรรถนะ ขอบเขต และ blueprint" description="ขอบเขตเนื้อหาและโครงสร้างแบบประเมินเปลี่ยนได้โดยผู้ดูแลเท่านั้น ทุกการเปลี่ยนแปลงสร้างเวอร์ชันใหม่และบันทึกประวัติ ไม่มีการปรับกรอบอัตโนมัติจากคำตอบของนักเรียน" />;
+  const header = <PageHeader title="ตั้งค่าขอบเขต" description="กำหนดว่า AI ออกข้อสอบเรื่องอะไรได้บ้าง และแต่ละแบบประเมินมีกี่ข้อ ความยากแค่ไหน การแก้ทุกครั้งเก็บประวัติไว้" />;
   if (!(await bankReady())) return <Page>{header}<NotReady /></Page>;
   const admin = createAdminClient();
   const fullAdmin = await isAdmin();

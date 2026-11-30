@@ -17,7 +17,7 @@ export const metadata: Metadata = { title: "สร้างข้อสอบด
 export default async function GeneratePage({ searchParams }: { searchParams: Promise<{ objective?: string; d?: string; n?: string; req?: string }> }) {
   await requireReviewer();
   const sp = await searchParams;
-  const header = <PageHeader title="สร้างข้อสอบด้วย AI" description="AI ออกข้อสอบได้เฉพาะในขอบเขตของจุดประสงค์ที่เลือก แล้วทุกข้อผ่านการตรวจ 8 ขั้น ข้อที่ผ่านยังต้องให้คนอนุมัติก่อนนักเรียนจะเห็น" />;
+  const header = <PageHeader title="สร้างข้อสอบด้วย AI" description="เลือกหัวข้อและความยาก AI จะออกข้อสอบเฉพาะในหัวข้อนั้น แล้วระบบตรวจให้อัตโนมัติ ข้อที่ได้ต้องให้คนอนุมัติก่อนนักเรียนจะเห็น" />;
   if (!(await bankReady())) return <Page>{header}<NotReady /></Page>;
   const admin = createAdminClient();
   const { byId } = await getCatalog();

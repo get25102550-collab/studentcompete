@@ -34,8 +34,8 @@ export async function runCalibration(admin: Admin, trigger: "manual" | "schedule
     // Attempt-level facts: completion, student's level at start, total score for rest-score.
     const attemptIds = [...new Set(rows.map((r) => r.attempt_id))];
     const attempts = new Map<string, { status: string; level: number | null }>();
-    for (let i = 0; i < attemptIds.length; i += 300) {
-      const { data } = await admin.from("bank_attempts").select("id,status,student_level_at_start").in("id", attemptIds.slice(i, i + 300));
+    for (let i = 0; i < attemptIds.length; i += 100) {
+      const { data } = await admin.from("bank_attempts").select("id,status,student_level_at_start").in("id", attemptIds.slice(i, i + 100));
       for (const a of data ?? []) attempts.set(a.id, { status: a.status, level: a.student_level_at_start });
     }
     const perAttempt = new Map<string, { n: number; c: number }>();
@@ -58,8 +58,8 @@ export async function runCalibration(admin: Admin, trigger: "manual" | "schedule
 
     const versionIds = [...new Set(rows.map((r) => r.question_version_id))];
     const versions = new Map<string, { choices: Choice[]; correct_choice: string; difficulty: number }>();
-    for (let i = 0; i < versionIds.length; i += 300) {
-      const { data } = await admin.from("question_versions").select("id,choices,correct_choice,difficulty").in("id", versionIds.slice(i, i + 300));
+    for (let i = 0; i < versionIds.length; i += 100) {
+      const { data } = await admin.from("question_versions").select("id,choices,correct_choice,difficulty").in("id", versionIds.slice(i, i + 100));
       for (const v of data ?? []) versions.set(v.id, { choices: v.choices as Choice[], correct_choice: v.correct_choice, difficulty: v.difficulty });
     }
     const { data: openRecs } = await admin.from("calibration_recommendations").select("question_version_id").eq("status", "open");

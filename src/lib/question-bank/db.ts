@@ -89,8 +89,13 @@ export async function approvedPool(admin: Admin, skillId: number, level: number)
   const { data: bank } = await admin.from("question_bank").select("id,objective_id,current_version_id").eq("skill_id", skillId).eq("proficiency_level", level).eq("is_retired", false).not("current_version_id", "is", null);
   const ids = (bank ?? []).map((b) => b.current_version_id!) as string[];
   if (!ids.length) return [];
-  const { data: versions } = await admin.from("question_versions").select("id,question_id,difficulty,status").in("id", ids).eq("status", "approved");
-  const byId = new Map((versions ?? []).map((v) => [v.id, v]));
+  // Chunked: a long id list in one request exceeds the URL length limit and returns nothing.
+  const byId = new Map<string, { id: string; difficulty: number }>();
+  for (let i = 0; i < ids.length; i += 100) {
+    const { data, error } = await admin.from("question_versions").select("id,difficulty").in("id", ids.slice(i, i + 100)).eq("status", "approved");
+    if (error) throw new Error(error.message);
+    for (const v of data ?? []) byId.set(v.id, v);
+  }
   return (bank ?? []).flatMap((b) => {
     const v = byId.get(b.current_version_id!);
     return v ? [{ versionId: v.id, questionId: b.id, objectiveId: b.objective_id, difficulty: v.difficulty }] : [];
