@@ -9,6 +9,7 @@ export const PORTFOLIO_TABS = [
   { href: "/portfolio/achievements", id: "achievements", label: "ความสำเร็จ" },
   { href: "/portfolio/certificates", id: "certificates", label: "ใบประกาศ" },
   { href: "/portfolio/evidence", id: "evidence", label: "หลักฐานทักษะ" },
+  { href: "/portfolio/import", id: "import", label: "นำเข้าจากไฟล์ (AI)" },
 ];
 
 /** Signed URLs for the signed-in owner's own files (storage RLS checks ownership). */

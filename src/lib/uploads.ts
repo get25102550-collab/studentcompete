@@ -25,7 +25,7 @@ const EXT: Record<string, string> = {
 };
 
 /** Magic-byte sniffing so a renamed file can't pass as an image or PDF. */
-async function sniff(file: File): Promise<string | null> {
+export async function sniff(file: Blob): Promise<string | null> {
   const b = new Uint8Array(await file.slice(0, 12).arrayBuffer());
   const starts = (...sig: number[]) => sig.every((v, i) => b[i] === v);
   if (starts(0xff, 0xd8, 0xff)) return "image/jpeg";

@@ -54,14 +54,16 @@ export const SYSTEM_RULES = `คุณเป็นที่ปรึกษาก
 - น้ำเสียงแบบพี่เลี้ยง ตรงไปตรงมา ให้กำลังใจโดยไม่เกินจริง ไม่ใช้อีโมจิ
 - ตอบเป็นภาษาไทย กระชับ`;
 
-async function underRateLimit(userId: string, limit = LIMIT) {
+async function underRateLimit(userId: string, limit = LIMIT, feature?: string) {
   const supabase = await createClient();
   const since = new Date(Date.now() - 3600_000).toISOString();
-  const { count } = await supabase
+  let q = supabase
     .from("ai_usage")
     .select("id", { count: "exact", head: true })
     .eq("user_id", userId)
     .gte("created_at", since);
+  if (feature) q = q.eq("feature", feature);
+  const { count } = await q;
   return (count ?? 0) < limit;
 }
 
@@ -99,15 +101,23 @@ export async function generateStructured<T extends z.ZodType>(opts: {
   looseSchema?: boolean;
   /** Calls per hour for this user, counting every AI feature. Default: AI_RATE_LIMIT_PER_HOUR (30). */
   rateLimit?: number;
+  /** Extra cap on calls per hour for this feature alone (for expensive calls such as file analysis). */
+  featureLimit?: number;
+  /** Files (PDF or images) sent with the prompt, as base64. */
+  files?: { mimeType: string; data: string }[];
 }): Promise<AiResult<z.infer<T>>> {
   const g = ai();
   if (!g) return { ok: false, reason: "not_configured" };
   if (!(await underRateLimit(opts.userId, opts.rateLimit))) return { ok: false, reason: "rate_limited" };
+  if (opts.featureLimit != null && !(await underRateLimit(opts.userId, opts.featureLimit, opts.feature))) return { ok: false, reason: "rate_limited" };
 
   try {
     const { value: res, model } = await withModels((model) => g.models.generateContent({
       model,
-      contents: [{ role: "user", parts: [{ text: `${opts.instruction}\n\nINPUT (JSON):\n${JSON.stringify(opts.input)}` }] }],
+      contents: [{ role: "user", parts: [
+        ...(opts.files ?? []).map((f) => ({ inlineData: { mimeType: f.mimeType, data: f.data } })),
+        { text: `${opts.instruction}\n\nINPUT (JSON):\n${JSON.stringify(opts.input)}` },
+      ] }],
       config: {
         systemInstruction: opts.system ?? (opts.language === "en"
           ? SYSTEM_RULES.replace("- ตอบเป็นภาษาไทย กระชับ", "- Answer in clear, concise English. Level names: Beginner, Basic, Intermediate, Advanced")

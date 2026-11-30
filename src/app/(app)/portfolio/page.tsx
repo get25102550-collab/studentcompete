@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Award, ExternalLink, FileBadge, FolderOpen, Globe, Lock, Medal, Settings, Trophy } from "@/components/ui/icons";
+import { Award, ExternalLink, FileBadge, FolderOpen, Globe, Lock, Medal, Settings, Sparkles, Trophy } from "@/components/ui/icons";
 import { requireOnboardedUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { getCatalog, getMyLatestResults } from "@/lib/data/skills";
@@ -33,8 +33,11 @@ export default async function PortfolioOverview() {
   return (
     <Page>
       <PageHeader title="Portfolio" description="รวบรวมผลงาน ประวัติการแข่งขัน ความสำเร็จ ใบประกาศ และหลักฐานทักษะที่ตรวจสอบได้"
-        actions={isPublic ? <LinkButton href={`/p/${profile.public_handle}`} variant="outline" icon={ExternalLink} external>ดูหน้าสาธารณะ</LinkButton>
-          : <LinkButton href="/settings#privacy" variant="outline" icon={Settings}>ตั้งค่าการแสดงผล</LinkButton>} />
+        actions={<>
+          <LinkButton href="/portfolio/import" variant="outline" icon={Sparkles}>นำเข้าจากไฟล์ด้วย AI</LinkButton>
+          {isPublic ? <LinkButton href={`/p/${profile.public_handle}`} variant="outline" icon={ExternalLink} external>ดูหน้าสาธารณะ</LinkButton>
+            : <LinkButton href="/settings#privacy" variant="outline" icon={Settings}>ตั้งค่าการแสดงผล</LinkButton>}
+        </>} />
       <LinkTabs tabs={PORTFOLIO_TABS} active="overview" />
       {isPublic ? (
         <Alert tone="success" title="Portfolio สาธารณะเปิดอยู่">ทุกคนที่มีลิงก์ <Link href={`/p/${profile.public_handle}`}>/p/{profile.public_handle}</Link> เห็นเฉพาะรายการที่คุณตั้งเป็น “แสดงต่อสาธารณะ”{profile.show_skills_public ? " และระดับทักษะที่ประเมินแล้ว" : ""}</Alert>
@@ -75,8 +78,8 @@ export default async function PortfolioOverview() {
         </Card>
       </TwoCol>
       {total === 0 && (
-        <Card><EmptyState icon={FolderOpen} title="เริ่มสร้าง portfolio" description="เพิ่มโครงการหรือประวัติการแข่งขันชิ้นแรก แล้วผูกกับทักษะเพื่อใช้เป็นหลักฐาน"
-          primary={<LinkButton href="/portfolio/projects" size="sm">เพิ่มโครงการ</LinkButton>} secondary={<LinkButton href="/portfolio/history" size="sm" variant="outline">เพิ่มประวัติการแข่งขัน</LinkButton>} /></Card>
+        <Card><EmptyState icon={FolderOpen} title="เริ่มสร้าง portfolio" description="มีไฟล์ portfolio อยู่แล้ว ให้ AI ช่วยกรอกจากไฟล์ได้ หรือเพิ่มโครงการและประวัติการแข่งขันเองทีละรายการ"
+          primary={<LinkButton href="/portfolio/import" size="sm" icon={Sparkles}>นำเข้าจากไฟล์ด้วย AI</LinkButton>} secondary={<LinkButton href="/portfolio/projects" size="sm" variant="outline">เพิ่มโครงการเอง</LinkButton>} /></Card>
       )}
     </Page>
   );

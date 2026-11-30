@@ -28,6 +28,7 @@ export const NAV: NavNode[] = [
     { href: "/portfolio/achievements", label: "รางวัลและความสำเร็จ" },
     { href: "/portfolio/certificates", label: "ใบประกาศ" },
     { href: "/portfolio/evidence", label: "หลักฐานทักษะ" },
+    { href: "/portfolio/import", label: "นำเข้าจากไฟล์ (AI)" },
   ] },
 ];
 
