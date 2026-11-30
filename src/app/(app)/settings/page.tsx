@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { KeyRound, LogOut, ShieldCheck, Trash2 } from "@/components/ui/icons";
 import { createClient } from "@/lib/supabase/server";
@@ -69,6 +70,7 @@ export default async function SettingsPage() {
           </ActionForm>
         </div>
       </Card>
+      <p className="sc-body-sm sc-muted" style={{ margin: 0, textAlign: "center" }}><Link href="/legal/privacy">นโยบายความเป็นส่วนตัว</Link> · <Link href="/legal/terms">ข้อกำหนดการใช้งาน</Link></p>
     </Page>
   );
 }

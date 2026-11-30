@@ -33,6 +33,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <SubmitButton size="lg" block pendingText="กำลังเข้าสู่ระบบ">เข้าสู่ระบบ</SubmitButton>
       </ActionForm>
       <p className="sc-body-sm sc-muted" style={{ margin: 0, textAlign: "center" }}><Link href="/admin/login">เข้าสู่ระบบสำหรับผู้ดูแลระบบ</Link></p>
+      <p className="sc-body-sm sc-muted" style={{ margin: 0, textAlign: "center" }}><Link href="/legal/terms">ข้อกำหนดการใช้งาน</Link> · <Link href="/legal/privacy">นโยบายความเป็นส่วนตัว</Link></p>
     </>
   );
 }
