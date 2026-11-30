@@ -1390,11 +1390,20 @@ export const EN_EXACT: Record<string, string> = {
  "AI วิเคราะห์": "AI analysis",
  "ผู้จัดไม่ได้ระบุทักษะที่ต้องการ AI กำลังวิเคราะห์จากรายละเอียดการแข่งขัน…": "The organizer did not list required skills. AI is analysing the competition details…",
  "ผู้จัดไม่ได้ระบุทักษะที่ต้องการ AI จึงวิเคราะห์จากรายละเอียดการแข่งขัน ใช้เป็นแนวทางเตรียมตัวเท่านั้น ยังไม่ผ่านการตรวจโดยผู้ดูแล และไม่ใช้คำนวณหมวดคำแนะนำ": "The organizer did not list required skills, so AI analysed the competition details. Use this only as a guide to prepare. It has not been checked by an admin and is not used to set the recommendation",
- "ผู้จัดไม่ได้ระบุทักษะ รายการนี้ AI วิเคราะห์จากรายละเอียดการแข่งขัน ใช้เป็นแนวทางเตรียมตัวเท่านั้น": "The organizer did not list skills. AI analysed the competition details to make this list. Use it only as a guide to prepare"
+ "ผู้จัดไม่ได้ระบุทักษะ รายการนี้ AI วิเคราะห์จากรายละเอียดการแข่งขัน ใช้เป็นแนวทางเตรียมตัวเท่านั้น": "The organizer did not list skills. AI analysed the competition details to make this list. Use it only as a guide to prepare",
+ "AI แนะนำ": "AI suggested",
+ "ผู้จัดไม่ได้ระบุทักษะ ทักษะด้านล่าง AI วิเคราะห์จากรายละเอียดการแข่งขัน ยังไม่ผ่านการตรวจโดยผู้ดูแล": "The organizer did not list skills. AI analysed the competition details to suggest the skills below. They have not been checked by an admin yet",
+ "ทักษะที่การแข่งขันต้องใช้": "Skills competitions need",
+ "ให้ AI อ่านรายละเอียดการแข่งขันที่ยังไม่มีทักษะ แล้วเสนอทักษะและระดับที่ควรมี (ครั้งละ 8 รายการ) นักเรียนจะเห็นเป็น “AI แนะนำ” ทันที และจะกลายเป็นทักษะทางการเมื่อคุณกดอนุมัติในหน้าของแต่ละการแข่งขัน": "Let AI read competitions that have no skills yet and suggest the skills and levels needed (8 at a time). Students see them as “AI suggested” right away, and they become official once you approve them on each competition's page",
+ "ทุกการแข่งขันมีทักษะหรือคำแนะนำจาก AI แล้ว": "Every competition already has skills or AI suggestions"
 };
 
 /** Templates: {} is a value (number, name, date). Longest literal text first. */
 export const EN_PATTERNS: [string, string][] = [
+  ["ยังไม่มีทักษะและยังไม่เคยวิเคราะห์ {} รายการ · มีคำแนะนำจาก AI รออนุมัติ {} รายการ", "{} with no skills and never analysed · {} with AI suggestions waiting for approval"],
+  ["ให้ AI วิเคราะห์ ({} จาก {} รายการ)", "Analyse with AI ({} of {})"],
+  ["AI แนะนำ {} ทักษะ รออนุมัติ", "AI suggested {} skills, awaiting approval"],
+  ["วิเคราะห์ {} การแข่งขัน ได้คำแนะนำ {} ทักษะ รออนุมัติในหน้าของแต่ละการแข่งขัน{}", "Analysed {} competitions and got {} skill suggestions to approve on each competition's page{}"],
   ["ลิงก์ portfolio ของคุณคือ /p/{} และจะไม่เปลี่ยนตามชื่อ", "Your portfolio link is /p/{} and does not change with your name"],
   ["ใช้ AI วิเคราะห์ไฟล์ได้ {} ครั้งต่อชั่วโมง ลองใหม่ภายหลัง", "AI file analysis is limited to {} runs per hour. Try again later"],
   ["ไฟล์ {} ไม่รองรับ ใช้ได้เฉพาะ PDF, JPG, PNG หรือ WebP", "The file {} is not supported. Use PDF, JPG, PNG or WebP"],

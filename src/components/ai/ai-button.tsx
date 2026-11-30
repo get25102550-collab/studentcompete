@@ -17,6 +17,7 @@ export function AiButton({ action, children, variant = "outline", size = "sm" }:
     <div className="stack-sm" style={{ alignItems: "flex-start" }}>
       <form action={run}><Button type="submit" variant={variant} size={size} icon={Sparkles} loading={pending} disabled={pending}>{pending ? "AI กำลังวิเคราะห์" : children}</Button></form>
       {state.error && <FieldMessage tone="warning">{state.error}</FieldMessage>}
+      {state.ok && state.message && <FieldMessage tone="success">{state.message}</FieldMessage>}
     </div>
   );
 }

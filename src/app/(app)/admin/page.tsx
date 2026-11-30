@@ -7,19 +7,28 @@ import { thDate } from "@/lib/format";
 import { Badge, Card, LinkButton } from "@/components/ui/core";
 import { Alert, EmptyState } from "@/components/ui/feedback";
 import { Page, PageHeader } from "@/components/ui/page";
+import { AiButton } from "@/components/ai/ai-button";
+import { analyzeMissingSkills } from "./ai-actions";
+import { competitionsMissingSkills } from "./ai-store";
 
 export const metadata: Metadata = { title: "ผู้ดูแลระบบ" };
+// "Analyse all" runs several AI calls in one request.
+export const maxDuration = 120;
 
 export default async function AdminHome({ searchParams }: { searchParams: Promise<{ deleted?: string }> }) {
   const sp = await searchParams;
   await requireAdmin();
   const supabase = await createClient();
-  const [{ data: comps }, { count }, { count: imports }, { count: entries }] = await Promise.all([
+  const [{ data: comps }, { count }, { count: imports }, { count: entries }, missing, { data: pendingSugg }] = await Promise.all([
     supabase.from("competitions").select("id,title,organizer,category,deadline,is_published,is_sample,source_checked_at").order("created_at", { ascending: false }),
     supabase.from("practical_submissions").select("id", { count: "exact", head: true }).eq("status", "submitted"),
     supabase.from("competition_imports").select("id", { count: "exact", head: true }).eq("status", "pending"),
     supabase.from("option_entries").select("id", { count: "exact", head: true }).eq("status", "pending"),
+    competitionsMissingSkills(),
+    supabase.from("competition_skill_suggestions").select("competition_id").eq("status", "pending"),
   ]);
+  const pendingByComp = new Map<string, number>();
+  for (const s of pendingSugg ?? []) pendingByComp.set(s.competition_id, (pendingByComp.get(s.competition_id) ?? 0) + 1);
   return (
     <Page>
       <PageHeader title="ผู้ดูแลระบบ" description="จัดการข้อมูลการแข่งขันที่ตรวจสอบแล้ว และตรวจงานปฏิบัติจริงตามเกณฑ์"
@@ -30,6 +39,11 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
           <LinkButton href="/admin/reviews" variant="outline" icon={ClipboardCheck}>ตรวจงาน{count ? ` (${count})` : ""}</LinkButton></div>} />
       {sp.deleted && <Alert tone="success">ลบการแข่งขันแล้ว</Alert>}
       <Alert tone="info" title="ข้อมูลการแข่งขันต้องมาจากแหล่งจริง">เพิ่มเฉพาะการแข่งขันที่ตรวจสอบกับเว็บไซต์ผู้จัดแล้ว รายการ “ตัวอย่าง” มีไว้ทดสอบในเครื่องเท่านั้น และไม่ควรมีใน production</Alert>
+      <Card title={<span className="inline-form"><Sparkles size={18} aria-hidden /> ทักษะที่การแข่งขันต้องใช้</span>}
+        subtitle={`ยังไม่มีทักษะและยังไม่เคยวิเคราะห์ ${missing.length} รายการ · มีคำแนะนำจาก AI รออนุมัติ ${pendingByComp.size} รายการ`}>
+        <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>ให้ AI อ่านรายละเอียดการแข่งขันที่ยังไม่มีทักษะ แล้วเสนอทักษะและระดับที่ควรมี (ครั้งละ 8 รายการ) นักเรียนจะเห็นเป็น “AI แนะนำ” ทันที และจะกลายเป็นทักษะทางการเมื่อคุณกดอนุมัติในหน้าของแต่ละการแข่งขัน</p>
+        {missing.length > 0 && <AiButton action={analyzeMissingSkills} variant="primary">{`ให้ AI วิเคราะห์ (${Math.min(8, missing.length)} จาก ${missing.length} รายการ)`}</AiButton>}
+      </Card>
       <Card title="การแข่งขันทั้งหมด" subtitle={`${comps?.length ?? 0} รายการ`}>
         {!comps?.length ? <EmptyState title="ยังไม่มีการแข่งขัน" primary={<LinkButton href="/admin/competitions/new" size="sm">เพิ่มการแข่งขัน</LinkButton>} /> : comps.map((c) => (
           <div key={c.id} className="list-row">
@@ -38,6 +52,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
               <span className="sc-body-sm sc-muted">{c.organizer} · {c.category}{c.deadline ? ` · ปิดรับ ${thDate(c.deadline)}` : ""}{c.source_checked_at ? ` · ตรวจสอบ ${thDate(c.source_checked_at)}` : ""}</span>
             </div>
             <div className="inline-form">
+              {pendingByComp.get(c.id) ? <Link href={`/admin/competitions/${c.id}#ai-skills`}><Badge tone="info" size="sm">{`AI แนะนำ ${pendingByComp.get(c.id)} ทักษะ รออนุมัติ`}</Badge></Link> : null}
               {c.is_sample && <Badge tone="warning" size="sm">ตัวอย่าง</Badge>}
               <Badge tone={c.is_published ? "success" : "neutral"} size="sm">{c.is_published ? "เผยแพร่" : "ฉบับร่าง"}</Badge>
             </div>

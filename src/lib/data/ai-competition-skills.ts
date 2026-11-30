@@ -38,3 +38,22 @@ export async function getAiSuggestedSkills(competitionId: string, opts: { compet
     .map((r) => ({ skillId: r.skill_id!, name: byId.get(r.skill_id!)!.name_th, required: r.required_level, reason: r.reason }))
     .sort((a, b) => b.required - a.required);
 }
+
+/** Stored AI suggestions (pending, catalog skills only) for many competitions at once. Never calls the AI. */
+export async function getAiSuggestedSkillsMany(competitionIds: string[]): Promise<Map<string, AiSkill[]>> {
+  const out = new Map<string, AiSkill[]>();
+  if (!competitionIds.length) return out;
+  let admin;
+  try { admin = createAdminClient(); } catch { return out; }
+  const { byId } = await getCatalog();
+  const { data } = await admin.from("competition_skill_suggestions").select("competition_id,skill_id,required_level,reason")
+    .in("competition_id", competitionIds).eq("status", "pending").not("skill_id", "is", null);
+  for (const r of data ?? []) {
+    if (r.skill_id == null || !byId.has(r.skill_id)) continue;
+    const list = out.get(r.competition_id) ?? [];
+    list.push({ skillId: r.skill_id, name: byId.get(r.skill_id)!.name_th, required: r.required_level, reason: r.reason });
+    out.set(r.competition_id, list);
+  }
+  for (const list of out.values()) list.sort((a, b) => b.required - a.required);
+  return out;
+}

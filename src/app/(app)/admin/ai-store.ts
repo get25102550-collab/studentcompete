@@ -1,10 +1,11 @@
 import "server-only";
-import type { createClient } from "@/lib/supabase/server";
+import { createClient as createServerClient, type createClient } from "@/lib/supabase/server";
 import type { CleanSuggestions } from "@/lib/ai/competitions";
 import { checkDuplicates } from "@/lib/catalog/similarity";
 import { friendlyDbError } from "@/lib/action";
 
 type Client = Awaited<ReturnType<typeof createClient>>;
+
 
 /**
  * Add an approved skill to the catalog (or reuse one with the same name).
@@ -63,3 +64,18 @@ async function flagNewSkills(supabase: Client, list: CleanSuggestions["newSkills
   const dup = await checkDuplicates(list.map((x) => ({ names: [x.new_name_th, x.new_name_en] })), existing);
   return list.flatMap((x, i) => (dup[i].exact ? [] : [{ ...x, similar_to: dup[i].similarTo, similarity: dup[i].similarTo ? Math.round(dup[i].similarity * 100) / 100 : null }]));
 }
+
+const COMP_AI_COLS = "id,title,organizer,category,description,eligibility_levels,eligibility_note,format,team_size_min,team_size_max";
+
+/** Published competitions that have no required skills and that the AI has never analysed. */
+export async function competitionsMissingSkills() {
+  const supabase = await createServerClient();
+  const [{ data: comps }, { data: reqs }, { data: sugg }] = await Promise.all([
+    supabase.from("competitions").select(COMP_AI_COLS).eq("is_published", true).order("deadline", { ascending: true, nullsFirst: false }),
+    supabase.from("competition_requirements").select("competition_id"),
+    supabase.from("competition_skill_suggestions").select("competition_id"),
+  ]);
+  const done = new Set([...(reqs ?? []), ...(sugg ?? [])].map((r) => r.competition_id));
+  return (comps ?? []).filter((c) => !done.has(c.id));
+}
+

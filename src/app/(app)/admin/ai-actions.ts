@@ -10,7 +10,7 @@ import { AI_FAILURE_TEXT, aiConfigured, type AiFailure } from "@/lib/ai/gemini";
 import { analyzeCompetitionSkills, extractCompetition, searchCompetitions, type CleanSuggestions, type ExtractedCompetition } from "@/lib/ai/competitions";
 import { fetchPage } from "@/lib/fetch-page";
 import { getOptionLists } from "@/lib/catalog/options";
-import { createCatalogSkill, storeSkillSuggestions } from "./ai-store";
+import { competitionsMissingSkills, createCatalogSkill, storeSkillSuggestions } from "./ai-store";
 
 // Web search uses Gemini's Google Search grounding, which free-tier keys have no quota for.
 const SEARCH_FAILURE_TEXT: Partial<Record<AiFailure, string>> = {
@@ -21,6 +21,38 @@ const SEARCH_FAILURE_TEXT: Partial<Record<AiFailure, string>> = {
 const UUID = /^[0-9a-f-]{36}$/i;
 
 /* ----------------------------- skill suggestions ----------------------------- */
+
+/**
+ * Analyse, in one click, competitions that have no skills yet (a few per click so the
+ * request stays short). Results are pending suggestions for admin approval.
+ */
+export async function analyzeMissingSkills(): Promise<ActionState> {
+  const { user } = await requireAdmin();
+  if (!aiConfigured()) return { error: AI_FAILURE_TEXT.not_configured };
+  const todo = await competitionsMissingSkills();
+  if (!todo.length) return { ok: true, message: "ทุกการแข่งขันมีทักษะหรือคำแนะนำจาก AI แล้ว" };
+  const supabase = await createClient();
+  const { domains } = await getCatalog();
+  const batch = todo.slice(0, 8);
+  let analysed = 0, suggested = 0, failure: AiFailure | null = null;
+  for (let i = 0; i < batch.length; i += 4) {
+    const results = await Promise.all(batch.slice(i, i + 4).map(async (c) => {
+      const res = await analyzeCompetitionSkills(user.id, c, domains, 500);
+      if (!res.ok) return { failure: res.reason };
+      const n = await storeSkillSuggestions(supabase, c.id, res.data, res.model);
+      return { count: n.count };
+    }));
+    for (const r of results) {
+      if ("failure" in r) failure = r.failure ?? "error";
+      else { analysed++; suggested += r.count ?? 0; }
+    }
+    if (failure === "rate_limited") break;
+  }
+  revalidatePath("/admin");
+  const left = todo.length - analysed;
+  if (!analysed && failure) return { error: AI_FAILURE_TEXT[failure] };
+  return { ok: true, message: `วิเคราะห์ ${analysed} การแข่งขัน ได้คำแนะนำ ${suggested} ทักษะ รออนุมัติในหน้าของแต่ละการแข่งขัน${left > 0 ? ` · เหลืออีก ${left} รายการ กดอีกครั้งเพื่อทำต่อ` : ""}` };
+}
 
 export async function reanalyzeCompetition(_: ActionState, fd: FormData): Promise<ActionState> {
   const { user } = await requireAdmin();
