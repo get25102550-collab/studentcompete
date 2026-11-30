@@ -1385,7 +1385,8 @@ export const EN_EXACT: Record<string, string> = {
  "ทำแบบประเมินเพื่อยืนยัน": "Take an assessment to confirm",
  "ยังไม่ได้ประเมิน ทำแบบประเมินเพื่อให้ระบบระบุระดับ": "Not assessed yet. Take an assessment so the system can set your level",
  "นี่เป็นการคาดการณ์ ยังไม่ใช่ระดับจริง ต้องทำแบบประเมิน เพื่อยืนยันระดับ และไม่ใช้ในการจับคู่การแข่งขันหรือทีม": "This is an estimate, not your actual level. Take an assessment to confirm it. It is not used for competition or team matching",
- "นี่เป็นการคาดการณ์ ยังไม่ใช่ระดับจริง ต้องทำแบบประเมินหรือส่งงานปฏิบัติ เพื่อยืนยันระดับ และไม่ใช้ในการจับคู่การแข่งขันหรือทีม": "This is an estimate, not your actual level. Take an assessment or submit a practical task to confirm it. It is not used for competition or team matching"
+ "นี่เป็นการคาดการณ์ ยังไม่ใช่ระดับจริง ต้องทำแบบประเมินหรือส่งงานปฏิบัติ เพื่อยืนยันระดับ และไม่ใช้ในการจับคู่การแข่งขันหรือทีม": "This is an estimate, not your actual level. Take an assessment or submit a practical task to confirm it. It is not used for competition or team matching",
+ "ระดับสีฟ้าเส้นประที่เขียนว่า “คาดการณ์” คือระดับที่ AI ประมาณจากหลักฐานใน portfolio ยังไม่ใช่ระดับจริง ทำแบบประเมินเพื่อยืนยัน แล้วระดับจริงจะแสดงแทน": "Dashed blue levels marked “Estimate” are AI estimates from your portfolio evidence, not actual levels. Take an assessment to confirm, and your actual level will replace the estimate"
 };
 
 /** Templates: {} is a value (number, name, date). Longest literal text first. */

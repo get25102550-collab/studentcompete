@@ -9,7 +9,7 @@ import { getCatalog, getMySelfLevels } from "@/lib/data/skills";
 import { evidenceTypeFor, levelName, toLevelState, type LevelState } from "@/lib/domain/levels";
 import { resultExplanationSchema } from "@/lib/ai/schemas";
 import { aiConfigured } from "@/lib/ai/gemini";
-import { estimateLevel } from "@/lib/ai/features";
+import { getLevelEstimate } from "@/lib/data/level-estimate";
 import { thDate } from "@/lib/format";
 import { Card, Ico, LinkButton } from "@/components/ui/core";
 import { Alert } from "@/components/ui/feedback";
@@ -73,7 +73,7 @@ export default async function SkillReport({ params, searchParams }: { params: Pr
               </blockquote>
             ) : !latest && evidence?.length && aiConfigured() ? (
               <Suspense fallback={<div className="estimate-box" aria-busy="true"><span className="sc-overline">ระดับคาดการณ์</span><p className="sc-body-sm" style={{ margin: 0 }}>AI กำลังวิเคราะห์หลักฐานใน portfolio…</p></div>}>
-                <LevelEstimateBox userId={user.id} skillId={skill.id} skillName={skill.name_th} descriptors={rubric?.descriptors ?? null} educationLevel={profile.education_level} hasLevelTest={levelTest || !!test} />
+                <LevelEstimateBox userId={user.id} skillId={skill.id} skillName={skill.name_th} educationLevel={profile.education_level} hasLevelTest={levelTest || !!test} />
               </Suspense>
             ) : (
               <p className="sc-secondary" style={{ margin: 0 }}>{evidence?.length ? "ยังไม่ได้ประเมิน ทำแบบประเมินเพื่อให้ระบบระบุระดับ" : "ยังไม่มีหลักฐานเพียงพอที่จะระบุระดับ ระบบไม่เดาระดับให้"}</p>
@@ -162,14 +162,10 @@ export default async function SkillReport({ params, searchParams }: { params: Pr
  * any assessment, in a different colour, and labelled as an estimate that an
  * assessment must confirm. It is never saved as a result.
  */
-async function LevelEstimateBox({ userId, skillId, skillName, descriptors, educationLevel, hasLevelTest }: {
-  userId: string; skillId: number; skillName: string; descriptors: unknown; educationLevel: string | null; hasLevelTest: boolean;
+async function LevelEstimateBox({ userId, skillId, skillName, educationLevel, hasLevelTest }: {
+  userId: string; skillId: number; skillName: string; educationLevel: string | null; hasLevelTest: boolean;
 }) {
-  const supabase = await createClient();
-  const { data: ev } = await supabase.from("skill_evidence")
-    .select("kind,title,description,url,projects(title,description,role),certificates(title,issuer),competition_entries(competition_name,result,team_name)")
-    .eq("user_id", userId).eq("skill_id", skillId).order("created_at").limit(20);
-  const res = await estimateLevel(userId, skillId, { skill: skillName, rubric_descriptors: descriptors, education_level: educationLevel, evidence: ev ?? [] });
+  const res = await getLevelEstimate(userId, { id: skillId, name_th: skillName }, educationLevel, true);
   if (!res.ok) return <div className="estimate-box"><span className="sc-overline">ระดับคาดการณ์</span><p className="sc-body-sm" style={{ margin: 0 }}>AI ประเมินระดับคาดการณ์ไม่สำเร็จตอนนี้ ลองเปิดหน้านี้ใหม่ภายหลัง</p></div>;
   const e = res.data;
   const CONF = { low: "หลักฐานยังน้อย", medium: "หลักฐานพอใช้", high: "หลักฐานชัดเจน" } as const;

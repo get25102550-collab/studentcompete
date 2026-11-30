@@ -7,6 +7,21 @@ import type { z } from "zod";
 
 type Saved<T> = { ok: true; data: T; cached: boolean } | { ok: false; reason: AiFailure };
 
+async function insightHash(input: unknown) {
+  const language = await getLocale();
+  return hashInput(language === "en" ? { input, language } : input);
+}
+
+/** A cached insight that still matches `input`, or null. Never calls the AI. */
+async function readCachedInsight<S extends z.ZodType>(userId: string, kind: string, subject: string, input: unknown, schema: S): Promise<z.infer<S> | null> {
+  const supabase = await createClient();
+  const h = await insightHash(input);
+  const { data } = await supabase.from("ai_insights").select("output,input_hash").eq("user_id", userId).eq("kind", kind).eq("subject_id", subject).maybeSingle();
+  if (!data || data.input_hash !== h) return null;
+  const ok = schema.safeParse(data.output);
+  return ok.success ? ok.data : null;
+}
+
 /** Generate (or reuse) an insight. Results are cached per user/kind/subject and input hash. */
 async function cachedInsight<S extends z.ZodType>(userId: string, kind: string, subject: string, input: unknown, instruction: string, schema: S, force = false): Promise<Saved<z.infer<S>>> {
   const supabase = await createClient();
@@ -69,4 +84,9 @@ export function estimateLevel(userId: string, skillId: number, input: unknown) {
   return cachedInsight(userId, "level_estimate", String(skillId), input,
     "ประมาณระดับทักษะนี้ (1-3) จากหลักฐานใน portfolio เทียบกับคำอธิบายระดับใน rubric เท่านั้น ใช้เฉพาะสิ่งที่หลักฐานแสดงจริง ถ้าหลักฐานน้อยหรือไม่เกี่ยวกับทักษะโดยตรง ให้ estimated_level = 0 ห้ามให้ระดับ 4 (ต้องมีงานปฏิบัติที่ผ่านการตรวจ) confidence บอกว่าหลักฐานชัดแค่ไหน reasoning อธิบายสั้น ๆ ว่าหลักฐานชิ้นไหนบอกอะไร to_confirm บอกว่าควรทำแบบประเมินหรือหลักฐานอะไรเพิ่มเพื่อยืนยันระดับ",
     levelEstimateSchema);
+}
+
+/** The cached level estimate for this evidence, without calling the AI. */
+export function cachedLevelEstimate(userId: string, skillId: number, input: unknown) {
+  return readCachedInsight(userId, "level_estimate", String(skillId), input, levelEstimateSchema);
 }
