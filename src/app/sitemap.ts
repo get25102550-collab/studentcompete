@@ -22,10 +22,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false } });
     const { data } = await supabase
       .from("competitions")
-      .select("id,updated_at")
+      .select("id,updated_at,category")
       .eq("is_published", true)
       .eq("is_sample", false)
       .limit(5000);
+    // One list page per category ("รวมงานแข่ง Data & AI" and so on).
+    for (const cat of new Set((data ?? []).map((c) => c.category).filter(Boolean))) {
+      pages.push({ url: `${PUBLIC_BASE_URL}/explore?category=${encodeURIComponent(cat)}`, lastModified: now, changeFrequency: "daily", priority: 0.8 });
+    }
     for (const c of data ?? []) {
       pages.push({ url: `${PUBLIC_BASE_URL}/explore/${c.id}`, lastModified: c.updated_at ?? undefined, changeFrequency: "weekly", priority: 0.7 });
     }

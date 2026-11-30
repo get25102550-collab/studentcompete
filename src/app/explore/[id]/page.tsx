@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CalendarClock, ExternalLink, GraduationCap, Info, Lock, MapPin, Users } from "@/components/ui/icons";
-import { describeCompetition, getCompetition } from "@/lib/data/competitions";
+import { describeCompetition, getCompetition, type CompetitionRow } from "@/lib/data/competitions";
+import { PUBLIC_BASE_URL } from "@/lib/env";
+import { DEFAULT_OG_IMAGE, SITE_NAME, absoluteUrl, excerpt, jsonLdHtml } from "@/lib/seo";
 import { getCatalog } from "@/lib/data/skills";
 import { competitionStatus } from "@/lib/domain/matching";
 import { LEVELS } from "@/lib/domain/levels";
@@ -15,7 +17,67 @@ const UUID = /^[0-9a-f-]{36}$/i;
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const c = UUID.test(id) ? await getCompetition(id) : null;
-  return { title: c?.title ?? "รายละเอียดการแข่งขัน", description: c ? `${c.organizer} · ${c.category}` : undefined };
+  if (!c || !c.is_published) return { title: "ไม่พบการแข่งขัน", robots: { index: false, follow: true } };
+  const d = describeCompetition(c);
+  const open = competitionStatus(c.deadline) !== "closed";
+  const title = d.deadline && open ? `${c.title} รับสมัครถึง ${d.deadline}` : `${c.title} รายละเอียดการแข่งขัน`;
+  const facts = [`${c.title} จัดโดย ${c.organizer}`, `สำหรับ${d.eligibility}`, d.format, d.deadline ? `ปิดรับสมัคร ${d.deadline}` : null].filter(Boolean).join(" · ");
+  const description = excerpt(c.description ? `${facts} — ${c.description}` : `${facts} ดูรายละเอียด ทักษะที่ควรมี และลิงก์สมัครที่เว็บไซต์ผู้จัด`, 160);
+  const url = `/explore/${c.id}`;
+  const images = c.poster_url ? [{ url: c.poster_url, alt: `โปสเตอร์ ${c.title}` }] : [DEFAULT_OG_IMAGE];
+  return {
+    title, description,
+    keywords: [c.title, c.organizer, c.category, "รวมงานแข่ง", "งานแข่งขัน", "สมัครแข่งขัน"],
+    alternates: { canonical: url },
+    // Sample rows exist only to test the app: keep them out of search results.
+    robots: c.is_sample ? { index: false, follow: true } : undefined,
+    openGraph: { type: "website", siteName: SITE_NAME, locale: "th_TH", url, title, description, images },
+    twitter: { card: "summary_large_image", title, description, images: images.map((i) => i.url) },
+  };
+}
+
+const ATTENDANCE = {
+  online: "https://schema.org/OnlineEventAttendanceMode",
+  onsite: "https://schema.org/OfflineEventAttendanceMode",
+  hybrid: "https://schema.org/MixedEventAttendanceMode",
+} as const;
+
+/** schema.org Event + breadcrumbs, so Google can show the competition's dates and organizer. */
+function competitionJsonLd(c: CompetitionRow) {
+  const url = absoluteUrl(`/explore/${c.id}`);
+  const place = { "@type": "Place", name: c.location || c.organizer, address: { "@type": "PostalAddress", addressLocality: c.location || "ประเทศไทย", addressCountry: "TH" } };
+  const virtual = { "@type": "VirtualLocation", url: c.official_url };
+  const location = c.location_type === "online" ? virtual : c.location_type === "onsite" ? place : [virtual, place];
+  const startDate = c.starts_on ?? c.deadline;
+  const graph: Record<string, unknown>[] = [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "หน้าแรก", item: PUBLIC_BASE_URL },
+        { "@type": "ListItem", position: 2, name: "รวมงานแข่งขัน", item: absoluteUrl("/explore") },
+        { "@type": "ListItem", position: 3, name: c.title, item: url },
+      ],
+    },
+  ];
+  // Google's Event result needs a start date; skip the Event when the organizer gave none.
+  if (startDate) {
+    graph.push({
+      "@type": "Event",
+      name: c.title,
+      description: excerpt(c.description, 500) || `${c.title} จัดโดย ${c.organizer}`,
+      url,
+      startDate,
+      eventStatus: "https://schema.org/EventScheduled",
+      eventAttendanceMode: ATTENDANCE[c.location_type],
+      location,
+      image: c.poster_url ? [c.poster_url] : [absoluteUrl(DEFAULT_OG_IMAGE.url)],
+      organizer: { "@type": "Organization", name: c.organizer, url: c.official_url },
+      audience: { "@type": "EducationalAudience", educationalRole: "student" },
+      inLanguage: "th-TH",
+      ...(c.deadline ? { offers: { "@type": "Offer", url: c.official_url, validThrough: c.deadline } } : {}),
+    });
+  }
+  return { "@context": "https://schema.org", "@graph": graph };
 }
 
 export default async function PublicCompetition({ params }: { params: Promise<{ id: string }> }) {
@@ -31,6 +93,7 @@ export default async function PublicCompetition({ params }: { params: Promise<{ 
 
   return (
     <Page>
+      {!c.is_sample && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(competitionJsonLd(c))} />}
       <PageHeader eyebrow={c.category} title={c.title} description={c.organizer}
         meta={<div className="row" style={{ marginTop: 4 }}><StatusBadge status={status} />{c.is_sample && <span className="sc-badge sc-badge--warning">ตัวอย่างสมมติ ไม่ใช่การแข่งขันจริง</span>}</div>}
         actions={<><LinkButton href="/explore" variant="ghost">กลับไปที่รายการ</LinkButton><LinkButton href={c.official_url} external iconRight={ExternalLink}>สมัครที่เว็บไซต์ทางการ</LinkButton></>} />

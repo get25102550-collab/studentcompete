@@ -7,9 +7,28 @@ import { Card, Ico, LinkButton } from "@/components/ui/core";
 import { Alert, EmptyState } from "@/components/ui/feedback";
 import { CompetitionCard } from "@/components/ui/skill";
 import { Grid, Page, PageHeader } from "@/components/ui/page";
+import { DEFAULT_OG_IMAGE, SITE_NAME, absoluteUrl, jsonLdHtml, thaiYear } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "ค้นหาการแข่งขัน", description: "การแข่งขันสำหรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัย จากผู้จัดอย่างเป็นทางการ" };
 type SP = { q?: string; category?: string; status?: string; level?: string };
+
+export async function generateMetadata({ searchParams }: { searchParams: Promise<SP> }): Promise<Metadata> {
+  const sp = await searchParams;
+  const year = thaiYear();
+  const cat = sp.category?.trim().slice(0, 60);
+  const title = cat ? `รวมงานแข่ง ${cat} ${year} สำหรับนักเรียน นักศึกษา` : `รวมงานแข่งขัน ${year} สำหรับนักเรียน นักศึกษา เปิดรับสมัคร`;
+  const description = cat
+    ? `รวมงานแข่งขันหมวด ${cat} ปี ${year} สำหรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัย ดูวันปิดรับสมัคร คุณสมบัติ รูปแบบการแข่ง และลิงก์สมัครที่เว็บไซต์ผู้จัด`
+    : `รวมงานแข่งขันปี ${year} สำหรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัย ทั้ง AI เขียนโปรแกรม นวัตกรรม วิทยาศาสตร์ ออกแบบ ธุรกิจ ดูวันปิดรับสมัครและสมัครที่เว็บไซต์ผู้จัดได้ทันที`;
+  const url = cat ? `/explore?category=${encodeURIComponent(cat)}` : "/explore";
+  // Searches and status/level filters are near-duplicates of the main list: let Google follow their links but not index them.
+  const filtered = !!(sp.q || sp.status || sp.level);
+  return {
+    title, description,
+    alternates: { canonical: url },
+    robots: filtered ? { index: false, follow: true } : undefined,
+    openGraph: { type: "website", siteName: SITE_NAME, locale: "th_TH", url, title, description, images: [DEFAULT_OG_IMAGE] },
+  };
+}
 
 export default async function ExplorePage({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
@@ -27,9 +46,20 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
     return <a key={label} href={`/explore?${params}`} className="sc-chip" aria-current={on ? "true" : undefined} style={{ textDecoration: "none" }}>{label}</a>;
   };
 
+  const listed = items.filter(({ c }) => !c.is_sample).slice(0, 100);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: sp.category ? `รวมงานแข่ง ${sp.category}` : "รวมงานแข่งขันสำหรับนักเรียนและนักศึกษา",
+    numberOfItems: listed.length,
+    itemListElement: listed.map(({ c }, i) => ({ "@type": "ListItem", position: i + 1, url: absoluteUrl(`/explore/${c.id}`), name: c.title })),
+  };
+
   return (
     <Page>
-      <PageHeader title="ค้นหาการแข่งขัน" description="ข้อมูลการแข่งขันมาจากผู้จัดอย่างเป็นทางการ ตรวจสอบรายละเอียดล่าสุดที่เว็บไซต์ผู้จัดก่อนสมัครเสมอ"
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(jsonLd)} />
+      <PageHeader title={sp.category ? `รวมงานแข่ง ${sp.category}` : "รวมงานแข่งขันสำหรับนักเรียนและนักศึกษา"}
+        description={`งานแข่งขันปี ${thaiYear()} ที่เปิดรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัย ข้อมูลมาจากผู้จัดอย่างเป็นทางการ ตรวจสอบรายละเอียดล่าสุดที่เว็บไซต์ผู้จัดก่อนสมัครเสมอ`}
         actions={<LinkButton href="/signup" icon={Lock} variant="outline">สมัครฟรีเพื่อดูความพร้อมของคุณ</LinkButton>} />
       <form className="row" role="search" action="/explore" style={{ gap: 8 }}>
         <div className="sc-control" style={{ flex: "1 1 280px" }}>

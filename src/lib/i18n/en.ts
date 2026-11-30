@@ -261,6 +261,7 @@ export const EN_EXACT: Record<string, string> = {
  "ข้อมูลการแข่งขันมาจากผู้จัดอย่างเป็นทางการ ตรวจสอบรายละเอียดล่าสุดที่เว็บไซต์ผู้จัดก่อนสมัครเสมอ": "Competition data comes from the official organizers. Always check the latest details on the organizer's website before applying",
  "ค้นหา": "Search",
  "ค้นหาการแข่งขัน": "Find competitions",
+ "รวมงานแข่งขันสำหรับนักเรียนและนักศึกษา": "Competitions for high school and university students",
  "ค้นหาด้วยคำ": "Keyword search",
  "ค้นหาตามความหมาย (AI)": "Search by meaning (AI)",
  "ค้นหาตามความหมายใช้ไม่ได้ในขณะนี้ (AI ไม่พร้อมใช้งาน) จึงแสดงผลจากการค้นหาด้วยคำแทน": "Search by meaning is unavailable right now (AI not available), so keyword results are shown instead",
@@ -1313,6 +1314,11 @@ export const EN_EXACT: Record<string, string> = {
 
 /** Templates: {} is a value (number, name, date). Longest literal text first. */
 export const EN_PATTERNS: [string, string][] = [
+  [
+  "งานแข่งขันปี {} ที่เปิดรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัย ข้อมูลมาจากผู้จัดอย่างเป็นทางการ ตรวจสอบรายละเอียดล่าสุดที่เว็บไซต์ผู้จัดก่อนสมัครเสมอ",
+  "Competitions open to high school and university students. Data comes from the official organizers. Always check the latest details on the organizer's website before applying"
+  ],
+  ["รวมงานแข่ง {}", "{} competitions"],
  [
   "เพิ่ม {} รายการเข้าคิวรออนุมัติ ({} รายการคล้ายกับรายการเดิม โปรดตรวจ) · ตัดรายการซ้ำออก {} รายการ",
   "Added {} entries to the approval queue ({} look similar to existing entries, please check) · {} duplicates removed"

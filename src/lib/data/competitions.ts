@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { getCatalog } from "./skills";
 import type { MatchCompetition, MatchProfile } from "@/lib/domain/matching";
@@ -23,11 +24,12 @@ export async function listCompetitions(opts: { q?: string; category?: string; id
   return { data: (data ?? []) as unknown as CompetitionRow[], error };
 }
 
-export async function getCompetition(id: string) {
+/** Cached per request, so a page and its generateMetadata share one query. */
+export const getCompetition = cache(async (id: string) => {
   const supabase = await createClient();
   const { data } = await supabase.from("competitions").select(COLS).eq("id", id).maybeSingle();
   return data as unknown as CompetitionRow | null;
-}
+});
 
 export async function toMatchInput(rows: CompetitionRow[]): Promise<MatchCompetition[]> {
   const { byId } = await getCatalog();

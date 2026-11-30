@@ -6,14 +6,21 @@ import { NavProgress } from "@/components/shell/nav-progress";
 import { RevealOnScroll } from "@/components/motion/reveal";
 import { Translator } from "@/components/i18n/translator";
 import { LOCALE_BOOT_SCRIPT } from "@/lib/i18n/locale";
+import { PUBLIC_BASE_URL } from "@/lib/env";
+import { DEFAULT_OG_IMAGE, SITE_NAME } from "@/lib/seo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const plexThai = IBM_Plex_Sans_Thai({ subsets: ["thai", "latin"], weight: ["400", "500", "600", "700"], variable: "--font-plex-thai", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap", weight: ["400", "500", "600"] });
 
 export const metadata: Metadata = {
-  title: { default: "StudentCompete — เรียนรู้ ประเมิน แข่งขัน เติบโต", template: "%s · StudentCompete" },
-  description: "แพลตฟอร์มพัฒนาศักยภาพด้วย AI สำหรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัย",
+  metadataBase: new URL(PUBLIC_BASE_URL),
+  title: { default: "StudentCompete รวมงานแข่งขันสำหรับนักเรียน นักศึกษา", template: "%s | StudentCompete" },
+  description: "รวมงานแข่งขันสำหรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัย ทั้ง AI เขียนโปรแกรม นวัตกรรม วิทยาศาสตร์ ธุรกิจ พร้อมประเมินทักษะ หาทีม และสร้าง portfolio ฟรี",
+  applicationName: SITE_NAME,
+  keywords: ["รวมงานแข่ง", "รวมงานแข่งขัน", "งานแข่งขัน", "การแข่งขันนักเรียน", "การแข่งขันนักศึกษา", "งานแข่ง ม.ปลาย", "แข่งขันเขียนโปรแกรม", "hackathon", "StudentCompete"],
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "th_TH", images: [DEFAULT_OG_IMAGE] },
+  twitter: { card: "summary_large_image", images: [DEFAULT_OG_IMAGE.url] },
 };
 export const viewport: Viewport = { themeColor: "#013B55", width: "device-width", initialScale: 1 };
 
