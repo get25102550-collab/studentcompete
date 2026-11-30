@@ -22,10 +22,22 @@ export function SkillLevelBadge({ level, size = "md", showNumber = true }: { lev
   );
 }
 
-export function SkillLevelIndicator({ level, target, showLabels = false, label }: { level: LevelState; target?: number | null; showLabels?: boolean; label?: string }) {
+/** A level estimated from evidence (not assessed). Distinct colour and an explicit "คาดการณ์" label. */
+export function EstimatedLevelBadge({ level, size = "md" }: { level: 1 | 2 | 3 | 4; size?: "sm" | "md" }) {
+  return (
+    <span className={cx("sc-lvl sc-lvl--estimate", size === "sm" && "sc-lvl--sm")} aria-label={`ระดับคาดการณ์ ${level} จาก 4, ${levelName(level)} ยังไม่ได้ยืนยันด้วยการประเมิน`}>
+      <Bars level={level} />
+      <span>คาดการณ์</span>
+      <span className="sc-lvl__num">L{level}</span>
+      <span>{levelName(level)}</span>
+    </span>
+  );
+}
+
+export function SkillLevelIndicator({ level, target, showLabels = false, label, estimated = false }: { level: LevelState; target?: number | null; showLabels?: boolean; label?: string; estimated?: boolean }) {
   const n = typeof level === "number" ? level : 0;
-  const mod = level === "insufficient" ? " sc-lvlind--insufficient" : level === "none" ? " sc-lvlind--none" : "";
-  const text = (label ? label + ": " : "") + levelName(level) + (target ? `, เป้าหมาย ${levelName(target as LevelState)}` : "");
+  const mod = estimated ? " sc-lvlind--estimate" : level === "insufficient" ? " sc-lvlind--insufficient" : level === "none" ? " sc-lvlind--none" : "";
+  const text = (label ? label + ": " : "") + (estimated ? "ระดับคาดการณ์ " : "") + levelName(level) + (target ? `, เป้าหมาย ${levelName(target as LevelState)}` : "");
   return (
     <div className={"sc-lvlind" + mod} role="img" aria-label={text}>
       <div className="sc-lvlind__track">

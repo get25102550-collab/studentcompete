@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, BookOpenCheck, ClipboardCheck, ExternalLink, FileCheck, Info, Target } from "@/components/ui/icons";
@@ -8,11 +9,12 @@ import { getCatalog, getMySelfLevels } from "@/lib/data/skills";
 import { evidenceTypeFor, levelName, toLevelState, type LevelState } from "@/lib/domain/levels";
 import { resultExplanationSchema } from "@/lib/ai/schemas";
 import { aiConfigured } from "@/lib/ai/gemini";
+import { estimateLevel } from "@/lib/ai/features";
 import { thDate } from "@/lib/format";
 import { Card, Ico, LinkButton } from "@/components/ui/core";
 import { Alert } from "@/components/ui/feedback";
 import { ActionForm, FormMessage, Select, SubmitButton } from "@/components/ui/forms";
-import { EvidenceTypeTag, SkillLevelBadge, SkillLevelIndicator } from "@/components/ui/skill";
+import { EstimatedLevelBadge, EvidenceTypeTag, SkillLevelBadge, SkillLevelIndicator } from "@/components/ui/skill";
 import { Page, PageHeader, TwoCol } from "@/components/ui/page";
 import { AiButton } from "@/components/ai/ai-button";
 import { AiBadge, AiDisclaimer } from "@/components/ai/ai-notice";
@@ -24,7 +26,7 @@ export const metadata: Metadata = { title: "รายงานทักษะ" }
 export default async function SkillReport({ params, searchParams }: { params: Promise<{ skillId: string }>; searchParams: Promise<{ result?: string }> }) {
   const { skillId } = await params;
   const sp = await searchParams;
-  const { user } = await requireOnboardedUser();
+  const { user, profile } = await requireOnboardedUser();
   const { byId, domains } = await getCatalog();
   const skill = byId.get(Number(skillId));
   if (!skill) notFound();
@@ -69,8 +71,12 @@ export default async function SkillReport({ params, searchParams }: { params: Pr
                 <span className="sc-overline">สิ่งที่คุณทำได้ตอนนี้</span>
                 <p style={{ margin: "6px 0 0" }}>{desc[String(n)]?.can_do}</p>
               </blockquote>
+            ) : !latest && evidence?.length && aiConfigured() ? (
+              <Suspense fallback={<div className="estimate-box" aria-busy="true"><span className="sc-overline">ระดับคาดการณ์</span><p className="sc-body-sm" style={{ margin: 0 }}>AI กำลังวิเคราะห์หลักฐานใน portfolio…</p></div>}>
+                <LevelEstimateBox userId={user.id} skillId={skill.id} skillName={skill.name_th} descriptors={rubric?.descriptors ?? null} educationLevel={profile.education_level} hasLevelTest={levelTest || !!test} />
+              </Suspense>
             ) : (
-              <p className="sc-secondary" style={{ margin: 0 }}>ยังไม่มีหลักฐานเพียงพอที่จะระบุระดับ ระบบไม่เดาระดับให้</p>
+              <p className="sc-secondary" style={{ margin: 0 }}>{evidence?.length ? "ยังไม่ได้ประเมิน ทำแบบประเมินเพื่อให้ระบบระบุระดับ" : "ยังไม่มีหลักฐานเพียงพอที่จะระบุระดับ ระบบไม่เดาระดับให้"}</p>
             )}
             {n < 4 && (
               <div className="stack-sm">
@@ -148,5 +154,41 @@ export default async function SkillReport({ params, searchParams }: { params: Pr
         </div>
       </TwoCol>
     </Page>
+  );
+}
+
+/**
+ * Level estimated by AI from the student's portfolio evidence. Shown only before
+ * any assessment, in a different colour, and labelled as an estimate that an
+ * assessment must confirm. It is never saved as a result.
+ */
+async function LevelEstimateBox({ userId, skillId, skillName, descriptors, educationLevel, hasLevelTest }: {
+  userId: string; skillId: number; skillName: string; descriptors: unknown; educationLevel: string | null; hasLevelTest: boolean;
+}) {
+  const supabase = await createClient();
+  const { data: ev } = await supabase.from("skill_evidence")
+    .select("kind,title,description,url,projects(title,description,role),certificates(title,issuer),competition_entries(competition_name,result,team_name)")
+    .eq("user_id", userId).eq("skill_id", skillId).order("created_at").limit(20);
+  const res = await estimateLevel(userId, skillId, { skill: skillName, rubric_descriptors: descriptors, education_level: educationLevel, evidence: ev ?? [] });
+  if (!res.ok) return <div className="estimate-box"><span className="sc-overline">ระดับคาดการณ์</span><p className="sc-body-sm" style={{ margin: 0 }}>AI ประเมินระดับคาดการณ์ไม่สำเร็จตอนนี้ ลองเปิดหน้านี้ใหม่ภายหลัง</p></div>;
+  const e = res.data;
+  const CONF = { low: "หลักฐานยังน้อย", medium: "หลักฐานพอใช้", high: "หลักฐานชัดเจน" } as const;
+  return (
+    <div className="estimate-box">
+      <div className="row" style={{ justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
+        <span className="sc-overline">ระดับคาดการณ์จากหลักฐาน <AiBadge>AI ประมาณการ</AiBadge></span>
+        {e.estimated_level > 0 && <span className="sc-body-sm" style={{ color: "var(--color-info-text)" }}>{CONF[e.confidence]}</span>}
+      </div>
+      {e.estimated_level > 0 ? (
+        <>
+          <div><EstimatedLevelBadge level={e.estimated_level as 1 | 2 | 3} /></div>
+          <SkillLevelIndicator level={e.estimated_level as 1 | 2 | 3} estimated label={skillName} />
+        </>
+      ) : <p className="sc-body-sm" style={{ margin: 0, fontWeight: 600 }}>หลักฐานยังไม่พอให้ประมาณระดับ</p>}
+      <p className="sc-body-sm" style={{ margin: 0 }}>{e.reasoning}</p>
+      <p className="sc-body-sm" style={{ margin: 0 }}><strong>เพื่อยืนยันระดับ: </strong>{e.to_confirm}</p>
+      <p className="sc-body-sm" style={{ margin: 0, color: "var(--color-info-text)" }}>นี่เป็นการคาดการณ์ ยังไม่ใช่ระดับจริง ต้องทำแบบประเมิน{hasLevelTest ? " " : "หรือส่งงานปฏิบัติ "}เพื่อยืนยันระดับ และไม่ใช้ในการจับคู่การแข่งขันหรือทีม</p>
+      {hasLevelTest && <div><LinkButton href="/assessments" size="sm" icon={ClipboardCheck}>ทำแบบประเมินเพื่อยืนยัน</LinkButton></div>}
+    </div>
   );
 }

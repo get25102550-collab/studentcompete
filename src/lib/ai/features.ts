@@ -2,7 +2,7 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { generateStructured, hashInput, type AiFailure } from "./gemini";
 import { getLocale } from "@/lib/i18n/server";
-import { profileInsightSchema, resultExplanationSchema, matchExplanationSchema, taskBreakdownSchema, pathTipsSchema } from "./schemas";
+import { levelEstimateSchema, profileInsightSchema, resultExplanationSchema, matchExplanationSchema, taskBreakdownSchema, pathTipsSchema } from "./schemas";
 import type { z } from "zod";
 
 type Saved<T> = { ok: true; data: T; cached: boolean } | { ok: false; reason: AiFailure };
@@ -58,4 +58,15 @@ export function suggestTasks(userId: string, teamId: string, input: unknown) {
     userId, feature: "workspace_tasks", schema: taskBreakdownSchema, input, language,
     instruction: "เสนอการแบ่งงานสำหรับทีมแข่งขันนี้ 5–8 งาน ตามภาพรวมโครงการและหมุดหมายที่มี เป็นงานที่ทำได้จริงและวัดผลได้ ห้ามแต่งกติกาการแข่งขัน",
   })).then((r) => (r.ok ? { ok: true as const, data: r.data, teamId } : r));
+}
+
+/**
+ * Estimate a level from portfolio evidence when the student has no assessment
+ * result yet. Shown as an estimate only; it never becomes an assessment result.
+ * Cached until the evidence changes.
+ */
+export function estimateLevel(userId: string, skillId: number, input: unknown) {
+  return cachedInsight(userId, "level_estimate", String(skillId), input,
+    "ประมาณระดับทักษะนี้ (1-3) จากหลักฐานใน portfolio เทียบกับคำอธิบายระดับใน rubric เท่านั้น ใช้เฉพาะสิ่งที่หลักฐานแสดงจริง ถ้าหลักฐานน้อยหรือไม่เกี่ยวกับทักษะโดยตรง ให้ estimated_level = 0 ห้ามให้ระดับ 4 (ต้องมีงานปฏิบัติที่ผ่านการตรวจ) confidence บอกว่าหลักฐานชัดแค่ไหน reasoning อธิบายสั้น ๆ ว่าหลักฐานชิ้นไหนบอกอะไร to_confirm บอกว่าควรทำแบบประเมินหรือหลักฐานอะไรเพิ่มเพื่อยืนยันระดับ",
+    levelEstimateSchema);
 }

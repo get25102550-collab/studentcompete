@@ -549,3 +549,9 @@ html[data-locale="en"]:not([data-i18n-ready]) body { visibility: hidden; }
 .pub-links { gap: 12px; }
 .pub-links a { display: inline-flex; gap: 4px; align-items: center; }
 .pub-portfolio .sc-card__head + .list-row { border-top: 0; padding-top: 0; }
+
+/* Estimated level (from portfolio evidence, not an assessment): info colour, dashed, never mistaken for a real result. */
+.sc-lvl--estimate { background: var(--color-info-subtle); color: var(--color-info-text); border: 1px dashed var(--color-info-border); }
+.sc-lvl--estimate .sc-bars i.on { background: var(--color-info); }
+.sc-lvlind--estimate .sc-lvlind__seg.on { background: repeating-linear-gradient(45deg, var(--color-info) 0 6px, var(--color-info-border) 6px 9px); }
+.estimate-box { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 8px; border: 1px dashed var(--color-info-border); background: var(--color-info-subtle); }

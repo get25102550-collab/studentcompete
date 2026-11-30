@@ -1370,7 +1370,22 @@ export const EN_EXACT: Record<string, string> = {
  "ระบบจะสร้างลิงก์ให้อัตโนมัติจากชื่อภาษาอังกฤษ": "Your link is created automatically from your English name",
  "เพิ่มชื่อภาษาอังกฤษที่หน้าโปรไฟล์": "Add your English name on the profile page",
  "เพิ่มชื่อภาษาอังกฤษที่หน้าโปรไฟล์ก่อน ระบบจะสร้างลิงก์ให้อัตโนมัติ": "Add your English name on the profile page first. Your link will be created automatically",
- "สมชาย ใจดี": "Somchai Jaidee"
+ "สมชาย ใจดี": "Somchai Jaidee",
+ "ระดับคาดการณ์": "Estimated level",
+ "ระดับคาดการณ์จากหลักฐาน": "Estimated level from evidence",
+ "AI ประมาณการ": "AI estimate",
+ "คาดการณ์": "Estimate",
+ "AI กำลังวิเคราะห์หลักฐานใน portfolio…": "AI is analysing your portfolio evidence…",
+ "AI ประเมินระดับคาดการณ์ไม่สำเร็จตอนนี้ ลองเปิดหน้านี้ใหม่ภายหลัง": "AI could not estimate a level right now. Try opening this page again later",
+ "หลักฐานยังน้อย": "Little evidence",
+ "หลักฐานพอใช้": "Some evidence",
+ "หลักฐานชัดเจน": "Clear evidence",
+ "หลักฐานยังไม่พอให้ประมาณระดับ": "Not enough evidence to estimate a level",
+ "เพื่อยืนยันระดับ:": "To confirm your level:",
+ "ทำแบบประเมินเพื่อยืนยัน": "Take an assessment to confirm",
+ "ยังไม่ได้ประเมิน ทำแบบประเมินเพื่อให้ระบบระบุระดับ": "Not assessed yet. Take an assessment so the system can set your level",
+ "นี่เป็นการคาดการณ์ ยังไม่ใช่ระดับจริง ต้องทำแบบประเมิน เพื่อยืนยันระดับ และไม่ใช้ในการจับคู่การแข่งขันหรือทีม": "This is an estimate, not your actual level. Take an assessment to confirm it. It is not used for competition or team matching",
+ "นี่เป็นการคาดการณ์ ยังไม่ใช่ระดับจริง ต้องทำแบบประเมินหรือส่งงานปฏิบัติ เพื่อยืนยันระดับ และไม่ใช้ในการจับคู่การแข่งขันหรือทีม": "This is an estimate, not your actual level. Take an assessment or submit a practical task to confirm it. It is not used for competition or team matching"
 };
 
 /** Templates: {} is a value (number, name, date). Longest literal text first. */

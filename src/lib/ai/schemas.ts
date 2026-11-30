@@ -17,6 +17,15 @@ export const resultExplanationSchema = z.object({
 });
 export type ResultExplanation = z.infer<typeof resultExplanationSchema>;
 
+/** A level guessed from portfolio evidence only. Never stored as a result; shown as an estimate. */
+export const levelEstimateSchema = z.object({
+  estimated_level: z.number().int().min(0).max(3),
+  confidence: z.enum(["low", "medium", "high"]),
+  reasoning: z.string().min(1).max(500),
+  to_confirm: z.string().min(1).max(300),
+});
+export type LevelEstimate = z.infer<typeof levelEstimateSchema>;
+
 export const matchExplanationSchema = z.object({
   why: z.string().min(1).max(600),
   prepare: z.array(line).max(4),
