@@ -13,7 +13,7 @@ import { Page, PageHeader, TwoCol } from "@/components/ui/page";
 import { ItemControls } from "@/components/portfolio/item-controls";
 import { createEvidence } from "../actions";
 
-export const metadata: Metadata = { title: "หลักฐานทักษะ · Portfolio" };
+export const metadata: Metadata = { title: "หลักฐานทักษะ · พอร์ตโฟลิโอ" };
 const KIND_LABEL: Record<string, string> = { project: "โครงการ", certificate: "ใบประกาศ", competition: "การแข่งขัน", practical_task: "งานปฏิบัติจริง", other: "อื่น ๆ" };
 const KIND_OPTS = [{ value: "project", label: "โครงการ" }, { value: "certificate", label: "ใบประกาศ" }, { value: "competition", label: "การแข่งขัน" }, { value: "other", label: "อื่น ๆ" }];
 
@@ -60,7 +60,7 @@ export default async function Evidence() {
             <Field label="คำอธิบาย" name="description" optional hint="อธิบายว่าคุณใช้ทักษะนี้อย่างไร"><Textarea name="description" rows={3} maxLength={1000} /></Field>
             <Field label="ลิงก์" name="url" optional><TextInput name="url" type="url" placeholder="https://" /></Field>
             <Field label="ไฟล์" name="file" optional hint="PDF หรือรูปภาพ ไม่เกิน 10 MB"><FileInput name="file" accept="application/pdf,image/jpeg,image/png,image/webp" /></Field>
-            <Checkbox name="is_public" label="แสดงใน portfolio สาธารณะ" />
+            <Checkbox name="is_public" label="แสดงในพอร์ตโฟลิโอสาธารณะ" />
             <FormMessage />
             <div><SubmitButton icon={Plus}>เพิ่มหลักฐาน</SubmitButton></div>
           </ActionForm>

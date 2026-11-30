@@ -13,7 +13,7 @@ import { ItemControls } from "@/components/portfolio/item-controls";
 import { SkillCheckboxes } from "@/components/portfolio/skill-checkboxes";
 import { createProject } from "../actions";
 
-export const metadata: Metadata = { title: "โครงการ · Portfolio" };
+export const metadata: Metadata = { title: "โครงการ · พอร์ตโฟลิโอ" };
 
 export default async function Projects() {
   const { user } = await requireOnboardedUser();
@@ -57,7 +57,7 @@ export default async function Projects() {
             </div>
             <Field label="รูปภาพ" name="image" optional hint="JPG, PNG หรือ WebP ไม่เกิน 10 MB"><FileInput name="image" accept="image/jpeg,image/png,image/webp" /></Field>
             <SkillCheckboxes catalog={catalog.domains} />
-            <Checkbox name="is_public" label="แสดงใน portfolio สาธารณะ" />
+            <Checkbox name="is_public" label="แสดงในพอร์ตโฟลิโอสาธารณะ" />
             <FormMessage />
             <div><SubmitButton icon={Plus} pendingText="กำลังบันทึก">เพิ่มโครงการ</SubmitButton></div>
           </ActionForm>

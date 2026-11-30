@@ -72,7 +72,7 @@ export default async function SkillReport({ params, searchParams }: { params: Pr
                 <p style={{ margin: "6px 0 0" }}>{desc[String(n)]?.can_do}</p>
               </blockquote>
             ) : !latest && evidence?.length && aiConfigured() ? (
-              <Suspense fallback={<div className="estimate-box" aria-busy="true"><span className="sc-overline">ระดับคาดการณ์</span><p className="sc-body-sm" style={{ margin: 0 }}>AI กำลังวิเคราะห์หลักฐานใน portfolio…</p></div>}>
+              <Suspense fallback={<div className="estimate-box" aria-busy="true"><span className="sc-overline">ระดับคาดการณ์</span><p className="sc-body-sm" style={{ margin: 0 }}>AI กำลังวิเคราะห์หลักฐานในพอร์ตโฟลิโอ…</p></div>}>
                 <LevelEstimateBox userId={user.id} skillId={skill.id} skillName={skill.name_th} educationLevel={profile.education_level} hasLevelTest={levelTest || !!test} />
               </Suspense>
             ) : (
@@ -100,7 +100,7 @@ export default async function SkillReport({ params, searchParams }: { params: Pr
               ) : aiConfigured() ? (
                 <AiButton action={explainLatest.bind(null, skill.id)}>ให้ AI อธิบายผลนี้</AiButton>
               ) : (
-                <p className="sc-body-sm sc-muted" style={{ margin: 0 }}>AI ยังไม่ได้ตั้งค่า คำอธิบายด้านบนมาจากเกณฑ์ที่โปร่งใสของระบบ</p>
+                <p className="sc-body-sm sc-muted" style={{ margin: 0 }}>AI ยังไม่ได้ตั้งค่า คำอธิบายด้านบนมาจากเกณฑ์ที่เปิดเผยของระบบ</p>
               )}
             </Card>
           )}

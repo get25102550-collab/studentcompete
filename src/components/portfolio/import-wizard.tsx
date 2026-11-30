@@ -84,7 +84,7 @@ export function ImportWizard({ skills }: { skills: Skill[] }) {
 
   return (
     <div className="stack">
-      <Card title="1. เลือกไฟล์ portfolio" subtitle={`PDF หรือรูปภาพ สูงสุด ${IMPORT_LIMITS.maxFiles} ไฟล์ ไฟล์ละไม่เกิน 10 MB รวมไม่เกิน 14 MB`}>
+      <Card title="1. เลือกไฟล์พอร์ตโฟลิโอ" subtitle={`PDF หรือรูปภาพ สูงสุด ${IMPORT_LIMITS.maxFiles} ไฟล์ ไฟล์ละไม่เกิน 10 MB รวมไม่เกิน 14 MB`}>
         <div className="stack-sm">
           <Field label="ไฟล์" hint="ไฟล์ถูกส่งให้ AI อ่านแล้วลบทิ้งทันที ระบบไม่เก็บไฟล์นี้ไว้">
             <input type="file" className="sc-file" multiple accept={IMPORT_LIMITS.types.join(",")} disabled={busy} onChange={(e) => pick(e.target.files)} />
@@ -99,7 +99,7 @@ export function ImportWizard({ skills }: { skills: Skill[] }) {
         </div>
       </Card>
 
-      {savedCount > 0 && <Alert tone="success" title={`บันทึกแล้ว ${savedCount} รายการ`}>ดูและแก้ไขได้ในแต่ละหมวดของ portfolio</Alert>}
+      {savedCount > 0 && <Alert tone="success" title={`บันทึกแล้ว ${savedCount} รายการ`}>ดูและแก้ไขได้ในแต่ละหมวดของพอร์ตโฟลิโอ</Alert>}
 
       {rows && (
         <Card title="2. ตรวจสอบก่อนบันทึก" subtitle="AI อาจอ่านผิดหรือจัดหมวดผิด แก้ไขหรือเอาเครื่องหมายออกจากรายการที่ไม่ต้องการ ระบบจะบันทึกเฉพาะรายการที่เลือก">
@@ -159,7 +159,7 @@ export function ImportWizard({ skills }: { skills: Skill[] }) {
             ))}
             {!!rows.length && (
               <div className="stack-sm">
-                <Checkbox checked={isPublic} onChange={(e) => setIsPublic(e.target.checked)} label="แสดงรายการที่บันทึกใน portfolio สาธารณะ" description="ปิดไว้ก่อนได้ แล้วเปิดทีละรายการภายหลัง" />
+                <Checkbox checked={isPublic} onChange={(e) => setIsPublic(e.target.checked)} label="แสดงรายการที่บันทึกในพอร์ตโฟลิโอสาธารณะ" description="ปิดไว้ก่อนได้ แล้วเปิดทีละรายการภายหลัง" />
                 <div><Button icon={Save} loading={saving} disabled={saving || !kept.length} onClick={save}>{`บันทึก ${kept.length} รายการ`}</Button></div>
               </div>
             )}

@@ -1,0 +1,42 @@
+import "server-only";
+import data from "./institutions-th.json";
+
+/**
+ * Thai schools (secondary level) and universities, for the institution picker.
+ * Picking from one list keeps names identical, so teammate search and matching
+ * see students from the same institution as the same place.
+ */
+export type Institution = { name: string; detail: string; kind: "school" | "university" };
+
+type Row = { name: string; detail: string; kind: Institution["kind"]; key: string; alt: string };
+
+const strip = (s: string) => s.toLowerCase().replace(/^(โรงเรียน|มหาวิทยาลัย|สถาบัน)/, "").replace(/[\s.\-–()]/g, "");
+
+let rows: Row[] | null = null;
+function all(): Row[] {
+  if (rows) return rows;
+  const d = data as unknown as { provinces: string[]; schools: [string, number][]; universities: [string, string, string][] };
+  rows = [
+    ...d.universities.map(([name, en, abbr]) => ({ name, detail: en, kind: "university" as const, key: strip(name), alt: strip(`${en} ${abbr}`) })),
+    ...d.schools.map(([name, p]) => ({ name, detail: d.provinces[p] ?? "", kind: "school" as const, key: strip(name), alt: strip(d.provinces[p] ?? "") })),
+  ];
+  return rows;
+}
+
+/** Best matches first: name starts with the query, then contains it, then English name or province. */
+export function searchInstitutions(query: string, level: "high_school" | "university" | null, limit = 20): Institution[] {
+  const q = strip(query.trim());
+  if (q.length < 1) return [];
+  const want = level === "university" ? "university" : level === "high_school" ? "school" : null;
+  const scored: [number, Row][] = [];
+  for (const r of all()) {
+    let s = r.key.startsWith(q) ? 0 : r.key.includes(q) ? 1 : r.alt.includes(q) ? 2 : -1;
+    if (s < 0) continue;
+    if (want && r.kind !== want) s += 3;
+    scored.push([s, r]);
+  }
+  scored.sort((a, b) => a[0] - b[0] || a[1].name.length - b[1].name.length);
+  return scored.slice(0, limit).map(([, r]) => ({ name: r.name, detail: r.detail, kind: r.kind }));
+}
+
+export const INSTITUTION_SOURCE = (data as { source: string }).source;

@@ -76,7 +76,7 @@ export default async function CompetitionDetail({ params }: { params: Promise<{ 
               </Suspense>
             )}
             <div className="stack-sm">
-              <span className="sc-overline">เหตุผลของคำแนะนำ (คำนวณจากกฎที่โปร่งใส)</span>
+              <span className="sc-overline">เหตุผลของคำแนะนำ (คำนวณจากเกณฑ์ที่เปิดเผย)</span>
               <ul style={{ margin: 0, paddingLeft: 18 }}>{m.reasons.map((r, i) => <li key={i} className="sc-body-sm">{r}</li>)}</ul>
             </div>
             <div className="row"><LinkButton href={`/skills/gaps?competition=${c.id}`} variant="outline" size="sm">วางแผนปิดช่องว่าง</LinkButton></div>

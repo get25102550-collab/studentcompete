@@ -14,7 +14,7 @@ import { ItemControls } from "@/components/portfolio/item-controls";
 import { SkillCheckboxes } from "@/components/portfolio/skill-checkboxes";
 import { createEntry } from "../actions";
 
-export const metadata: Metadata = { title: "ประวัติการแข่งขัน · Portfolio" };
+export const metadata: Metadata = { title: "ประวัติการแข่งขัน · พอร์ตโฟลิโอ" };
 
 export default async function History() {
   const { user } = await requireOnboardedUser();
@@ -53,7 +53,7 @@ export default async function History() {
             </div>
             <Field label="ผลการแข่งขัน" name="result" optional><TextInput name="result" maxLength={160} placeholder="เช่น รอบชิงชนะเลิศ, รางวัลรองชนะเลิศ" /></Field>
             <SkillCheckboxes catalog={catalog.domains} />
-            <Checkbox name="is_public" label="แสดงใน portfolio สาธารณะ" />
+            <Checkbox name="is_public" label="แสดงในพอร์ตโฟลิโอสาธารณะ" />
             <FormMessage />
             <div><SubmitButton icon={Plus}>บันทึก</SubmitButton></div>
           </ActionForm>

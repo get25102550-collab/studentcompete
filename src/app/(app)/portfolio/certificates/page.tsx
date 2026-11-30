@@ -13,7 +13,7 @@ import { ItemControls } from "@/components/portfolio/item-controls";
 import { SkillCheckboxes } from "@/components/portfolio/skill-checkboxes";
 import { createCertificate } from "../actions";
 
-export const metadata: Metadata = { title: "ใบประกาศ · Portfolio" };
+export const metadata: Metadata = { title: "ใบประกาศ · พอร์ตโฟลิโอ" };
 
 export default async function Certificates() {
   const { user } = await requireOnboardedUser();
@@ -56,7 +56,7 @@ export default async function Certificates() {
             <Field label="ลิงก์ตรวจสอบ" name="credential_url" optional><TextInput name="credential_url" type="url" placeholder="https://" /></Field>
             <Field label="ไฟล์ใบประกาศ" name="file" optional hint="PDF, JPG, PNG หรือ WebP ไม่เกิน 10 MB"><FileInput name="file" accept="application/pdf,image/jpeg,image/png,image/webp" /></Field>
             <SkillCheckboxes catalog={catalog.domains} />
-            <Checkbox name="is_public" label="แสดงใน portfolio สาธารณะ" />
+            <Checkbox name="is_public" label="แสดงในพอร์ตโฟลิโอสาธารณะ" />
             <FormMessage />
             <div><SubmitButton icon={Plus} pendingText="กำลังอัปโหลด">เพิ่ม</SubmitButton></div>
           </ActionForm>

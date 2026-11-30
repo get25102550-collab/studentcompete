@@ -10,6 +10,7 @@ import { StepIndicator } from "@/components/onboarding/step-indicator";
 import { ActionForm, CardChoice, ChipGroup, Field, FormMessage, SubmitButton, TextInput, Textarea } from "@/components/ui/forms";
 import { INTERESTS } from "@/lib/options";
 import { getOptionLists } from "@/lib/catalog/options";
+import { InstitutionPicker } from "@/components/onboarding/institution-picker";
 import { YearSelect } from "@/components/onboarding/year-select";
 import { saveStep1, saveStep2, saveStep3 } from "./actions";
 
@@ -39,7 +40,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
               <Field label="ชื่อ-นามสกุล (ภาษาไทย)" htmlFor="full_name" name="full_name" required>
                 <TextInput id="full_name" name="full_name" defaultValue={p.full_name ?? ""} icon={UserRound} maxLength={120} />
               </Field>
-              <Field label="ชื่อ-นามสกุล (ภาษาอังกฤษ)" htmlFor="full_name_en" name="full_name_en" required hint="ใช้สร้างลิงก์ portfolio ของคุณ เช่น Somchai Jaidee จะได้ลิงก์ somchai-j">
+              <Field label="ชื่อ-นามสกุล (ภาษาอังกฤษ)" htmlFor="full_name_en" name="full_name_en" required hint="ใช้สร้างลิงก์พอร์ตโฟลิโอของคุณ เช่น Somchai Jaidee จะได้ลิงก์ somchai-j">
                 <TextInput id="full_name_en" name="full_name_en" defaultValue={p.full_name_en ?? ""} lang="en" icon={UserRound} maxLength={120} placeholder="Somchai Jaidee" />
               </Field>
               <Field label="ระดับการศึกษา" name="education_level" required>
@@ -48,8 +49,8 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
                   { value: "university", title: "นักศึกษามหาวิทยาลัย", description: "ปริญญาตรีขึ้นไป", icon: GraduationCap },
                 ]} />
               </Field>
-              <Field label="โรงเรียน / มหาวิทยาลัย" htmlFor="institution" name="institution" required>
-                <TextInput id="institution" name="institution" defaultValue={p.institution ?? ""} maxLength={160} />
+              <Field label="โรงเรียน / มหาวิทยาลัย" htmlFor="institution" name="institution" required hint="พิมพ์บางส่วนของชื่อ แล้วเลือกจากรายการ ช่วยให้จับคู่เพื่อนจากสถาบันเดียวกันได้ตรง">
+                <InstitutionPicker defaultValue={p.institution} />
               </Field>
               <div className="form-grid">
                 <Field label="คณะ / สาขา / แผนการเรียน" htmlFor="faculty" name="faculty" optional>

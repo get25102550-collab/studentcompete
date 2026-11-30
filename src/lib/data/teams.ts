@@ -19,10 +19,10 @@ export async function levelsFor(userIds: string[]) {
 }
 
 export function toPerson(
-  p: Pick<Profile, "id" | "interests" | "competition_categories" | "education_level"> | { id: string | null; interests: string[] | null; competition_categories: string[] | null; education_level: Profile["education_level"] | null },
+  p: Pick<Profile, "id" | "interests" | "competition_categories" | "education_level" | "institution"> | { id: string | null; interests: string[] | null; competition_categories: string[] | null; education_level: Profile["education_level"] | null; institution?: string | null },
   levels: Map<number, LevelState> | undefined,
 ): Person {
-  return { id: p.id ?? "", interests: p.interests ?? [], competition_categories: p.competition_categories ?? [], education_level: p.education_level ?? null, levels: levels ?? new Map() };
+  return { id: p.id ?? "", interests: p.interests ?? [], competition_categories: p.competition_categories ?? [], education_level: p.education_level ?? null, institution: p.institution ?? null, levels: levels ?? new Map() };
 }
 
 export async function skillNameMap() {

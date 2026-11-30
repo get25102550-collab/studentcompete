@@ -24,7 +24,7 @@ export default async function SkillsPage() {
     <Page>
       <PageHeader title="รายงานทักษะ" description="ระดับทักษะตามกรอบสมรรถนะ 5 ด้าน แยกชัดเจนระหว่างระดับที่ประเมินตนเอง ระดับที่ผ่านการประเมิน และระดับที่มีหลักฐานรองรับ"
         actions={<><LinkButton href="/assessments">ทำแบบประเมิน</LinkButton></>} />
-      {toEstimate.length > 0 && <p className="sc-body-sm" style={{ margin: 0, color: "var(--color-info-text)" }}>ระดับสีฟ้าเส้นประที่เขียนว่า “คาดการณ์” คือระดับที่ AI ประมาณจากหลักฐานใน portfolio ยังไม่ใช่ระดับจริง ทำแบบประเมินเพื่อยืนยัน แล้วระดับจริงจะแสดงแทน</p>}
+      {toEstimate.length > 0 && <p className="sc-body-sm" style={{ margin: 0, color: "var(--color-info-text)" }}>ระดับสีฟ้าเส้นประที่เขียนว่า “คาดการณ์” คือระดับที่ AI ประมาณจากหลักฐานในพอร์ตโฟลิโอ ยังไม่ใช่ระดับจริง ทำแบบประเมินเพื่อยืนยัน แล้วระดับจริงจะแสดงแทน</p>}
       {domains.map((d) => (
         <Card key={d.id} title={d.name_th} subtitle={d.name_en}>
           <div className="divided">

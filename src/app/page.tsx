@@ -4,7 +4,7 @@ import { PUBLIC_BASE_URL } from "@/lib/env";
 import { DEFAULT_OG_IMAGE, SITE_NAME, absoluteUrl, jsonLdHtml } from "@/lib/seo";
 
 const TITLE = "StudentCompete · รวมงานแข่งขันและพัฒนาทักษะ สำหรับนักเรียน นักศึกษา";
-const DESCRIPTION = "รวมงานแข่งขันสำหรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัยไว้ในที่เดียว พร้อมประเมินทักษะ วางเส้นทางการเรียนรู้ หาทีม และสร้าง portfolio ที่มีหลักฐานรองรับ ใช้งานฟรี";
+const DESCRIPTION = "รวมงานแข่งขันสำหรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัยไว้ในที่เดียว พร้อมประเมินทักษะ วางเส้นทางการเรียนรู้ หาทีม และสร้างพอร์ตโฟลิโอที่มีหลักฐานรองรับ ใช้งานฟรี";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

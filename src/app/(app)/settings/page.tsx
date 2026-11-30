@@ -24,10 +24,10 @@ export default async function SettingsPage() {
         <ActionForm action={updatePrivacy} className="stack">
           <Switch name="is_discoverable" defaultChecked={p.is_discoverable} label="ให้นักเรียนคนอื่นค้นหาโปรไฟล์ของฉันได้"
             description="แสดงชื่อ สถาบัน ความสนใจ และระดับทักษะที่ประเมินแล้วในหน้า “หาเพื่อนร่วมทีม” และรับคำเชิญเข้าทีมได้" />
-          <Switch name="portfolio_public" defaultChecked={p.portfolio_public} label="เปิด portfolio สาธารณะ"
+          <Switch name="portfolio_public" defaultChecked={p.portfolio_public} label="เปิดพอร์ตโฟลิโอสาธารณะ"
             description="ทุกคนที่มีลิงก์เห็นเฉพาะรายการที่คุณตั้งเป็น “แสดงต่อสาธารณะ” ไม่แสดงอีเมล" />
-          <Switch name="show_skills_public" defaultChecked={p.show_skills_public} label="แสดงระดับทักษะที่ประเมินแล้วใน portfolio สาธารณะ" />
-          <Field label="ลิงก์ portfolio" name="public_handle">
+          <Switch name="show_skills_public" defaultChecked={p.show_skills_public} label="แสดงระดับทักษะที่ประเมินแล้วในพอร์ตโฟลิโอสาธารณะ" />
+          <Field label="ลิงก์พอร์ตโฟลิโอ" name="public_handle">
             {p.public_handle
               ? <p className="sc-body-sm" style={{ margin: 0, overflowWrap: "anywhere" }}>studentcompete.online/p/<strong data-no-translate data-testid="public-handle">{p.public_handle}</strong> <span className="sc-muted">(สร้างจากชื่อภาษาอังกฤษโดยอัตโนมัติ)</span></p>
               : <p className="sc-body-sm sc-muted" style={{ margin: 0 }}>ระบบจะสร้างลิงก์ให้อัตโนมัติจากชื่อภาษาอังกฤษ <Link href="/profile">เพิ่มชื่อภาษาอังกฤษที่หน้าโปรไฟล์</Link></p>}
@@ -53,7 +53,7 @@ export default async function SettingsPage() {
       <Card id="delete" title="ลบบัญชี" subtitle="ลบถาวร กู้คืนไม่ได้">
         <div className="stack">
           <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>
-            ระบบจะลบโปรไฟล์ ผลการประเมิน เส้นทางการเรียนรู้ portfolio ไฟล์ที่อัปโหลด การบันทึกการแข่งขัน และการแจ้งเตือนของคุณทั้งหมด
+            ระบบจะลบโปรไฟล์ ผลการประเมิน เส้นทางการเรียนรู้ พอร์ตโฟลิโอ ไฟล์ที่อัปโหลด การบันทึกการแข่งขัน และการแจ้งเตือนของคุณทั้งหมด
             งานและไฟล์ที่คุณเคยเพิ่มในพื้นที่ทำงานของทีมคนอื่นจะยังอยู่ แต่จะไม่แสดงชื่อคุณ
           </p>
           {!!ownedTeams?.length && (

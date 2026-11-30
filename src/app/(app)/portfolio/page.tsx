@@ -40,9 +40,9 @@ export default async function PortfolioOverview() {
         </>} />
       <LinkTabs tabs={PORTFOLIO_TABS} active="overview" />
       {isPublic ? (
-        <Alert tone="success" title="Portfolio สาธารณะเปิดอยู่">ทุกคนที่มีลิงก์ <Link href={`/p/${profile.public_handle}`}>/p/{profile.public_handle}</Link> เห็นเฉพาะรายการที่คุณตั้งเป็น “แสดงต่อสาธารณะ”{profile.show_skills_public ? " และระดับทักษะที่ประเมินแล้ว" : ""}</Alert>
+        <Alert tone="success" title="พอร์ตโฟลิโอสาธารณะเปิดอยู่">ทุกคนที่มีลิงก์ <Link href={`/p/${profile.public_handle}`}>/p/{profile.public_handle}</Link> เห็นเฉพาะรายการที่คุณตั้งเป็น “แสดงต่อสาธารณะ”{profile.show_skills_public ? " และระดับทักษะที่ประเมินแล้ว" : ""}</Alert>
       ) : (
-        <Alert tone="info" title="Portfolio เป็นส่วนตัว" action={<LinkButton href="/settings#privacy" size="sm" variant="outline">เปิดหน้าสาธารณะ</LinkButton>}>ตอนนี้มีเพียงคุณที่เห็นข้อมูลนี้</Alert>
+        <Alert tone="info" title="พอร์ตโฟลิโอเป็นส่วนตัว" action={<LinkButton href="/settings#privacy" size="sm" variant="outline">เปิดหน้าสาธารณะ</LinkButton>}>ตอนนี้มีเพียงคุณที่เห็นข้อมูลนี้</Alert>
       )}
       <div className="grid-3" data-stagger>
         <StatCard label="โครงการ" value={p.count ?? 0} icon={FolderOpen} />
@@ -54,7 +54,7 @@ export default async function PortfolioOverview() {
       </div>
       <TwoCol>
         <Card title="ประวัติการประเมิน" subtitle="บันทึกถาวร แก้ไขย้อนหลังไม่ได้" action={<LinkButton href="/growth" size="sm" variant="ghost">ดูการเติบโต</LinkButton>}>
-          {!history?.length ? <EmptyState title="ยังไม่มีผลประเมิน" description="ผลประเมินจะถูกบันทึกเป็นหลักฐานใน portfolio โดยอัตโนมัติ" primary={<LinkButton href="/assessments" size="sm">ทำแบบประเมิน</LinkButton>} /> : (
+          {!history?.length ? <EmptyState title="ยังไม่มีผลประเมิน" description="ผลประเมินจะถูกบันทึกเป็นหลักฐานในพอร์ตโฟลิโอโดยอัตโนมัติ" primary={<LinkButton href="/assessments" size="sm">ทำแบบประเมิน</LinkButton>} /> : (
             <div>
               {history.map((h) => (
                 <div key={h.id} className="list-row">
@@ -78,7 +78,7 @@ export default async function PortfolioOverview() {
         </Card>
       </TwoCol>
       {total === 0 && (
-        <Card><EmptyState icon={FolderOpen} title="เริ่มสร้าง portfolio" description="มีไฟล์ portfolio อยู่แล้ว ให้ AI ช่วยกรอกจากไฟล์ได้ หรือเพิ่มโครงการและประวัติการแข่งขันเองทีละรายการ"
+        <Card><EmptyState icon={FolderOpen} title="เริ่มสร้างพอร์ตโฟลิโอ" description="มีไฟล์พอร์ตโฟลิโออยู่แล้ว ให้ AI ช่วยกรอกจากไฟล์ได้ หรือเพิ่มโครงการและประวัติการแข่งขันเองทีละรายการ"
           primary={<LinkButton href="/portfolio/import" size="sm" icon={Sparkles}>นำเข้าจากไฟล์ด้วย AI</LinkButton>} secondary={<LinkButton href="/portfolio/projects" size="sm" variant="outline">เพิ่มโครงการเอง</LinkButton>} /></Card>
       )}
     </Page>

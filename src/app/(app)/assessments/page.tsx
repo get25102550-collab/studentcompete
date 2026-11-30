@@ -10,25 +10,20 @@ import { Card, Ico, LinkButton } from "@/components/ui/core";
 import { SkillLevelBadge } from "@/components/ui/skill";
 import { Page, PageHeader } from "@/components/ui/page";
 import { BankRowsView, loadBankRows } from "./bank-section";
+import { skillRelevance } from "@/lib/domain/interest-skills";
 
 export const metadata: Metadata = { title: "แบบประเมินทักษะ" };
 
 export default async function AssessmentsPage() {
-  const { user } = await requireOnboardedUser();
+  const { user, profile } = await requireOnboardedUser();
   const supabase = await createClient();
   const [{ domains }, results, bank, { data: assessments }, { data: subs }] = await Promise.all([
     getCatalog(), getMyLatestResults(user.id), loadBankRows(user.id),
     supabase.from("assessments").select("id,skill_id,kind,title,description,time_limit_minutes").eq("is_published", true).order("id"),
     supabase.from("practical_submissions").select("assessment_id,status,created_at").eq("user_id", user.id),
   ]);
-  return (
-    <Page>
-      <PageHeader title="แบบประเมินทักษะ" description="เลือกทักษะ แล้วกดเริ่มทำแบบประเมิน ทำซ้ำได้ ผลเดิมเก็บไว้ในประวัติการเติบโต" />
-      {domains.map((d) => (
-        <section key={d.id} className="stack" data-reveal>
-          <h2 className="sc-h3">{d.name_th} <span className="sc-body-sm sc-muted" style={{ fontWeight: 400 }}>{d.name_en}</span></h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(min(320px,100%),1fr))", gap: 16 }} data-stagger>
-            {d.skills.map((s) => {
+  type Skill = (typeof domains)[number]["skills"][number];
+  const card = (s: Skill, because?: string[]) => {
               const r = results.get(s.id);
               const bankRows = bank.get(s.id) ?? [];
               // The old fixed knowledge test is hidden once the skill has a level test from the question bank.
@@ -37,7 +32,7 @@ export default async function AssessmentsPage() {
               const practical = (assessments ?? []).filter((a) => a.skill_id === s.id && a.kind === "practical");
               const sub = subs?.find((x) => practical.some((p) => p.id === x.assessment_id) && x.status === "submitted");
               return (
-                <Card key={s.id} title={<Link href={`/skills/${s.id}`} style={{ color: "inherit", textDecoration: "none" }}>{s.name_th}</Link>} subtitle={s.description_th} action={<SkillLevelBadge level={toLevelState(r)} size="sm" />}>
+                <Card key={s.id} title={<Link href={`/skills/${s.id}`} style={{ color: "inherit", textDecoration: "none" }}>{s.name_th}</Link>} subtitle={because?.length ? `เพราะคุณสนใจ ${because.slice(0, 3).join(", ")}` : s.description_th} action={<SkillLevelBadge level={toLevelState(r)} size="sm" />}>
                   <div className="stack-sm">
                     <BankRowsView rows={bankRows} />
                     {tests.map((t) => (
@@ -59,7 +54,34 @@ export default async function AssessmentsPage() {
                   </div>
                 </Card>
               );
-            })}
+  };
+  // Skills linked to the profile's interests come first, so the list follows the profile when it changes.
+  const relevance = skillRelevance(profile, domains.flatMap((d) => d.skills));
+  const forYou = domains.flatMap((d) => d.skills).filter((s) => relevance.has(s.id))
+    .sort((a, b) => relevance.get(b.id)!.score - relevance.get(a.id)!.score).slice(0, 6);
+  const ordered = [...domains].sort((a, b) => Math.max(0, ...b.skills.map((s) => relevance.get(s.id)?.score ?? 0)) - Math.max(0, ...a.skills.map((s) => relevance.get(s.id)?.score ?? 0)));
+  return (
+    <Page>
+      <PageHeader title="แบบประเมินทักษะ" description="เลือกทักษะ แล้วกดเริ่มทำแบบประเมิน ทำซ้ำได้ ผลเดิมเก็บไว้ในประวัติการเติบโต" />
+      <section className="stack" data-reveal data-testid="for-you">
+        <h2 className="sc-h3">แนะนำตามความสนใจของคุณ</h2>
+        {forYou.length ? (
+          <>
+            <p className="sc-body-sm sc-muted" style={{ margin: 0 }}>เลือกจากความสนใจและทักษะที่อยากพัฒนาในโปรไฟล์ เมื่อแก้โปรไฟล์ รายการนี้จะเปลี่ยนตาม <Link href="/profile">แก้ความสนใจ</Link></p>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(min(320px,100%),1fr))", gap: 16 }} data-stagger>
+              {forYou.map((s) => card(s, relevance.get(s.id)!.because))}
+            </div>
+          </>
+        ) : (
+          <p className="sc-body-sm sc-muted" style={{ margin: 0 }}>ยังไม่มีทักษะที่ตรงกับความสนใจในโปรไฟล์ <Link href="/profile">เพิ่มความสนใจหรือทักษะที่อยากพัฒนา</Link> แล้วระบบจะแนะนำแบบประเมินที่เกี่ยวข้องให้</p>
+        )}
+      </section>
+      <h2 className="sc-h3" style={{ marginBottom: -8 }}>ทักษะทั้งหมด</h2>
+      {ordered.map((d) => (
+        <section key={d.id} className="stack" data-reveal>
+          <h3 className="sc-h4">{d.name_th} <span className="sc-body-sm sc-muted" style={{ fontWeight: 400 }}>{d.name_en}</span></h3>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(min(320px,100%),1fr))", gap: 16 }} data-stagger>
+            {d.skills.map((s) => card(s))}
           </div>
         </section>
       ))}

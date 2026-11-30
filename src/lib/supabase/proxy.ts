@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import type { Database } from "@/lib/database.types";
 
-const PUBLIC_PREFIXES = ["/", "/login", "/signup", "/forgot-password", "/reset-password", "/auth", "/p/", "/legal", "/admin/login", "/explore", "/api/cron"];
+const PUBLIC_PREFIXES = ["/", "/login", "/signup", "/forgot-password", "/reset-password", "/auth", "/p/", "/legal", "/admin/login", "/explore", "/api/cron", "/api/institutions"];
 
 function isPublic(pathname: string) {
   if (pathname === "/") return true;

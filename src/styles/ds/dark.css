@@ -1,0 +1,83 @@
+/*
+ * Dark theme. Turned on by <html data-theme="dark"> (set before paint from the
+ * user's choice or the device setting). The landing page keeps its light look.
+ * Raw neutral ramp is inverted so components that use it directly follow along;
+ * semantic tokens are set to dark values with text contrast of at least 4.5:1.
+ */
+html[data-theme="dark"]:not(:has(.lp)) {
+  color-scheme: dark;
+  --sc-neutral-0:#121E25;--sc-neutral-25:#0B141A;--sc-neutral-50:#17252D;--sc-neutral-100:#1F2F38;--sc-neutral-200:#2C3F49;
+  --sc-neutral-300:#3D525D;--sc-neutral-400:#62757F;--sc-neutral-500:#8C9DA7;--sc-neutral-600:#AAB8C1;--sc-neutral-700:#C8D3D9;
+  --sc-neutral-800:#DCE4E9;--sc-neutral-900:#E7EEF2;
+  --sc-navy-50:#132A37;--sc-navy-100:#193647;
+  --sc-green-50:#0F2A1D;--sc-green-100:#153B28;--sc-green-200:#1F5A39;
+  --sc-blue-50:#10263A;--sc-blue-200:#24507A;
+  --sc-amber-50:#2C2210;--sc-amber-200:#6B4A17;
+  --sc-red-50:#321816;--sc-red-200:#6E2E28;
+
+  --color-primary:var(--sc-green-600);
+  --color-primary-hover:var(--sc-green-500);
+  --color-primary-active:var(--sc-green-400);
+  --color-primary-subtle:#10301F;
+  --color-primary-subtle-hover:#16402A;
+  --color-primary-brand:var(--sc-green-400);
+  --color-primary-text:#6FD097;
+
+  --color-secondary:#2A6383;
+  --color-secondary-hover:#337394;
+  --color-secondary-active:#3B82A6;
+  --color-secondary-subtle:#14303F;
+
+  --color-background:#0B141A;
+  --color-surface:#121E25;
+  --color-surface-muted:#17252D;
+  --color-surface-elevated:#18272F;
+  --color-surface-inverse:#08222F;
+  --color-overlay:rgba(0,0,0,.6);
+
+  --color-border:#22333D;
+  --color-border-strong:#2E424D;
+  --color-border-input:#405662;
+  --color-border-focus:#6FA7C6;
+
+  --color-text-primary:#E7EEF2;
+  --color-text-heading:#F1F6F9;
+  --color-text-secondary:#B4C2CA;
+  --color-text-muted:#93A4AE;
+  --color-text-disabled:#62757F;
+  --color-text-inverse-muted:#9FB9C8;
+  --color-link:#6FD097;
+  --color-link-hover:#95DEB3;
+
+  --color-success:var(--sc-green-500);--color-success-text:#6FD097;--color-success-subtle:#10301F;--color-success-border:#1F5A39;
+  --color-warning:#E0952B;--color-warning-text:#F5C67A;--color-warning-subtle:#2C2210;--color-warning-border:#6B4A17;
+  --color-error:#E0594D;--color-error-text:#F4A89F;--color-error-subtle:#321816;--color-error-border:#6E2E28;
+  --color-info:#5A9FDC;--color-info-text:#9CC6EE;--color-info-subtle:#10263A;--color-info-border:#24507A;
+
+  --focus-ring:#6FA7C6;
+  --focus-ring-offset:#0B141A;
+
+  --level-1:#2D5468;--level-2:#3F7898;--level-3:#6FA7C6;--level-4:#A9CDE2;
+  --level-track:#22333D;
+  --level-insufficient:#E0952B;
+  --level-not-assessed:#4A5F6A;
+
+  --rec-ready:#6FD097;--rec-ready-bg:#10301F;
+  --rec-growth:#9CC6EE;--rec-growth-bg:#10263A;
+  --rec-future:#C8D3D9;--rec-future-bg:#17252D;
+
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --shadow-md:0 2px 4px rgba(0,0,0,.3),0 6px 16px rgba(0,0,0,.35);
+  --shadow-lg:0 4px 8px rgba(0,0,0,.35),0 16px 40px rgba(0,0,0,.5);
+}
+
+/* Things that are coloured outside the tokens. */
+html[data-theme="dark"]:not(:has(.lp)) .sc-avatar { background: #1D3C4E; color: #CFE3EE; }
+html[data-theme="dark"]:not(:has(.lp)) .sc-sidebar { border-right: 1px solid var(--color-border); }
+html[data-theme="dark"]:not(:has(.lp)) .code-block,
+html[data-theme="dark"]:not(:has(.lp)) .sc-code { background: #060D11; border: 1px solid var(--color-border); }
+html[data-theme="dark"]:not(:has(.lp)) .sc-toast,
+html[data-theme="dark"]:not(:has(.lp)) .sc-tooltip { background: #24343E; }
+html[data-theme="dark"]:not(:has(.lp)) .sc-tooltip::after { border-top-color: #24343E; }
+html[data-theme="dark"]:not(:has(.lp)) img:not([src$=".svg"]) { filter: brightness(.92); }
+html[data-theme="dark"]:not(:has(.lp)) ::selection { background: #1F5A39; color: #fff; }

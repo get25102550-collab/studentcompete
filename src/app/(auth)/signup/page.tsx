@@ -18,7 +18,7 @@ export default function SignUpPage() {
         <Field label="ชื่อ-นามสกุล (ภาษาไทย)" htmlFor="full_name" name="full_name" required>
           <TextInput id="full_name" name="full_name" autoComplete="name" icon={UserRound} maxLength={120} placeholder="สมชาย ใจดี" required />
         </Field>
-        <Field label="ชื่อ-นามสกุล (ภาษาอังกฤษ)" htmlFor="full_name_en" name="full_name_en" required hint="ใช้สร้างลิงก์ portfolio ของคุณ เช่น Somchai Jaidee จะได้ลิงก์ somchai-j">
+        <Field label="ชื่อ-นามสกุล (ภาษาอังกฤษ)" htmlFor="full_name_en" name="full_name_en" required hint="ใช้สร้างลิงก์พอร์ตโฟลิโอของคุณ เช่น Somchai Jaidee จะได้ลิงก์ somchai-j">
           <TextInput id="full_name_en" name="full_name_en" autoComplete="off" lang="en" icon={UserRound} maxLength={120} placeholder="Somchai Jaidee" required />
         </Field>
         <Field label="อีเมล" htmlFor="email" name="email" required>

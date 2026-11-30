@@ -10,9 +10,9 @@ export function GrowthChart({ points }: { points: { date: string; level: number 
       <div style={{ display: "grid", gridTemplateColumns: `repeat(${pts.length},minmax(0,1fr))`, gap: 8, alignItems: "end", height: 110 }}>
         {pts.map((p, i) => (
           <div key={i} style={{ display: "flex", flexDirection: "column", gap: 6, justifyContent: "flex-end", height: "100%" }}>
-            <span style={{ fontSize: 11, fontWeight: 600, color: "#013B55", textAlign: "center" }}>L{p.level}</span>
+            <span style={{ fontSize: 11, fontWeight: 600, color: "var(--color-text-heading)", textAlign: "center" }}>L{p.level}</span>
             <motion.span initial={reduce ? false : { scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.08, duration: 0.5, ease: [0.2, 0, 0, 1] }}
-              style={{ height: `${(p.level / 4) * 78}%`, minHeight: 4, transformOrigin: "bottom", background: i === pts.length - 1 ? "#16954B" : "#9EBFD0", borderRadius: "4px 4px 0 0" }} />
+              style={{ height: `${(p.level / 4) * 78}%`, minHeight: 4, transformOrigin: "bottom", background: i === pts.length - 1 ? "var(--color-primary-brand)" : "var(--level-2)", borderRadius: "4px 4px 0 0" }} />
           </div>
         ))}
       </div>

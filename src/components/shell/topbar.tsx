@@ -3,11 +3,12 @@ import Link from "next/link";
 import { LanguageSwitch } from "@/components/i18n/language-switch";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Bell, Briefcase, ChevronDown, GraduationCap, LogOut, Menu, School, Search, Settings, UserRound } from "lucide-react";
-import { Avatar, Ico, Wordmark } from "@/components/ui/core";
+import { Bell, Briefcase, ChevronDown, ChevronRight, GraduationCap, LogOut, Menu, School, Settings, UserRound } from "lucide-react";
+import { Avatar, Ico } from "@/components/ui/core";
 import { relative } from "@/lib/format";
 import { Sidebar, NAV_ICONS } from "./sidebar";
-import { MOBILE_NAV, activeHref } from "./nav";
+import { MOBILE_NAV, activeHref, sectionCrumb, sectionTitle } from "./nav";
+import { ThemeChoice, ThemeToggle } from "./theme-toggle";
 
 type Notif = { id: string; title: string; body: string | null; link: string | null; read_at: string | null; created_at: string };
 
@@ -63,7 +64,7 @@ function UserMenu({ name, email, edu, signOut }: { name: string; email: string; 
   return (
     <div className="sc-menu-wrap" ref={ref}>
       <button type="button" onClick={() => setOpen(!open)} aria-haspopup="menu" aria-expanded={open} aria-label="เมนูบัญชี" className="sc-btn sc-btn--ghost" style={{ padding: "0 6px", gap: 8 }}>
-        <Avatar name={name} size={32} /><Ico icon={ChevronDown} size={14} />
+        <Avatar name={name} size={32} /><span className="hide-mobile" style={{ display: "inline-flex" }}><Ico icon={ChevronDown} size={14} /></span>
       </button>
       {open && (
         <div className="sc-menu" role="menu" data-pop>
@@ -84,6 +85,12 @@ function UserMenu({ name, email, edu, signOut }: { name: string; email: string; 
           <Link href="/portfolio" role="menuitem" className="sc-menu__item" onClick={() => setOpen(false)}><Ico icon={Briefcase} />พอร์ตโฟลิโอ</Link>
           <Link href="/settings" role="menuitem" className="sc-menu__item" onClick={() => setOpen(false)}><Ico icon={Settings} />ตั้งค่า</Link>
           <div className="sc-menu__sep" />
+          <div style={{ padding: "6px 10px" }} className="stack-sm">
+            <span className="sc-body-sm sc-muted">ธีมสี</span>
+            <ThemeChoice />
+            <div className="row" style={{ justifyContent: "space-between" }}><span className="sc-body-sm sc-muted">ภาษา</span><LanguageSwitch /></div>
+          </div>
+          <div className="sc-menu__sep" />
           <form action={signOut}><button type="submit" role="menuitem" className="sc-menu__item" style={{ width: "100%" }}><Ico icon={LogOut} />ออกจากระบบ</button></form>
         </div>
       )}
@@ -97,21 +104,20 @@ export function TopBar(props: { name: string; email: string; edu: string | null;
   const [drawerPath, setDrawerPath] = useState<string | null>(null);
   const pathname = usePathname();
   const drawer = drawerPath === pathname;
+  const crumb = sectionCrumb(pathname);
   const setDrawer = (open: boolean) => setDrawerPath(open ? pathname : null);
   return (
     <>
       <header className="sc-topnav">
         <button type="button" className="sc-btn sc-btn--ghost sc-iconbtn show-mobile" aria-label="เปิดเมนู" onClick={() => setDrawer(true)}><Ico icon={Menu} size={20} /></button>
-        <span className="show-mobile"><Wordmark size={16} /></span>
-        <form action="/search" className="sc-topnav__search hide-mobile" role="search">
-          <div className="sc-control">
-            <Ico icon={Search} size={16} />
-            <input name="q" type="search" placeholder="ค้นหาการแข่งขัน ทักษะ ทีม" aria-label="ค้นหา" maxLength={100} />
-          </div>
-        </form>
+        <span className="sc-topnav__title show-mobile">{sectionTitle(pathname)}</span>
+        <nav className="sc-topnav__crumb hide-mobile" aria-label="ตำแหน่งปัจจุบัน">
+          {crumb.group && <><span>{crumb.group}</span><Ico icon={ChevronRight} size={14} /></>}
+          <strong aria-current="page">{crumb.page}</strong>
+        </nav>
         <div className="sc-topnav__actions">
-          <Link href="/search" className="sc-btn sc-btn--ghost sc-iconbtn show-mobile" aria-label="ค้นหา"><Ico icon={Search} size={20} /></Link>
-          <LanguageSwitch compact />
+          <ThemeToggle className="hide-mobile" />
+          <LanguageSwitch compact className="hide-mobile" />
           <Notifications items={props.notifications} unread={props.unread} markAll={props.markAll} />
           <UserMenu name={props.name} email={props.email} edu={props.edu} signOut={props.signOut} />
         </div>

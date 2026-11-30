@@ -11,7 +11,7 @@ import { Page, PageHeader, TwoCol } from "@/components/ui/page";
 import { ItemControls } from "@/components/portfolio/item-controls";
 import { createAchievement } from "../actions";
 
-export const metadata: Metadata = { title: "ความสำเร็จ · Portfolio" };
+export const metadata: Metadata = { title: "ความสำเร็จ · พอร์ตโฟลิโอ" };
 
 export default async function Achievements() {
   const { user } = await requireOnboardedUser();
@@ -42,7 +42,7 @@ export default async function Achievements() {
               <Field label="วันที่" name="awarded_on" optional><TextInput name="awarded_on" type="date" /></Field>
             </div>
             <Field label="รายละเอียด" name="description" optional><Textarea name="description" rows={3} maxLength={1000} /></Field>
-            <Checkbox name="is_public" label="แสดงใน portfolio สาธารณะ" />
+            <Checkbox name="is_public" label="แสดงในพอร์ตโฟลิโอสาธารณะ" />
             <FormMessage />
             <div><SubmitButton icon={Plus}>เพิ่ม</SubmitButton></div>
           </ActionForm>

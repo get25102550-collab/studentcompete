@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { handle } = await params;
   const r = await load(handle);
   // Student portfolios are shared by link; keep them out of search engines.
-  return { title: r ? `${r.p.full_name} · Portfolio` : "ไม่พบ portfolio", robots: { index: false, follow: false } };
+  return { title: r ? `${r.p.full_name} · พอร์ตโฟลิโอ` : "ไม่พบพอร์ตโฟลิโอ", robots: { index: false, follow: false } };
 }
 
 export default async function PublicPortfolio({ params }: Params) {

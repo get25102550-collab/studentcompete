@@ -15,7 +15,7 @@ import { inviteStudent } from "../actions";
 
 export const metadata: Metadata = { title: "หาเพื่อนร่วมทีม" };
 
-export default async function Teammates({ searchParams }: { searchParams: Promise<{ q?: string; edu?: string }> }) {
+export default async function Teammates({ searchParams }: { searchParams: Promise<{ q?: string; edu?: string; same?: string }> }) {
   const sp = await searchParams;
   const q = (sp.q ?? "").trim().slice(0, 80).replace(/[%,()]/g, "");
   const { user, profile } = await requireOnboardedUser();
@@ -23,6 +23,7 @@ export default async function Teammates({ searchParams }: { searchParams: Promis
   let query = supabase.from("profile_cards").select("*").eq("is_discoverable", true).neq("id", user.id).limit(60);
   if (q) query = query.or(`full_name.ilike.%${q}%,institution.ilike.%${q}%`);
   if (sp.edu === "high_school" || sp.edu === "university") query = query.eq("education_level", sp.edu);
+  if (sp.same === "1" && profile.institution) query = query.eq("institution", profile.institution);
   const [{ data: people }, myLevels, names, { data: owned }] = await Promise.all([
     query, getMyLevelMap(user.id), skillNameMap(),
     supabase.from("teams").select("id,name,team_positions(id,title,is_open)").eq("owner_id", user.id),
@@ -50,6 +51,11 @@ export default async function Teammates({ searchParams }: { searchParams: Promis
         <div className="sc-control sc-control--select" style={{ flex: "0 1 200px" }}>
           <select name="edu" defaultValue={sp.edu ?? ""} aria-label="ระดับการศึกษา"><option value="">ทุกระดับการศึกษา</option><option value="high_school">มัธยม</option><option value="university">มหาวิทยาลัย</option></select>
         </div>
+        {profile.institution && (
+          <label className="row sc-body-sm" style={{ gap: 6, cursor: "pointer" }}>
+            <input type="checkbox" name="same" value="1" defaultChecked={sp.same === "1"} style={{ accentColor: "var(--color-primary)" }} />เฉพาะคนจาก{profile.institution}
+          </label>
+        )}
         <button type="submit" className="sc-btn sc-btn--secondary sc-btn--sm">ค้นหา</button>
       </form>
       {rows.length === 0 ? (
@@ -77,7 +83,7 @@ export default async function Teammates({ searchParams }: { searchParams: Promis
                 <p className="sc-body-sm sc-muted" style={{ margin: 0 }}>{[p.experience_level && EXPERIENCE_LABEL[p.experience_level], p.team_preference && TEAM_PREF_LABEL[p.team_preference]].filter(Boolean).join(" · ")}</p>
                 <p className="sc-body-sm" style={{ margin: 0, display: "flex", gap: 6, color: "var(--color-text-secondary)" }}><Ico icon={Sparkles} size={14} /><span>{m.reasons.slice(0, 2).join(" · ")}</span></p>
                 {handleOf.has(p.id!) && (
-                  <LinkButton href={`/p/${handleOf.get(p.id!)}`} size="sm" variant="secondary" icon={FolderOpen} target="_blank" rel="noopener" style={{ width: "fit-content" }}>ดู portfolio ฉบับเต็ม</LinkButton>
+                  <LinkButton href={`/p/${handleOf.get(p.id!)}`} size="sm" variant="secondary" icon={FolderOpen} target="_blank" rel="noopener" style={{ width: "fit-content" }}>ดูพอร์ตโฟลิโอฉบับเต็ม</LinkButton>
                 )}
                 {teamOpts.length > 0 && (
                   <details className="invite-details">

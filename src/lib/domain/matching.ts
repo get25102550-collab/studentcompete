@@ -120,8 +120,13 @@ export type Person = {
   interests: string[];
   competition_categories: string[];
   education_level: "high_school" | "university" | null;
+  /** School or university name, picked from the shared list so equal names mean the same place. */
+  institution?: string | null;
   levels: Map<number, LevelState>;
 };
+
+const sameInstitution = (a?: string | null, b?: string | null) =>
+  !!a && !!b && a.replace(/\s+/g, "").toLowerCase() === b.replace(/\s+/g, "").toLowerCase();
 
 function jaccard(a: string[], b: string[]) {
   const A = new Set(a.map((s) => s.toLowerCase())), B = new Set(b.map((s) => s.toLowerCase()));
@@ -141,8 +146,10 @@ export function matchTeammate(me: Person, other: Person, skillNames: Map<number,
   const sharedInterests = me.interests.filter((i) => other.interests.map((x) => x.toLowerCase()).includes(i.toLowerCase()));
   const sharedCats = me.competition_categories.filter((c) => other.competition_categories.includes(c));
   const score = complements.length * 15 + jaccard(me.interests, other.interests) * 40 + sharedCats.length * 8
-    + (me.education_level && me.education_level === other.education_level ? 5 : 0);
+    + (me.education_level && me.education_level === other.education_level ? 5 : 0)
+    + (sameInstitution(me.institution, other.institution) ? 12 : 0);
   const reasons: string[] = [];
+  if (sameInstitution(me.institution, other.institution)) reasons.push(`อยู่${other.institution}เหมือนคุณ`);
   if (complements.length) reasons.push(`มีทักษะที่เสริมคุณ: ${complements.slice(0, 3).join(", ")}`);
   if (sharedInterests.length) reasons.push(`สนใจเรื่องเดียวกัน: ${sharedInterests.slice(0, 3).join(", ")}`);
   if (sharedCats.length) reasons.push(`สนใจการแข่งขันหมวด ${sharedCats.slice(0, 2).join(", ")}`);

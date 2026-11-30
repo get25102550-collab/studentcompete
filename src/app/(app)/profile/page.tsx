@@ -7,6 +7,7 @@ import { getOptionLists } from "@/lib/catalog/options";
 import { Avatar, Card } from "@/components/ui/core";
 import { ActionForm, FileInput, CardChoice, ChipGroup, ConfirmSubmit, Field, FormMessage, SubmitButton, TextInput, Textarea } from "@/components/ui/forms";
 import { Page, PageHeader, TwoCol } from "@/components/ui/page";
+import { InstitutionPicker } from "@/components/onboarding/institution-picker";
 import { YearSelect } from "@/components/onboarding/year-select";
 import { removeAvatar, updateProfile, uploadAvatar } from "./actions";
 
@@ -24,7 +25,7 @@ export default async function ProfilePage() {
         <Card>
           <ActionForm action={updateProfile} className="stack">
             <Field label="ชื่อ-นามสกุล (ภาษาไทย)" name="full_name" required><TextInput name="full_name" defaultValue={p.full_name ?? ""} maxLength={120} /></Field>
-            <Field label="ชื่อ-นามสกุล (ภาษาอังกฤษ)" name="full_name_en" required hint={p.public_handle ? `ลิงก์ portfolio ของคุณคือ /p/${p.public_handle} และจะไม่เปลี่ยนตามชื่อ` : "ใช้สร้างลิงก์ portfolio ของคุณ เช่น Somchai Jaidee จะได้ลิงก์ somchai-j"}>
+            <Field label="ชื่อ-นามสกุล (ภาษาอังกฤษ)" name="full_name_en" required hint={p.public_handle ? `ลิงก์พอร์ตโฟลิโอของคุณคือ /p/${p.public_handle} และจะไม่เปลี่ยนตามชื่อ` : "ใช้สร้างลิงก์พอร์ตโฟลิโอของคุณ เช่น Somchai Jaidee จะได้ลิงก์ somchai-j"}>
               <TextInput name="full_name_en" defaultValue={p.full_name_en ?? ""} lang="en" maxLength={120} placeholder="Somchai Jaidee" />
             </Field>
             <Field label="ระดับการศึกษา" name="education_level" required>
@@ -32,12 +33,12 @@ export default async function ProfilePage() {
                 { value: "high_school", title: "นักเรียนมัธยม", icon: School }, { value: "university", title: "นักศึกษามหาวิทยาลัย", icon: GraduationCap },
               ]} />
             </Field>
-            <Field label="โรงเรียน / มหาวิทยาลัย" name="institution" required><TextInput name="institution" defaultValue={p.institution ?? ""} maxLength={160} /></Field>
+            <Field label="โรงเรียน / มหาวิทยาลัย" htmlFor="institution" name="institution" required hint="พิมพ์บางส่วนของชื่อ แล้วเลือกจากรายการ ช่วยให้จับคู่เพื่อนจากสถาบันเดียวกันได้ตรง"><InstitutionPicker defaultValue={p.institution} /></Field>
             <div className="form-grid">
               <Field label="คณะ / สาขา / แผนการเรียน" name="faculty" optional><TextInput name="faculty" defaultValue={p.faculty ?? ""} maxLength={160} /></Field>
               <Field label="ชั้นปี" htmlFor="academic_year" name="academic_year" required><YearSelect defaultLevel={p.education_level} defaultYear={p.academic_year} /></Field>
             </div>
-            <Field label="แนะนำตัว" name="bio" optional hint="แสดงใน portfolio สาธารณะถ้าคุณเปิดไว้"><Textarea name="bio" defaultValue={p.bio ?? ""} rows={3} maxLength={600} /></Field>
+            <Field label="แนะนำตัว" name="bio" optional hint="แสดงในพอร์ตโฟลิโอสาธารณะถ้าคุณเปิดไว้"><Textarea name="bio" defaultValue={p.bio ?? ""} rows={3} maxLength={600} /></Field>
             <Field label="สิ่งที่สนใจ" name="interests" optional><ChipGroup name="interests" label="ความสนใจ" options={INTERESTS} defaultValue={p.interests} max={12} allowCustom /></Field>
             <Field label="ทักษะที่อยากพัฒนา" name="skills_to_develop" optional><ChipGroup name="skills_to_develop" label="ทักษะที่อยากพัฒนา" options={lists.skillGoals} defaultValue={p.skills_to_develop} max={12} allowCustom /></Field>
             <Field label="เป้าหมายการเรียนรู้" name="learning_goals" optional><Textarea name="learning_goals" defaultValue={p.learning_goals ?? ""} rows={2} maxLength={600} /></Field>

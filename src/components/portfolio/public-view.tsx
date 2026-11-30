@@ -29,7 +29,7 @@ export function PublicPortfolioView({ p, projects, entries, achievements, certs,
   return (
     <div style={{ minHeight: "100vh", background: "var(--color-background)" }}>
       <header className="sc-topnav"><Link href="/" aria-label="StudentCompete หน้าแรก"><Wordmark size={18} /></Link>
-        <span className="sc-topnav__actions"><LanguageSwitch compact /><Link href="/signup" className="sc-btn sc-btn--outline sc-btn--sm" style={{ textDecoration: "none" }}>สร้าง portfolio ของคุณ</Link></span></header>
+        <span className="sc-topnav__actions"><LanguageSwitch compact /><Link href="/signup" className="sc-btn sc-btn--outline sc-btn--sm" style={{ textDecoration: "none" }}>สร้างพอร์ตโฟลิโอของคุณ</Link></span></header>
       <main style={{ maxWidth: 960, margin: "0 auto", padding: "32px 16px 64px" }} className="stack pub-portfolio">
         <section className="sc-card pub-head" data-reveal>
           <Avatar name={p.full_name} size={72} />

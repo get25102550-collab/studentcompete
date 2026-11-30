@@ -53,11 +53,11 @@ export default async function LearningPathPage({ searchParams }: { searchParams:
                       <form action={toggleStep}>
                         <input type="hidden" name="step_id" value={s.id} /><input type="hidden" name="done" value={s.completed_at ? "0" : "1"} />
                         <button type="submit" aria-label={s.completed_at ? `ยกเลิกการทำเสร็จ: ${s.title}` : `ทำเสร็จแล้ว: ${s.title}`} aria-pressed={!!s.completed_at}
-                          style={{ width: 32, height: 32, borderRadius: 999, border: `1px solid ${s.completed_at ? "#127F40" : "#CCD4DA"}`, background: s.completed_at ? "#127F40" : "#fff", color: s.completed_at ? "#fff" : "#5B6A75", cursor: "pointer", display: "grid", placeItems: "center", fontWeight: 700, fontSize: 13 }}>
+                          style={{ width: 32, height: 32, borderRadius: 999, border: `1px solid ${s.completed_at ? "var(--color-primary)" : "var(--color-border-strong)"}`, background: s.completed_at ? "var(--color-primary)" : "var(--color-surface)", color: s.completed_at ? "#fff" : "var(--color-text-muted)", cursor: "pointer", display: "grid", placeItems: "center", fontWeight: 700, fontSize: 13 }}>
                           {s.completed_at ? <Ico icon={Check} size={14} /> : i + 1}
                         </button>
                       </form>
-                      {i < steps.length - 1 && <span style={{ flex: 1, width: 1, minHeight: 20, background: s.completed_at ? "#16954B" : "#CCD4DA" }} />}
+                      {i < steps.length - 1 && <span style={{ flex: 1, width: 1, minHeight: 20, background: s.completed_at ? "var(--color-primary-brand)" : "var(--color-border-strong)" }} />}
                     </div>
                     <div style={{ padding: "4px 0 20px" }} className="stack-sm">
                       <div className="row"><span style={{ fontWeight: 600, color: "var(--color-text-heading)" }}>{s.title}</span><Badge size="sm" tone={s.completed_at ? "success" : "neutral"}>{s.completed_at ? "เสร็จแล้ว" : KIND[s.step_kind as keyof typeof KIND]}</Badge></div>

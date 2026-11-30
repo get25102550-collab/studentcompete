@@ -46,3 +46,33 @@ export function activeHref(pathname: string, hrefs: string[]) {
   for (const h of hrefs) if ((pathname === h || pathname.startsWith(h + "/")) && h.length > best.length) best = h;
   return best;
 }
+
+/** Pages that are not in the menu but still need a title on the mobile top bar. */
+const EXTRA_TITLES: { href: string; label: string }[] = [
+  { href: "/settings", label: "ตั้งค่า" },
+  { href: "/notifications", label: "การแจ้งเตือน" },
+  { href: "/admin", label: "ผู้ดูแลระบบ" },
+  { href: "/search", label: "ค้นหา" },
+  { href: "/skills/gaps", label: "ทักษะที่ยังขาด" },
+  { href: "/teams/new", label: "สร้างทีม" },
+];
+
+/** Menu group and page name for the current path (for the desktop breadcrumb). */
+export function sectionCrumb(pathname: string): { group: string | null; page: string } {
+  const page = sectionTitle(pathname);
+  const group = NAV.find((n) => n.children?.some((c) => c.label === page))?.label ?? null;
+  return { group, page };
+}
+
+/** The name of the section the user is in, for the centred title on the mobile top bar. */
+export function sectionTitle(pathname: string): string {
+  const leaves = [
+    ...NAV.flatMap((n) => (n.children ? n.children : [{ href: n.href!, label: n.label }])),
+    ...EXTRA_TITLES,
+  ];
+  const best = activeHref(pathname, leaves.map((l) => l.href));
+  // A team's own pages (/teams/<id>/…) are not "find a team".
+  if (best === "/teams" && pathname !== "/teams") return "ทีม";
+  if (best) return leaves.find((l) => l.href === best)!.label;
+  return "StudentCompete";
+}

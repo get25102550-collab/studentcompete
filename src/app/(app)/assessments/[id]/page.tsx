@@ -31,7 +31,7 @@ export default async function AssessmentDetail({ params }: { params: Promise<{ i
       <Page narrow>
         <PageHeader eyebrow={skill?.name_th} title={a.title} description="งานปฏิบัติใช้ยืนยันความสามารถจริง ผู้ตรวจจะประเมินตามเกณฑ์ด้านล่างและบันทึกระดับเป็นผลการประเมินใหม่" />
         <Card title="โจทย์"><p style={{ margin: 0 }}>{a.task_brief}</p></Card>
-        <Card title={`เกณฑ์การประเมิน (rubric v${rubric?.version})`}>
+        <Card title={`เกณฑ์การประเมิน (ฉบับ ${rubric?.version})`}>
           <div className="stack-sm">{[1, 2, 3, 4].map((l) => <div key={l} className="row" style={{ alignItems: "flex-start", flexWrap: "nowrap" }}><SkillLevelBadge level={l as 1} size="sm" /><span className="sc-body-sm">{desc[l]?.can_do}</span></div>)}</div>
         </Card>
         {subs?.some((s) => s.status === "submitted") ? (
@@ -90,7 +90,7 @@ export default async function AssessmentDetail({ params }: { params: Promise<{ i
           <div className="sc-meta" style={{ flexDirection: "column", gap: 8 }}>
             <span><Ico icon={ListChecks} size={14} />{count ?? 0} ข้อ</span>
             <span><Ico icon={Clock} size={14} />เวลาแนะนำ {a.time_limit_minutes} นาที</span>
-            <span><Ico icon={Info} size={14} />เกณฑ์ rubric v{rubric?.version}</span>
+            <span><Ico icon={Info} size={14} />เกณฑ์การประเมิน ฉบับ {rubric?.version}</span>
           </div>
           <form action={startAttempt}>
             <input type="hidden" name="assessment_id" value={a.id} />
