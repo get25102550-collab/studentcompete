@@ -619,3 +619,11 @@ html { -webkit-tap-highlight-color: transparent; text-size-adjust: 100%; }
 .level-content__topics { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
 .level-content__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 .step-detail { white-space: pre-line; }
+
+/* Skeleton text: sits inside an element with the real typography class, so the
+   line box keeps the real line height and only the bar itself is drawn. */
+.sc-skel--text { display: inline-block; height: 0.8em; max-width: 100%; vertical-align: middle; }
+/* Reduced motion: a still placeholder, no shimmer. */
+@media (prefers-reduced-motion: reduce) {
+  .sc-skel { animation: none !important; background: var(--sc-neutral-100); }
+}

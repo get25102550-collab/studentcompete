@@ -37,6 +37,8 @@ export function InstitutionPicker({ defaultValue, id = "institution" }: { defaul
   const university = level === "university";
   // Schools are many: show them once the student types. Universities are listed straight away.
   const items = !query && !university ? [] : found;
+  // Waiting for the first results: show placeholder rows in the list instead of a lone message.
+  const searching = !items.length && (loading || (university && !query));
 
   useEffect(() => {
     if (!open) return;
@@ -90,7 +92,7 @@ export function InstitutionPicker({ defaultValue, id = "institution" }: { defaul
       </div>
       {open && (
         <div className="sc-menu inst-picker__panel" data-pop>
-          <ul id={listId} role="listbox" className="inst-picker__list">
+          <ul id={listId} role="listbox" className="inst-picker__list" aria-busy={searching || undefined}>
             {items.map((it, i) => (
               <li key={`${it.kind}-${it.name}-${it.detail}`} id={`${listId}-${i}`} role="option" aria-selected={i === active}
                 className="sc-menu__item inst-picker__opt" onMouseDown={(e) => { e.preventDefault(); choose(it); }} onMouseEnter={() => setActive(i)}>
@@ -101,12 +103,21 @@ export function InstitutionPicker({ defaultValue, id = "institution" }: { defaul
                 </span>
               </li>
             ))}
-            {!items.length && !loading && (
+            {!items.length && !searching && (
               <li className="inst-picker__empty">
-                {query ? "ไม่พบในรายการ" : university ? "กำลังโหลดรายชื่อมหาวิทยาลัย" : "พิมพ์ชื่อโรงเรียนเพื่อค้นหา เช่น เตรียมอุดม หรือชื่อจังหวัด"}
+                {query ? "ไม่พบในรายการ" : "พิมพ์ชื่อโรงเรียนเพื่อค้นหา เช่น เตรียมอุดม หรือชื่อจังหวัด"}
               </li>
             )}
-            {loading && !items.length && <li className="inst-picker__empty">กำลังค้นหา…</li>}
+            {searching && [0, 1, 2].map((i) => (
+              <li key={i} className="sc-menu__item inst-picker__opt" aria-hidden="true">
+                <span className="sc-skel" style={{ width: 16, height: 16, borderRadius: 4, flex: "none" }} />
+                <span style={{ minWidth: 0, flex: 1 }}>
+                  <span className="inst-picker__name"><span className="sc-skel sc-skel--text" style={{ width: ["70%", "55%", "62%"][i] }} /></span>
+                  <span className="inst-picker__detail"><span className="sc-skel sc-skel--text" style={{ width: "30%" }} /></span>
+                </span>
+              </li>
+            ))}
+            {searching && <li className="sc-sr-only" role="status">กำลังค้นหา</li>}
           </ul>
           {query.length > 0 && (
             <div className="inst-picker__add">

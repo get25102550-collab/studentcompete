@@ -642,8 +642,11 @@
   "files": [
    "app/(app)/admin/catalog/page.tsx",
    "app/(app)/competitions/page.tsx",
+   "app/(app)/portfolio/achievements/loading.tsx",
    "app/(app)/portfolio/achievements/page.tsx",
+   "app/(app)/portfolio/certificates/loading.tsx",
    "app/(app)/portfolio/certificates/page.tsx",
+   "app/(app)/portfolio/history/loading.tsx",
    "app/(app)/portfolio/history/page.tsx",
    "app/explore/page.tsx",
    "lib/i18n/en.ts"
@@ -824,6 +827,7 @@
    "app/(app)/admin/competition-form.tsx",
    "app/(app)/search/page.tsx",
    "app/(app)/teams/[id]/page.tsx",
+   "app/(app)/teams/loading.tsx",
    "app/(app)/teams/page.tsx",
    "components/shell/nav.ts",
    "lib/i18n/en.ts"
@@ -917,12 +921,14 @@
   "kind": "str",
   "files": [
    "app/(app)/admin/competition-form.tsx",
+   "app/(app)/competitions/[id]/loading.tsx",
    "app/(app)/competitions/[id]/page.tsx",
    "app/(app)/portfolio/achievements/page.tsx",
    "app/(app)/portfolio/projects/page.tsx",
    "app/(app)/skills/gaps/page.tsx",
    "app/(app)/teams/[id]/manage/page.tsx",
    "app/(app)/teams/[id]/workspace/page.tsx",
+   "app/explore/[id]/loading.tsx",
    "app/explore/[id]/page.tsx",
    "components/portfolio/import-wizard.tsx",
    "lib/i18n/en.ts"
@@ -4841,6 +4847,7 @@
    "app/(app)/competitions/matches/page.tsx",
    "app/(app)/portfolio/page.tsx",
    "app/(app)/skills/[skillId]/page.tsx",
+   "app/(app)/skills/loading.tsx",
    "app/(app)/skills/page.tsx",
    "lib/i18n/en.ts"
   ]
@@ -5357,6 +5364,34 @@
   ]
  },
  {
+  "th": "แนะนำตามความสนใจของคุณ",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/assessments/loading.tsx",
+   "app/(app)/assessments/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "แบบประเมินทักษะ",
+  "kind": "str",
+  "files": [
+   "app/(app)/assessments/loading.tsx",
+   "app/(app)/assessments/page.tsx",
+   "components/shell/nav.ts",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เลือกทักษะ แล้วกดเริ่มทำแบบประเมิน ทำซ้ำได้ ผลเดิมเก็บไว้ในประวัติ กด “เลือกพัฒนาทักษะนี้” เพื่อให้ระบบสร้างเส้นทางการเรียนรู้ ว่าต้องศึกษาอะไรก่อนจึงจะพร้อมทำแบบประเมินระดับถัดไป และติดตามความคืบหน้าได้ กดชื่อทักษะเพื่อดูเนื้อหาที่ออกสอบในแต่ละระดับ",
+  "kind": "str",
+  "files": [
+   "app/(app)/assessments/loading.tsx",
+   "app/(app)/assessments/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "แก้ความสนใจ",
   "kind": "jsx",
   "files": [
@@ -5405,27 +5440,10 @@
   ]
  },
  {
-  "th": "แนะนำตามความสนใจของคุณ",
-  "kind": "jsx",
-  "files": [
-   "app/(app)/assessments/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "แบบทดสอบความรู้และการประยุกต์ ·",
   "kind": "jsx",
   "files": [
    "app/(app)/assessments/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "แบบประเมินทักษะ",
-  "kind": "str",
-  "files": [
-   "app/(app)/assessments/page.tsx",
-   "components/shell/nav.ts",
    "lib/i18n/en.ts"
   ]
  },
@@ -5469,6 +5487,7 @@
   "files": [
    "app/(app)/assessments/page.tsx",
    "app/(app)/dashboard/page.tsx",
+   "app/(app)/portfolio/evidence/loading.tsx",
    "app/(app)/portfolio/evidence/page.tsx",
    "app/(app)/skills/[skillId]/page.tsx",
    "lib/i18n/en.ts"
@@ -5501,18 +5520,46 @@
   ]
  },
  {
-  "th": "เลือกทักษะ แล้วกดเริ่มทำแบบประเมิน ทำซ้ำได้ ผลเดิมเก็บไว้ในประวัติ กด “เลือกพัฒนาทักษะนี้” เพื่อให้ระบบสร้างเส้นทางการเรียนรู้ ว่าต้องศึกษาอะไรก่อนจึงจะพร้อมทำแบบประเมินระดับถัดไป และติดตามความคืบหน้าได้ กดชื่อทักษะเพื่อดูเนื้อหาที่ออกสอบในแต่ละระดับ",
-  "kind": "str",
+  "th": "แล้วระบบจะแนะนำแบบประเมินที่เกี่ยวข้องให้",
+  "kind": "jsx",
   "files": [
    "app/(app)/assessments/page.tsx",
    "lib/i18n/en.ts"
   ]
  },
  {
-  "th": "แล้วระบบจะแนะนำแบบประเมินที่เกี่ยวข้องให้",
+  "th": "ด้านล่างคือเนื้อหาที่แบบประเมินแต่ละระดับวัด ใช้เป็นรายการหัวข้อที่ต้องศึกษา ส่วนแหล่งเรียนรู้เลือกได้เองตามที่สะดวก",
   "kind": "jsx",
   "files": [
-   "app/(app)/assessments/page.tsx",
+   "app/(app)/assessments/skill/[skillId]/loading.tsx",
+   "app/(app)/assessments/skill/[skillId]/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ทักษะนี้คืออะไร",
+  "kind": "str",
+  "files": [
+   "app/(app)/assessments/skill/[skillId]/loading.tsx",
+   "app/(app)/assessments/skill/[skillId]/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เนื้อหาที่ออกสอบ",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/assessments/skill/[skillId]/loading.tsx",
+   "app/(app)/assessments/skill/[skillId]/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ผ่านระดับนี้แล้วจะทำได้",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/assessments/skill/[skillId]/loading.tsx",
+   "app/(app)/assessments/skill/[skillId]/page.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -5525,32 +5572,8 @@
   ]
  },
  {
-  "th": "ด้านล่างคือเนื้อหาที่แบบประเมินแต่ละระดับวัด ใช้เป็นรายการหัวข้อที่ต้องศึกษา ส่วนแหล่งเรียนรู้เลือกได้เองตามที่สะดวก",
-  "kind": "jsx",
-  "files": [
-   "app/(app)/assessments/skill/[skillId]/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ทักษะนี้คืออะไร",
-  "kind": "str",
-  "files": [
-   "app/(app)/assessments/skill/[skillId]/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "เนื้อหาทักษะ",
   "kind": "str",
-  "files": [
-   "app/(app)/assessments/skill/[skillId]/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "เนื้อหาที่ออกสอบ",
-  "kind": "jsx",
   "files": [
    "app/(app)/assessments/skill/[skillId]/page.tsx",
    "lib/i18n/en.ts"
@@ -5590,14 +5613,6 @@
   ]
  },
  {
-  "th": "ผ่านระดับนี้แล้วจะทำได้",
-  "kind": "jsx",
-  "files": [
-   "app/(app)/assessments/skill/[skillId]/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "ผ่านแล้ว",
   "kind": "jsx",
   "files": [
@@ -5610,6 +5625,25 @@
   "kind": "jsx",
   "files": [
    "app/(app)/assessments/skill/[skillId]/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ความพร้อมของคุณ",
+  "kind": "str",
+  "files": [
+   "app/(app)/competitions/[id]/loading.tsx",
+   "app/(app)/competitions/[id]/page.tsx",
+   "app/explore/[id]/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "คุณมีสิทธิ์สมัครหรือไม่",
+  "kind": "str",
+  "files": [
+   "app/(app)/competitions/[id]/loading.tsx",
+   "app/(app)/competitions/[id]/page.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -5672,23 +5706,6 @@
    "app/(app)/teams/[id]/page.tsx",
    "app/(app)/teams/[id]/workspace/page.tsx",
    "app/(app)/teams/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ความพร้อมของคุณ",
-  "kind": "str",
-  "files": [
-   "app/(app)/competitions/[id]/page.tsx",
-   "app/explore/[id]/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "คุณมีสิทธิ์สมัครหรือไม่",
-  "kind": "str",
-  "files": [
-   "app/(app)/competitions/[id]/page.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -5895,12 +5912,53 @@
   ]
  },
  {
+  "th": "ข้อมูลการแข่งขันมาจากผู้จัดอย่างเป็นทางการ ตรวจสอบรายละเอียดล่าสุดที่เว็บไซต์ผู้จัดก่อนสมัครเสมอ",
+  "kind": "str",
+  "files": [
+   "app/(app)/competitions/loading.tsx",
+   "app/(app)/competitions/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ค้นหาการแข่งขัน",
+  "kind": "str",
+  "files": [
+   "app/(app)/competitions/loading.tsx",
+   "app/(app)/competitions/page.tsx",
+   "components/shell/nav.ts",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ดูงานแข่งที่เหมาะสมกับคุณ",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/competitions/loading.tsx",
+   "app/(app)/competitions/page.tsx",
+   "app/(app)/dashboard/loading.tsx",
+   "app/(app)/dashboard/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "การแข่งขันที่เหมาะกับคุณ",
   "kind": "str",
   "files": [
+   "app/(app)/competitions/matches/loading.tsx",
    "app/(app)/competitions/matches/page.tsx",
+   "app/(app)/dashboard/loading.tsx",
    "app/(app)/dashboard/page.tsx",
    "components/shell/nav.ts",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "คำนวณจากระดับการศึกษา ชั้นปี ระดับทักษะที่ประเมินแล้ว และความสนใจของคุณ ทุกคำแนะนำมีเหตุผลกำกับ",
+  "kind": "str",
+  "files": [
+   "app/(app)/competitions/matches/loading.tsx",
+   "app/(app)/competitions/matches/page.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -5922,18 +5980,11 @@
   ]
  },
  {
-  "th": "คำนวณจากระดับการศึกษา ชั้นปี ระดับทักษะที่ประเมินแล้ว และความสนใจของคุณ ทุกคำแนะนำมีเหตุผลกำกับ",
-  "kind": "str",
-  "files": [
-   "app/(app)/competitions/matches/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "ดูทั้งหมด",
   "kind": "jsx",
   "files": [
    "app/(app)/competitions/matches/page.tsx",
+   "app/(app)/dashboard/loading.tsx",
    "app/(app)/dashboard/page.tsx",
    "components/shell/topbar.tsx",
    "lib/i18n/en.ts"
@@ -6018,14 +6069,6 @@
   ]
  },
  {
-  "th": "ข้อมูลการแข่งขันมาจากผู้จัดอย่างเป็นทางการ ตรวจสอบรายละเอียดล่าสุดที่เว็บไซต์ผู้จัดก่อนสมัครเสมอ",
-  "kind": "str",
-  "files": [
-   "app/(app)/competitions/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "ค้นหา",
   "kind": "jsx",
   "files": [
@@ -6034,15 +6077,6 @@
    "app/(app)/teams/page.tsx",
    "app/(app)/teams/teammates/page.tsx",
    "app/explore/page.tsx",
-   "components/shell/nav.ts",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ค้นหาการแข่งขัน",
-  "kind": "str",
-  "files": [
-   "app/(app)/competitions/page.tsx",
    "components/shell/nav.ts",
    "lib/i18n/en.ts"
   ]
@@ -6070,15 +6104,6 @@
   "files": [
    "app/(app)/competitions/page.tsx",
    "app/explore/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ดูงานแข่งที่เหมาะสมกับคุณ",
-  "kind": "jsx",
-  "files": [
-   "app/(app)/competitions/page.tsx",
-   "app/(app)/dashboard/page.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -6181,6 +6206,119 @@
   ]
  },
  {
+  "th": "การแข่งขันที่บันทึกไว้",
+  "kind": "str",
+  "files": [
+   "app/(app)/dashboard/loading.tsx",
+   "app/(app)/dashboard/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ใกล้ถึงกำหนดสมัคร",
+  "kind": "str",
+  "files": [
+   "app/(app)/dashboard/loading.tsx",
+   "app/(app)/dashboard/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "จากการแข่งขันที่คุณบันทึกไว้",
+  "kind": "str",
+  "files": [
+   "app/(app)/dashboard/loading.tsx",
+   "app/(app)/dashboard/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ทักษะที่ประเมินแล้ว",
+  "kind": "str",
+  "files": [
+   "app/(app)/dashboard/loading.tsx",
+   "app/(app)/dashboard/page.tsx",
+   "app/(app)/portfolio/loading.tsx",
+   "app/(app)/portfolio/page.tsx",
+   "components/portfolio/public-view.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ทำแบบประเมินทักษะของคุณ",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/dashboard/loading.tsx",
+   "app/(app)/dashboard/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ทีมที่เข้าร่วม",
+  "kind": "str",
+  "files": [
+   "app/(app)/dashboard/loading.tsx",
+   "app/(app)/dashboard/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ภาพรวมทักษะ",
+  "kind": "str",
+  "files": [
+   "app/(app)/dashboard/loading.tsx",
+   "app/(app)/dashboard/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "สรุปจากข้อมูลในบัญชีของคุณเท่านั้น",
+  "kind": "str",
+  "files": [
+   "app/(app)/dashboard/loading.tsx",
+   "app/(app)/dashboard/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "สรุปทักษะ การแข่งขัน และทีมของคุณในสัปดาห์นี้",
+  "kind": "str",
+  "files": [
+   "app/(app)/dashboard/loading.tsx",
+   "app/(app)/dashboard/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เส้นทางการเรียนรู้",
+  "kind": "str",
+  "files": [
+   "app/(app)/dashboard/loading.tsx",
+   "app/(app)/dashboard/page.tsx",
+   "app/(app)/learning-path/loading.tsx",
+   "app/(app)/learning-path/page.tsx",
+   "components/shell/nav.ts",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "หลักฐานพิสูจน์ทักษะ",
+  "kind": "str",
+  "files": [
+   "app/(app)/dashboard/loading.tsx",
+   "app/(app)/dashboard/page.tsx",
+   "app/(app)/portfolio/evidence/loading.tsx",
+   "app/(app)/portfolio/evidence/page.tsx",
+   "app/(app)/portfolio/loading.tsx",
+   "app/(app)/portfolio/page.tsx",
+   "components/portfolio/public-view.tsx",
+   "components/shell/nav.ts",
+   "lib/data/portfolio.ts",
+   "lib/i18n/en.ts",
+   "lib/portfolio-import.ts"
+  ]
+ },
+ {
   "th": "{} → ระดับ {}",
   "kind": "tpl",
   "files": [
@@ -6205,26 +6343,11 @@
   ]
  },
  {
-  "th": "การแข่งขันที่บันทึกไว้",
-  "kind": "str",
-  "files": [
-   "app/(app)/dashboard/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ใกล้ถึงกำหนดสมัคร",
-  "kind": "str",
-  "files": [
-   "app/(app)/dashboard/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "ขั้นตอนถัดไป",
   "kind": "jsx",
   "files": [
    "app/(app)/dashboard/page.tsx",
+   "app/(app)/skills/[skillId]/loading.tsx",
    "app/(app)/skills/[skillId]/page.tsx",
    "lib/i18n/en.ts"
   ]
@@ -6256,14 +6379,6 @@
  {
   "th": "คุณทำไปแล้ว {} จาก {} ขั้น",
   "kind": "tpl",
-  "files": [
-   "app/(app)/dashboard/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "จากการแข่งขันที่คุณบันทึกไว้",
-  "kind": "str",
   "files": [
    "app/(app)/dashboard/page.tsx",
    "lib/i18n/en.ts"
@@ -6327,24 +6442,6 @@
   ]
  },
  {
-  "th": "ทักษะที่ประเมินแล้ว",
-  "kind": "str",
-  "files": [
-   "app/(app)/dashboard/page.tsx",
-   "app/(app)/portfolio/page.tsx",
-   "components/portfolio/public-view.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ทำแบบประเมินทักษะของคุณ",
-  "kind": "jsx",
-  "files": [
-   "app/(app)/dashboard/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "ทำแบบประเมินทักษะแรกของคุณ",
   "kind": "str",
   "files": [
@@ -6354,14 +6451,6 @@
  },
  {
   "th": "ทำเส้นทางการเรียนรู้ต่อ",
-  "kind": "str",
-  "files": [
-   "app/(app)/dashboard/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ทีมที่เข้าร่วม",
   "kind": "str",
   "files": [
    "app/(app)/dashboard/page.tsx",
@@ -6387,14 +6476,6 @@
  },
  {
   "th": "เพิ่มหลักฐานให้ทักษะที่ประเมินแล้ว",
-  "kind": "str",
-  "files": [
-   "app/(app)/dashboard/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ภาพรวมทักษะ",
   "kind": "str",
   "files": [
    "app/(app)/dashboard/page.tsx",
@@ -6506,51 +6587,11 @@
   ]
  },
  {
-  "th": "สรุปจากข้อมูลในบัญชีของคุณเท่านั้น",
-  "kind": "str",
-  "files": [
-   "app/(app)/dashboard/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "สรุปทักษะ การแข่งขัน และทีมของคุณในสัปดาห์นี้",
-  "kind": "str",
-  "files": [
-   "app/(app)/dashboard/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "สวัสดี {}",
   "kind": "tpl",
   "files": [
    "app/(app)/dashboard/page.tsx",
    "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "เส้นทางการเรียนรู้",
-  "kind": "str",
-  "files": [
-   "app/(app)/dashboard/page.tsx",
-   "app/(app)/learning-path/page.tsx",
-   "components/shell/nav.ts",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "หลักฐานพิสูจน์ทักษะ",
-  "kind": "str",
-  "files": [
-   "app/(app)/dashboard/page.tsx",
-   "app/(app)/portfolio/evidence/page.tsx",
-   "app/(app)/portfolio/page.tsx",
-   "components/portfolio/public-view.tsx",
-   "components/shell/nav.ts",
-   "lib/data/portfolio.ts",
-   "lib/i18n/en.ts",
-   "lib/portfolio-import.ts"
   ]
  },
  {
@@ -6709,6 +6750,34 @@
   ]
  },
  {
+  "th": "ความคืบหน้า",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/learning-path/loading.tsx",
+   "app/(app)/learning-path/page.tsx",
+   "components/onboarding/step-indicator.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เลือกทักษะที่จะพัฒนา",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/learning-path/loading.tsx",
+   "app/(app)/learning-path/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "หัวข้อที่ต้องศึกษาก่อน เพื่อให้พร้อมทำแบบประเมินทักษะระดับที่คุณเลือก หาแหล่งเรียนรู้ได้เองตามสะดวก ทำทีละขั้นแล้วติ๊กว่าเสร็จ",
+  "kind": "str",
+  "files": [
+   "app/(app)/learning-path/loading.tsx",
+   "app/(app)/learning-path/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "{} จาก {} ขั้น",
   "kind": "tpl",
   "files": [
@@ -6770,15 +6839,6 @@
   "kind": "jsx",
   "files": [
    "app/(app)/learning-path/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ความคืบหน้า",
-  "kind": "str",
-  "files": [
-   "app/(app)/learning-path/page.tsx",
-   "components/onboarding/step-indicator.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -6880,14 +6940,6 @@
   ]
  },
  {
-  "th": "เลือกทักษะที่จะพัฒนา",
-  "kind": "jsx",
-  "files": [
-   "app/(app)/learning-path/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "สร้างเมื่อ {}",
   "kind": "tpl",
   "files": [
@@ -6922,26 +6974,10 @@
   ]
  },
  {
-  "th": "หัวข้อที่ต้องศึกษาก่อน เพื่อให้พร้อมทำแบบประเมินทักษะระดับที่คุณเลือก หาแหล่งเรียนรู้ได้เองตามสะดวก ทำทีละขั้นแล้วติ๊กว่าเสร็จ",
-  "kind": "str",
-  "files": [
-   "app/(app)/learning-path/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "กำลังโหลด",
-  "kind": "str",
-  "files": [
-   "app/(app)/loading.tsx",
-   "components/ui/feedback.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "การแจ้งเตือน",
   "kind": "str",
   "files": [
+   "app/(app)/notifications/loading.tsx",
    "app/(app)/notifications/page.tsx",
    "components/shell/nav.ts",
    "components/shell/topbar.tsx",
@@ -6952,6 +6988,7 @@
   "th": "แจ้งเมื่อมีคำขอเข้าทีม คำเชิญ งานที่ได้รับมอบหมาย และผลการตรวจงาน",
   "kind": "str",
   "files": [
+   "app/(app)/notifications/loading.tsx",
    "app/(app)/notifications/page.tsx",
    "lib/i18n/en.ts"
   ]
@@ -6986,8 +7023,33 @@
   "th": "การสอบแข่งขันที่วัดด้วยข้อสอบ เช่น โอลิมปิกวิชาการ สอบชิงทุน และรางวัลที่ได้",
   "kind": "str",
   "files": [
+   "app/(app)/portfolio/achievements/loading.tsx",
    "app/(app)/portfolio/achievements/page.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เพิ่มผลสอบแข่งขัน",
+  "kind": "str",
+  "files": [
+   "app/(app)/portfolio/achievements/loading.tsx",
+   "app/(app)/portfolio/achievements/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "สอบแข่งขัน",
+  "kind": "str",
+  "files": [
+   "app/(app)/portfolio/achievements/loading.tsx",
+   "app/(app)/portfolio/achievements/page.tsx",
+   "app/(app)/portfolio/loading.tsx",
+   "app/(app)/portfolio/page.tsx",
+   "components/portfolio/public-view.tsx",
+   "components/shell/nav.ts",
+   "lib/data/portfolio.ts",
+   "lib/i18n/en.ts",
+   "lib/portfolio-import.ts"
   ]
  },
  {
@@ -7019,14 +7081,6 @@
   ]
  },
  {
-  "th": "เพิ่มผลสอบแข่งขัน",
-  "kind": "str",
-  "files": [
-   "app/(app)/portfolio/achievements/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "เพิ่มผลสอบแข่งขันจากฟอร์มด้านข้าง",
   "kind": "str",
   "files": [
@@ -7049,19 +7103,6 @@
    "app/(app)/portfolio/achievements/page.tsx",
    "app/(app)/teams/[id]/workspace/page.tsx",
    "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "สอบแข่งขัน",
-  "kind": "str",
-  "files": [
-   "app/(app)/portfolio/achievements/page.tsx",
-   "app/(app)/portfolio/page.tsx",
-   "components/portfolio/public-view.tsx",
-   "components/shell/nav.ts",
-   "lib/data/portfolio.ts",
-   "lib/i18n/en.ts",
-   "lib/portfolio-import.ts"
   ]
  },
  {
@@ -7159,6 +7200,40 @@
   ]
  },
  {
+  "th": "ใบประกาศ",
+  "kind": "str",
+  "files": [
+   "app/(app)/portfolio/certificates/loading.tsx",
+   "app/(app)/portfolio/certificates/page.tsx",
+   "app/(app)/portfolio/evidence/page.tsx",
+   "app/(app)/portfolio/loading.tsx",
+   "app/(app)/portfolio/page.tsx",
+   "components/portfolio/public-view.tsx",
+   "components/shell/nav.ts",
+   "lib/data/portfolio.ts",
+   "lib/i18n/en.ts",
+   "lib/portfolio-import.ts"
+  ]
+ },
+ {
+  "th": "ใบประกาศนียบัตรจากคอร์สเรียน การอบรม หรือการแข่งขัน",
+  "kind": "str",
+  "files": [
+   "app/(app)/portfolio/certificates/loading.tsx",
+   "app/(app)/portfolio/certificates/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เพิ่มใบประกาศ",
+  "kind": "str",
+  "files": [
+   "app/(app)/portfolio/certificates/loading.tsx",
+   "app/(app)/portfolio/certificates/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "PDF, JPG, PNG หรือ WebP ไม่เกิน 10 MB",
   "kind": "str",
   "files": [
@@ -7196,20 +7271,6 @@
   ]
  },
  {
-  "th": "ใบประกาศ",
-  "kind": "str",
-  "files": [
-   "app/(app)/portfolio/certificates/page.tsx",
-   "app/(app)/portfolio/evidence/page.tsx",
-   "app/(app)/portfolio/page.tsx",
-   "components/portfolio/public-view.tsx",
-   "components/shell/nav.ts",
-   "lib/data/portfolio.ts",
-   "lib/i18n/en.ts",
-   "lib/portfolio-import.ts"
-  ]
- },
- {
   "th": "ใบประกาศ · พอร์ตโฟลิโอ",
   "kind": "str",
   "files": [
@@ -7218,23 +7279,7 @@
   ]
  },
  {
-  "th": "ใบประกาศนียบัตรจากคอร์สเรียน การอบรม หรือการแข่งขัน",
-  "kind": "str",
-  "files": [
-   "app/(app)/portfolio/certificates/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "ผู้ออก",
-  "kind": "str",
-  "files": [
-   "app/(app)/portfolio/certificates/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "เพิ่มใบประกาศ",
   "kind": "str",
   "files": [
    "app/(app)/portfolio/certificates/page.tsx",
@@ -7283,6 +7328,15 @@
   ]
  },
  {
+  "th": "หลักฐานที่แสดงว่าคุณใช้ทักษะนั้นจริง หลักฐานไม่เปลี่ยนระดับที่ประเมินโดยอัตโนมัติ แต่ช่วยให้ผู้อื่นเห็นที่มาของทักษะ",
+  "kind": "str",
+  "files": [
+   "app/(app)/portfolio/evidence/loading.tsx",
+   "app/(app)/portfolio/evidence/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "{} หลักฐาน",
   "kind": "tpl",
   "files": [
@@ -7313,7 +7367,9 @@
   "kind": "str",
   "files": [
    "app/(app)/portfolio/evidence/page.tsx",
+   "app/(app)/portfolio/loading.tsx",
    "app/(app)/portfolio/page.tsx",
+   "app/(app)/portfolio/projects/loading.tsx",
    "app/(app)/portfolio/projects/page.tsx",
    "components/portfolio/public-view.tsx",
    "components/shell/nav.ts",
@@ -7384,14 +7440,6 @@
   ]
  },
  {
-  "th": "หลักฐานที่แสดงว่าคุณใช้ทักษะนั้นจริง หลักฐานไม่เปลี่ยนระดับที่ประเมินโดยอัตโนมัติ แต่ช่วยให้ผู้อื่นเห็นที่มาของทักษะ",
-  "kind": "str",
-  "files": [
-   "app/(app)/portfolio/evidence/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "หลักฐานพิสูจน์ทักษะ · พอร์ตโฟลิโอ",
   "kind": "str",
   "files": [
@@ -7419,6 +7467,7 @@
   "th": "การแข่งขันที่คุณเคยเข้าร่วม ทั้งในและนอก StudentCompete",
   "kind": "str",
   "files": [
+   "app/(app)/portfolio/history/loading.tsx",
    "app/(app)/portfolio/history/page.tsx",
    "lib/i18n/en.ts"
   ]
@@ -7427,13 +7476,24 @@
   "th": "แข่งขัน",
   "kind": "str",
   "files": [
+   "app/(app)/portfolio/history/loading.tsx",
    "app/(app)/portfolio/history/page.tsx",
+   "app/(app)/portfolio/loading.tsx",
    "app/(app)/portfolio/page.tsx",
    "components/portfolio/public-view.tsx",
    "components/shell/nav.ts",
    "lib/data/portfolio.ts",
    "lib/i18n/en.ts",
    "lib/portfolio-import.ts"
+  ]
+ },
+ {
+  "th": "เพิ่มประวัติ",
+  "kind": "str",
+  "files": [
+   "app/(app)/portfolio/history/loading.tsx",
+   "app/(app)/portfolio/history/page.tsx",
+   "lib/i18n/en.ts"
   ]
  },
  {
@@ -7493,14 +7553,6 @@
   "files": [
    "app/(app)/portfolio/history/page.tsx",
    "components/portfolio/import-wizard.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "เพิ่มประวัติ",
-  "kind": "str",
-  "files": [
-   "app/(app)/portfolio/history/page.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -7726,6 +7778,7 @@
   "kind": "str",
   "files": [
    "app/(app)/portfolio/import/page.tsx",
+   "app/(app)/portfolio/loading.tsx",
    "app/(app)/portfolio/page.tsx",
    "components/shell/nav.ts",
    "lib/data/portfolio.ts",
@@ -7737,6 +7790,42 @@
   "kind": "str",
   "files": [
    "app/(app)/portfolio/import/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "บันทึกถาวร แก้ไขย้อนหลังไม่ได้",
+  "kind": "str",
+  "files": [
+   "app/(app)/portfolio/loading.tsx",
+   "app/(app)/portfolio/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ประวัติการประเมิน",
+  "kind": "str",
+  "files": [
+   "app/(app)/portfolio/loading.tsx",
+   "app/(app)/portfolio/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "โปรไฟล์ที่แสดง",
+  "kind": "str",
+  "files": [
+   "app/(app)/portfolio/loading.tsx",
+   "app/(app)/portfolio/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "รวบรวมโครงงาน แข่งขัน สอบแข่งขัน ใบประกาศ และหลักฐานพิสูจน์ทักษะที่ตรวจสอบได้",
+  "kind": "str",
+  "files": [
+   "app/(app)/portfolio/loading.tsx",
+   "app/(app)/portfolio/page.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -7789,23 +7878,7 @@
   ]
  },
  {
-  "th": "บันทึกถาวร แก้ไขย้อนหลังไม่ได้",
-  "kind": "str",
-  "files": [
-   "app/(app)/portfolio/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "แบบทดสอบ",
-  "kind": "str",
-  "files": [
-   "app/(app)/portfolio/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ประวัติการประเมิน",
   "kind": "str",
   "files": [
    "app/(app)/portfolio/page.tsx",
@@ -7815,14 +7888,6 @@
  {
   "th": "เปิดหน้าสาธารณะ",
   "kind": "jsx",
-  "files": [
-   "app/(app)/portfolio/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "โปรไฟล์ที่แสดง",
-  "kind": "str",
   "files": [
    "app/(app)/portfolio/page.tsx",
    "lib/i18n/en.ts"
@@ -7877,14 +7942,6 @@
   ]
  },
  {
-  "th": "รวบรวมโครงงาน แข่งขัน สอบแข่งขัน ใบประกาศ และหลักฐานพิสูจน์ทักษะที่ตรวจสอบได้",
-  "kind": "str",
-  "files": [
-   "app/(app)/portfolio/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "เริ่มสร้างพอร์ตโฟลิโอ",
   "kind": "str",
   "files": [
@@ -7905,6 +7962,24 @@
   "kind": "jsx",
   "files": [
    "app/(app)/portfolio/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ผลงานที่คุณทำ พร้อมบทบาท ลิงก์ และทักษะที่ใช้",
+  "kind": "str",
+  "files": [
+   "app/(app)/portfolio/projects/loading.tsx",
+   "app/(app)/portfolio/projects/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เพิ่มโครงงาน",
+  "kind": "str",
+  "files": [
+   "app/(app)/portfolio/projects/loading.tsx",
+   "app/(app)/portfolio/projects/page.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -7956,22 +8031,6 @@
   "files": [
    "app/(app)/portfolio/projects/page.tsx",
    "components/portfolio/import-wizard.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ผลงานที่คุณทำ พร้อมบทบาท ลิงก์ และทักษะที่ใช้",
-  "kind": "str",
-  "files": [
-   "app/(app)/portfolio/projects/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "เพิ่มโครงงาน",
-  "kind": "str",
-  "files": [
-   "app/(app)/portfolio/projects/page.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -8783,6 +8842,33 @@
   ]
  },
  {
+  "th": "ผลประเมินและผลงานที่เชื่อมกับทักษะนี้",
+  "kind": "str",
+  "files": [
+   "app/(app)/skills/[skillId]/loading.tsx",
+   "app/(app)/skills/[skillId]/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ระดับปัจจุบัน",
+  "kind": "str",
+  "files": [
+   "app/(app)/skills/[skillId]/loading.tsx",
+   "app/(app)/skills/[skillId]/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "หลักฐานที่ใช้",
+  "kind": "str",
+  "files": [
+   "app/(app)/skills/[skillId]/loading.tsx",
+   "app/(app)/skills/[skillId]/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "(ทักษะนี้ยังไม่มีงานปฏิบัติ ใช้หลักฐานจากพอร์ตโฟลิโอ)",
   "kind": "str",
   "files": [
@@ -8918,14 +9004,6 @@
   ]
  },
  {
-  "th": "ผลประเมินและผลงานที่เชื่อมกับทักษะนี้",
-  "kind": "str",
-  "files": [
-   "app/(app)/skills/[skillId]/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "เพื่อยืนยันระดับ และไม่ใช้ในการจับคู่การแข่งขันหรือทีม",
   "kind": "jsx",
   "files": [
@@ -9044,18 +9122,11 @@
   ]
  },
  {
-  "th": "ระดับปัจจุบัน",
-  "kind": "str",
-  "files": [
-   "app/(app)/skills/[skillId]/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "รายงานทักษะ",
   "kind": "str",
   "files": [
    "app/(app)/skills/[skillId]/page.tsx",
+   "app/(app)/skills/loading.tsx",
    "app/(app)/skills/page.tsx",
    "components/shell/nav.ts",
    "lib/i18n/en.ts"
@@ -9102,14 +9173,6 @@
  },
  {
   "th": "หลักฐานชัดเจน",
-  "kind": "str",
-  "files": [
-   "app/(app)/skills/[skillId]/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "หลักฐานที่ใช้",
   "kind": "str",
   "files": [
    "app/(app)/skills/[skillId]/page.tsx",
@@ -9253,6 +9316,15 @@
   ]
  },
  {
+  "th": "ระดับทักษะตามกรอบสมรรถนะ 5 ด้าน แยกชัดเจนระหว่างระดับที่ประเมินตนเอง ระดับที่ผ่านการประเมิน และระดับที่มีหลักฐานรองรับ",
+  "kind": "str",
+  "files": [
+   "app/(app)/skills/loading.tsx",
+   "app/(app)/skills/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "· ล่าสุด",
   "kind": "jsx",
   "files": [
@@ -9263,14 +9335,6 @@
  {
   "th": "ประเมินตนเอง:",
   "kind": "jsx",
-  "files": [
-   "app/(app)/skills/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ระดับทักษะตามกรอบสมรรถนะ 5 ด้าน แยกชัดเจนระหว่างระดับที่ประเมินตนเอง ระดับที่ผ่านการประเมิน และระดับที่มีหลักฐานรองรับ",
-  "kind": "str",
   "files": [
    "app/(app)/skills/page.tsx",
    "lib/i18n/en.ts"
@@ -10771,6 +10835,28 @@
   ]
  },
  {
+  "th": "สร้างทีม",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/teams/loading.tsx",
+   "app/(app)/teams/mine/page.tsx",
+   "app/(app)/teams/new/page.tsx",
+   "app/(app)/teams/page.tsx",
+   "app/(app)/teams/teammates/page.tsx",
+   "components/shell/nav.ts",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "หาทีมที่กำลังรับสมาชิก ชวนเพื่อนที่มีทักษะเสริมกัน และทำงานร่วมกันในพื้นที่ทำงานส่วนตัวของทีม",
+  "kind": "str",
+  "files": [
+   "app/(app)/teams/loading.tsx",
+   "app/(app)/teams/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "{}/{} งาน",
   "kind": "tpl",
   "files": [
@@ -10854,18 +10940,6 @@
   ]
  },
  {
-  "th": "สร้างทีม",
-  "kind": "jsx",
-  "files": [
-   "app/(app)/teams/mine/page.tsx",
-   "app/(app)/teams/new/page.tsx",
-   "app/(app)/teams/page.tsx",
-   "app/(app)/teams/teammates/page.tsx",
-   "components/shell/nav.ts",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "สร้างทีมใหม่ หรือหาทีมที่กำลังรับสมาชิก",
   "kind": "str",
   "files": [
@@ -10939,14 +11013,6 @@
  },
  {
   "th": "ลองล้างตัวกรอง หรือสร้างทีมของคุณเองแล้วเชิญเพื่อนที่มีทักษะเสริมกัน",
-  "kind": "str",
-  "files": [
-   "app/(app)/teams/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "หาทีมที่กำลังรับสมาชิก ชวนเพื่อนที่มีทักษะเสริมกัน และทำงานร่วมกันในพื้นที่ทำงานส่วนตัวของทีม",
   "kind": "str",
   "files": [
    "app/(app)/teams/page.tsx",
@@ -11622,6 +11688,24 @@
   ]
  },
  {
+  "th": "กลับไปที่รายการ",
+  "kind": "jsx",
+  "files": [
+   "app/explore/[id]/loading.tsx",
+   "app/explore/[id]/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ทักษะที่ควรมี",
+  "kind": "str",
+  "files": [
+   "app/explore/[id]/loading.tsx",
+   "app/explore/[id]/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "{} จัดโดย {}",
   "kind": "tpl",
   "files": [
@@ -11650,14 +11734,6 @@
   ]
  },
  {
-  "th": "กลับไปที่รายการ",
-  "kind": "jsx",
-  "files": [
-   "app/explore/[id]/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "เข้าสู่ระบบเพื่อเทียบทักษะของคุณกับที่การแข่งขันต้องการ ตรวจสิทธิ์สมัคร บันทึกการแข่งขัน และหาเพื่อนร่วมทีม",
   "kind": "jsx",
   "files": [
@@ -11671,14 +11747,6 @@
   "files": [
    "app/explore/[id]/page.tsx",
    "app/layout.tsx"
-  ]
- },
- {
-  "th": "ทักษะที่ควรมี",
-  "kind": "str",
-  "files": [
-   "app/explore/[id]/page.tsx",
-   "lib/i18n/en.ts"
   ]
  },
  {
@@ -11764,6 +11832,25 @@
   "th": "งานแข่งขันปี {} ที่เปิดรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัย ข้อมูลมาจากผู้จัดอย่างเป็นทางการ ตรวจสอบรายละเอียดล่าสุดที่เว็บไซต์ผู้จัดก่อนสมัครเสมอ",
   "kind": "tpl",
   "files": [
+   "app/explore/loading.tsx",
+   "app/explore/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "รวมงานแข่งขันสำหรับนักเรียนและนักศึกษา",
+  "kind": "str",
+  "files": [
+   "app/explore/loading.tsx",
+   "app/explore/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "สมัครฟรีเพื่อดูความพร้อมของคุณ",
+  "kind": "jsx",
+  "files": [
+   "app/explore/loading.tsx",
    "app/explore/page.tsx",
    "lib/i18n/en.ts"
   ]
@@ -11798,26 +11885,10 @@
   ]
  },
  {
-  "th": "รวมงานแข่งขันสำหรับนักเรียนและนักศึกษา",
-  "kind": "str",
-  "files": [
-   "app/explore/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "รวมงานแข่งขันหมวด {} ปี {} สำหรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัย ดูวันปิดรับสมัคร คุณสมบัติ รูปแบบการแข่ง และลิงก์สมัครที่เว็บไซต์ผู้จัด",
   "kind": "tpl",
   "files": [
    "app/explore/page.tsx"
-  ]
- },
- {
-  "th": "สมัครฟรีเพื่อดูความพร้อมของคุณ",
-  "kind": "jsx",
-  "files": [
-   "app/explore/page.tsx",
-   "lib/i18n/en.ts"
   ]
  },
  {
@@ -12798,16 +12869,8 @@
   ]
  },
  {
-  "th": "กำลังค้นหา…",
+  "th": "กำลังค้นหา",
   "kind": "jsx",
-  "files": [
-   "components/onboarding/institution-picker.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "กำลังโหลดรายชื่อมหาวิทยาลัย",
-  "kind": "str",
   "files": [
    "components/onboarding/institution-picker.tsx",
    "lib/i18n/en.ts"
@@ -13528,6 +13591,15 @@
   "kind": "str",
   "files": [
    "components/ui/core.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "กำลังโหลด",
+  "kind": "str",
+  "files": [
+   "components/ui/feedback.tsx",
+   "components/ui/skeletons.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -16401,6 +16473,20 @@
  },
  {
   "th": "การออกแบบและพัฒนาผลิตภัณฑ์",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "กำลังค้นหา…",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "กำลังโหลดรายชื่อมหาวิทยาลัย",
   "kind": "str",
   "files": [
    "lib/i18n/en.ts"

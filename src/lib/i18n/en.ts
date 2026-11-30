@@ -1514,6 +1514,7 @@ export const EN_EXACT: Record<string, string> = {
   "ดูเนื้อหาทักษะนี้": "See this skill's content",
   "หัวข้อที่ต้องศึกษาก่อน เพื่อให้พร้อมทำแบบประเมินทักษะระดับที่คุณเลือก หาแหล่งเรียนรู้ได้เองตามสะดวก ทำทีละขั้นแล้วติ๊กว่าเสร็จ": "Topics to study first so you are ready for the skill assessment level you chose. Find learning materials that suit you, work step by step, and tick each one off.",
   "ดูว่าแบบประเมินแต่ละระดับออกเนื้อหาอะไร แล้วเลือกศึกษาจากแหล่งที่คุณสะดวก": "See what each level's assessment covers, then study from whatever sources suit you.",
+  "กำลังค้นหา": "Searching",
 };
 
 /** Templates: {} is a value (number, name, date). Longest literal text first. */
