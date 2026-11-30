@@ -555,3 +555,6 @@ html[data-locale="en"]:not([data-i18n-ready]) body { visibility: hidden; }
 .sc-lvl--estimate .sc-bars i.on { background: var(--color-info); }
 .sc-lvlind--estimate .sc-lvlind__seg.on { background: repeating-linear-gradient(45deg, var(--color-info) 0 6px, var(--color-info-border) 6px 9px); }
 .estimate-box { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 8px; border: 1px dashed var(--color-info-border); background: var(--color-info-subtle); }
+
+/* Long skill names in tags wrap inside their card instead of running past its edge. */
+.sc-tag { max-width: 100%; min-width: 0; white-space: normal; overflow-wrap: anywhere; height: auto; min-height: 28px; padding-block: 3px; line-height: 20px; border-radius: 14px; }
