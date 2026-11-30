@@ -70,6 +70,13 @@ async function logUsage(userId: string, feature: string, ok: boolean) {
   await supabase.from("ai_usage").insert({ user_id: userId, feature, ok });
 }
 
+const LIMIT_KEYS = new Set(["minLength", "maxLength", "minItems", "maxItems", "minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "pattern", "$schema"]);
+function stripLimits(x: unknown): unknown {
+  if (Array.isArray(x)) return x.map(stripLimits);
+  if (x && typeof x === "object") return Object.fromEntries(Object.entries(x).filter(([k]) => !LIMIT_KEYS.has(k)).map(([k, v]) => [k, stripLimits(v)]));
+  return x;
+}
+
 /** Ask Gemini for JSON matching `schema`. Output is validated before it is returned. */
 export async function generateStructured<T extends z.ZodType>(opts: {
   userId: string;
@@ -84,6 +91,12 @@ export async function generateStructured<T extends z.ZodType>(opts: {
   temperature?: number;
   maxOutputTokens?: number;
   timeoutMs?: number;
+  /**
+   * Send Gemini a schema without length/count limits. Large schemas with many
+   * limits are refused ("too many states"); the zod schema still enforces every
+   * limit on the answer before it is used.
+   */
+  looseSchema?: boolean;
 }): Promise<AiResult<z.infer<T>>> {
   const g = ai();
   if (!g) return { ok: false, reason: "not_configured" };
@@ -98,7 +111,7 @@ export async function generateStructured<T extends z.ZodType>(opts: {
           ? SYSTEM_RULES.replace("- ตอบเป็นภาษาไทย กระชับ", "- Answer in clear, concise English. Level names: Beginner, Basic, Intermediate, Advanced")
           : SYSTEM_RULES),
         responseMimeType: "application/json",
-        responseJsonSchema: z.toJSONSchema(opts.schema),
+        responseJsonSchema: opts.looseSchema ? stripLimits(z.toJSONSchema(opts.schema)) : z.toJSONSchema(opts.schema),
         temperature: opts.temperature ?? 0.3,
         maxOutputTokens: opts.maxOutputTokens ?? 2048,
         httpOptions: { timeout: opts.timeoutMs ?? 25_000 },
