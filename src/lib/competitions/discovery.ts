@@ -24,7 +24,8 @@ export async function importCompetitionPage(db: AiDb, userId: string | null, url
     return { ok: false as const, closed: true as const, error };
   };
   const page = await fetchPage(url);
-  if (ai.auto && !page.ok) return { ok: false as const, error: page.error };
+  // A 4xx answer (not found, forbidden) will not change tomorrow; anything else is retried.
+  if (ai.auto && !page.ok) return /ตอบกลับ 4\d\d/.test(page.error) ? skip(url, page.error) : { ok: false as const, error: page.error };
   if (!page.ok) {
     await db.from("competition_imports").insert({ source_url: url, source_kind: kind, query, status: "failed", error: page.error, created_by: userId });
     return { ok: false as const, error: page.error };
