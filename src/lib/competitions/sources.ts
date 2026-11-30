@@ -1,62 +1,37 @@
 import "server-only";
 
 /*
-  Public Thai pages that list open student competitions. The daily job reads
-  these listings (no AI needed), then reads each new competition page with the
-  same AI extraction as "นำเข้าจาก URL". To add a source, add an entry here:
-  `url` is the listing page and `link` matches the address of one competition.
+  Where the daily job gets new competition links (no paid search API needed).
+
+  A scheduled Claude task searches the web every morning and appends what it
+  finds to leads.json on the `competition-leads` branch of this repository
+  (that branch is never deployed). The daily cron reads that file, skips links
+  already in the system, and reads each new page with the same AI extraction as
+  the admin's "นำเข้าจาก URL" button. Anyone can also add a link to leads.json
+  by hand.
 */
-export type CompetitionSource = {
-  name: string;
-  url: string;
-  /** Competition page addresses to keep. */
-  link: RegExp;
-  exclude?: RegExp;
-  /** RSS feed: keep only items in this category. */
-  rssCategory?: string;
-};
+export const LEADS_URL = process.env.COMPETITION_LEADS_URL
+  || "https://raw.githubusercontent.com/get25102550-collab/studentcompete/competition-leads/leads.json";
 
-// Only sites whose robots.txt allows other crawlers. (CAMPHUB was tried: it allows only Googlebot and answers 403.)
-export const COMPETITION_SOURCES: CompetitionSource[] = [
-  { name: "Dek-D งานประกวด-แข่งขัน", url: "https://www.dek-d.com/activity/?mg=6", link: /^https:\/\/www\.dek-d\.com\/activity\/view\/\d+\/?$/ },
-];
+export type Lead = { url: string; title: string; found_at?: string };
 
-const decode = (s: string) => s.replace(/&amp;/g, "&").replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ");
-
-/** Competition links on a listing page, in page order (newest first on these sites), with their link text. */
-export async function readListing(src: CompetitionSource): Promise<{ ok: true; links: { url: string; title: string }[] } | { ok: false; error: string }> {
+/** Leads, newest first. */
+export async function readLeads(): Promise<{ ok: true; leads: Lead[] } | { ok: false; error: string }> {
   try {
-    const res = await fetch(src.url, {
-      headers: {
-        "user-agent": "Mozilla/5.0 (compatible; StudentCompeteBot/1.0; +https://studentcompete.online)",
-        accept: src.rssCategory ? "application/rss+xml,application/xml,text/xml" : "text/html,application/xhtml+xml",
-        "accept-language": "th,en;q=0.8",
-      },
-      signal: AbortSignal.timeout(15_000),
-      redirect: "follow",
-    });
+    const res = await fetch(LEADS_URL, { cache: "no-store", signal: AbortSignal.timeout(15_000), headers: { accept: "application/json" } });
     if (!res.ok) return { ok: false, error: `HTTP ${res.status}` };
-    const html = (await res.text()).slice(0, 3_000_000);
-    if (src.rssCategory) {
-      const links = [...html.matchAll(/<item>([\s\S]*?)<\/item>/g)].flatMap((m) => {
-        const item = m[1];
-        const cats = [...item.matchAll(/<category>(?:<!\[CDATA\[)?([^<\]]+)/g)].map((c) => c[1].trim());
-        const url = decode((item.match(/<link>([^<]+)<\/link>/) ?? [])[1]?.trim() ?? "");
-        const title = decode((item.match(/<title>(?:<!\[CDATA\[)?([^<\]]+)/) ?? [])[1]?.trim() ?? "");
-        return cats.includes(src.rssCategory!) && src.link.test(url) ? [{ url, title }] : [];
-      });
-      return { ok: true, links };
-    }
-    const seen = new Map<string, string>();
-    for (const m of html.matchAll(/<a\b[^>]*?href=["']([^"'#]+)["'][^>]*>([\s\S]{0,600}?)<\/a>/gi)) {
-      let url: string;
-      try { url = new URL(decode(m[1]), src.url).href; } catch { continue; }
-      if (!src.link.test(url) || src.exclude?.test(url)) continue;
-      const title = decode(m[2].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim().slice(0, 200);
-      if (!seen.has(url) || (!seen.get(url) && title)) seen.set(url, title);
-    }
-    if (!seen.size) return { ok: false, error: `no links found (${html.length} bytes: ${html.replace(/\s+/g, " ").slice(0, 120)})` };
-    return { ok: true, links: [...seen].map(([url, title]) => ({ url, title })) };
+    const raw: unknown = JSON.parse((await res.text()).slice(0, 2_000_000));
+    const list = Array.isArray(raw) ? raw : Array.isArray((raw as { leads?: unknown })?.leads) ? (raw as { leads: unknown[] }).leads : [];
+    const leads = list.flatMap((x) => {
+      const o = x as Record<string, unknown>;
+      const url = typeof o?.url === "string" ? o.url.trim() : "";
+      if (!/^https?:\/\/\S+$/i.test(url) || url.length > 500) return [];
+      return [{ url, title: typeof o.title === "string" ? o.title.trim().slice(0, 200) : "", found_at: typeof o.found_at === "string" ? o.found_at : undefined }];
+    });
+    // Newest first: by found_at when present, else file order reversed (appended at the end).
+    const indexed = leads.map((l, i) => ({ l, i }));
+    indexed.sort((a, b) => (b.l.found_at ?? "").localeCompare(a.l.found_at ?? "") || b.i - a.i);
+    return { ok: true, leads: indexed.map((x) => x.l) };
   } catch (e) {
     return { ok: false, error: (e as Error).message.slice(0, 200) };
   }

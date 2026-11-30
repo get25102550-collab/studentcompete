@@ -2,7 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { aiConfigured } from "@/lib/ai/gemini";
 import { importCompetitionPage, knownCompetitions } from "@/lib/competitions/discovery";
-import { COMPETITION_SOURCES, readListing } from "@/lib/competitions/sources";
+import { readLeads } from "@/lib/competitions/sources";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
@@ -20,13 +20,14 @@ const AI_LIMIT = 60;   // AI calls per hour for the job
 const GAP_MS = 4_000;  // pause between AI calls, to stay under free-tier per-minute limits
 
 /**
- * Daily scheduled discovery (Vercel Cron, 08:00 Asia/Bangkok). Reads public
- * Thai competition listings (lib/competitions/sources.ts) without AI, skips
- * pages already in the system, then reads each new page with the same AI
- * extraction as the admin's "นำเข้าจาก URL" button. Finds are saved as
- * *pending* imports that an admin approves in /admin/import; nothing is
- * published automatically. Pages that are not competitions or already closed
- * are stored as rejected so they are not read again.
+ * Daily scheduled discovery (Vercel Cron, 08:00 Asia/Bangkok). Reads new
+ * competition links from the leads file (lib/competitions/sources.ts, filled
+ * each morning by a scheduled web search), skips links already in the system,
+ * then reads each new page with the same AI extraction as the admin's
+ * "นำเข้าจาก URL" button. Finds are saved as *pending* imports that an admin
+ * approves in /admin/import; nothing is published automatically. Pages that
+ * are not competitions or already closed are stored as rejected so they are
+ * not read again; pages that fail for a passing reason are retried next day.
  */
 export async function GET(req: Request) {
   if (!authorized(req)) return new Response("Unauthorized", { status: 401 });
@@ -39,40 +40,39 @@ export async function GET(req: Request) {
   const actor = admins?.[0]?.user_id;
   if (!actor) return Response.json({ skipped: "no admin account" });
 
-  const { isKnown, remember } = await knownCompetitions(db, ["pending", "approved", "rejected", "failed"]);
-  const listings = await Promise.all(COMPETITION_SOURCES.map(async (s) => ({ source: s, res: await readListing(s) })));
-  const report = listings.map(({ source, res }) => ({ source: source.name, listed: res.ok ? res.links.length : 0, error: res.ok ? undefined : res.error, added: [] as string[], skipped: 0, failed: 0 }));
-
-  // Take new links from every source in turn, so each one gets a share of the day's reads.
-  const queues = listings.map(({ res }) => (res.ok ? res.links.filter((l) => !isKnown(l.url, l.title)) : []));
-  const todo: { i: number; url: string }[] = [];
-  for (let round = 0; todo.length < MAX_PAGES && queues.some((q) => q.length > round); round++) {
-    queues.forEach((q, i) => { if (q[round] && todo.length < MAX_PAGES) todo.push({ i, url: q[round].url }); });
+  const leads = await readLeads();
+  if (!leads.ok) {
+    console.error("[cron discover-competitions] leads:", leads.error);
+    return Response.json({ ok: false, error: `leads: ${leads.error}` }, { status: 502 });
   }
+  const { isKnown, remember } = await knownCompetitions(db, ["pending", "approved", "rejected", "failed"]);
+  const fresh = leads.leads.filter((l) => !isKnown(l.url, l.title));
+  const todo = fresh.slice(0, MAX_PAGES);
 
-  let stopped: string | undefined;
-  for (const [n, { i, url }] of todo.entries()) {
+  const added: string[] = [];
+  let skipped = 0, failed = 0, stopped: string | undefined;
+  for (const [n, lead] of todo.entries()) {
     if (Date.now() - started > 240_000) { stopped = "time"; break; }
     if (n > 0) await new Promise((r) => setTimeout(r, GAP_MS));
-    const r = await importCompetitionPage(db, null, url, "search", `อัตโนมัติ: ${report[i].source}`, { aiUserId: actor, aiDb: db, rateLimit: AI_LIMIT, isKnown, auto: true });
-    if (r.ok) { report[i].added.push(r.title); remember(url, r.title); remember(r.url, r.title); }
-    else if ("duplicate" in r) report[i].skipped++;
+    const r = await importCompetitionPage(db, null, lead.url, "search", "อัตโนมัติ: ค้นหาประจำวัน", { aiUserId: actor, aiDb: db, rateLimit: AI_LIMIT, isKnown, auto: true });
+    if (r.ok) { added.push(r.title); remember(lead.url, r.title); remember(r.url, r.title); }
+    else if ("duplicate" in r) skipped++;
     else {
-      report[i].failed++;
+      failed++;
+      console.warn("[cron discover-competitions] read failed:", lead.url, r.error);
       if ("reason" in r && (r.reason === "rate_limited" || r.reason === "not_configured")) { stopped = r.reason; break; }
     }
   }
-  const waiting = queues.reduce((n, q) => n + q.length, 0) - todo.length;
+  const summary = { leads: leads.leads.length, new: fresh.length, added, skipped, failed, waiting: fresh.length - todo.length, stopped };
 
-  const added = report.reduce((n, r) => n + r.added.length, 0);
-  if (added > 0 && admins?.length) {
+  if (added.length > 0 && admins?.length) {
     await db.from("notifications").insert(admins.map((a) => ({
       user_id: a.user_id, kind: "competition_import",
-      title: `พบการแข่งขันใหม่ ${added} รายการ รอตรวจสอบ`,
+      title: `พบการแข่งขันใหม่ ${added.length} รายการ รอตรวจสอบ`,
       body: "ระบบค้นหาอัตโนมัติประจำวันพบการแข่งขันใหม่ ตรวจสอบและอนุมัติก่อนแสดงให้นักเรียนเห็น",
       link: "/admin/import",
     })));
   }
-  console.log("[cron discover-competitions]", JSON.stringify({ added, waiting, stopped, report }));
-  return Response.json({ ok: true, added, waiting, stopped, report });
+  console.log("[cron discover-competitions]", JSON.stringify(summary));
+  return Response.json({ ok: true, ...summary });
 }
