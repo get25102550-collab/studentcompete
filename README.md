@@ -40,6 +40,7 @@ insert into public.app_admins (user_id) select id from auth.users where email = 
 | `GEMINI_MODEL` | server | Default `gemini-2.5-flash` |
 | `GEMINI_EMBEDDING_MODEL` | server | Default `gemini-embedding-001` (768 dims) |
 | `AI_RATE_LIMIT_PER_HOUR` | server | Per-user AI calls per hour (default 30) |
+| `CRON_SECRET` | **server only** | Random string. Vercel Cron sends it to `/api/cron/calibration` (daily question statistics). Without it the daily job is refused; admins can still run the analysis by hand |
 
 ## Deploying (Vercel + Supabase)
 
@@ -55,7 +56,7 @@ insert into public.app_admins (user_id) select id from auth.users where email = 
 
 ```bash
 npm run lint && npm run typecheck
-npm test                    # unit: scoring, readiness matching, team matching, validation, upload sniffing, learning path
+npm test                    # unit: question validation/selection/statistics, scoring, readiness matching, team matching, validation, upload sniffing, learning path
 npm run test:integration    # RLS with two real accounts against the running local Supabase (reads .env.local)
 npm run build && npm start  # then, in another terminal:
 npm run test:e2e            # Playwright: landing, sign-up/onboarding, assessment, competitions, teams, portfolio, password reset
@@ -71,6 +72,19 @@ If Playwright can't download its browser, point it at an installed Chrome: `PW_C
 - **Matching** — deterministic readiness (`src/lib/domain/matching.ts`): *Ready to Challenge* (all requirements met), *Growth Opportunity* (small gap), *Future Target*; ineligible competitions are not recommended. Every recommendation lists its reasons.
 - **AI** — Gemini only explains and suggests (profile summary, result explanation, match explanation, learning-path tips, team task breakdown). Output is validated with zod JSON schemas, cached, rate-limited and logged. On failure the UI says so plainly; it never shows fabricated output.
 - **Uploads** — type + size limits in the bucket config and in the server, with magic-byte sniffing (`src/lib/uploads.ts`), random file names, private buckets, short-lived signed URLs.
+
+## Question bank, AI question generation and calibration
+
+Admin area: `/admin/questions` (admins, plus users listed in `public.question_reviewers`). Students see bank-based tests on `/assessments` once a blueprint is active. The original fixed tests are unchanged and keep working side by side.
+
+- **Scope first.** Every question belongs to a versioned learning objective (`learning_objectives`) with allowed topics, excluded topics and forbidden terms. Python Level 1 ships as a starter scope; add others in *กรอบสมรรถนะ*.
+- **Generation** (`src/lib/question-bank/ai.ts`, Gemini): one call writes questions for one objective + difficulty (D1–D5 inside a proficiency level); a second, independent call solves each question without the key and judges scope, level and ambiguity.
+- **Validation** (`validation.ts`): 8 stages. Deterministic checks (structure, answer key present, forbidden terms, difficulty, ambiguity patterns, exact/near/semantic duplicates) can only be made stricter by the AI review. Outcome: rejected / needs human review / validated. Nothing reaches students until a person approves it (auto-approve is an explicit, off-by-default setting).
+- **Selection** (`selection.ts`): standardized tests fill the blueprint's difficulty distribution exactly, balance objectives, avoid questions the student saw recently, and are seeded by attempt id (reproducible). If the bank cannot fill a blueprint the test is not served and a shortfall is recorded for admins. Practice mode adapts difficulty (two right → harder, wrong → easier) and targets weak sub-skills; it never changes a skill level.
+- **Scoring** (`scoring.ts`): a standardized pass records the tested level (tests still cap at Level 3 and never lower an existing level). Practice scores are shown as practice only.
+- **Responses** (`question_responses`): append-only, with server-side response time, exposure number and attempt number. Only the service role can read them; analysis pages show aggregates.
+- **Statistics** (`stats.ts`, deterministic): valid = completed attempt, the student's first exposure, not skipped, plausible time. Tiers by unique students (30 / 50 / 100, configurable). Difficulty index, point-biserial (rest score), upper/lower 27%, response-time quartiles, distractor analysis, flags and stated limitations. Runs daily (`vercel.json` cron) or on demand.
+- **Calibration**: rule-based recommendations only from the "candidate" tier up; admins can ask Gemini to interpret the statistics and draft a revision. Every change is a new question version that must be validated and approved (major changes by an admin). Old versions, responses and results are never changed. Every decision is in `calibration_audit_logs` (append-only).
 
 ## Known limitations
 

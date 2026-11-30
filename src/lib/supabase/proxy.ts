@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import type { Database } from "@/lib/database.types";
 
-const PUBLIC_PREFIXES = ["/", "/login", "/signup", "/forgot-password", "/reset-password", "/auth", "/p/", "/legal", "/admin/login", "/explore"];
+const PUBLIC_PREFIXES = ["/", "/login", "/signup", "/forgot-password", "/reset-password", "/auth", "/p/", "/legal", "/admin/login", "/explore", "/api/cron"];
 
 function isPublic(pathname: string) {
   if (pathname === "/") return true;
@@ -65,7 +65,13 @@ export async function updateSession(request: NextRequest) {
   // the service role can write). Pages and actions still check again themselves.
   if (user && (pathname === "/admin" || pathname.startsWith("/admin/")) && pathname !== "/admin/login") {
     const { data: row } = await supabase.from("app_admins").select("user_id").eq("user_id", user.sub as string).maybeSingle();
-    if (!row) {
+    // Question reviewers (not full admins) may use the question-bank area only.
+    let reviewer = false;
+    if (!row && pathname.startsWith("/admin/questions")) {
+      const { data: r, error } = await supabase.from("question_reviewers").select("user_id").eq("user_id", user.sub as string).maybeSingle();
+      reviewer = !error && !!r;
+    }
+    if (!row && !reviewer) {
       const dest = request.nextUrl.clone();
       dest.pathname = "/dashboard";
       dest.search = "";

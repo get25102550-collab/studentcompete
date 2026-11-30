@@ -105,6 +105,64 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"assessment_blueprints": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"difficulty_distribution": NonNullable<Json>,"id": number,"is_active": boolean,"mode": string,"objective_ids": (number)[],"pass_pct": number,"proficiency_level": number,"repeat_window_days": number,"skill_id": number,"supersedes_id": number | null,"time_limit_minutes": number | null,"title": string,"total_questions": number,"version": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"difficulty_distribution": NonNullable<Json>,"id"?: number,"is_active"?: boolean,"mode": string,"objective_ids"?: (number)[],"pass_pct"?: number,"proficiency_level": number,"repeat_window_days"?: number,"skill_id": number,"supersedes_id"?: number | null,"time_limit_minutes"?: number | null,"title": string,"total_questions": number,"version"?: number
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"difficulty_distribution"?: NonNullable<Json>,"id"?: number,"is_active"?: boolean,"mode"?: string,"objective_ids"?: (number)[],"pass_pct"?: number,"proficiency_level"?: number,"repeat_window_days"?: number,"skill_id"?: number,"supersedes_id"?: number | null,"time_limit_minutes"?: number | null,"title"?: string,"total_questions"?: number,"version"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "assessment_blueprints_skill_id_fkey"
+      columns: ["skill_id"]
+isOneToOne: false
+      referencedRelation: "skills"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "assessment_blueprints_supersedes_id_fkey"
+      columns: ["supersedes_id"]
+isOneToOne: false
+      referencedRelation: "assessment_blueprints"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"assessment_question_assignments": {
+                  Row: {
+                    "answered_at": string | null,"attempt_id": string,"difficulty": number,"objective_id": number,"position": number,"question_version_id": string,"shown_at": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "answered_at"?: string | null,"attempt_id": string,"difficulty": number,"objective_id": number,"position": number,"question_version_id": string,"shown_at"?: string | null
+                  }
+                  Update: {
+                    "answered_at"?: string | null,"attempt_id"?: string,"difficulty"?: number,"objective_id"?: number,"position"?: number,"question_version_id"?: string,"shown_at"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "assessment_question_assignments_attempt_id_fkey"
+      columns: ["attempt_id"]
+isOneToOne: false
+      referencedRelation: "bank_attempts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "assessment_question_assignments_objective_id_fkey"
+      columns: ["objective_id"]
+isOneToOne: false
+      referencedRelation: "learning_objectives"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "assessment_question_assignments_question_version_id_fkey"
+      columns: ["question_version_id"]
+isOneToOne: false
+      referencedRelation: "question_versions"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"assessment_questions": {
                   Row: {
                     "assessment_id": number,"code": string | null,"correct_option": string,"explanation": string | null,"id": number,"kind": Database["public"]['Enums']["question_kind"],"options": NonNullable<Json>,"prompt": string,"sort": number
@@ -176,6 +234,150 @@ isOneToOne: false
       referencedRelation: "skills"
       referencedColumns: ["id"]
     }
+                  ]
+                },"bank_attempts": {
+                  Row: {
+                    "adaptive_state": Json | null,"answered_count": number | null,"attempt_number": number,"blueprint_id": number,"completed_at": string | null,"correct_count": number | null,"decision_note": string | null,"id": string,"mode": string,"passed": boolean | null,"proficiency_level": number,"result_id": string | null,"score_pct": number | null,"skill_id": number,"started_at": string,"status": string,"student_level_at_start": number | null,"total_count": number | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "adaptive_state"?: Json | null,"answered_count"?: number | null,"attempt_number"?: number,"blueprint_id": number,"completed_at"?: string | null,"correct_count"?: number | null,"decision_note"?: string | null,"id"?: string,"mode": string,"passed"?: boolean | null,"proficiency_level": number,"result_id"?: string | null,"score_pct"?: number | null,"skill_id": number,"started_at"?: string,"status"?: string,"student_level_at_start"?: number | null,"total_count"?: number | null,"user_id": string
+                  }
+                  Update: {
+                    "adaptive_state"?: Json | null,"answered_count"?: number | null,"attempt_number"?: number,"blueprint_id"?: number,"completed_at"?: string | null,"correct_count"?: number | null,"decision_note"?: string | null,"id"?: string,"mode"?: string,"passed"?: boolean | null,"proficiency_level"?: number,"result_id"?: string | null,"score_pct"?: number | null,"skill_id"?: number,"started_at"?: string,"status"?: string,"student_level_at_start"?: number | null,"total_count"?: number | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "bank_attempts_blueprint_id_fkey"
+      columns: ["blueprint_id"]
+isOneToOne: false
+      referencedRelation: "assessment_blueprints"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "bank_attempts_result_id_fkey"
+      columns: ["result_id"]
+isOneToOne: false
+      referencedRelation: "assessment_results"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "bank_attempts_result_id_fkey"
+      columns: ["result_id"]
+isOneToOne: false
+      referencedRelation: "latest_skill_results"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "bank_attempts_skill_id_fkey"
+      columns: ["skill_id"]
+isOneToOne: false
+      referencedRelation: "skills"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"calibration_approvals": {
+                  Row: {
+                    "created_at": string,"decision": string,"id": string,"note": string | null,"published_version_id": string | null,"recommendation_id": string,"reviewer_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"decision": string,"id"?: string,"note"?: string | null,"published_version_id"?: string | null,"recommendation_id": string,"reviewer_id"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"decision"?: string,"id"?: string,"note"?: string | null,"published_version_id"?: string | null,"recommendation_id"?: string,"reviewer_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "calibration_approvals_published_version_id_fkey"
+      columns: ["published_version_id"]
+isOneToOne: false
+      referencedRelation: "question_versions"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "calibration_approvals_recommendation_id_fkey"
+      columns: ["recommendation_id"]
+isOneToOne: false
+      referencedRelation: "calibration_recommendations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"calibration_audit_logs": {
+                  Row: {
+                    "action": string,"actor_id": string | null,"created_at": string,"details": NonNullable<Json>,"entity": string,"entity_id": string | null,"id": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "action": string,"actor_id"?: string | null,"created_at"?: string,"details"?: NonNullable<Json>,"entity": string,"entity_id"?: string | null,"id"?: number
+                  }
+                  Update: {
+                    "action"?: string,"actor_id"?: string | null,"created_at"?: string,"details"?: NonNullable<Json>,"entity"?: string,"entity_id"?: string | null,"id"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"calibration_recommendations": {
+                  Row: {
+                    "action": string,"ai_model": string | null,"created_at": string,"decided_at": string | null,"evidence": NonNullable<Json>,"id": string,"origin": string,"proposed_difficulty": number | null,"proposed_version_id": string | null,"question_version_id": string,"rationale": string,"run_id": string | null,"significance": string,"stats_id": number | null,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "action": string,"ai_model"?: string | null,"created_at"?: string,"decided_at"?: string | null,"evidence"?: NonNullable<Json>,"id"?: string,"origin": string,"proposed_difficulty"?: number | null,"proposed_version_id"?: string | null,"question_version_id": string,"rationale": string,"run_id"?: string | null,"significance"?: string,"stats_id"?: number | null,"status"?: string
+                  }
+                  Update: {
+                    "action"?: string,"ai_model"?: string | null,"created_at"?: string,"decided_at"?: string | null,"evidence"?: NonNullable<Json>,"id"?: string,"origin"?: string,"proposed_difficulty"?: number | null,"proposed_version_id"?: string | null,"question_version_id"?: string,"rationale"?: string,"run_id"?: string | null,"significance"?: string,"stats_id"?: number | null,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "calibration_recommendations_proposed_version_id_fkey"
+      columns: ["proposed_version_id"]
+isOneToOne: false
+      referencedRelation: "question_versions"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "calibration_recommendations_question_version_id_fkey"
+      columns: ["question_version_id"]
+isOneToOne: false
+      referencedRelation: "question_versions"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "calibration_recommendations_run_id_fkey"
+      columns: ["run_id"]
+isOneToOne: false
+      referencedRelation: "calibration_runs"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "calibration_recommendations_stats_id_fkey"
+      columns: ["stats_id"]
+isOneToOne: false
+      referencedRelation: "question_performance_statistics"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"calibration_runs": {
+                  Row: {
+                    "error": string | null,"finished_at": string | null,"id": string,"settings": NonNullable<Json>,"started_at": string,"status": string,"summary": Json | null,"trigger": string,"triggered_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "error"?: string | null,"finished_at"?: string | null,"id"?: string,"settings": NonNullable<Json>,"started_at"?: string,"status"?: string,"summary"?: Json | null,"trigger": string,"triggered_by"?: string | null
+                  }
+                  Update: {
+                    "error"?: string | null,"finished_at"?: string | null,"id"?: string,"settings"?: NonNullable<Json>,"started_at"?: string,"status"?: string,"summary"?: Json | null,"trigger"?: string,"triggered_by"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"calibration_settings": {
+                  Row: {
+                    "auto_approve_validated": boolean,"candidate_from": number,"id": boolean,"insufficient_below": number,"min_unique_ratio": number,"preliminary_from": number,"reliable_from": number,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "auto_approve_validated"?: boolean,"candidate_from"?: number,"id"?: boolean,"insufficient_below"?: number,"min_unique_ratio"?: number,"preliminary_from"?: number,"reliable_from"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "auto_approve_validated"?: boolean,"candidate_from"?: number,"id"?: boolean,"insufficient_below"?: number,"min_unique_ratio"?: number,"preliminary_from"?: number,"reliable_from"?: number,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    
                   ]
                 },"certificates": {
                   Row: {
@@ -322,6 +524,32 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"learning_objectives": {
+                  Row: {
+                    "allowed_topics": (string)[],"code": string,"created_at": string,"created_by": string | null,"description_th": string,"excluded_topics": (string)[],"forbidden_terms": (string)[],"id": number,"is_active": boolean,"proficiency_level": number,"skill_id": number,"subskill_code": string,"subskill_name_th": string,"supersedes_id": number | null,"version": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "allowed_topics": (string)[],"code": string,"created_at"?: string,"created_by"?: string | null,"description_th": string,"excluded_topics"?: (string)[],"forbidden_terms"?: (string)[],"id"?: number,"is_active"?: boolean,"proficiency_level": number,"skill_id": number,"subskill_code": string,"subskill_name_th": string,"supersedes_id"?: number | null,"version"?: number
+                  }
+                  Update: {
+                    "allowed_topics"?: (string)[],"code"?: string,"created_at"?: string,"created_by"?: string | null,"description_th"?: string,"excluded_topics"?: (string)[],"forbidden_terms"?: (string)[],"id"?: number,"is_active"?: boolean,"proficiency_level"?: number,"skill_id"?: number,"subskill_code"?: string,"subskill_name_th"?: string,"supersedes_id"?: number | null,"version"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "learning_objectives_skill_id_fkey"
+      columns: ["skill_id"]
+isOneToOne: false
+      referencedRelation: "skills"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "learning_objectives_supersedes_id_fkey"
+      columns: ["supersedes_id"]
+isOneToOne: false
+      referencedRelation: "learning_objectives"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"learning_path_steps": {
                   Row: {
@@ -508,6 +736,162 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"question_bank": {
+                  Row: {
+                    "created_at": string,"current_version_id": string | null,"id": string,"is_retired": boolean,"objective_id": number,"proficiency_level": number,"skill_id": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"current_version_id"?: string | null,"id"?: string,"is_retired"?: boolean,"objective_id": number,"proficiency_level": number,"skill_id": number
+                  }
+                  Update: {
+                    "created_at"?: string,"current_version_id"?: string | null,"id"?: string,"is_retired"?: boolean,"objective_id"?: number,"proficiency_level"?: number,"skill_id"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "question_bank_current_version_fk"
+      columns: ["current_version_id"]
+isOneToOne: false
+      referencedRelation: "question_versions"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "question_bank_objective_id_fkey"
+      columns: ["objective_id"]
+isOneToOne: false
+      referencedRelation: "learning_objectives"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "question_bank_skill_id_fkey"
+      columns: ["skill_id"]
+isOneToOne: false
+      referencedRelation: "skills"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"question_generation_requests": {
+                  Row: {
+                    "created_at": string,"difficulty": number,"id": string,"needed": number,"objective_id": number | null,"proficiency_level": number,"reason": string,"resolved_at": string | null,"skill_id": number,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"difficulty": number,"id"?: string,"needed": number,"objective_id"?: number | null,"proficiency_level": number,"reason": string,"resolved_at"?: string | null,"skill_id": number,"status"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"difficulty"?: number,"id"?: string,"needed"?: number,"objective_id"?: number | null,"proficiency_level"?: number,"reason"?: string,"resolved_at"?: string | null,"skill_id"?: number,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "question_generation_requests_objective_id_fkey"
+      columns: ["objective_id"]
+isOneToOne: false
+      referencedRelation: "learning_objectives"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "question_generation_requests_skill_id_fkey"
+      columns: ["skill_id"]
+isOneToOne: false
+      referencedRelation: "skills"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"question_performance_statistics": {
+                  Row: {
+                    "computed_at": string,"correct": number,"difficulty_index": number | null,"distractors": NonNullable<Json>,"flags": (string)[],"id": number,"limitations": (string)[],"mean_ms": number | null,"median_ms": number | null,"mode": string,"p25_ms": number | null,"p75_ms": number | null,"point_biserial": number | null,"question_version_id": string,"run_id": string,"sample_tier": string,"skipped": number,"student_levels": NonNullable<Json>,"total_responses": number,"unique_students": number,"upper_lower_index": number | null,"valid_responses": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "computed_at"?: string,"correct": number,"difficulty_index"?: number | null,"distractors"?: NonNullable<Json>,"flags"?: (string)[],"id"?: number,"limitations"?: (string)[],"mean_ms"?: number | null,"median_ms"?: number | null,"mode": string,"p25_ms"?: number | null,"p75_ms"?: number | null,"point_biserial"?: number | null,"question_version_id": string,"run_id": string,"sample_tier": string,"skipped": number,"student_levels"?: NonNullable<Json>,"total_responses": number,"unique_students": number,"upper_lower_index"?: number | null,"valid_responses": number
+                  }
+                  Update: {
+                    "computed_at"?: string,"correct"?: number,"difficulty_index"?: number | null,"distractors"?: NonNullable<Json>,"flags"?: (string)[],"id"?: number,"limitations"?: (string)[],"mean_ms"?: number | null,"median_ms"?: number | null,"mode"?: string,"p25_ms"?: number | null,"p75_ms"?: number | null,"point_biserial"?: number | null,"question_version_id"?: string,"run_id"?: string,"sample_tier"?: string,"skipped"?: number,"student_levels"?: NonNullable<Json>,"total_responses"?: number,"unique_students"?: number,"upper_lower_index"?: number | null,"valid_responses"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "question_performance_statistics_question_version_id_fkey"
+      columns: ["question_version_id"]
+isOneToOne: false
+      referencedRelation: "question_versions"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "question_performance_statistics_run_id_fkey"
+      columns: ["run_id"]
+isOneToOne: false
+      referencedRelation: "calibration_runs"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"question_responses": {
+                  Row: {
+                    "attempt_id": string,"attempt_number": number,"created_at": string,"difficulty": number,"exposure_number": number,"id": number,"is_correct": boolean,"mode": string,"objective_id": number,"position": number,"proficiency_level": number,"question_id": string,"question_version_id": string,"response_ms": number | null,"selected_choice": string | null,"skill_id": number,"skipped": boolean,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "attempt_id": string,"attempt_number"?: number,"created_at"?: string,"difficulty": number,"exposure_number"?: number,"id"?: number,"is_correct": boolean,"mode": string,"objective_id": number,"position": number,"proficiency_level": number,"question_id": string,"question_version_id": string,"response_ms"?: number | null,"selected_choice"?: string | null,"skill_id": number,"skipped"?: boolean,"user_id": string
+                  }
+                  Update: {
+                    "attempt_id"?: string,"attempt_number"?: number,"created_at"?: string,"difficulty"?: number,"exposure_number"?: number,"id"?: number,"is_correct"?: boolean,"mode"?: string,"objective_id"?: number,"position"?: number,"proficiency_level"?: number,"question_id"?: string,"question_version_id"?: string,"response_ms"?: number | null,"selected_choice"?: string | null,"skill_id"?: number,"skipped"?: boolean,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "question_responses_attempt_id_fkey"
+      columns: ["attempt_id"]
+isOneToOne: false
+      referencedRelation: "bank_attempts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "question_responses_question_id_fkey"
+      columns: ["question_id"]
+isOneToOne: false
+      referencedRelation: "question_bank"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "question_responses_question_version_id_fkey"
+      columns: ["question_version_id"]
+isOneToOne: false
+      referencedRelation: "question_versions"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"question_reviewers": {
+                  Row: {
+                    "created_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"question_versions": {
+                  Row: {
+                    "choices": NonNullable<Json>,"code": string | null,"content_hash": string,"correct_choice": string,"created_at": string,"created_by": string | null,"difficulty": number,"distractor_rationale": Json | null,"embedding": string | null,"explanation": string,"generation_model": string | null,"id": string,"parent_version_id": string | null,"prompt": string,"question_id": string,"question_type": string,"review_note": string | null,"reviewed_at": string | null,"reviewed_by": string | null,"source": string,"status": string,"validation": NonNullable<Json>,"version": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "choices": NonNullable<Json>,"code"?: string | null,"content_hash": string,"correct_choice": string,"created_at"?: string,"created_by"?: string | null,"difficulty": number,"distractor_rationale"?: Json | null,"embedding"?: string | null,"explanation": string,"generation_model"?: string | null,"id"?: string,"parent_version_id"?: string | null,"prompt": string,"question_id": string,"question_type"?: string,"review_note"?: string | null,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"source"?: string,"status"?: string,"validation"?: NonNullable<Json>,"version": number
+                  }
+                  Update: {
+                    "choices"?: NonNullable<Json>,"code"?: string | null,"content_hash"?: string,"correct_choice"?: string,"created_at"?: string,"created_by"?: string | null,"difficulty"?: number,"distractor_rationale"?: Json | null,"embedding"?: string | null,"explanation"?: string,"generation_model"?: string | null,"id"?: string,"parent_version_id"?: string | null,"prompt"?: string,"question_id"?: string,"question_type"?: string,"review_note"?: string | null,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"source"?: string,"status"?: string,"validation"?: NonNullable<Json>,"version"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "question_versions_parent_version_id_fkey"
+      columns: ["parent_version_id"]
+isOneToOne: false
+      referencedRelation: "question_versions"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "question_versions_question_id_fkey"
+      columns: ["question_id"]
+isOneToOne: false
+      referencedRelation: "question_bank"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"rate_limits": {
                   Row: {
@@ -959,6 +1343,12 @@ isOneToOne: false
 "is_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
+"is_discoverable_user":
+{ Args: { "p_user": string }; Returns: boolean
+                           },
+"is_question_reviewer":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
 "is_team_member":
 { Args: { "p_team": string }; Returns: boolean
                            },
@@ -978,6 +1368,11 @@ isOneToOne: false
               "id": number,"similarity": number
             }[]
                            },
+"nearest_question_embeddings":
+{ Args: { "p_embedding": string,"p_limit"?: number,"p_skill": number }; Returns: {
+              "prompt": string,"similarity": number,"version_id": string
+            }[]
+                           },
 "normalize_name":
 { Args: { "n": string }; Returns: string
                            },
@@ -995,6 +1390,11 @@ isOneToOne: false
                            },
 "respond_invitation":
 { Args: { "p_accept": boolean,"p_invitation": string }; Returns: undefined
+                           },
+"similar_question_prompts":
+{ Args: { "p_limit"?: number,"p_prompt": string,"p_skill": number }; Returns: {
+              "prompt": string,"similarity": number,"version_id": string
+            }[]
                            },
 "storage_team_member":
 { Args: { "p_name": string }; Returns: boolean

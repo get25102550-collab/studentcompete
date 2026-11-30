@@ -79,6 +79,11 @@ export async function generateStructured<T extends z.ZodType>(opts: {
   schema: T;
   /** Language of the answer. Admin curation stays Thai (it is stored as site content). */
   language?: "th" | "en";
+  /** Replace the default mentor persona (used by question generation and review). */
+  system?: string;
+  temperature?: number;
+  maxOutputTokens?: number;
+  timeoutMs?: number;
 }): Promise<AiResult<z.infer<T>>> {
   const g = ai();
   if (!g) return { ok: false, reason: "not_configured" };
@@ -89,14 +94,14 @@ export async function generateStructured<T extends z.ZodType>(opts: {
       model,
       contents: [{ role: "user", parts: [{ text: `${opts.instruction}\n\nINPUT (JSON):\n${JSON.stringify(opts.input)}` }] }],
       config: {
-        systemInstruction: opts.language === "en"
+        systemInstruction: opts.system ?? (opts.language === "en"
           ? SYSTEM_RULES.replace("- ตอบเป็นภาษาไทย กระชับ", "- Answer in clear, concise English. Level names: Beginner, Basic, Intermediate, Advanced")
-          : SYSTEM_RULES,
+          : SYSTEM_RULES),
         responseMimeType: "application/json",
         responseJsonSchema: z.toJSONSchema(opts.schema),
-        temperature: 0.3,
-        maxOutputTokens: 2048,
-        httpOptions: { timeout: 25_000 },
+        temperature: opts.temperature ?? 0.3,
+        maxOutputTokens: opts.maxOutputTokens ?? 2048,
+        httpOptions: { timeout: opts.timeoutMs ?? 25_000 },
       },
     }));
     const text = res.text ?? "";

@@ -10,13 +10,14 @@ import { Card, Ico, LinkButton } from "@/components/ui/core";
 import { Alert } from "@/components/ui/feedback";
 import { SkillLevelBadge } from "@/components/ui/skill";
 import { Page, PageHeader } from "@/components/ui/page";
+import { BankSection } from "./bank-section";
 
 export const metadata: Metadata = { title: "แบบประเมินทักษะ" };
 
 export default async function AssessmentsPage() {
   const { user } = await requireOnboardedUser();
   const supabase = await createClient();
-  const [{ domains }, results, { data: assessments }, { data: subs }] = await Promise.all([
+  const [{ domains, byId }, results, { data: assessments }, { data: subs }] = await Promise.all([
     getCatalog(), getMyLatestResults(user.id),
     supabase.from("assessments").select("id,skill_id,kind,title,description,time_limit_minutes").eq("is_published", true).order("id"),
     supabase.from("practical_submissions").select("assessment_id,status,created_at").eq("user_id", user.id),
@@ -25,6 +26,7 @@ export default async function AssessmentsPage() {
     <Page>
       <PageHeader title="แบบประเมินทักษะ" description="แต่ละทักษะใช้วิธีประเมินต่างกัน แบบทดสอบวัดความรู้และการประยุกต์ งานปฏิบัติวัดความสามารถจริงโดยผู้ตรวจ และหลักฐานจากพอร์ตโฟลิโอช่วยยืนยันระดับ" />
       <Alert tone="info" title="ทำซ้ำได้ ผลเดิมไม่หาย">ทุกครั้งที่ประเมินจะสร้างผลใหม่และเก็บผลเดิมไว้ในประวัติการเติบโต ระดับที่ได้ไม่ใช่การรับรองจากสถาบันภายนอก</Alert>
+      <BankSection userId={user.id} skills={byId} />
       {domains.map((d) => (
         <section key={d.id} className="stack" data-reveal>
           <h2 className="sc-h3">{d.name_th} <span className="sc-body-sm sc-muted" style={{ fontWeight: 400 }}>{d.name_en}</span></h2>
