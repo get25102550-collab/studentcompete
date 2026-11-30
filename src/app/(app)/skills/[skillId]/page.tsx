@@ -32,12 +32,11 @@ export default async function SkillReport({ params, searchParams }: { params: Pr
   const skill = byId.get(Number(skillId));
   if (!skill) notFound();
   const supabase = await createClient();
-  const [{ data: history }, { data: evidence }, self, { data: rubric }, { data: resources }, { data: assessments }] = await Promise.all([
+  const [{ data: history }, { data: evidence }, self, { data: rubric }, { data: assessments }] = await Promise.all([
     supabase.from("assessment_results").select("id,level,status,method,created_at,knowledge_pct,application_pct,rationale,rubric_version_id,rubric_versions(version,descriptors)").eq("user_id", user.id).eq("skill_id", skill.id).order("created_at", { ascending: false }),
     supabase.from("skill_evidence").select("id,title,kind,url,created_at").eq("user_id", user.id).eq("skill_id", skill.id).order("created_at", { ascending: false }),
     getMySelfLevels(user.id),
     supabase.from("rubric_versions").select("version,descriptors").eq("skill_id", skill.id).eq("is_current", true).single(),
-    supabase.from("learning_resources").select("id,title,provider,url,level_from,level_to").eq("skill_id", skill.id).order("level_from"),
     supabase.from("assessments").select("id,kind").eq("skill_id", skill.id).eq("is_published", true),
   ]);
   const { data: activePath } = await supabase.from("learning_paths").select("id,target_level").eq("user_id", user.id).eq("skill_id", skill.id).is("archived_at", null).maybeSingle();
@@ -51,7 +50,6 @@ export default async function SkillReport({ params, searchParams }: { params: Pr
   const domain = domains.find((d) => d.id === skill.domain_id);
   const { data: ai } = latest ? await supabase.from("ai_insights").select("output").eq("user_id", user.id).eq("kind", "result_explanation").eq("subject_id", latest.id).maybeSingle() : { data: null };
   const aiParsed = ai ? resultExplanationSchema.safeParse(ai.output) : null;
-  const nextResources = (resources ?? []).filter((r) => r.level_to > n).slice(0, 3);
   // A level test from the question bank replaces the old fixed knowledge test.
   const levelTest = await hasLevelTest(skill.id);
   const test = levelTest ? null : assessments?.find((a) => a.kind !== "practical");
@@ -129,12 +127,8 @@ export default async function SkillReport({ params, searchParams }: { params: Pr
 
         <div className="stack">
           <Card title="ขั้นตอนถัดไป">
-            <ul className="list-reset stack-sm">
-              {nextResources.map((r) => (
-                <li key={r.id}><a href={r.url} target="_blank" rel="noopener noreferrer" className="row" style={{ alignItems: "flex-start", flexWrap: "nowrap" }}><Ico icon={ExternalLink} size={14} /><span>{r.title}<br /><span className="sc-body-sm sc-muted">{r.provider} · ระดับ {Math.max(1, r.level_from)}–{r.level_to}</span></span></a></li>
-              ))}
-              {!nextResources.length && <li className="sc-body-sm sc-muted">ยังไม่มีแหล่งเรียนรู้ที่คัดไว้สำหรับระดับนี้</li>}
-            </ul>
+            <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>ดูว่าแบบประเมินแต่ละระดับออกเนื้อหาอะไร แล้วเลือกศึกษาจากแหล่งที่คุณสะดวก</p>
+            <LinkButton href={`/assessments/skill/${skill.id}`} variant="outline" size="sm" icon={BookOpenCheck}>ดูเนื้อหาทักษะนี้</LinkButton>
             <DevelopChoice skillId={skill.id} current={n} levels={[]} path={activePath ? { id: activePath.id, target: activePath.target_level } : undefined}
               canDo={(rubric?.descriptors ?? undefined) as Record<string, { can_do?: string }> | undefined} />
           </Card>

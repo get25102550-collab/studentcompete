@@ -37,7 +37,7 @@ export default async function AssessmentsPage() {
               const practical = (assessments ?? []).filter((a) => a.skill_id === s.id && a.kind === "practical");
               const sub = subs?.find((x) => practical.some((p) => p.id === x.assessment_id) && x.status === "submitted");
               return (
-                <Card key={s.id} title={<Link href={`/skills/${s.id}`} style={{ color: "inherit", textDecoration: "none" }}>{s.name_th}</Link>} subtitle={because?.length ? `เพราะคุณสนใจ ${because.slice(0, 3).join(", ")}` : s.description_th} action={<SkillLevelBadge level={toLevelState(r)} size="sm" />}>
+                <Card key={s.id} title={<Link href={`/assessments/skill/${s.id}`} style={{ color: "inherit", textDecoration: "none" }}>{s.name_th}</Link>} subtitle={because?.length ? `เพราะคุณสนใจ ${because.slice(0, 3).join(", ")}` : s.description_th} action={<SkillLevelBadge level={toLevelState(r)} size="sm" />}>
                   <div className="stack-sm">
                     <BankRowsView rows={bankRows} />
                     {tests.map((t) => (
@@ -65,12 +65,22 @@ export default async function AssessmentsPage() {
   };
   // Skills linked to the profile's interests come first, so the list follows the profile when it changes.
   const relevance = skillRelevance(profile, domains.flatMap((d) => d.skills));
-  const forYou = domains.flatMap((d) => d.skills).filter((s) => relevance.has(s.id))
+  // Skills the student chose to develop get their own section and are left out of the others.
+  const chosen = domains.flatMap((d) => d.skills).filter((s) => developing.has(s.id));
+  const forYou = domains.flatMap((d) => d.skills).filter((s) => relevance.has(s.id) && !developing.has(s.id))
     .sort((a, b) => relevance.get(b.id)!.score - relevance.get(a.id)!.score).slice(0, 6);
   const ordered = [...domains].sort((a, b) => Math.max(0, ...b.skills.map((s) => relevance.get(s.id)?.score ?? 0)) - Math.max(0, ...a.skills.map((s) => relevance.get(s.id)?.score ?? 0)));
   return (
     <Page>
-      <PageHeader title="แบบประเมินทักษะ" description="เลือกทักษะ แล้วกดเริ่มทำแบบประเมิน ทำซ้ำได้ ผลเดิมเก็บไว้ในประวัติ กด “เลือกพัฒนาทักษะนี้” เพื่อให้ระบบสร้างเส้นทางการเรียนรู้ ว่าต้องศึกษาอะไรก่อนจึงจะพร้อมทำแบบประเมินระดับถัดไป พร้อมแหล่งเรียนรู้ฟรีและติดตามความคืบหน้าได้" />
+      <PageHeader title="แบบประเมินทักษะ" description="เลือกทักษะ แล้วกดเริ่มทำแบบประเมิน ทำซ้ำได้ ผลเดิมเก็บไว้ในประวัติ กด “เลือกพัฒนาทักษะนี้” เพื่อให้ระบบสร้างเส้นทางการเรียนรู้ ว่าต้องศึกษาอะไรก่อนจึงจะพร้อมทำแบบประเมินระดับถัดไป และติดตามความคืบหน้าได้ กดชื่อทักษะเพื่อดูเนื้อหาที่ออกสอบในแต่ละระดับ" />
+      {chosen.length > 0 && (
+        <section className="stack" data-reveal data-testid="chosen">
+          <h2 className="sc-h3">ทักษะที่เลือกไว้แล้ว <span className="sc-body-sm sc-muted" style={{ fontWeight: 400 }}>({chosen.length})</span></h2>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(min(320px,100%),1fr))", gap: 16 }} data-stagger>
+            {chosen.map((s) => card(s))}
+          </div>
+        </section>
+      )}
       <section className="stack" data-reveal data-testid="for-you">
         <h2 className="sc-h3">แนะนำตามความสนใจของคุณ</h2>
         {forYou.length ? (
@@ -85,7 +95,7 @@ export default async function AssessmentsPage() {
         )}
       </section>
       <h2 className="sc-h3" style={{ marginBottom: -8 }}>ทักษะทั้งหมด</h2>
-      {ordered.map((d) => (
+      {ordered.map((d) => ({ ...d, skills: d.skills.filter((s) => !developing.has(s.id)) })).filter((d) => d.skills.length).map((d) => (
         <section key={d.id} className="stack" data-reveal>
           <h3 className="sc-h4">{d.name_th} <span className="sc-body-sm sc-muted" style={{ fontWeight: 400 }}>{d.name_en}</span></h3>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(min(320px,100%),1fr))", gap: 16 }} data-stagger>

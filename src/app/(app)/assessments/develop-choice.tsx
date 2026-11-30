@@ -21,7 +21,7 @@ export function DevelopChoice({ skillId, current, path, levels, canDo }: {
             <Link href="/learning-path" className="sc-btn sc-btn--ghost sc-btn--sm">ดูเส้นทางการเรียนรู้</Link>
             <form action={stopDeveloping}>
               <input type="hidden" name="path_id" value={path.id} />
-              <button type="submit" className="sc-btn sc-btn--ghost sc-btn--sm"><Ico icon={X} size={14} />เอาออก</button>
+              <button type="submit" className="sc-btn sc-btn--danger sc-btn--sm"><Ico icon={X} size={14} />เอาออก</button>
             </form>
           </span>
         </div>

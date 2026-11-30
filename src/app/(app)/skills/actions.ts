@@ -9,6 +9,7 @@ import { getCatalog, getMyLatestResults } from "@/lib/data/skills";
 import { explainResult } from "@/lib/ai/features";
 import { AI_FAILURE_TEXT } from "@/lib/ai/gemini";
 import { levelName, toLevelState, numericLevel } from "@/lib/domain/levels";
+import { getSkillContent } from "@/lib/data/skill-content";
 import { planLearningPath } from "@/lib/domain/learning-path";
 
 export async function setSelfLevel(_: ActionState, fd: FormData): Promise<ActionState> {
@@ -43,7 +44,7 @@ export async function explainLatest(skillId: number): Promise<ActionState> {
 }
 
 export async function createLearningPath(fd: FormData) {
-  const { user, profile } = await requireOnboardedUser();
+  const { user } = await requireOnboardedUser();
   const skillId = Number(str(fd, "skill_id"));
   const target = Math.min(4, Math.max(1, Number(str(fd, "target_level")) || 0));
   const { byId } = await getCatalog();
@@ -53,11 +54,11 @@ export async function createLearningPath(fd: FormData) {
   const r = results.get(skillId);
   const from = numericLevel(toLevelState(r));
   const supabase = await createClient();
-  const [{ data: resources }, { count: practical }] = await Promise.all([
-    supabase.from("learning_resources").select("id,title,provider,kind,level_from,level_to,education_level").eq("skill_id", skillId),
+  const [levels, { count: practical }] = await Promise.all([
+    getSkillContent(skillId),
     supabase.from("assessments").select("id", { count: "exact", head: true }).eq("skill_id", skillId).eq("kind", "practical"),
   ]);
-  const steps = planLearningPath({ skillName: skill.name_th, fromLevel: from, targetLevel: Math.max(target, from + 1 > 4 ? 4 : from + 1), resources: resources ?? [], educationLevel: profile.education_level, hasPracticalTask: (practical ?? 0) > 0 });
+  const steps = planLearningPath({ skillName: skill.name_th, fromLevel: from, targetLevel: Math.max(target, from + 1 > 4 ? 4 : from + 1), levels, hasPracticalTask: (practical ?? 0) > 0 });
 
   // One active path per skill: archive the previous one (kept for history).
   await supabase.from("learning_paths").update({ archived_at: new Date().toISOString() }).eq("user_id", user.id).eq("skill_id", skillId).is("archived_at", null);

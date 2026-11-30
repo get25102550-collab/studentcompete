@@ -1,11 +1,9 @@
-export type Resource = {
-  id: number;
-  title: string;
-  provider: string;
-  kind: string;
-  level_from: number;
-  level_to: number;
-  education_level: "high_school" | "university" | null;
+export type LevelTopics = {
+  level: number;
+  /** What a student at this level can do (from the published rubric). */
+  canDo?: string;
+  /** Approved learning objectives for this level: what the level test covers. */
+  objectives: { name: string; topics: string[] }[];
 };
 
 export type PlannedStep = {
@@ -15,33 +13,30 @@ export type PlannedStep = {
   step_kind: "learn" | "practice" | "evidence" | "reassess";
 };
 
+/** One line per sub-skill: "name: topic, topic". Students find their own learning materials. */
+export function topicsText(t: LevelTopics | undefined, skillName: string): string {
+  const lines = (t?.objectives ?? []).map((o) => (o.topics.length ? `${o.name}: ${o.topics.join(", ")}` : o.name));
+  if (lines.length) return lines.join("\n");
+  if (t?.canDo) return `ศึกษาให้ทำได้ตามนี้: ${t.canDo}`;
+  return `ศึกษาพื้นฐาน${skillName}ให้ทำได้ตามเกณฑ์ของระดับนี้`;
+}
+
 /**
- * Deterministic learning path: resources that cover the gap from the current
- * level to the target, then a practice/evidence step, then reassessment.
+ * Deterministic learning path: what to study for each level between the current
+ * level and the target (the topics the level test covers), then a practice/evidence
+ * step, then the level test. Learning materials are left to the student.
  */
 export function planLearningPath(opts: {
   skillName: string;
   fromLevel: number;
   targetLevel: number;
-  resources: Resource[];
-  educationLevel: "high_school" | "university" | null;
+  levels: LevelTopics[];
   hasPracticalTask: boolean;
 }): PlannedStep[] {
   const { fromLevel, targetLevel, skillName } = opts;
-  const suitable = opts.resources
-    .filter((r) => r.level_to > fromLevel && r.level_from <= Math.max(fromLevel, 0) + 1)
-    .filter((r) => !r.education_level || !opts.educationLevel || r.education_level === opts.educationLevel)
-    .sort((a, b) => a.level_from - b.level_from || a.level_to - b.level_to)
-    .slice(0, 3);
-
-  const steps: PlannedStep[] = suitable.map((r) => ({
-    resource_id: r.id,
-    title: r.title,
-    detail: `${r.provider} · ครอบคลุมระดับ ${Math.max(r.level_from, 1)}–${r.level_to}`,
-    step_kind: "learn",
-  }));
-  if (!steps.length) {
-    steps.push({ resource_id: null, title: `ทบทวนพื้นฐาน${skillName}`, detail: "ยังไม่มีแหล่งเรียนรู้ที่คัดไว้สำหรับช่วงระดับนี้ ใช้แหล่งที่ครูหรือที่ปรึกษาแนะนำ", step_kind: "learn" });
+  const steps: PlannedStep[] = [];
+  for (let l = Math.max(1, fromLevel + 1); l <= targetLevel; l++) {
+    steps.push({ resource_id: null, title: `เรื่องที่ต้องศึกษาก่อนสอบระดับ ${l}`, detail: topicsText(opts.levels.find((x) => x.level === l), skillName), step_kind: "learn" });
   }
   steps.push(
     opts.hasPracticalTask

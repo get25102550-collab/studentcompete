@@ -61,13 +61,14 @@ describe("validateUpload", () => {
 });
 
 describe("planLearningPath", () => {
-  const res = [
-    { id: 1, title: "Intro", provider: "X", kind: "course", level_from: 0, level_to: 1, education_level: null },
-    { id: 2, title: "Intermediate", provider: "X", kind: "course", level_from: 2, level_to: 3, education_level: null },
+  const levels = [
+    { level: 3, canDo: "do level 3", objectives: [{ name: "Loops", topics: ["for", "while"] }] },
+    { level: 4, canDo: "do level 4", objectives: [] },
   ];
-  it("picks resources that cover the gap and ends with reassessment", () => {
-    const steps = planLearningPath({ skillName: "Python", fromLevel: 2, targetLevel: 3, resources: res, educationLevel: "university", hasPracticalTask: true });
-    expect(steps[0].resource_id).toBe(2);
+  it("lists what to study for each level up to the target and ends with the level test", () => {
+    const steps = planLearningPath({ skillName: "Python", fromLevel: 2, targetLevel: 4, levels, hasPracticalTask: true });
+    expect(steps[0]).toMatchObject({ step_kind: "learn", resource_id: null, detail: "Loops: for, while" });
+    expect(steps[1].detail).toContain("do level 4");
     expect(steps.at(-1)?.step_kind).toBe("reassess");
     expect(steps.some((s) => s.step_kind === "practice")).toBe(true);
   });

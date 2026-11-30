@@ -608,3 +608,14 @@ html { -webkit-tap-highlight-color: transparent; text-size-adjust: 100%; }
 .develop-choice--on > .row > .row:first-child { color: var(--color-primary-text); }
 .sc-control--sm { height: 32px; min-height: 32px; padding-inline: 8px; }
 .sc-control--sm select { font-size: 13px; }
+
+/* Red action button (e.g. remove a skill you chose to develop) */
+.sc-btn--danger { background: var(--color-error); color: #fff; border-color: var(--color-error); }
+.sc-btn--danger:hover { filter: brightness(0.92); }
+.sc-btn--danger .sc-icon { color: inherit; }
+
+/* Level content page */
+.level-content { display: grid; gap: 16px; }
+.level-content__topics { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.level-content__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.step-detail { white-space: pre-line; }

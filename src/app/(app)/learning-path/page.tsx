@@ -32,7 +32,7 @@ export default async function LearningPathPage({ searchParams }: { searchParams:
 
   return (
     <Page>
-      <PageHeader title="เส้นทางการเรียนรู้" description="สิ่งที่ต้องศึกษาก่อน เพื่อให้พร้อมทำแบบประเมินทักษะระดับที่คุณเลือก ทำทีละขั้นแล้วติ๊กว่าเสร็จ" actions={<LinkButton href="/assessments" variant="outline">เลือกทักษะที่จะพัฒนา</LinkButton>} />
+      <PageHeader title="เส้นทางการเรียนรู้" description="หัวข้อที่ต้องศึกษาก่อน เพื่อให้พร้อมทำแบบประเมินทักษะระดับที่คุณเลือก หาแหล่งเรียนรู้ได้เองตามสะดวก ทำทีละขั้นแล้วติ๊กว่าเสร็จ" actions={<LinkButton href="/assessments" variant="outline">เลือกทักษะที่จะพัฒนา</LinkButton>} />
       {sp.created && <Alert tone="success" title="สร้างเส้นทางแล้ว">เส้นทางเดิมของทักษะเดียวกัน (ถ้ามี) ถูกเก็บไว้ในประวัติ</Alert>}
       {!active.length && <Card><EmptyState icon={Route} title="ยังไม่มีเส้นทางการเรียนรู้" description="ไปที่หน้าแบบประเมินทักษะ เลือกระดับที่อยากทำ แล้วกด “เลือกพัฒนาทักษะนี้” ระบบจะบอกว่าต้องศึกษาอะไรก่อน" primary={<LinkButton href="/assessments" size="sm">ไปที่แบบประเมินทักษะ</LinkButton>} /></Card>}
       {active.map((p) => {
@@ -61,9 +61,10 @@ export default async function LearningPathPage({ searchParams }: { searchParams:
                     </div>
                     <div style={{ padding: "4px 0 20px" }} className="stack-sm">
                       <div className="row"><span style={{ fontWeight: 600, color: "var(--color-text-heading)" }}>{s.title}</span><Badge size="sm" tone={s.completed_at ? "success" : "neutral"}>{s.completed_at ? "เสร็จแล้ว" : KIND[s.step_kind as keyof typeof KIND]}</Badge></div>
-                      {s.detail && <span className="sc-body-sm sc-secondary">{s.detail}</span>}
+                      {s.detail && <span className="sc-body-sm sc-secondary step-detail">{s.detail}</span>}
                       {url && <a href={url} target="_blank" rel="noopener noreferrer" className="row sc-body-sm">เปิดแหล่งเรียนรู้<Ico icon={ExternalLink} size={12} /></a>}
-                      {s.step_kind === "reassess" && <LinkButton href={`/skills/${p.skill_id}`} size="sm" variant="outline">ไปที่ทักษะนี้</LinkButton>}
+                      {s.step_kind === "reassess" && <LinkButton href="/assessments" size="sm" variant="outline">ไปทำแบบประเมิน</LinkButton>}
+                      {s.step_kind === "learn" && !url && <LinkButton href={`/assessments/skill/${p.skill_id}`} size="sm" variant="outline">ดูเนื้อหาทักษะนี้</LinkButton>}
                     </div>
                   </li>
                 );
