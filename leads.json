@@ -1,5 +1,32 @@
 [
-  { "url": "https://www.prd.go.th/th/content/category/detail/id/9/iid/518346", "title": "การแข่งขันคณิตศาสตร์แคนาดา ประจำปี 2569", "found_at": "2026-11-30" },
-  { "url": "https://www.matichon.co.th/local/arts-culture/news_5472378", "title": "IYMMC เวทีแข่งขันนักดนตรีรุ่นเยาว์", "found_at": "2026-11-30" },
-  { "url": "https://www.sit.kmutt.ac.th/gosoft-retail-tech-hackathon-2026/", "title": "Gosoft Retail Tech Hackathon 2026", "found_at": "2026-11-30" }
+  {
+    "url": "https://www.prd.go.th/th/content/category/detail/id/9/iid/518346",
+    "title": "การแข่งขันคณิตศาสตร์แคนาดา ประจำปี 2569",
+    "found_at": "2026-11-30"
+  },
+  {
+    "url": "https://www.matichon.co.th/local/arts-culture/news_5472378",
+    "title": "IYMMC เวทีแข่งขันนักดนตรีรุ่นเยาว์",
+    "found_at": "2026-11-30"
+  },
+  {
+    "url": "https://www.sit.kmutt.ac.th/gosoft-retail-tech-hackathon-2026/",
+    "title": "Gosoft Retail Tech Hackathon 2026",
+    "found_at": "2026-11-30"
+  },
+  {
+    "url": "https://www.researchworldthailand.com/%E0%B8%AA%E0%B8%AA%E0%B8%A7%E0%B8%97-%E0%B8%8A%E0%B8%A7%E0%B8%99%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%97%E0%B8%B1%E0%B9%88%E0%B8%A7%E0%B8%9B%E0%B8%A3%E0%B8%B0/",
+    "title": "GLOBE Student Research Competition 2027",
+    "found_at": "2026-11-30"
+  },
+  {
+    "url": "https://studentaffairs.op.swu.ac.th/activity/%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B2%E0%B8%AA%E0%B8%B1%E0%B8%A1%E0%B8%9E%E0%B8%B1%E0%B8%99%E0%B8%98%E0%B9%8C%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%82%E0%B9%88%E0%B8%87%E0%B8%82%E0%B8%B1%E0%B8%99-robot-coding-competition-%E0%B9%83%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%99-ai-robotics-hackathon-and-competitions-2026",
+    "title": "Robot Coding Competition (AI & Robotics Hackathon and Competitions 2026)",
+    "found_at": "2026-11-30"
+  },
+  {
+    "url": "https://www.prd.go.th/th/content/category/detail/id/9/iid/544789",
+    "title": "MOS Olympic Thailand Competition 2027",
+    "found_at": "2026-11-30"
+  }
 ]
