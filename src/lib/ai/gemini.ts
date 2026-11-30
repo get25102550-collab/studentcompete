@@ -2,7 +2,15 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { GoogleGenAI } from "@google/genai";
 import { z } from "zod";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
+import type { Database } from "@/lib/database.types";
+
+/**
+ * Database used for rate limiting and usage logs. Defaults to the signed-in
+ * user's session; scheduled jobs (no session) pass the service-role client.
+ */
+export type AiDb = SupabaseClient<Database>;
 
 export type AiFailure = "not_configured" | "rate_limited" | "error" | "invalid_output";
 export type AiResult<T> = { ok: true; data: T; model: string } | { ok: false; reason: AiFailure };
@@ -54,8 +62,8 @@ export const SYSTEM_RULES = `คุณเป็นที่ปรึกษาก
 - น้ำเสียงแบบพี่เลี้ยง ตรงไปตรงมา ให้กำลังใจโดยไม่เกินจริง ไม่ใช้อีโมจิ
 - ตอบเป็นภาษาไทย กระชับ`;
 
-async function underRateLimit(userId: string, limit = LIMIT, feature?: string) {
-  const supabase = await createClient();
+async function underRateLimit(userId: string, limit = LIMIT, feature?: string, db?: AiDb) {
+  const supabase = db ?? await createClient();
   const since = new Date(Date.now() - 3600_000).toISOString();
   let q = supabase
     .from("ai_usage")
@@ -67,8 +75,8 @@ async function underRateLimit(userId: string, limit = LIMIT, feature?: string) {
   return (count ?? 0) < limit;
 }
 
-async function logUsage(userId: string, feature: string, ok: boolean) {
-  const supabase = await createClient();
+async function logUsage(userId: string, feature: string, ok: boolean, db?: AiDb) {
+  const supabase = db ?? await createClient();
   await supabase.from("ai_usage").insert({ user_id: userId, feature, ok });
 }
 
@@ -105,11 +113,13 @@ export async function generateStructured<T extends z.ZodType>(opts: {
   featureLimit?: number;
   /** Files (PDF or images) sent with the prompt, as base64. */
   files?: { mimeType: string; data: string }[];
+  /** Database for rate limits and usage logs (scheduled jobs). Default: the user's session. */
+  db?: AiDb;
 }): Promise<AiResult<z.infer<T>>> {
   const g = ai();
   if (!g) return { ok: false, reason: "not_configured" };
-  if (!(await underRateLimit(opts.userId, opts.rateLimit))) return { ok: false, reason: "rate_limited" };
-  if (opts.featureLimit != null && !(await underRateLimit(opts.userId, opts.featureLimit, opts.feature))) return { ok: false, reason: "rate_limited" };
+  if (!(await underRateLimit(opts.userId, opts.rateLimit, undefined, opts.db))) return { ok: false, reason: "rate_limited" };
+  if (opts.featureLimit != null && !(await underRateLimit(opts.userId, opts.featureLimit, opts.feature, opts.db))) return { ok: false, reason: "rate_limited" };
 
   try {
     const { value: res, model } = await withModels((model) => g.models.generateContent({
@@ -134,17 +144,17 @@ export async function generateStructured<T extends z.ZodType>(opts: {
     try {
       parsed = JSON.parse(text);
     } catch {
-      await logUsage(opts.userId, opts.feature, false);
+      await logUsage(opts.userId, opts.feature, false, opts.db);
       return { ok: false, reason: "invalid_output" };
     }
     const checked = opts.schema.safeParse(parsed);
-    await logUsage(opts.userId, opts.feature, checked.success);
+    await logUsage(opts.userId, opts.feature, checked.success, opts.db);
     if (!checked.success) return { ok: false, reason: "invalid_output" };
     return { ok: true, data: checked.data, model };
   } catch (e) {
     const status = (e as { status?: number }).status;
     console.error("[gemini]", opts.feature, status ?? "", (e as Error).message?.slice(0, 200));
-    await logUsage(opts.userId, opts.feature, false);
+    await logUsage(opts.userId, opts.feature, false, opts.db);
     return { ok: false, reason: status === 429 ? "rate_limited" : "error" };
   }
 }
@@ -210,12 +220,12 @@ export const hashInput = (x: unknown) => createHash("sha256").update(JSON.string
  * competitions on other websites. Returns the text plus the web sources the
  * model cited, so every candidate can be traced to a real page.
  */
-export async function generateGroundedText(opts: { userId: string; feature: string; prompt: string }): Promise<
+export async function generateGroundedText(opts: { userId: string; feature: string; prompt: string; rateLimit?: number; db?: AiDb }): Promise<
   { ok: true; text: string; sources: { url: string; title: string }[]; model: string } | { ok: false; reason: AiFailure }
 > {
   const g = ai();
   if (!g) return { ok: false, reason: "not_configured" };
-  if (!(await underRateLimit(opts.userId))) return { ok: false, reason: "rate_limited" };
+  if (!(await underRateLimit(opts.userId, opts.rateLimit, undefined, opts.db))) return { ok: false, reason: "rate_limited" };
   try {
     const { value: res, model } = await withModels((model) => g.models.generateContent({
       model,
@@ -224,12 +234,12 @@ export async function generateGroundedText(opts: { userId: string; feature: stri
     }));
     const chunks = res.candidates?.[0]?.groundingMetadata?.groundingChunks ?? [];
     const sources = chunks.flatMap((c) => (c.web?.uri ? [{ url: c.web.uri, title: c.web.title ?? "" }] : []));
-    await logUsage(opts.userId, opts.feature, true);
+    await logUsage(opts.userId, opts.feature, true, opts.db);
     return { ok: true, text: res.text ?? "", sources, model };
   } catch (e) {
     const status = (e as { status?: number }).status;
     console.error("[gemini-grounded]", status ?? "", (e as Error).message?.slice(0, 200));
-    await logUsage(opts.userId, opts.feature, false);
+    await logUsage(opts.userId, opts.feature, false, opts.db);
     return { ok: false, reason: status === 429 ? "rate_limited" : "error" };
   }
 }

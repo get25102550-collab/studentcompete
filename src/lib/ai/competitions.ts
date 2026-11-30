@@ -1,6 +1,6 @@
 import "server-only";
 import { z } from "zod";
-import { generateGroundedText, generateStructured, type AiFailure } from "./gemini";
+import { generateGroundedText, generateStructured, type AiDb, type AiFailure } from "./gemini";
 import { COMP_CATEGORIES } from "@/lib/options";
 import type { Domain } from "@/lib/data/skills";
 
@@ -124,10 +124,10 @@ const isoDate = (s: string) => (/^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(D
 const nz = (n: number) => (n > 0 ? n : null);
 const ns = (s: string) => (s.trim() ? s.trim() : null);
 
-export async function extractCompetition(userId: string, page: { url: string; title: string; text: string; image: string | null }, domains: Domain[], categories: string[] = COMP_CATEGORIES):
+export async function extractCompetition(userId: string, page: { url: string; title: string; text: string; image: string | null }, domains: Domain[], categories: string[] = COMP_CATEGORIES, opts: { db?: AiDb; rateLimit?: number } = {}):
   Promise<{ ok: true; data: ExtractedCompetition; model: string } | { ok: false; reason: AiFailure }> {
   const res = await generateStructured({
-    userId, feature: "competition_import", schema: extractionSchemaFor(categories), instruction: EXTRACT_INSTRUCTION,
+    userId, feature: "competition_import", schema: extractionSchemaFor(categories), instruction: EXTRACT_INSTRUCTION, ...opts,
     input: { url: page.url, page_title: page.title, page: page.text, today: new Date().toISOString().slice(0, 10), catalog: catalogInput(domains) },
   });
   if (!res.ok) return res;
@@ -159,11 +159,11 @@ const candidatesSchema = z.object({
   candidates: z.array(z.object({ title: z.string().min(2).max(200), organizer: z.string().max(200), url: z.string().max(500) })).max(8),
 });
 
-export async function searchCompetitions(userId: string, query: string, level: "high_school" | "university" | "any", max = 5) {
+export async function searchCompetitions(userId: string, query: string, level: "high_school" | "university" | "any", max = 5, opts: { db?: AiDb; rateLimit?: number } = {}) {
   const who = level === "high_school" ? "นักเรียนมัธยมศึกษา" : level === "university" ? "นักศึกษามหาวิทยาลัย" : "นักเรียนมัธยมและนักศึกษามหาวิทยาลัย";
   const today = new Date().toISOString().slice(0, 10);
   const found = await generateGroundedText({
-    userId, feature: "competition_search",
+    userId, feature: "competition_search", ...opts,
     prompt: `ค้นหาการแข่งขันหรือโครงการประกวดที่ยังเปิดรับสมัครอยู่ (ปิดรับสมัครหลัง ${today}) สำหรับ${who}ในประเทศไทย หัวข้อ: ${query}
 ให้ไม่เกิน ${max} รายการ เฉพาะรายการที่มีหน้าเว็บทางการหรือหน้ารับสมัครจริง แต่ละรายการบรรทัดละหนึ่งรายการในรูปแบบ:
 ชื่อการแข่งขัน | ผู้จัด | URL เต็มของหน้าทางการ
@@ -171,7 +171,7 @@ export async function searchCompetitions(userId: string, query: string, level: "
   });
   if (!found.ok) return found;
   const parsed = await generateStructured({
-    userId, feature: "competition_search_parse", schema: candidatesSchema,
+    userId, feature: "competition_search_parse", schema: candidatesSchema, ...opts,
     instruction: "แปลง INPUT.text เป็นรายการ candidates (title, organizer, url) ใช้เฉพาะรายการและ URL ที่อยู่ใน INPUT.text ห้ามเพิ่มเอง ถ้า url ไม่ครบให้ใส่ \"\"",
     input: { text: found.text },
   });

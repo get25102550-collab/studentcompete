@@ -7,9 +7,8 @@ import { getCatalog } from "@/lib/data/skills";
 import { friendlyDbError, type ActionState } from "@/lib/action";
 import { str } from "@/lib/validation";
 import { AI_FAILURE_TEXT, aiConfigured, type AiFailure } from "@/lib/ai/gemini";
-import { analyzeCompetitionSkills, extractCompetition, searchCompetitions, type CleanSuggestions, type ExtractedCompetition } from "@/lib/ai/competitions";
-import { fetchPage } from "@/lib/fetch-page";
-import { getOptionLists } from "@/lib/catalog/options";
+import { analyzeCompetitionSkills, type CleanSuggestions, type ExtractedCompetition } from "@/lib/ai/competitions";
+import { findNewCompetitionPages, importCompetitionPage } from "@/lib/competitions/discovery";
 import { competitionsMissingSkills, createCatalogSkill, storeSkillSuggestions } from "./ai-store";
 
 // Web search uses Gemini's Google Search grounding, which free-tier keys have no quota for.
@@ -125,27 +124,7 @@ export async function approveAllSuggestions(_: ActionState, fd: FormData): Promi
 /* --------------------------------- imports --------------------------------- */
 
 async function importOne(userId: string, url: string, kind: "url" | "search", query: string | null) {
-  const supabase = await createClient();
-  const page = await fetchPage(url);
-  if (!page.ok) {
-    await supabase.from("competition_imports").insert({ source_url: url, source_kind: kind, query, status: "failed", error: page.error, created_by: userId });
-    return { ok: false as const, error: page.error };
-  }
-  const { domains } = await getCatalog();
-  const res = await extractCompetition(userId, page, domains, (await getOptionLists()).compCategories);
-  if (!res.ok) {
-    await supabase.from("competition_imports").insert({ source_url: page.url, source_kind: kind, query, status: "failed", error: AI_FAILURE_TEXT[res.reason], created_by: userId });
-    return { ok: false as const, error: AI_FAILURE_TEXT[res.reason] };
-  }
-  if (!res.data.is_competition) {
-    await supabase.from("competition_imports").insert({ source_url: page.url, source_kind: kind, query, status: "failed", error: "AI อ่านแล้วเห็นว่าหน้านี้ไม่ใช่ประกาศการแข่งขัน", created_by: userId });
-    return { ok: false as const, error: "หน้านี้ไม่ใช่ประกาศการแข่งขัน" };
-  }
-  const { error } = await supabase.from("competition_imports").insert({
-    source_url: page.url, source_kind: kind, query, status: "pending", data: res.data.fields as never, skill_suggestions: res.data.suggestions as never, model: res.model, created_by: userId,
-  });
-  if (error) return { ok: false as const, error: friendlyDbError(error) };
-  return { ok: true as const };
+  return importCompetitionPage(await createClient(), userId, url, kind, query, { aiUserId: userId });
 }
 
 export async function importFromUrl(_: ActionState, fd: FormData): Promise<ActionState> {
@@ -164,19 +143,9 @@ export async function searchAndImport(_: ActionState, fd: FormData): Promise<Act
   const query = str(fd, "query").slice(0, 200);
   if (query.length < 2) return { fieldErrors: { query: "พิมพ์หัวข้อที่ต้องการค้นหา" } };
   const level = (["high_school", "university"].includes(str(fd, "level")) ? str(fd, "level") : "any") as "high_school" | "university" | "any";
-  const found = await searchCompetitions(user.id, query, level, 5);
+  const found = await findNewCompetitionPages(await createClient(), user.id, query, level, 5);
   if (!found.ok) return { error: SEARCH_FAILURE_TEXT[found.reason] ?? AI_FAILURE_TEXT[found.reason] };
-  const supabase = await createClient();
-  // Skip pages we already have as competitions or pending imports.
-  const [{ data: comps }, { data: imps }] = await Promise.all([
-    supabase.from("competitions").select("official_url,title"),
-    supabase.from("competition_imports").select("source_url").in("status", ["pending", "approved"]),
-  ]);
-  const known = new Set([...(comps ?? []).map((c) => c.official_url), ...(imps ?? []).map((i) => i.source_url)].map((u) => u.replace(/\/$/, "")));
-  const knownTitles = new Set((comps ?? []).map((c) => c.title.trim().toLowerCase()));
-  const urls = found.candidates.filter((c) => c.url && !known.has(c.url.replace(/\/$/, "")) && !knownTitles.has(c.title.trim().toLowerCase())).map((c) => c.url);
-  const fallback = found.sources.map((s) => s.url).filter((u) => !urls.includes(u));
-  const targets = (urls.length ? urls : fallback).slice(0, 5);
+  const targets = found.targets;
   if (!targets.length) return { ok: true, message: "ไม่พบการแข่งขันใหม่ที่ยังไม่มีในระบบ ลองเปลี่ยนคำค้น" };
   const results = await Promise.all(targets.map((u) => importOne(user.id, u, "search", query)));
   const ok = results.filter((r) => r.ok).length;
