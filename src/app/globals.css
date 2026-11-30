@@ -573,7 +573,15 @@ html[data-locale="en"]:not([data-i18n-ready]) body { visibility: hidden; }
 
 /* ---------------- Institution picker ---------------- */
 .inst-picker { position: relative; }
-.inst-picker__list { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: var(--z-dropdown, 50); max-height: 320px; overflow-y: auto; list-style: none; margin: 0; padding: 4px; }
+.inst-picker__panel { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: var(--z-dropdown, 50); padding: 0; overflow: hidden; }
+.inst-picker__list { max-height: 300px; overflow-y: auto; list-style: none; margin: 0; padding: 4px; display: flex; flex-direction: column; }
+.inst-picker__filter { display: flex; flex-direction: column; gap: 4px; padding: 10px 10px 6px; border-bottom: 1px solid var(--color-border); }
+.inst-picker__add { border-top: 1px solid var(--color-border); padding: 6px; }
+.inst-picker__addbtn { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: var(--radius-md); cursor: pointer; font-size: 14px; color: var(--color-primary-text); }
+.inst-picker__addbtn:hover, .inst-picker__addbtn.is-active, .inst-picker__addbtn:focus-visible { background: var(--color-primary-subtle); }
+.inst-picker__addbtn strong { overflow-wrap: anywhere; }
+.inst-picker__toggle { all: unset; display: grid; place-items: center; width: 28px; height: 28px; margin-right: -6px; border-radius: var(--radius-sm); color: var(--color-text-muted); cursor: pointer; flex: none; }
+.inst-picker__toggle:hover { background: var(--color-surface-muted); color: var(--color-text-primary); }
 .inst-picker__opt { align-items: flex-start; cursor: pointer; height: auto; min-height: 0; padding: 8px 10px; flex: none; white-space: normal; }
 .inst-picker__opt[aria-selected="true"] { background: var(--color-surface-muted); }
 .inst-picker__opt > svg { margin-top: 2px; flex: none; color: var(--color-text-muted); }
