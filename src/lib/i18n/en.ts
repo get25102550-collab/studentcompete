@@ -1419,11 +1419,27 @@ export const EN_EXACT: Record<string, string> = {
  "เมื่อคุณใช้ฟีเจอร์นำเข้าพอร์ตโฟลิโอจากไฟล์ ระบบจะส่งไฟล์ที่คุณเลือก (PDF หรือรูปภาพ) ไปให้ Google Gemini อ่าน เพื่อแยกเป็นรายการโครงการ การแข่งขัน ความสำเร็จ ใบประกาศ และหลักฐานทักษะ ไฟล์อาจมีข้อมูลส่วนบุคคลอื่น เช่น ชื่อ รูปถ่าย หรือชื่อโรงเรียน ควรตัดข้อมูลที่ไม่ต้องการส่งออกก่อนอัปโหลด เช่น เลขบัตรประชาชน ที่อยู่ หรือเบอร์โทร": "When you import your portfolio from files, the files you choose (PDF or images) are sent to Google Gemini to be split into projects, competitions, achievements, certificates and skill evidence. Files may contain other personal data such as your name, photo or school. Remove anything you do not want to send before uploading, such as your ID number, address or phone number",
  "เราเก็บไฟล์นั้นไว้ในพื้นที่ส่วนตัวของคุณเพียงชั่วคราวระหว่างการวิเคราะห์ และลบทันทีเมื่อวิเคราะห์เสร็จ ไม่ว่าจะสำเร็จหรือไม่ ระบบไม่บันทึกผลจาก AI ลงในพอร์ตโฟลิโอจนกว่าคุณจะตรวจสอบและกดบันทึกเอง": "We keep those files in your private storage only during the analysis and delete them as soon as it finishes, whether it succeeds or not. Nothing from the AI is saved to your portfolio until you review it and save it yourself",
  "รวมงานแข่งขันสำหรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัยไว้ในที่เดียว พร้อมประเมินทักษะ วางเส้นทางการเรียนรู้ หาทีม และสร้างพอร์ตโฟลิโอที่มีหลักฐานรองรับ ใช้งานฟรี": "Competitions for high school and university students in one place, with skill assessments, learning paths, team finding and an evidence-backed portfolio. Free to use",
- "ตำแหน่งปัจจุบัน": "You are here"
+ "ตำแหน่งปัจจุบัน": "You are here",
+ "พิมพ์หรือเลือกมหาวิทยาลัย": "Type or pick your university",
+ "พิมพ์ชื่อโรงเรียน หรือเลือกจังหวัดเพื่อดูรายชื่อ": "Type your school, or pick a province to see the list",
+ "ปิดรายชื่อ": "Close list",
+ "เปิดรายชื่อ": "Open list",
+ "ดูรายชื่อโรงเรียนในจังหวัด": "Schools in province",
+ "เลือกจังหวัด": "Choose a province",
+ "ไม่พบในรายการ": "Not in the list",
+ "กำลังโหลดรายชื่อมหาวิทยาลัย": "Loading universities",
+ "พิมพ์ชื่อโรงเรียน หรือเลือกจังหวัดด้านบนเพื่อดูรายชื่อทั้งหมด": "Type a school name, or pick a province above to see every school",
+ "กำลังค้นหา…": "Searching…",
+ "ไม่มีในรายการ?": "Not in the list?",
+ "พิมพ์ชื่อเต็มอย่างน้อย 3 ตัวอักษร ถ้าต้องการเพิ่มสถาบันที่ไม่มีในรายการ": "Type at least 3 letters of the full name to add a place that is not in the list",
+ "ยังไม่ได้เลือกจากรายการ เปิดรายชื่อเพื่อเลือก หรือกด “เพิ่ม” ถ้าไม่มีในรายการ": "Not picked from the list yet. Open the list to pick one, or press “Add” if it is not there",
+ "เพิ่มโดยนักเรียน": "Added by a student",
 };
 
 /** Templates: {} is a value (number, name, date). Longest literal text first. */
 export const EN_PATTERNS: [string, string][] = [
+  ["เพิ่ม “{}” แล้ว เมื่อบันทึก นักเรียนคนอื่นจะค้นหาและเลือกชื่อนี้ได้ ตรวจตัวสะกดให้ตรงกับชื่อทางการ", "Added “{}”. Once you save, other students can find and pick this name. Check that the spelling matches the official name"],
+  ["เพิ่ม “{}”", "Add “{}”"],
   ["เพราะคุณสนใจ {}", "Because you are interested in {}"],
   ["จ.{}", "{} province"],
   ["ธีม: {} (กดเพื่อเปลี่ยนเป็น{})", "Theme: {} (press to switch to {})"],
