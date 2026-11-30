@@ -52,7 +52,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
 
   // deterministic next step
   let next = { title: "ทำแบบประเมินทักษะแรกของคุณ", reason: "ระดับทักษะของคุณยังไม่ถูกประเมิน การจับคู่การแข่งขันและทีมจะแม่นยำขึ้นเมื่อมีผลประเมิน", href: "/assessments", cta: "เลือกแบบประเมิน" };
-  if (assessed > 0 && evidenceTotal === 0) next = { title: "เพิ่มหลักฐานให้ทักษะที่ประเมินแล้ว", reason: "ผลจากแบบทดสอบอย่างเดียวยังไม่ได้แสดงความสามารถเชิงปฏิบัติ การแนบโครงการหรือผลงานทำให้ทักษะของคุณมีหลักฐานรองรับ", href: "/portfolio/evidence", cta: "เพิ่มหลักฐาน" };
+  if (assessed > 0 && evidenceTotal === 0) next = { title: "เพิ่มหลักฐานให้ทักษะที่ประเมินแล้ว", reason: "ผลจากแบบทดสอบอย่างเดียวยังไม่ได้แสดงความสามารถเชิงปฏิบัติ การแนบโครงงานหรือผลงานทำให้ทักษะของคุณมีหลักฐานรองรับ", href: "/portfolio/evidence", cta: "เพิ่มหลักฐาน" };
   else if (assessed > 0 && !path) next = { title: "สร้างเส้นทางการเรียนรู้จากช่องว่างทักษะ", reason: "ดูว่าทักษะใดยังไม่ถึงระดับที่การแข่งขันต้องการ แล้วสร้างแผนพัฒนาทีละขั้น", href: "/skills/gaps", cta: "ดูช่องว่างทักษะ" };
   else if (path) next = { title: "ทำเส้นทางการเรียนรู้ต่อ", reason: `คุณทำไปแล้ว ${pathDone} จาก ${path.learning_path_steps.length} ขั้น`, href: "/learning-path", cta: "ทำต่อ" };
 
@@ -62,14 +62,14 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         title={`สวัสดี ${profile.full_name?.split(" ")[0] ?? ""}`}
         description="สรุปทักษะ การแข่งขัน และทีมของคุณในสัปดาห์นี้"
         meta={<div className="row" style={{ marginTop: 4 }}><Badge icon={profile.education_level === "university" ? GraduationCap : School}>{profile.education_level === "university" ? "นักศึกษามหาวิทยาลัย" : "นักเรียนมัธยม"} · {yearLabel(profile.education_level, profile.academic_year)}</Badge>{profile.institution && <span className="sc-body-sm sc-muted">{profile.institution}</span>}</div>}
-        actions={<><LinkButton href="/assessments" variant="outline" icon={ClipboardCheck}>ทำแบบประเมิน</LinkButton><LinkButton href="/competitions/matches" icon={Sparkles}>ดูงานแข่งที่เหมาะสมกับคุณ</LinkButton></>}
+        actions={<><LinkButton href="/assessments" variant="outline" icon={ClipboardCheck}>ทำแบบประเมินทักษะของคุณ</LinkButton><LinkButton href="/competitions/matches" icon={Sparkles}>ดูงานแข่งที่เหมาะสมกับคุณ</LinkButton></>}
       />
       {sp.welcome && <Alert tone="success" title="ตั้งค่าโปรไฟล์เสร็จแล้ว">ขั้นต่อไปคือทำแบบประเมินทักษะ เพื่อให้คำแนะนำอิงจากความสามารถจริงของคุณ</Alert>}
       {sp.password_updated && <Alert tone="success" title="เปลี่ยนรหัสผ่านแล้ว" />}
 
       <Grid min={200}>
         <StatCard label="ทักษะที่ประเมินแล้ว" value={assessed} icon={ClipboardCheck} caption={`จากทั้งหมด ${byId.size} ทักษะ`} />
-        <StatCard label="หลักฐานทักษะ" value={evidenceTotal} icon={Paperclip} caption="รายการที่เชื่อมกับทักษะ" />
+        <StatCard label="หลักฐานพิสูจน์ทักษะ" value={evidenceTotal} icon={Paperclip} caption="รายการที่เชื่อมกับทักษะ" />
         <StatCard label="ทีมที่เข้าร่วม" value={teams.data?.length ?? 0} icon={Users} />
         <StatCard label="การแข่งขันที่บันทึกไว้" value={bookmarks.data?.length ?? 0} icon={Bookmark} caption={soon.length ? `${soon.length} รายการใกล้ปิดรับ` : undefined} />
       </Grid>

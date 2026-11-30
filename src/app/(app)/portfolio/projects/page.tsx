@@ -13,7 +13,7 @@ import { ItemControls } from "@/components/portfolio/item-controls";
 import { SkillCheckboxes } from "@/components/portfolio/skill-checkboxes";
 import { createProject } from "../actions";
 
-export const metadata: Metadata = { title: "โครงการ · พอร์ตโฟลิโอ" };
+export const metadata: Metadata = { title: "โครงงาน · พอร์ตโฟลิโอ" };
 
 export default async function Projects() {
   const { user } = await requireOnboardedUser();
@@ -28,16 +28,16 @@ export default async function Projects() {
 
   return (
     <Page>
-      <PageHeader title="โครงการ" description="ผลงานที่คุณทำ พร้อมบทบาท ลิงก์ และทักษะที่ใช้" />
+      <PageHeader title="โครงงาน" description="ผลงานที่คุณทำ พร้อมบทบาท ลิงก์ และทักษะที่ใช้" />
       <LinkTabs tabs={PORTFOLIO_TABS} active="projects" />
       <TwoCol side={400}>
         <div className="stack">
-          {!rows?.length ? <Card><EmptyState icon={FolderOpen} title="ยังไม่มีโครงการ" description="เพิ่มโครงการแรกจากฟอร์มด้านข้าง" /></Card> : rows.map((r) => (
+          {!rows?.length ? <Card><EmptyState icon={FolderOpen} title="ยังไม่มีโครงงาน" description="เพิ่มโครงงานแรกจากฟอร์มด้านข้าง" /></Card> : rows.map((r) => (
             <Card key={r.id} as="article" title={r.title} subtitle={[r.role, r.started_on && `${thDate(r.started_on)}${r.ended_on ? ` – ${thDate(r.ended_on)}` : ""}`].filter(Boolean).join(" · ") || undefined}
               footer={<ItemControls table="projects" id={r.id} isPublic={r.is_public} label={r.title} />}>
               <div className="stack-sm">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                {r.image_path && urls.get(r.image_path) && <img src={urls.get(r.image_path)} alt={`ภาพประกอบโครงการ ${r.title}`} className="thumb" loading="lazy" />}
+                {r.image_path && urls.get(r.image_path) && <img src={urls.get(r.image_path)} alt={`ภาพประกอบโครงงาน ${r.title}`} className="thumb" loading="lazy" />}
                 {r.description && <p className="sc-body-sm" style={{ margin: 0, whiteSpace: "pre-wrap" }}>{r.description}</p>}
                 {r.url && <a href={r.url} target="_blank" rel="noopener noreferrer" className="sc-body-sm" style={{ display: "inline-flex", gap: 4, alignItems: "center" }}><ExternalLink size={14} aria-hidden />ดูผลงาน</a>}
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>{(ev ?? []).filter((e) => e.project_id === r.id).map((e) => <Tag key={e.skill_id}>{skillName.get(e.skill_id)}</Tag>)}</div>
@@ -45,9 +45,9 @@ export default async function Projects() {
             </Card>
           ))}
         </div>
-        <Card title="เพิ่มโครงการ">
+        <Card title="เพิ่มโครงงาน">
           <ActionForm action={createProject} resetOnSuccess className="stack-sm">
-            <Field label="ชื่อโครงการ" name="title" required><TextInput name="title" maxLength={160} /></Field>
+            <Field label="ชื่อโครงงาน" name="title" required><TextInput name="title" maxLength={160} /></Field>
             <Field label="บทบาทของคุณ" name="role" optional><TextInput name="role" maxLength={120} placeholder="เช่น หัวหน้าทีม, นักพัฒนา" /></Field>
             <Field label="รายละเอียด" name="description" optional><Textarea name="description" rows={4} maxLength={3000} /></Field>
             <Field label="ลิงก์ผลงาน" name="url" optional><TextInput name="url" type="url" placeholder="https://" /></Field>
@@ -59,7 +59,7 @@ export default async function Projects() {
             <SkillCheckboxes catalog={catalog.domains} />
             <Checkbox name="is_public" label="แสดงในพอร์ตโฟลิโอสาธารณะ" />
             <FormMessage />
-            <div><SubmitButton icon={Plus} pendingText="กำลังบันทึก">เพิ่มโครงการ</SubmitButton></div>
+            <div><SubmitButton icon={Plus} pendingText="กำลังบันทึก">เพิ่มโครงงาน</SubmitButton></div>
           </ActionForm>
         </Card>
       </TwoCol>

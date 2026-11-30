@@ -3070,7 +3070,6 @@
   "files": [
    "app/(app)/admin/questions/framework/page.tsx",
    "app/(app)/teams/[id]/workspace/page.tsx",
-   "app/p/zz-preview/page.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -4840,8 +4839,6 @@
    "app/(app)/assessments/[id]/take/[attemptId]/page.tsx",
    "app/(app)/assessments/bank/[attemptId]/page.tsx",
    "app/(app)/competitions/matches/page.tsx",
-   "app/(app)/dashboard/page.tsx",
-   "app/(app)/growth/page.tsx",
    "app/(app)/portfolio/page.tsx",
    "app/(app)/skills/[skillId]/page.tsx",
    "app/(app)/skills/page.tsx",
@@ -5064,7 +5061,6 @@
   "kind": "str",
   "files": [
    "app/(app)/assessments/bank-section.tsx",
-   "app/p/zz-preview/page.tsx",
    "lib/i18n/en-question-bank.ts"
   ]
  },
@@ -5185,7 +5181,6 @@
   "kind": "jsx",
   "files": [
    "app/(app)/assessments/bank/[attemptId]/page.tsx",
-   "app/(app)/learning-path/page.tsx",
    "app/(app)/skills/gaps/page.tsx",
    "lib/i18n/en.ts"
   ]
@@ -5297,6 +5292,62 @@
   ]
  },
  {
+  "th": "กำลังพัฒนาเพื่อทำแบบประเมินระดับ",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/assessments/develop-choice.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ดูเส้นทางการเรียนรู้",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/assessments/develop-choice.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "แบบประเมินระดับ",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/assessments/develop-choice.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เป้าหมาย",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/assessments/develop-choice.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ระดับของแบบประเมินที่อยากทำ",
+  "kind": "str",
+  "files": [
+   "app/(app)/assessments/develop-choice.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ระบบจะสร้างเส้นทางการเรียนรู้ให้ ว่าต้องศึกษาอะไรก่อนจึงจะพร้อมทำแบบประเมินระดับที่เลือก พร้อมแหล่งเรียนรู้ฟรีและติดตามความคืบหน้าได้",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/assessments/develop-choice.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เลือกพัฒนาทักษะนี้",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/assessments/develop-choice.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "แก้ความสนใจ",
   "kind": "jsx",
   "files": [
@@ -5357,7 +5408,6 @@
   "kind": "str",
   "files": [
    "app/(app)/assessments/page.tsx",
-   "app/p/zz-preview/page.tsx",
    "components/shell/nav.ts",
    "lib/i18n/en.ts"
   ]
@@ -5475,7 +5525,7 @@
   ]
  },
  {
-  "th": "AI อธิบายการจับคู่",
+  "th": "AI วิเคราะห์แนวทางการแข่งขัน",
   "kind": "jsx",
   "files": [
    "app/(app)/competitions/[id]/page.tsx",
@@ -5731,10 +5781,11 @@
   ]
  },
  {
-  "th": "AI จับคู่การแข่งขัน",
+  "th": "การแข่งขันที่เหมาะกับคุณ",
   "kind": "str",
   "files": [
    "app/(app)/competitions/matches/page.tsx",
+   "app/(app)/dashboard/page.tsx",
    "components/shell/nav.ts",
    "lib/i18n/en.ts"
   ]
@@ -5748,15 +5799,16 @@
   ]
  },
  {
-  "th": "คำนวณจากระดับการศึกษา ชั้นปี ระดับทักษะที่ประเมินแล้ว และความสนใจของคุณ ทุกคำแนะนำมีเหตุผลกำกับ",
+  "th": "ควรเตรียมตัวเพิ่มเติม",
   "kind": "str",
   "files": [
    "app/(app)/competitions/matches/page.tsx",
+   "components/ui/skill.tsx",
    "lib/i18n/en.ts"
   ]
  },
  {
-  "th": "จับคู่การแข่งขันสำหรับคุณ",
+  "th": "คำนวณจากระดับการศึกษา ชั้นปี ระดับทักษะที่ประเมินแล้ว และความสนใจของคุณ ทุกคำแนะนำมีเหตุผลกำกับ",
   "kind": "str",
   "files": [
    "app/(app)/competitions/matches/page.tsx",
@@ -5768,6 +5820,7 @@
   "kind": "jsx",
   "files": [
    "app/(app)/competitions/matches/page.tsx",
+   "app/(app)/dashboard/page.tsx",
    "components/shell/topbar.tsx",
    "lib/i18n/en.ts"
   ]
@@ -5841,15 +5894,6 @@
   ]
  },
  {
-  "th": "โอกาสเติบโต",
-  "kind": "str",
-  "files": [
-   "app/(app)/competitions/matches/page.tsx",
-   "components/ui/skill.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "ใกล้ปิดรับ",
   "kind": "str",
   "files": [
@@ -5890,22 +5934,6 @@
   ]
  },
  {
-  "th": "ค้นหาด้วยคำ",
-  "kind": "jsx",
-  "files": [
-   "app/(app)/competitions/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ค้นหาตามความหมาย (AI)",
-  "kind": "jsx",
-  "files": [
-   "app/(app)/competitions/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "ค้นหาตามความหมายใช้ไม่ได้ในขณะนี้ (AI ไม่พร้อมใช้งาน) จึงแสดงผลจากการค้นหาด้วยคำแทน",
   "kind": "str",
   "files": [
@@ -5932,10 +5960,11 @@
   ]
  },
  {
-  "th": "ดูการจับคู่สำหรับคุณ",
+  "th": "ดูงานแข่งที่เหมาะสมกับคุณ",
   "kind": "jsx",
   "files": [
    "app/(app)/competitions/page.tsx",
+   "app/(app)/dashboard/page.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -6030,14 +6059,6 @@
   ]
  },
  {
-  "th": "วิธีค้นหา",
-  "kind": "str",
-  "files": [
-   "app/(app)/competitions/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "วิเคราะห์เสร็จแล้ว",
   "kind": "str",
   "files": [
@@ -6072,22 +6093,6 @@
  {
   "th": "การแข่งขันที่บันทึกไว้",
   "kind": "str",
-  "files": [
-   "app/(app)/dashboard/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "การแข่งขันที่เหมาะกับคุณ",
-  "kind": "jsx",
-  "files": [
-   "app/(app)/dashboard/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "การจับคู่ทั้งหมด",
-  "kind": "jsx",
   "files": [
    "app/(app)/dashboard/page.tsx",
    "lib/i18n/en.ts"
@@ -6175,14 +6180,6 @@
   ]
  },
  {
-  "th": "ดูการจับคู่",
-  "kind": "jsx",
-  "files": [
-   "app/(app)/dashboard/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "ดูช่องว่างทักษะ",
   "kind": "str",
   "files": [
@@ -6221,8 +6218,15 @@
   "files": [
    "app/(app)/dashboard/page.tsx",
    "app/(app)/portfolio/page.tsx",
-   "app/p/zz-preview/page.tsx",
    "components/portfolio/public-view.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ทำแบบประเมินทักษะของคุณ",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/dashboard/page.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -6260,7 +6264,7 @@
   ]
  },
  {
-  "th": "ผลจากแบบทดสอบอย่างเดียวยังไม่ได้แสดงความสามารถเชิงปฏิบัติ การแนบโครงการหรือผลงานทำให้ทักษะของคุณมีหลักฐานรองรับ",
+  "th": "ผลจากแบบทดสอบอย่างเดียวยังไม่ได้แสดงความสามารถเชิงปฏิบัติ การแนบโครงงานหรือผลงานทำให้ทักษะของคุณมีหลักฐานรองรับ",
   "kind": "str",
   "files": [
    "app/(app)/dashboard/page.tsx",
@@ -6296,6 +6300,7 @@
   "kind": "jsx",
   "files": [
    "app/(app)/dashboard/page.tsx",
+   "app/(app)/portfolio/history/page.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -6355,7 +6360,7 @@
   ]
  },
  {
-  "th": "วิเคราะห์โปรไฟล์",
+  "th": "วิเคราะห์ตัวตนของคุณ",
   "kind": "jsx",
   "files": [
    "app/(app)/dashboard/page.tsx",
@@ -6421,11 +6426,10 @@
   ]
  },
  {
-  "th": "หลักฐานทักษะ",
+  "th": "หลักฐานพิสูจน์ทักษะ",
   "kind": "str",
   "files": [
    "app/(app)/dashboard/page.tsx",
-   "app/(app)/growth/page.tsx",
    "app/(app)/portfolio/evidence/page.tsx",
    "app/(app)/portfolio/page.tsx",
    "components/portfolio/public-view.tsx",
@@ -6481,80 +6485,6 @@
   "kind": "str",
   "files": [
    "app/(app)/error.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "· ล่าสุด",
-  "kind": "jsx",
-  "files": [
-   "app/(app)/growth/page.tsx",
-   "app/(app)/skills/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ขั้นการเรียนรู้ที่ทำเสร็จ",
-  "kind": "str",
-  "files": [
-   "app/(app)/growth/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ครั้งแรก",
-  "kind": "jsx",
-  "files": [
-   "app/(app)/growth/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "จำนวนครั้งที่ประเมิน",
-  "kind": "str",
-  "files": [
-   "app/(app)/growth/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ติดตามการเติบโต",
-  "kind": "str",
-  "files": [
-   "app/(app)/growth/page.tsx",
-   "components/shell/nav.ts",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ทักษะที่ระดับสูงขึ้น",
-  "kind": "str",
-  "files": [
-   "app/(app)/growth/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ทำแบบประเมินครั้งแรกเพื่อเริ่มติดตามการเติบโต",
-  "kind": "str",
-  "files": [
-   "app/(app)/growth/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ประวัติผลการประเมินทุกครั้งถูกเก็บไว้ จึงเห็นพัฒนาการของแต่ละทักษะตามเวลา",
-  "kind": "str",
-  "files": [
-   "app/(app)/growth/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ยังไม่มีประวัติการประเมิน",
-  "kind": "str",
-  "files": [
-   "app/(app)/growth/page.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -6787,15 +6717,15 @@
   ]
  },
  {
-  "th": "ไปที่รายงานทักษะหรือช่องว่างทักษะ แล้วกดสร้างเส้นทางสำหรับทักษะที่ต้องการพัฒนา",
-  "kind": "str",
+  "th": "ไปที่แบบประเมินทักษะ",
+  "kind": "jsx",
   "files": [
    "app/(app)/learning-path/page.tsx",
    "lib/i18n/en.ts"
   ]
  },
  {
-  "th": "แผนพัฒนาทีละขั้นจากระดับปัจจุบันไปยังระดับเป้าหมาย สร้างจากช่องว่างทักษะของคุณ",
+  "th": "ไปที่หน้าแบบประเมินทักษะ เลือกระดับที่อยากทำ แล้วกด “เลือกพัฒนาทักษะนี้” ระบบจะบอกว่าต้องศึกษาอะไรก่อน",
   "kind": "str",
   "files": [
    "app/(app)/learning-path/page.tsx",
@@ -6835,7 +6765,7 @@
   ]
  },
  {
-  "th": "สร้างจากช่องว่างทักษะ",
+  "th": "เลือกทักษะที่จะพัฒนา",
   "kind": "jsx",
   "files": [
    "app/(app)/learning-path/page.tsx",
@@ -6852,6 +6782,14 @@
  },
  {
   "th": "สร้างเส้นทางแล้ว",
+  "kind": "str",
+  "files": [
+   "app/(app)/learning-path/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "สิ่งที่ต้องศึกษาก่อน เพื่อให้พร้อมทำแบบประเมินทักษะระดับที่คุณเลือก ทำทีละขั้นแล้วติ๊กว่าเสร็จ",
   "kind": "str",
   "files": [
    "app/(app)/learning-path/page.tsx",
@@ -6930,19 +6868,7 @@
   ]
  },
  {
-  "th": "ความสำเร็จ",
-  "kind": "str",
-  "files": [
-   "app/(app)/portfolio/achievements/page.tsx",
-   "app/(app)/portfolio/page.tsx",
-   "components/portfolio/public-view.tsx",
-   "lib/data/portfolio.ts",
-   "lib/i18n/en.ts",
-   "lib/portfolio-import.ts"
-  ]
- },
- {
-  "th": "ความสำเร็จ · พอร์ตโฟลิโอ",
+  "th": "การสอบแข่งขันที่วัดด้วยข้อสอบ เช่น โอลิมปิกวิชาการ สอบชิงทุน และรางวัลที่ได้",
   "kind": "str",
   "files": [
    "app/(app)/portfolio/achievements/page.tsx",
@@ -6950,7 +6876,7 @@
   ]
  },
  {
-  "th": "ชื่อรางวัลหรือความสำเร็จ",
+  "th": "ชื่อการสอบแข่งขันหรือรางวัล",
   "kind": "str",
   "files": [
    "app/(app)/portfolio/achievements/page.tsx",
@@ -6978,7 +6904,7 @@
   ]
  },
  {
-  "th": "เพิ่มความสำเร็จ",
+  "th": "เพิ่มผลสอบแข่งขัน",
   "kind": "str",
   "files": [
    "app/(app)/portfolio/achievements/page.tsx",
@@ -6986,7 +6912,7 @@
   ]
  },
  {
-  "th": "เพิ่มรางวัลหรือความสำเร็จจากฟอร์มด้านข้าง",
+  "th": "เพิ่มผลสอบแข่งขันจากฟอร์มด้านข้าง",
   "kind": "str",
   "files": [
    "app/(app)/portfolio/achievements/page.tsx",
@@ -6994,15 +6920,7 @@
   ]
  },
  {
-  "th": "ยังไม่มีความสำเร็จที่บันทึกไว้",
-  "kind": "str",
-  "files": [
-   "app/(app)/portfolio/achievements/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "รางวัล ทุน และความสำเร็จอื่น ๆ",
+  "th": "ยังไม่มีผลสอบแข่งขันที่บันทึกไว้",
   "kind": "str",
   "files": [
    "app/(app)/portfolio/achievements/page.tsx",
@@ -7015,6 +6933,27 @@
   "files": [
    "app/(app)/portfolio/achievements/page.tsx",
    "app/(app)/teams/[id]/workspace/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "สอบแข่งขัน",
+  "kind": "str",
+  "files": [
+   "app/(app)/portfolio/achievements/page.tsx",
+   "app/(app)/portfolio/page.tsx",
+   "components/portfolio/public-view.tsx",
+   "components/shell/nav.ts",
+   "lib/data/portfolio.ts",
+   "lib/i18n/en.ts",
+   "lib/portfolio-import.ts"
+  ]
+ },
+ {
+  "th": "สอบแข่งขัน · พอร์ตโฟลิโอ",
+  "kind": "str",
+  "files": [
+   "app/(app)/portfolio/achievements/page.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -7039,7 +6978,7 @@
   ]
  },
  {
-  "th": "บันทึกประวัติการแข่งขันแล้ว",
+  "th": "บันทึกการแข่งขันแล้ว",
   "kind": "str",
   "files": [
    "app/(app)/portfolio/actions.ts",
@@ -7047,15 +6986,7 @@
   ]
  },
  {
-  "th": "เพิ่มความสำเร็จแล้ว",
-  "kind": "str",
-  "files": [
-   "app/(app)/portfolio/actions.ts",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "เพิ่มโครงการแล้ว",
+  "th": "เพิ่มโครงงานแล้ว",
   "kind": "str",
   "files": [
    "app/(app)/portfolio/actions.ts",
@@ -7071,7 +7002,15 @@
   ]
  },
  {
-  "th": "เพิ่มหลักฐานทักษะแล้ว",
+  "th": "เพิ่มผลสอบแข่งขันแล้ว",
+  "kind": "str",
+  "files": [
+   "app/(app)/portfolio/actions.ts",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เพิ่มหลักฐานพิสูจน์ทักษะแล้ว",
   "kind": "str",
   "files": [
    "app/(app)/portfolio/actions.ts",
@@ -7241,7 +7180,6 @@
   "kind": "str",
   "files": [
    "app/(app)/portfolio/evidence/page.tsx",
-   "app/(app)/portfolio/page.tsx",
    "app/(app)/search/page.tsx",
    "app/(app)/teams/team-form.tsx",
    "lib/i18n/en.ts"
@@ -7256,7 +7194,7 @@
   ]
  },
  {
-  "th": "โครงการ",
+  "th": "โครงงาน",
   "kind": "str",
   "files": [
    "app/(app)/portfolio/evidence/page.tsx",
@@ -7295,7 +7233,7 @@
   ]
  },
  {
-  "th": "เพิ่มหลักฐานจากฟอร์มด้านข้าง หรือเลือกทักษะตอนเพิ่มโครงการ ใบประกาศ หรือประวัติการแข่งขัน",
+  "th": "เพิ่มหลักฐานจากฟอร์มด้านข้าง หรือเลือกทักษะตอนเพิ่มโครงงาน ใบประกาศ หรือการแข่งขัน",
   "kind": "str",
   "files": [
    "app/(app)/portfolio/evidence/page.tsx",
@@ -7313,7 +7251,7 @@
   ]
  },
  {
-  "th": "ยังไม่มีหลักฐานทักษะ",
+  "th": "ยังไม่มีหลักฐานพิสูจน์ทักษะ",
   "kind": "str",
   "files": [
    "app/(app)/portfolio/evidence/page.tsx",
@@ -7331,7 +7269,7 @@
   ]
  },
  {
-  "th": "หลักฐานทักษะ · พอร์ตโฟลิโอ",
+  "th": "หลักฐานที่แสดงว่าคุณใช้ทักษะนั้นจริง หลักฐานไม่เปลี่ยนระดับที่ประเมินโดยอัตโนมัติ แต่ช่วยให้ผู้อื่นเห็นที่มาของทักษะ",
   "kind": "str",
   "files": [
    "app/(app)/portfolio/evidence/page.tsx",
@@ -7339,7 +7277,7 @@
   ]
  },
  {
-  "th": "หลักฐานที่แสดงว่าคุณใช้ทักษะนั้นจริง หลักฐานไม่เปลี่ยนระดับที่ประเมินโดยอัตโนมัติ แต่ช่วยให้ผู้อื่นเห็นที่มาของทักษะ",
+  "th": "หลักฐานพิสูจน์ทักษะ · พอร์ตโฟลิโอ",
   "kind": "str",
   "files": [
    "app/(app)/portfolio/evidence/page.tsx",
@@ -7364,6 +7302,27 @@
  },
  {
   "th": "การแข่งขันที่คุณเคยเข้าร่วม ทั้งในและนอก StudentCompete",
+  "kind": "str",
+  "files": [
+   "app/(app)/portfolio/history/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "แข่งขัน",
+  "kind": "str",
+  "files": [
+   "app/(app)/portfolio/history/page.tsx",
+   "app/(app)/portfolio/page.tsx",
+   "components/portfolio/public-view.tsx",
+   "components/shell/nav.ts",
+   "lib/data/portfolio.ts",
+   "lib/i18n/en.ts",
+   "lib/portfolio-import.ts"
+  ]
+ },
+ {
+  "th": "แข่งขัน · พอร์ตโฟลิโอ",
   "kind": "str",
   "files": [
    "app/(app)/portfolio/history/page.tsx",
@@ -7414,26 +7373,6 @@
   ]
  },
  {
-  "th": "ประวัติการแข่งขัน",
-  "kind": "str",
-  "files": [
-   "app/(app)/portfolio/history/page.tsx",
-   "components/portfolio/public-view.tsx",
-   "components/shell/nav.ts",
-   "lib/data/portfolio.ts",
-   "lib/i18n/en.ts",
-   "lib/portfolio-import.ts"
-  ]
- },
- {
-  "th": "ประวัติการแข่งขัน · พอร์ตโฟลิโอ",
-  "kind": "str",
-  "files": [
-   "app/(app)/portfolio/history/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "ผลการแข่งขัน",
   "kind": "str",
   "files": [
@@ -7460,14 +7399,6 @@
  },
  {
   "th": "ไม่ได้ระบุรายละเอียด",
-  "kind": "str",
-  "files": [
-   "app/(app)/portfolio/history/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ยังไม่มีประวัติการแข่งขัน",
   "kind": "str",
   "files": [
    "app/(app)/portfolio/history/page.tsx",
@@ -7660,22 +7591,6 @@
   ]
  },
  {
-  "th": "นำเข้าจากไฟล์ · พอร์ตโฟลิโอ",
-  "kind": "str",
-  "files": [
-   "app/(app)/portfolio/import/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "นำเข้าพอร์ตโฟลิโอจากไฟล์",
-  "kind": "str",
-  "files": [
-   "app/(app)/portfolio/import/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "ยังใช้ AI ไม่ได้",
   "kind": "str",
   "files": [
@@ -7692,11 +7607,21 @@
   ]
  },
  {
-  "th": "อัปโหลดไฟล์พอร์ตโฟลิโอที่มีอยู่แล้ว AI จะอ่านและแยกเป็นโครงการ ประวัติการแข่งขัน ความสำเร็จ ใบประกาศ และหลักฐานทักษะ คุณตรวจสอบและแก้ไขได้ทุกช่องก่อนบันทึก",
+  "th": "อัปโหลดไฟล์พอร์ตโฟลิโอ",
   "kind": "str",
   "files": [
    "app/(app)/portfolio/import/page.tsx",
+   "app/(app)/portfolio/page.tsx",
+   "components/shell/nav.ts",
+   "lib/data/portfolio.ts",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "อัปโหลดไฟล์พอร์ตโฟลิโอที่มีอยู่แล้ว AI จะอ่านและแยกเป็นโครงงาน แข่งขัน สอบแข่งขัน ใบประกาศ และหลักฐานพิสูจน์ทักษะ คุณตรวจสอบและแก้ไขได้ทุกช่องก่อนบันทึก",
+  "kind": "str",
+  "files": [
+   "app/(app)/portfolio/import/page.tsx"
   ]
  },
  {
@@ -7710,14 +7635,6 @@
  {
   "th": "งานปฏิบัติจริง (ตรวจโดยผู้ประเมิน)",
   "kind": "str",
-  "files": [
-   "app/(app)/portfolio/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ดูการเติบโต",
-  "kind": "jsx",
   "files": [
    "app/(app)/portfolio/page.tsx",
    "lib/i18n/en.ts"
@@ -7749,14 +7666,6 @@
  },
  {
   "th": "ทุกคนที่มีลิงก์",
-  "kind": "jsx",
-  "files": [
-   "app/(app)/portfolio/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "นำเข้าจากไฟล์ด้วย AI",
   "kind": "jsx",
   "files": [
    "app/(app)/portfolio/page.tsx",
@@ -7828,7 +7737,7 @@
   ]
  },
  {
-  "th": "เพิ่มโครงการเอง",
+  "th": "เพิ่มโครงงานเอง",
   "kind": "jsx",
   "files": [
    "app/(app)/portfolio/page.tsx",
@@ -7836,7 +7745,7 @@
   ]
  },
  {
-  "th": "มีไฟล์พอร์ตโฟลิโออยู่แล้ว ให้ AI ช่วยกรอกจากไฟล์ได้ หรือเพิ่มโครงการและประวัติการแข่งขันเองทีละรายการ",
+  "th": "มีไฟล์พอร์ตโฟลิโออยู่แล้ว อัปโหลดให้ AI ช่วยกรอกได้ หรือเพิ่มโครงงานและการแข่งขันเองทีละรายการ",
   "kind": "str",
   "files": [
    "app/(app)/portfolio/page.tsx",
@@ -7852,7 +7761,7 @@
   ]
  },
  {
-  "th": "รวบรวมผลงาน ประวัติการแข่งขัน ความสำเร็จ ใบประกาศ และหลักฐานทักษะที่ตรวจสอบได้",
+  "th": "รวบรวมโครงงาน แข่งขัน สอบแข่งขัน ใบประกาศ และหลักฐานพิสูจน์ทักษะที่ตรวจสอบได้",
   "kind": "str",
   "files": [
    "app/(app)/portfolio/page.tsx",
@@ -7892,7 +7801,7 @@
   ]
  },
  {
-  "th": "โครงการ · พอร์ตโฟลิโอ",
+  "th": "โครงงาน · พอร์ตโฟลิโอ",
   "kind": "str",
   "files": [
    "app/(app)/portfolio/projects/page.tsx",
@@ -7900,7 +7809,7 @@
   ]
  },
  {
-  "th": "ชื่อโครงการ",
+  "th": "ชื่อโครงงาน",
   "kind": "str",
   "files": [
    "app/(app)/portfolio/projects/page.tsx",
@@ -7943,7 +7852,7 @@
   ]
  },
  {
-  "th": "เพิ่มโครงการ",
+  "th": "เพิ่มโครงงาน",
   "kind": "str",
   "files": [
    "app/(app)/portfolio/projects/page.tsx",
@@ -7951,7 +7860,7 @@
   ]
  },
  {
-  "th": "เพิ่มโครงการแรกจากฟอร์มด้านข้าง",
+  "th": "เพิ่มโครงงานแรกจากฟอร์มด้านข้าง",
   "kind": "str",
   "files": [
    "app/(app)/portfolio/projects/page.tsx",
@@ -7959,7 +7868,7 @@
   ]
  },
  {
-  "th": "ภาพประกอบโครงการ {}",
+  "th": "ภาพประกอบโครงงาน {}",
   "kind": "tpl",
   "files": [
    "app/(app)/portfolio/projects/page.tsx",
@@ -7968,7 +7877,7 @@
   ]
  },
  {
-  "th": "ยังไม่มีโครงการ",
+  "th": "ยังไม่มีโครงงาน",
   "kind": "str",
   "files": [
    "app/(app)/portfolio/projects/page.tsx",
@@ -8274,7 +8183,6 @@
   "files": [
    "app/(app)/profile/page.tsx",
    "app/onboarding/page.tsx",
-   "app/p/zz-preview/page.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -9237,6 +9145,14 @@
   ]
  },
  {
+  "th": "· ล่าสุด",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/skills/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "ประเมินตนเอง:",
   "kind": "jsx",
   "files": [
@@ -9428,7 +9344,6 @@
   "kind": "str",
   "files": [
    "app/(app)/teams/[id]/manage/page.tsx",
-   "app/p/zz-preview/page.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -11591,6 +11506,14 @@
   ]
  },
  {
+  "th": "เพิ่มโดยนักเรียน",
+  "kind": "str",
+  "files": [
+   "app/api/institutions/route.ts",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "{} จัดโดย {}",
   "kind": "tpl",
   "files": [
@@ -12210,7 +12133,7 @@
   ]
  },
  {
-  "th": "เมื่อคุณใช้ฟีเจอร์นำเข้าพอร์ตโฟลิโอจากไฟล์ ระบบจะส่งไฟล์ที่คุณเลือก (PDF หรือรูปภาพ) ไปให้ Google Gemini อ่าน เพื่อแยกเป็นรายการโครงการ การแข่งขัน ความสำเร็จ ใบประกาศ และหลักฐานทักษะ ไฟล์อาจมีข้อมูลส่วนบุคคลอื่น เช่น ชื่อ รูปถ่าย หรือชื่อโรงเรียน ควรตัดข้อมูลที่ไม่ต้องการส่งออกก่อนอัปโหลด เช่น เลขบัตรประชาชน ที่อยู่ หรือเบอร์โทร",
+  "th": "เมื่อคุณใช้ฟีเจอร์อัปโหลดไฟล์พอร์ตโฟลิโอ ระบบจะส่งไฟล์ที่คุณเลือก (PDF หรือรูปภาพ) ไปให้ Google Gemini อ่าน เพื่อแยกเป็นรายการโครงงาน การแข่งขัน ความสำเร็จ ใบประกาศ และหลักฐานพิสูจน์ทักษะ ไฟล์อาจมีข้อมูลส่วนบุคคลอื่น เช่น ชื่อ รูปถ่าย หรือชื่อโรงเรียน ควรตัดข้อมูลที่ไม่ต้องการส่งออกก่อนอัปโหลด เช่น เลขบัตรประชาชน ที่อยู่ หรือเบอร์โทร",
   "kind": "str",
   "files": [
    "app/legal/privacy/page.tsx",
@@ -12530,7 +12453,7 @@
   ]
  },
  {
-  "th": "ทักษะ โครงการ รางวัล และผลการประเมิน เพิ่มภายหลังได้ ไม่ต้องกรอกตอนนี้",
+  "th": "ทักษะ โครงงาน รางวัล และผลการประเมิน เพิ่มภายหลังได้ ไม่ต้องกรอกตอนนี้",
   "kind": "jsx",
   "files": [
    "app/onboarding/page.tsx",
@@ -12623,128 +12546,6 @@
   "files": [
    "app/p/[handle]/page.tsx",
    "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "การเขียนโปรแกรม Python",
-  "kind": "str",
-  "files": [
-   "app/p/zz-preview/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "การแข่งขันที่เหมาะ",
-  "kind": "str",
-  "files": [
-   "app/p/zz-preview/page.tsx"
-  ]
- },
- {
-  "th": "ใกล้ปิด",
-  "kind": "jsx",
-  "files": [
-   "app/p/zz-preview/page.tsx"
-  ]
- },
- {
-  "th": "ข้อความแจ้งเตือนตัวอย่าง",
-  "kind": "jsx",
-  "files": [
-   "app/p/zz-preview/page.tsx"
-  ]
- },
- {
-  "th": "ข้อความเตือน",
-  "kind": "jsx",
-  "files": [
-   "app/p/zz-preview/page.tsx"
-  ]
- },
- {
-  "th": "ข้อมูล",
-  "kind": "str",
-  "files": [
-   "app/p/zz-preview/page.tsx"
-  ]
- },
- {
-  "th": "ความพร้อม",
-  "kind": "str",
-  "files": [
-   "app/p/zz-preview/page.tsx"
-  ]
- },
- {
-  "th": "ฝึกทำ",
-  "kind": "jsx",
-  "files": [
-   "app/p/zz-preview/page.tsx",
-   "lib/i18n/en-question-bank.ts",
-   "lib/question-bank/auto-service.ts"
-  ]
- },
- {
-  "th": "พิมพ์บางส่วนของชื่อ แล้วเลือกจากรายการ",
-  "kind": "str",
-  "files": [
-   "app/p/zz-preview/page.tsx"
-  ]
- },
- {
-  "th": "เพราะคุณสนใจ เขียนโปรแกรม",
-  "kind": "str",
-  "files": [
-   "app/p/zz-preview/page.tsx"
-  ]
- },
- {
-  "th": "ฟอร์ม",
-  "kind": "str",
-  "files": [
-   "app/p/zz-preview/page.tsx"
-  ]
- },
- {
-  "th": "รอง",
-  "kind": "jsx",
-  "files": [
-   "app/p/zz-preview/page.tsx"
-  ]
- },
- {
-  "th": "ระวัง",
-  "kind": "str",
-  "files": [
-   "app/p/zz-preview/page.tsx"
-  ]
- },
- {
-  "th": "เริ่มประเมิน",
-  "kind": "jsx",
-  "files": [
-   "app/p/zz-preview/page.tsx"
-  ]
- },
- {
-  "th": "เลือกทักษะ แล้วกดเริ่มทำแบบประเมิน",
-  "kind": "str",
-  "files": [
-   "app/p/zz-preview/page.tsx"
-  ]
- },
- {
-  "th": "วรงค์เวท ทองจำรูญ",
-  "kind": "str",
-  "files": [
-   "app/p/zz-preview/page.tsx"
-  ]
- },
- {
-  "th": "สมชาย",
-  "kind": "str",
-  "files": [
-   "app/p/zz-preview/page.tsx"
   ]
  },
  {
@@ -12874,26 +12675,34 @@
   ]
  },
  {
-  "th": "{} ระดับ {}",
-  "kind": "tpl",
-  "files": [
-   "components/growth/growth-chart.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ระดับตามเวลา: {}",
-  "kind": "tpl",
-  "files": [
-   "components/growth/growth-chart.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "เปลี่ยนเป็นภาษาไทย",
   "kind": "str",
   "files": [
    "components/i18n/language-switch.tsx"
+  ]
+ },
+ {
+  "th": "” ที่คุณเพิ่มเอง เมื่อบันทึก นักเรียนคนอื่นจะค้นหาและเลือกชื่อนี้ได้ ตรวจตัวสะกดให้ตรงกับชื่อทางการ",
+  "kind": "jsx",
+  "files": [
+   "components/onboarding/institution-picker.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "กำลังค้นหา…",
+  "kind": "jsx",
+  "files": [
+   "components/onboarding/institution-picker.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "กำลังโหลดรายชื่อมหาวิทยาลัย",
+  "kind": "str",
+  "files": [
+   "components/onboarding/institution-picker.tsx",
+   "lib/i18n/en.ts"
   ]
  },
  {
@@ -12905,7 +12714,7 @@
   ]
  },
  {
-  "th": "ชื่อนี้ไม่ได้เลือกจากรายการ ถ้ามีในรายการ ให้เลือกจากรายการเพื่อให้ระบบจับคู่เพื่อนร่วมทีมจากสถาบันเดียวกันได้แม่นยำ",
+  "th": "ใช้ชื่อ “",
   "kind": "jsx",
   "files": [
    "components/onboarding/institution-picker.tsx",
@@ -12913,7 +12722,7 @@
   ]
  },
  {
-  "th": "พิมพ์ชื่อโรงเรียนหรือมหาวิทยาลัย แล้วเลือกจากรายการ",
+  "th": "ปิดรายชื่อ",
   "kind": "str",
   "files": [
    "components/onboarding/institution-picker.tsx",
@@ -12921,7 +12730,71 @@
   ]
  },
  {
-  "th": "ไม่พบในรายการ ตรวจตัวสะกดอีกครั้ง หรือใช้ชื่อที่พิมพ์ไว้ได้เลย",
+  "th": "เปิดรายชื่อ",
+  "kind": "str",
+  "files": [
+   "components/onboarding/institution-picker.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "พิมพ์ชื่อเต็มอย่างน้อย 3 ตัวอักษร ถ้าต้องการเพิ่มสถาบันที่ไม่มีในรายการ",
+  "kind": "jsx",
+  "files": [
+   "components/onboarding/institution-picker.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "พิมพ์ชื่อโรงเรียนเพื่อค้นหา",
+  "kind": "str",
+  "files": [
+   "components/onboarding/institution-picker.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "พิมพ์ชื่อโรงเรียนเพื่อค้นหา เช่น เตรียมอุดม หรือชื่อจังหวัด",
+  "kind": "str",
+  "files": [
+   "components/onboarding/institution-picker.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "พิมพ์หรือเลือกมหาวิทยาลัย",
+  "kind": "str",
+  "files": [
+   "components/onboarding/institution-picker.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เพิ่ม “",
+  "kind": "jsx",
+  "files": [
+   "components/onboarding/institution-picker.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ไม่พบในรายการ",
+  "kind": "str",
+  "files": [
+   "components/onboarding/institution-picker.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ไม่มีในรายการ?",
+  "kind": "jsx",
+  "files": [
+   "components/onboarding/institution-picker.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ยังไม่ได้เลือกจากรายการ เปิดรายชื่อเพื่อเลือก หรือกด “เพิ่ม” ถ้าไม่มีในรายการ",
   "kind": "jsx",
   "files": [
    "components/onboarding/institution-picker.tsx",
@@ -13234,7 +13107,7 @@
   ]
  },
  {
-  "th": "ทักษะที่ใช้ (ไม่บังคับ) จะถูกบันทึกเป็นหลักฐานทักษะ",
+  "th": "ทักษะที่ใช้ (ไม่บังคับ) จะถูกบันทึกเป็นหลักฐานพิสูจน์ทักษะ",
   "kind": "str",
   "files": [
    "components/portfolio/skill-checkboxes.tsx",
@@ -13275,15 +13148,6 @@
   ]
  },
  {
-  "th": "นำเข้าจากไฟล์ (AI)",
-  "kind": "str",
-  "files": [
-   "components/shell/nav.ts",
-   "lib/data/portfolio.ts",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "โปรไฟล์นักเรียน",
   "kind": "str",
   "files": [
@@ -13319,14 +13183,6 @@
  },
  {
   "th": "ภาพรวมและการเผยแพร่",
-  "kind": "str",
-  "files": [
-   "components/shell/nav.ts",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "รางวัลและความสำเร็จ",
   "kind": "str",
   "files": [
    "components/shell/nav.ts",
@@ -13434,6 +13290,14 @@
  {
   "th": "การแจ้งเตือน {}",
   "kind": "tpl",
+  "files": [
+   "components/shell/topbar.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ตำแหน่งปัจจุบัน",
+  "kind": "str",
   "files": [
    "components/shell/topbar.tsx",
    "lib/i18n/en.ts"
@@ -14315,7 +14179,7 @@
   ]
  },
  {
-  "th": "เชื่อมโครงการหรือใบประกาศกับทักษะนี้",
+  "th": "เชื่อมโครงงานหรือใบประกาศกับทักษะนี้",
   "kind": "str",
   "files": [
    "lib/domain/learning-path.ts",
@@ -14331,8 +14195,24 @@
   ]
  },
  {
-  "th": "ทำโครงการเล็ก ๆ ที่ใช้ทักษะนี้",
+  "th": "ทำขั้นด้านบนครบแล้ว คุณพร้อมทำแบบประเมินระดับนี้ ผลเดิมจะถูกเก็บไว้ในประวัติ ไม่ถูกเขียนทับ",
   "kind": "str",
+  "files": [
+   "lib/domain/learning-path.ts",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ทำโครงงานเล็ก ๆ ที่ใช้ทักษะนี้",
+  "kind": "str",
+  "files": [
+   "lib/domain/learning-path.ts",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ทำแบบประเมินทักษะระดับ {}",
+  "kind": "tpl",
   "files": [
    "lib/domain/learning-path.ts",
    "lib/i18n/en.ts"
@@ -14348,22 +14228,6 @@
  },
  {
   "th": "บันทึกเป็นผลงานในพอร์ตโฟลิโอและแนบเป็นหลักฐานของทักษะ",
-  "kind": "str",
-  "files": [
-   "lib/domain/learning-path.ts",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ประเมินซ้ำเพื่อวัดความก้าวหน้า (เป้าหมายระดับ {})",
-  "kind": "tpl",
-  "files": [
-   "lib/domain/learning-path.ts",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ผลเดิมจะถูกเก็บไว้ในประวัติ ไม่ถูกเขียนทับ",
   "kind": "str",
   "files": [
    "lib/domain/learning-path.ts",
@@ -15641,6 +15505,14 @@
   ]
  },
  {
+  "th": "ฝึกทำ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/auto-service.ts"
+  ]
+ },
+ {
   "th": "พบเนื้อหานอกขอบเขต: {}",
   "kind": "str",
   "files": [
@@ -16058,6 +15930,13 @@
   ]
  },
  {
+  "th": "{} ระดับ {}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "{}: {}, เป้าหมาย {}",
   "kind": "str",
   "files": [
@@ -16072,7 +15951,21 @@
   ]
  },
  {
+  "th": "AI จับคู่การแข่งขัน",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "AI และความรู้ด้านข้อมูล",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "AI อธิบายการจับคู่",
   "kind": "str",
   "files": [
    "lib/i18n/en.ts"
@@ -16131,7 +16024,22 @@
   ]
  },
  {
+  "th": "กรอกชื่อการสอบแข่งขันหรือรางวัล",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts",
+   "lib/validation.ts"
+  ]
+ },
+ {
   "th": "กรอกชื่อโครงการ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "กรอกชื่อโครงงาน",
   "kind": "str",
   "files": [
    "lib/i18n/en.ts",
@@ -16166,8 +16074,7 @@
   "th": "กรอกชื่อรางวัลหรือความสำเร็จ",
   "kind": "str",
   "files": [
-   "lib/i18n/en.ts",
-   "lib/validation.ts"
+   "lib/i18n/en.ts"
   ]
  },
  {
@@ -16271,6 +16178,13 @@
   ]
  },
  {
+  "th": "การเขียนโปรแกรม Python",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "การเขียนโปรแกรมและซอฟต์แวร์",
   "kind": "str",
   "files": [
@@ -16294,6 +16208,13 @@
  },
  {
   "th": "การคิดเชิงผลิตภัณฑ์",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "การจับคู่ทั้งหมด",
   "kind": "str",
   "files": [
    "lib/i18n/en.ts"
@@ -16399,6 +16320,13 @@
   ]
  },
  {
+  "th": "ขั้นการเรียนรู้ที่ทำเสร็จ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "เข้าใจตัวแปร ชนิดข้อมูล และเงื่อนไขพื้นฐาน ทำตามตัวอย่างโค้ดที่มีคำแนะนำได้",
   "kind": "str",
   "files": [
@@ -16456,6 +16384,27 @@
   ]
  },
  {
+  "th": "ค้นหาด้วยคำ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ค้นหาตามความหมาย (AI)",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ครั้งแรก",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "ครูและการศึกษา",
   "kind": "str",
   "files": [
@@ -16471,7 +16420,35 @@
   ]
  },
  {
+  "th": "ความสำเร็จ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ความสำเร็จ · พอร์ตโฟลิโอ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "ค่าเริ่มต้นเป็นส่วนตัว",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "โครงการ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "โครงการ · พอร์ตโฟลิโอ",
   "kind": "str",
   "files": [
    "lib/i18n/en.ts"
@@ -16527,6 +16504,20 @@
   ]
  },
  {
+  "th": "จับคู่การแข่งขันสำหรับคุณ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "จำนวนครั้งที่ประเมิน",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "ชนิดไฟล์นี้ไม่รองรับ",
   "kind": "str",
   "files": [
@@ -16557,11 +16548,32 @@
   ]
  },
  {
+  "th": "ชื่อโครงการ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "ชื่อทีมอย่างน้อย 2 ตัวอักษร",
   "kind": "str",
   "files": [
    "lib/i18n/en.ts",
    "lib/validation.ts"
+  ]
+ },
+ {
+  "th": "ชื่อนี้ไม่ได้เลือกจากรายการ ถ้ามีในรายการ ให้เลือกจากรายการเพื่อให้ระบบจับคู่เพื่อนร่วมทีมจากสถาบันเดียวกันได้แม่นยำ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ชื่อรางวัลหรือความสำเร็จ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
   ]
  },
  {
@@ -16573,6 +16585,13 @@
  },
  {
   "th": "ชื่อลิงก์พอร์ตโฟลิโอ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เชื่อมโครงการหรือใบประกาศกับทักษะนี้",
   "kind": "str",
   "files": [
    "lib/i18n/en.ts"
@@ -16622,6 +16641,34 @@
   ]
  },
  {
+  "th": "ดูการจับคู่",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ดูการจับคู่สำหรับคุณ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ดูการเติบโต",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ดูรายชื่อโรงเรียนในจังหวัด",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "ต้องมีตัวเลขอย่างน้อย 1 ตัว",
   "kind": "str",
   "files": [
@@ -16639,6 +16686,13 @@
  },
  {
   "th": "ตั้งชื่อลิงก์ก่อนเปิดพอร์ตโฟลิโอสาธารณะ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ติดตามการเติบโต",
   "kind": "str",
   "files": [
    "lib/i18n/en.ts"
@@ -16666,6 +16720,27 @@
   ]
  },
  {
+  "th": "ทักษะ โครงการ รางวัล และผลการประเมิน เพิ่มภายหลังได้ ไม่ต้องกรอกตอนนี้",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ทักษะที่ใช้ (ไม่บังคับ) จะถูกบันทึกเป็นหลักฐานทักษะ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ทักษะที่ระดับสูงขึ้น",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "ทำความสะอาด วิเคราะห์ และสรุปผลจากข้อมูลจริง",
   "kind": "str",
   "files": [
@@ -16687,6 +16762,13 @@
   ]
  },
  {
+  "th": "ทำโครงการเล็ก ๆ ที่ใช้ทักษะนี้",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "ทำงานที่ได้รับมอบหมายในทีมได้",
   "kind": "str",
   "files": [
@@ -16702,6 +16784,13 @@
  },
  {
   "th": "ทำซ้ำได้ ผลเดิมไม่หาย",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ทำแบบประเมินครั้งแรกเพื่อเริ่มติดตามการเติบโต",
   "kind": "str",
   "files": [
    "lib/i18n/en.ts"
@@ -16731,6 +16820,34 @@
  },
  {
   "th": "นำกระบวนการออกแบบทั้งหมดและสร้างระบบการออกแบบที่สอดคล้องกันได้",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "นำเข้าจากไฟล์ · พอร์ตโฟลิโอ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "นำเข้าจากไฟล์ (AI)",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "นำเข้าจากไฟล์ด้วย AI",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "นำเข้าพอร์ตโฟลิโอจากไฟล์",
   "kind": "str",
   "files": [
    "lib/i18n/en.ts"
@@ -16774,6 +16891,13 @@
  },
  {
   "th": "บริหารการออกแบบหลายรอบภายใต้ข้อจำกัดจริงและบันทึกการตัดสินใจได้",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "บันทึกประวัติการแข่งขันแล้ว",
   "kind": "str",
   "files": [
    "lib/i18n/en.ts"
@@ -16836,6 +16960,34 @@
   ]
  },
  {
+  "th": "ประเมินซ้ำเพื่อวัดความก้าวหน้า (เป้าหมายระดับ {})",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ประวัติการแข่งขัน",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ประวัติการแข่งขัน · พอร์ตโฟลิโอ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ประวัติผลการประเมินทุกครั้งถูกเก็บไว้ จึงเห็นพัฒนาการของแต่ละทักษะตามเวลา",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "ปรับการนำเสนอให้เหมาะกับผู้ฟัง ตอบคำถามได้ดี และอยู่ในเวลาที่กำหนด",
   "kind": "str",
   "files": [
@@ -16865,6 +17017,13 @@
   ]
  },
  {
+  "th": "ไปที่รายงานทักษะหรือช่องว่างทักษะ แล้วกดสร้างเส้นทางสำหรับทักษะที่ต้องการพัฒนา",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "ผลงานที่ไม่ใช่การแข่งขัน เช่น โครงงานวิชาการ งานวิจัย งานอาสา",
   "kind": "str",
   "files": [
@@ -16873,7 +17032,28 @@
   ]
  },
  {
+  "th": "ผลจากแบบทดสอบอย่างเดียวยังไม่ได้แสดงความสามารถเชิงปฏิบัติ การแนบโครงการหรือผลงานทำให้ทักษะของคุณมีหลักฐานรองรับ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ผลเดิมจะถูกเก็บไว้ในประวัติ ไม่ถูกเขียนทับ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "ผู้ใช้แก้ไขหรือลบข้อมูลในพอร์ตโฟลิโอได้เอง และลบบัญชีได้เองที่หน้าตั้งค่า",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "แผนพัฒนาทีละขั้นจากระดับปัจจุบันไปยังระดับเป้าหมาย สร้างจากช่องว่างทักษะของคุณ",
   "kind": "str",
   "files": [
    "lib/i18n/en.ts"
@@ -16908,6 +17088,27 @@
   ]
  },
  {
+  "th": "พิมพ์ชื่อโรงเรียน หรือเลือกจังหวัดด้านบนเพื่อดูรายชื่อทั้งหมด",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "พิมพ์ชื่อโรงเรียน หรือเลือกจังหวัดเพื่อดูรายชื่อ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "พิมพ์ชื่อโรงเรียนหรือมหาวิทยาลัย แล้วเลือกจากรายการ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "พื้นฐาน Machine Learning",
   "kind": "str",
   "files": [
@@ -16916,6 +17117,20 @@
  },
  {
   "th": "พื้นที่ทำงานของทีม",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เพิ่ม “{}”",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เพิ่ม “{}” แล้ว เมื่อบันทึก นักเรียนคนอื่นจะค้นหาและเลือกชื่อนี้ได้ ตรวจตัวสะกดให้ตรงกับชื่อทางการ",
   "kind": "str",
   "files": [
    "lib/i18n/en.ts"
@@ -16950,6 +17165,41 @@
   ]
  },
  {
+  "th": "เพิ่มความสำเร็จ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เพิ่มความสำเร็จแล้ว",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เพิ่มโครงการ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เพิ่มโครงการแรกจากฟอร์มด้านข้าง",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เพิ่มโครงการแล้ว",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "เพิ่มโครงการหรือประวัติการแข่งขันชิ้นแรก แล้วผูกกับทักษะเพื่อใช้เป็นหลักฐาน",
   "kind": "str",
   "files": [
@@ -16957,7 +17207,35 @@
   ]
  },
  {
+  "th": "เพิ่มโครงการเอง",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "เพิ่มประวัติการแข่งขัน",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เพิ่มรางวัลหรือความสำเร็จจากฟอร์มด้านข้าง",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เพิ่มหลักฐานจากฟอร์มด้านข้าง หรือเลือกทักษะตอนเพิ่มโครงการ ใบประกาศ หรือประวัติการแข่งขัน",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เพิ่มหลักฐานทักษะแล้ว",
   "kind": "str",
   "files": [
    "lib/i18n/en.ts"
@@ -16994,6 +17272,13 @@
   ]
  },
  {
+  "th": "ภาพประกอบโครงการ {}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "ภาษาอังกฤษ",
   "kind": "str",
   "files": [
@@ -17007,6 +17292,20 @@
   "files": [
    "lib/i18n/en.ts",
    "lib/options.ts"
+  ]
+ },
+ {
+  "th": "มีไฟล์พอร์ตโฟลิโออยู่แล้ว ให้ AI ช่วยกรอกจากไฟล์ได้ หรือเพิ่มโครงการและประวัติการแข่งขันเองทีละรายการ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เมื่อคุณใช้ฟีเจอร์นำเข้าพอร์ตโฟลิโอจากไฟล์ ระบบจะส่งไฟล์ที่คุณเลือก (PDF หรือรูปภาพ) ไปให้ Google Gemini อ่าน เพื่อแยกเป็นรายการโครงการ การแข่งขัน ความสำเร็จ ใบประกาศ และหลักฐานทักษะ ไฟล์อาจมีข้อมูลส่วนบุคคลอื่น เช่น ชื่อ รูปถ่าย หรือชื่อโรงเรียน ควรตัดข้อมูลที่ไม่ต้องการส่งออกก่อนอัปโหลด เช่น เลขบัตรประชาชน ที่อยู่ หรือเบอร์โทร",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
   ]
  },
  {
@@ -17033,6 +17332,13 @@
   ]
  },
  {
+  "th": "ไม่พบในรายการ ตรวจตัวสะกดอีกครั้ง หรือใช้ชื่อที่พิมพ์ไว้ได้เลย",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "ยังไม่ได้ตั้งค่า AI (GEMINI_API_KEY) ระบบแสดงผลจากเกณฑ์ที่เปิดเผยแทน",
   "kind": "str",
   "files": [
@@ -17040,7 +17346,42 @@
   ]
  },
  {
+  "th": "ยังไม่มีความสำเร็จที่บันทึกไว้",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ยังไม่มีโครงการ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ยังไม่มีประวัติการแข่งขัน",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ยังไม่มีประวัติการประเมิน",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "ยังไม่มีผลประเมิน ทุกทักษะแสดงเป็น \"ยังไม่ได้ประเมิน\" จนกว่าคุณจะทำแบบประเมิน",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ยังไม่มีหลักฐานทักษะ",
   "kind": "str",
   "files": [
    "lib/i18n/en.ts"
@@ -17055,6 +17396,13 @@
  },
  {
   "th": "แยกปัญหาออกเป็นส่วนย่อยได้เมื่อมีคำแนะนำ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "รวบรวมผลงาน ประวัติการแข่งขัน ความสำเร็จ ใบประกาศ และหลักฐานทักษะที่ตรวจสอบได้",
   "kind": "str",
   "files": [
    "lib/i18n/en.ts"
@@ -17085,7 +17433,28 @@
   ]
  },
  {
+  "th": "ระดับตามเวลา: {}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "ระบุได้ว่าผลิตภัณฑ์แก้ปัญหาอะไรให้ใคร",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "รางวัล ทุน และความสำเร็จอื่น ๆ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "รางวัลและความสำเร็จ",
   "kind": "str",
   "files": [
    "lib/i18n/en.ts"
@@ -17166,6 +17535,13 @@
   ]
  },
  {
+  "th": "เลือกจังหวัด",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "เลือกชุดข้อมูลสาธารณะ ตั้งคำถาม 2 ข้อ ทำความสะอาดข้อมูล วิเคราะห์ และสรุปผลพร้อมกราฟ ระบุข้อจำกัดของข้อมูล ส่งลิงก์ notebook หรือรายงาน",
   "kind": "str",
   "files": [
@@ -17227,6 +17603,20 @@
   ]
  },
  {
+  "th": "วิเคราะห์โปรไฟล์",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "วิธีค้นหา",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "วิศวกรรมและการแก้ปัญหา",
   "kind": "str",
   "files": [
@@ -17249,6 +17639,13 @@
  },
  {
   "th": "สร้าง wireframe และปรับตามความคิดเห็นของผู้ใช้ได้",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "สร้างจากช่องว่างทักษะ",
   "kind": "str",
   "files": [
    "lib/i18n/en.ts"
@@ -17310,6 +17707,20 @@
   "files": [
    "lib/i18n/en.ts",
    "lib/validation.ts"
+  ]
+ },
+ {
+  "th": "หลักฐานทักษะ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "หลักฐานทักษะ · พอร์ตโฟลิโอ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
   ]
  },
  {
@@ -17406,6 +17817,20 @@
   ]
  },
  {
+  "th": "อัปโหลดไฟล์พอร์ตโฟลิโอที่มีอยู่แล้ว AI จะอ่านและแยกเป็นโครงการ ประวัติการแข่งขัน ความสำเร็จ ใบประกาศ และหลักฐานทักษะ คุณตรวจสอบและแก้ไขได้ทุกช่องก่อนบันทึก",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "อัปโหลดไฟล์พอร์ตโฟลิโอที่มีอยู่แล้ว AI จะอ่านและแยกเป็นโครงงาน แข่งขัน สอบแข่งขัน ใบประกาศ และหลักฐานพิสูจน์ทักษะ คุณตรวจสอบและแก้ไขได้ทุกรายการก่อนบันทึก",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "อัลกอริทึมและโครงสร้างข้อมูล",
   "kind": "str",
   "files": [
@@ -17439,6 +17864,13 @@
   "files": [
    "lib/i18n/en.ts",
    "lib/portfolio-import.ts"
+  ]
+ },
+ {
+  "th": "โอกาสเติบโต",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
   ]
  },
  {

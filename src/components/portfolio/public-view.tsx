@@ -54,12 +54,12 @@ export function PublicPortfolioView({ p, projects, entries, achievements, certs,
         )}
         {!!projects?.length && (
           <section className="stack" data-reveal>
-            <h2 className="sc-h3" style={{ display: "flex", gap: 8, alignItems: "center", margin: 0 }}><Ico icon={FolderOpen} size={20} />โครงการ</h2>
+            <h2 className="sc-h3" style={{ display: "flex", gap: 8, alignItems: "center", margin: 0 }}><Ico icon={FolderOpen} size={20} />โครงงาน</h2>
             <div className="pub-grid" data-stagger>
               {projects.map((x) => (
                 <Card key={x.id} as="article" title={x.title} subtitle={[x.role, x.started_on && thDate(x.started_on)].filter(Boolean).join(" · ") || undefined}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {x.image_path && urls.get(x.image_path) && <img src={urls.get(x.image_path)} alt={`ภาพประกอบโครงการ ${x.title}`} className="thumb" loading="lazy" />}
+                  {x.image_path && urls.get(x.image_path) && <img src={urls.get(x.image_path)} alt={`ภาพประกอบโครงงาน ${x.title}`} className="thumb" loading="lazy" />}
                   {x.description && <p className="sc-body-sm" style={{ whiteSpace: "pre-wrap" }}>{x.description}</p>}
                   <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>{(evidence ?? []).filter((e) => e.project_id === x.id).map((e) => <Tag key={e.id}>{name.get(e.skill_id)}</Tag>)}</div>
                   {x.url && <a href={x.url} target="_blank" rel="noopener noreferrer nofollow" className="sc-body-sm pub-link"><ExternalLink size={14} aria-hidden />ดูผลงาน</a>}
@@ -70,12 +70,12 @@ export function PublicPortfolioView({ p, projects, entries, achievements, certs,
         )}
         <div className="pub-grid">
           {!!entries?.length && (
-            <Card title={<span className="pub-title"><Ico icon={Trophy} size={18} />ประวัติการแข่งขัน</span>}>
+            <Card title={<span className="pub-title"><Ico icon={Trophy} size={18} />แข่งขัน</span>}>
               {entries.map((x) => <div key={x.id} className="list-row"><div className="stack-sm pub-row-text" style={{ gap: 2 }}><strong className="sc-body-sm">{x.competition_name}</strong><span className="sc-body-sm sc-muted">{[x.entered_on && thDate(x.entered_on), x.team_name && `ทีม ${x.team_name}`, x.result].filter(Boolean).join(" · ")}</span></div></div>)}
             </Card>
           )}
           {!!achievements?.length && (
-            <Card title={<span className="pub-title"><Ico icon={Medal} size={18} />ความสำเร็จ</span>}>
+            <Card title={<span className="pub-title"><Ico icon={Medal} size={18} />สอบแข่งขัน</span>}>
               {achievements.map((x) => <div key={x.id} className="list-row"><div className="stack-sm pub-row-text" style={{ gap: 2 }}><strong className="sc-body-sm">{x.title}</strong><span className="sc-body-sm sc-muted">{[x.issuer, x.awarded_on && thDate(x.awarded_on)].filter(Boolean).join(" · ")}</span></div></div>)}
             </Card>
           )}
@@ -91,7 +91,7 @@ export function PublicPortfolioView({ p, projects, entries, achievements, certs,
             </Card>
           )}
           {!!evidence?.filter((e) => e.url).length && (
-            <Card title={<span className="pub-title"><Ico icon={Award} size={18} />หลักฐานทักษะ</span>}>
+            <Card title={<span className="pub-title"><Ico icon={Award} size={18} />หลักฐานพิสูจน์ทักษะ</span>}>
               {evidence.filter((e) => e.url).map((e) => <div key={e.id} className="list-row"><span className="sc-body-sm pub-row-text">{name.get(e.skill_id)} · {e.title}</span><a className="sc-body-sm pub-link" href={e.url!} target="_blank" rel="noopener noreferrer nofollow"><ExternalLink size={14} aria-hidden />เปิด</a></div>)}
             </Card>
           )}

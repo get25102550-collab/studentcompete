@@ -46,9 +46,9 @@ export function planLearningPath(opts: {
   steps.push(
     opts.hasPracticalTask
       ? { resource_id: null, title: "ส่งงานปฏิบัติเพื่อให้ผู้ตรวจประเมิน", detail: "งานปฏิบัติเป็นหลักฐานที่ช่วยยืนยันความสามารถจริง และจำเป็นสำหรับระดับ 4", step_kind: "practice" }
-      : { resource_id: null, title: "ทำโครงการเล็ก ๆ ที่ใช้ทักษะนี้", detail: "บันทึกเป็นผลงานในพอร์ตโฟลิโอและแนบเป็นหลักฐานของทักษะ", step_kind: "evidence" },
-    { resource_id: null, title: "แนบหลักฐานในพอร์ตโฟลิโอ", detail: "เชื่อมโครงการหรือใบประกาศกับทักษะนี้", step_kind: "evidence" },
-    { resource_id: null, title: `ประเมินซ้ำเพื่อวัดความก้าวหน้า (เป้าหมายระดับ ${targetLevel})`, detail: "ผลเดิมจะถูกเก็บไว้ในประวัติ ไม่ถูกเขียนทับ", step_kind: "reassess" },
+      : { resource_id: null, title: "ทำโครงงานเล็ก ๆ ที่ใช้ทักษะนี้", detail: "บันทึกเป็นผลงานในพอร์ตโฟลิโอและแนบเป็นหลักฐานของทักษะ", step_kind: "evidence" },
+    { resource_id: null, title: "แนบหลักฐานในพอร์ตโฟลิโอ", detail: "เชื่อมโครงงานหรือใบประกาศกับทักษะนี้", step_kind: "evidence" },
+    { resource_id: null, title: `ทำแบบประเมินทักษะระดับ ${targetLevel}`, detail: "ทำขั้นด้านบนครบแล้ว คุณพร้อมทำแบบประเมินระดับนี้ ผลเดิมจะถูกเก็บไว้ในประวัติ ไม่ถูกเขียนทับ", step_kind: "reassess" },
   );
   return steps;
 }

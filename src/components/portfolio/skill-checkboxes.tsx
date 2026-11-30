@@ -1,7 +1,7 @@
 import type { Domain } from "@/lib/data/skills";
 
 /** Plain checkboxes so it works inside any form; posts repeated skill_ids values. */
-export function SkillCheckboxes({ catalog, name = "skill_ids", legend = "ทักษะที่ใช้ (ไม่บังคับ) จะถูกบันทึกเป็นหลักฐานทักษะ" }: { catalog: Domain[]; name?: string; legend?: string }) {
+export function SkillCheckboxes({ catalog, name = "skill_ids", legend = "ทักษะที่ใช้ (ไม่บังคับ) จะถูกบันทึกเป็นหลักฐานพิสูจน์ทักษะ" }: { catalog: Domain[]; name?: string; legend?: string }) {
   return (
     <fieldset className="skill-fieldset">
       <legend className="sc-field__label">{legend}</legend>

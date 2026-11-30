@@ -195,7 +195,7 @@ export const milestoneSchema = z.object({
 });
 
 export const projectSchema = z.object({
-  title: z.string().trim().min(2, "กรอกชื่อโครงการ").max(160),
+  title: z.string().trim().min(2, "กรอกชื่อโครงงาน").max(160),
   description: optionalText(3000),
   role: optionalText(120),
   url: optionalUrl,
@@ -206,7 +206,7 @@ export const projectSchema = z.object({
 });
 
 export const achievementSchema = z.object({
-  title: z.string().trim().min(2, "กรอกชื่อรางวัลหรือความสำเร็จ").max(160),
+  title: z.string().trim().min(2, "กรอกชื่อการสอบแข่งขันหรือรางวัล").max(160),
   issuer: optionalText(160),
   awarded_on: optionalDate,
   description: optionalText(1000),

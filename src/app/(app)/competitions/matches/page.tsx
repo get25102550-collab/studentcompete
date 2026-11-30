@@ -12,7 +12,7 @@ import { Grid, Page, PageHeader, SectionTitle } from "@/components/ui/page";
 export const metadata: Metadata = { title: "การแข่งขันที่เหมาะกับคุณ" };
 const SECTIONS: { type: RecommendationType; title: string; desc: string; icon: typeof Flag }[] = [
   { type: "ready", title: "พร้อมท้าทาย", desc: "ทักษะที่ประเมินแล้วถึงเกณฑ์ที่การแข่งขันต้องการ", icon: CircleCheckBig },
-  { type: "growth", title: "โอกาสเติบโต", desc: "ขาดอีกเล็กน้อย หรือมีบางทักษะที่ยังไม่ได้ประเมิน เหมาะใช้เป็นเป้าหมายพัฒนา", icon: TrendingUp },
+  { type: "growth", title: "ควรเตรียมตัวเพิ่มเติม", desc: "ขาดอีกเล็กน้อย หรือมีบางทักษะที่ยังไม่ได้ประเมิน เหมาะใช้เป็นเป้าหมายพัฒนา", icon: TrendingUp },
   { type: "future", title: "เป้าหมายในอนาคต", desc: "ยังห่างจากเกณฑ์หลายระดับ วางแผนพัฒนาระยะยาว", icon: Flag },
 ];
 

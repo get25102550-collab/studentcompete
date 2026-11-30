@@ -4,12 +4,12 @@ import { createAdminClient } from "@/lib/supabase/admin";
 
 export const PORTFOLIO_TABS = [
   { href: "/portfolio", id: "overview", label: "ภาพรวม" },
-  { href: "/portfolio/projects", id: "projects", label: "โครงการ" },
-  { href: "/portfolio/history", id: "history", label: "ประวัติการแข่งขัน" },
-  { href: "/portfolio/achievements", id: "achievements", label: "ความสำเร็จ" },
+  { href: "/portfolio/projects", id: "projects", label: "โครงงาน" },
+  { href: "/portfolio/history", id: "history", label: "แข่งขัน" },
+  { href: "/portfolio/achievements", id: "achievements", label: "สอบแข่งขัน" },
   { href: "/portfolio/certificates", id: "certificates", label: "ใบประกาศ" },
-  { href: "/portfolio/evidence", id: "evidence", label: "หลักฐานทักษะ" },
-  { href: "/portfolio/import", id: "import", label: "นำเข้าจากไฟล์ (AI)" },
+  { href: "/portfolio/evidence", id: "evidence", label: "หลักฐานพิสูจน์ทักษะ" },
+  { href: "/portfolio/import", id: "import", label: "อัปโหลดไฟล์พอร์ตโฟลิโอ" },
 ];
 
 /** Signed URLs for the signed-in owner's own files (storage RLS checks ownership). */

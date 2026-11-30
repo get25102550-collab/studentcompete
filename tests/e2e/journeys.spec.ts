@@ -130,12 +130,12 @@ test("journey 4: create a team, another student applies, owner accepts, they col
 test("journey 5: build a portfolio, publish it and view it anonymously", async ({ page, browser }) => {
   await login(page, owner.email);
   await page.goto("/portfolio/projects");
-  await page.getByLabel("ชื่อโครงการ").fill("โครงการสาธารณะ");
+  await page.getByLabel("ชื่อโครงงาน").fill("โครงการสาธารณะ");
   await page.locator('input[name="is_public"]').check();
-  await page.getByRole("button", { name: "เพิ่มโครงการ" }).click();
-  await expect(page.getByText("เพิ่มโครงการแล้ว")).toBeVisible();
-  await page.getByLabel("ชื่อโครงการ").fill("โครงการลับ");
-  await page.getByRole("button", { name: "เพิ่มโครงการ" }).click();
+  await page.getByRole("button", { name: "เพิ่มโครงงาน" }).click();
+  await expect(page.getByText("เพิ่มโครงงานแล้ว")).toBeVisible();
+  await page.getByLabel("ชื่อโครงงาน").fill("โครงการลับ");
+  await page.getByRole("button", { name: "เพิ่มโครงงาน" }).click();
   await expect(page.getByRole("heading", { name: "โครงการลับ" })).toBeVisible();
 
   const handle = await myHandle(page);

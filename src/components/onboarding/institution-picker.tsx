@@ -6,8 +6,8 @@ import { Ico } from "@/components/ui/core";
 type Item = { name: string; detail: string; kind: "school" | "university" | "added" };
 
 /**
- * School or university field. Opens a list of Thai institutions: browse schools by
- * province or universities, or type to search. When a place is not in the list the
+ * School or university field. Type to search Thai schools (by name or province) or
+ * pick from the list of universities. When a place is not in the list the
  * student adds it, and others can pick the same name later, so matching stays exact.
  */
 export function InstitutionPicker({ defaultValue, id = "institution" }: { defaultValue?: string | null; id?: string }) {
@@ -18,8 +18,6 @@ export function InstitutionPicker({ defaultValue, id = "institution" }: { defaul
   const [active, setActive] = useState(-1);
   const [state, setState] = useState<"picked" | "added" | "typing">(defaultValue ? "picked" : "typing");
   const [level, setLevel] = useState<string | null>(null);
-  const [province, setProvince] = useState("");
-  const [provinces, setProvinces] = useState<string[]>([]);
   const wrap = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const listId = useId();
@@ -37,21 +35,15 @@ export function InstitutionPicker({ defaultValue, id = "institution" }: { defaul
 
   const query = state === "typing" ? value.trim() : "";
   const university = level === "university";
-  // Nothing to show until there is a query, a province, or the student is at university.
-  const items = !query && !university && !province ? [] : found;
-
-  useEffect(() => {
-    if (!open || provinces.length) return;
-    fetch("/api/institutions?provinces=1").then((r) => r.json()).then((d: { provinces: string[] }) => setProvinces(d.provinces)).catch(() => {});
-  }, [open, provinces.length]);
+  // Schools are many: show them once the student types. Universities are listed straight away.
+  const items = !query && !university ? [] : found;
 
   useEffect(() => {
     if (!open) return;
     const params = new URLSearchParams();
     if (query) params.set("q", query);
-    else if (!university && province) params.set("province", province);
     if (level) params.set("level", level);
-    if (!query && !university && !province) return;
+    if (!query && !university) return;
     const ctl = new AbortController();
     const t = setTimeout(() => {
       setLoading(true);
@@ -60,7 +52,7 @@ export function InstitutionPicker({ defaultValue, id = "institution" }: { defaul
         .catch(() => {}).finally(() => setLoading(false));
     }, query ? 150 : 0);
     return () => { clearTimeout(t); ctl.abort(); };
-  }, [query, level, open, province, university]);
+  }, [query, level, open, university]);
 
   useEffect(() => {
     const h = (e: MouseEvent) => wrap.current && !wrap.current.contains(e.target as Node) && setOpen(false);
@@ -81,7 +73,7 @@ export function InstitutionPicker({ defaultValue, id = "institution" }: { defaul
         <input ref={input} id={id} name="institution" value={value} maxLength={160} autoComplete="off" role="combobox"
           aria-expanded={open} aria-controls={listId} aria-autocomplete="list"
           aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
-          placeholder={university ? "พิมพ์หรือเลือกมหาวิทยาลัย" : "พิมพ์ชื่อโรงเรียน หรือเลือกจังหวัดเพื่อดูรายชื่อ"}
+          placeholder={university ? "พิมพ์หรือเลือกมหาวิทยาลัย" : "พิมพ์ชื่อโรงเรียนเพื่อค้นหา"}
           onChange={(e) => { setValue(e.target.value); setState("typing"); setOpen(true); }}
           onFocus={() => setOpen(true)}
           onKeyDown={(e) => {
@@ -98,17 +90,6 @@ export function InstitutionPicker({ defaultValue, id = "institution" }: { defaul
       </div>
       {open && (
         <div className="sc-menu inst-picker__panel" data-pop>
-          {!university && !query && (
-            <div className="inst-picker__filter">
-              <label htmlFor={`${listId}-prov`} className="sc-body-sm sc-muted">ดูรายชื่อโรงเรียนในจังหวัด</label>
-              <div className="sc-control sc-control--select">
-                <select id={`${listId}-prov`} value={province} onChange={(e) => setProvince(e.target.value)}>
-                  <option value="">เลือกจังหวัด</option>
-                  {provinces.map((p) => <option key={p} value={p}>{p}</option>)}
-                </select>
-              </div>
-            </div>
-          )}
           <ul id={listId} role="listbox" className="inst-picker__list">
             {items.map((it, i) => (
               <li key={`${it.kind}-${it.name}-${it.detail}`} id={`${listId}-${i}`} role="option" aria-selected={i === active}
@@ -122,7 +103,7 @@ export function InstitutionPicker({ defaultValue, id = "institution" }: { defaul
             ))}
             {!items.length && !loading && (
               <li className="inst-picker__empty">
-                {query ? "ไม่พบในรายการ" : university ? "กำลังโหลดรายชื่อมหาวิทยาลัย" : "พิมพ์ชื่อโรงเรียน หรือเลือกจังหวัดด้านบนเพื่อดูรายชื่อทั้งหมด"}
+                {query ? "ไม่พบในรายการ" : university ? "กำลังโหลดรายชื่อมหาวิทยาลัย" : "พิมพ์ชื่อโรงเรียนเพื่อค้นหา เช่น เตรียมอุดม หรือชื่อจังหวัด"}
               </li>
             )}
             {loading && !items.length && <li className="inst-picker__empty">กำลังค้นหา…</li>}
@@ -143,7 +124,7 @@ export function InstitutionPicker({ defaultValue, id = "institution" }: { defaul
         </div>
       )}
       {state === "added" && (
-        <p className="sc-field__hint" style={{ margin: "4px 0 0" }}>เพิ่ม “{value}” แล้ว เมื่อบันทึก นักเรียนคนอื่นจะค้นหาและเลือกชื่อนี้ได้ ตรวจตัวสะกดให้ตรงกับชื่อทางการ</p>
+        <p className="sc-field__hint" style={{ margin: "4px 0 0" }}>ใช้ชื่อ “{value}” ที่คุณเพิ่มเอง เมื่อบันทึก นักเรียนคนอื่นจะค้นหาและเลือกชื่อนี้ได้ ตรวจตัวสะกดให้ตรงกับชื่อทางการ</p>
       )}
       {state === "typing" && value.trim().length > 1 && !open && (
         <p className="sc-field__hint" style={{ margin: "4px 0 0" }}>ยังไม่ได้เลือกจากรายการ เปิดรายชื่อเพื่อเลือก หรือกด “เพิ่ม” ถ้าไม่มีในรายการ</p>

@@ -13,9 +13,9 @@ import { Page, PageHeader, TwoCol } from "@/components/ui/page";
 import { ItemControls } from "@/components/portfolio/item-controls";
 import { createEvidence } from "../actions";
 
-export const metadata: Metadata = { title: "หลักฐานทักษะ · พอร์ตโฟลิโอ" };
-const KIND_LABEL: Record<string, string> = { project: "โครงการ", certificate: "ใบประกาศ", competition: "การแข่งขัน", practical_task: "งานปฏิบัติจริง", other: "อื่น ๆ" };
-const KIND_OPTS = [{ value: "project", label: "โครงการ" }, { value: "certificate", label: "ใบประกาศ" }, { value: "competition", label: "การแข่งขัน" }, { value: "other", label: "อื่น ๆ" }];
+export const metadata: Metadata = { title: "หลักฐานพิสูจน์ทักษะ · พอร์ตโฟลิโอ" };
+const KIND_LABEL: Record<string, string> = { project: "โครงงาน", certificate: "ใบประกาศ", competition: "การแข่งขัน", practical_task: "งานปฏิบัติจริง", other: "อื่น ๆ" };
+const KIND_OPTS = [{ value: "project", label: "โครงงาน" }, { value: "certificate", label: "ใบประกาศ" }, { value: "competition", label: "การแข่งขัน" }, { value: "other", label: "อื่น ๆ" }];
 
 export default async function Evidence() {
   const { user } = await requireOnboardedUser();
@@ -29,11 +29,11 @@ export default async function Evidence() {
   const groups = skills.map((s) => ({ s, items: (rows ?? []).filter((r) => r.skill_id === s.id) })).filter((g) => g.items.length);
   return (
     <Page>
-      <PageHeader title="หลักฐานทักษะ" description="หลักฐานที่แสดงว่าคุณใช้ทักษะนั้นจริง หลักฐานไม่เปลี่ยนระดับที่ประเมินโดยอัตโนมัติ แต่ช่วยให้ผู้อื่นเห็นที่มาของทักษะ" />
+      <PageHeader title="หลักฐานพิสูจน์ทักษะ" description="หลักฐานที่แสดงว่าคุณใช้ทักษะนั้นจริง หลักฐานไม่เปลี่ยนระดับที่ประเมินโดยอัตโนมัติ แต่ช่วยให้ผู้อื่นเห็นที่มาของทักษะ" />
       <LinkTabs tabs={PORTFOLIO_TABS} active="evidence" />
       <TwoCol side={400}>
         <div className="stack">
-          {!groups.length ? <Card><EmptyState icon={Award} title="ยังไม่มีหลักฐานทักษะ" description="เพิ่มหลักฐานจากฟอร์มด้านข้าง หรือเลือกทักษะตอนเพิ่มโครงการ ใบประกาศ หรือประวัติการแข่งขัน" /></Card> : groups.map(({ s, items }) => (
+          {!groups.length ? <Card><EmptyState icon={Award} title="ยังไม่มีหลักฐานพิสูจน์ทักษะ" description="เพิ่มหลักฐานจากฟอร์มด้านข้าง หรือเลือกทักษะตอนเพิ่มโครงงาน ใบประกาศ หรือการแข่งขัน" /></Card> : groups.map(({ s, items }) => (
             <Card key={s.id} title={s.name_th} subtitle={`${items.length} หลักฐาน`}>
               {items.map((r) => (
                 <div key={r.id} className="list-row" style={{ alignItems: "flex-start" }}>

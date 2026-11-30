@@ -13,7 +13,7 @@ type Skill = { id: number; name_th: string };
 type Row = ImportDraft & { keep: boolean };
 
 const CAT_OPTS = IMPORT_CATEGORIES.map((c) => ({ value: c, label: CATEGORY_LABEL[c] }));
-const TITLE_LABEL: Record<ImportCategory, string> = { project: "ชื่อโครงการ", competition: "ชื่อการแข่งขัน", achievement: "ชื่อรางวัลหรือความสำเร็จ", certificate: "ชื่อใบประกาศ", skill_evidence: "ชื่อหลักฐาน" };
+const TITLE_LABEL: Record<ImportCategory, string> = { project: "ชื่อโครงงาน", competition: "ชื่อการแข่งขัน", achievement: "ชื่อการสอบแข่งขันหรือรางวัล", certificate: "ชื่อใบประกาศ", skill_evidence: "ชื่อหลักฐาน" };
 const DATE_LABEL: Record<ImportCategory, string> = { project: "เริ่ม", competition: "วันที่แข่งขัน", achievement: "วันที่ได้รับ", certificate: "วันที่ออก", skill_evidence: "" };
 const mb = (n: number) => (n / 1024 / 1024).toFixed(1);
 

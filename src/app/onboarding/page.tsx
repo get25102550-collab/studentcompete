@@ -99,7 +99,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
                   { value: "none", title: "ยังไม่เคยแข่ง" }, { value: "some", title: "เคยแข่ง 1–3 ครั้ง" }, { value: "experienced", title: "แข่งมาแล้วหลายครั้ง" },
                 ]} />
               </Field>
-              <p className="sc-body-sm sc-muted" style={{ margin: 0 }}>ทักษะ โครงการ รางวัล และผลการประเมิน เพิ่มภายหลังได้ ไม่ต้องกรอกตอนนี้</p>
+              <p className="sc-body-sm sc-muted" style={{ margin: 0 }}>ทักษะ โครงงาน รางวัล และผลการประเมิน เพิ่มภายหลังได้ ไม่ต้องกรอกตอนนี้</p>
               <FormMessage />
               <div className="row" style={{ justifyContent: "space-between" }}>
                 <Link href="/onboarding?step=2" className="sc-btn sc-btn--ghost">ย้อนกลับ</Link>

@@ -79,7 +79,7 @@ export function EvidenceTypeTag({ type }: { type: EvidenceType }) {
   return <span className={`sc-evtype sc-evtype--${type}`} title={t.desc}><Ico icon={EV_ICON[type]} size={12} />{t.label}</span>;
 }
 
-const REC = { ready: [CircleCheckBig, "พร้อมท้าทาย"], growth: [TrendingUp, "โอกาสเติบโต"], future: [Flag, "เป้าหมายในอนาคต"] } as const;
+const REC = { ready: [CircleCheckBig, "พร้อมท้าทาย"], growth: [TrendingUp, "ควรเตรียมตัวเพิ่มเติม"], future: [Flag, "เป้าหมายในอนาคต"] } as const;
 export function RecommendationLabel({ type }: { type: RecommendationType }) {
   const [I, label] = REC[type];
   return <span className={`sc-rec sc-rec--${type}`}><Ico icon={I} size={14} />{label}</span>;

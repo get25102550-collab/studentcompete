@@ -134,7 +134,7 @@ export function TopBar(props: { name: string; email: string; edu: string | null;
 export function MobileNav() {
   const pathname = usePathname();
   const prefixes: Record<string, string[]> = {
-    dashboard: ["/dashboard"], explore: ["/competitions", "/learn", "/search"], development: ["/profile", "/assessments", "/skills", "/learning-path", "/growth"],
+    dashboard: ["/dashboard"], explore: ["/competitions", "/learn", "/search"], development: ["/profile", "/assessments", "/skills", "/learning-path"],
     teams: ["/teams"], portfolio: ["/portfolio"],
   };
   const active = Object.entries(prefixes).find(([, ps]) => activeHref(pathname, ps))?.[0];

@@ -32,9 +32,9 @@ export default async function PortfolioOverview() {
 
   return (
     <Page>
-      <PageHeader title="Portfolio" description="รวบรวมผลงาน ประวัติการแข่งขัน ความสำเร็จ ใบประกาศ และหลักฐานทักษะที่ตรวจสอบได้"
+      <PageHeader title="Portfolio" description="รวบรวมโครงงาน แข่งขัน สอบแข่งขัน ใบประกาศ และหลักฐานพิสูจน์ทักษะที่ตรวจสอบได้"
         actions={<>
-          <LinkButton href="/portfolio/import" variant="outline" icon={Sparkles}>นำเข้าจากไฟล์ด้วย AI</LinkButton>
+          <LinkButton href="/portfolio/import" variant="outline" icon={Sparkles}>อัปโหลดไฟล์พอร์ตโฟลิโอ</LinkButton>
           {isPublic ? <LinkButton href={`/p/${profile.public_handle}`} variant="outline" icon={ExternalLink} external>ดูหน้าสาธารณะ</LinkButton>
             : <LinkButton href="/settings#privacy" variant="outline" icon={Settings}>ตั้งค่าการแสดงผล</LinkButton>}
         </>} />
@@ -45,15 +45,15 @@ export default async function PortfolioOverview() {
         <Alert tone="info" title="พอร์ตโฟลิโอเป็นส่วนตัว" action={<LinkButton href="/settings#privacy" size="sm" variant="outline">เปิดหน้าสาธารณะ</LinkButton>}>ตอนนี้มีเพียงคุณที่เห็นข้อมูลนี้</Alert>
       )}
       <div className="grid-3" data-stagger>
-        <StatCard label="โครงการ" value={p.count ?? 0} icon={FolderOpen} />
-        <StatCard label="การแข่งขัน" value={e.count ?? 0} icon={Trophy} />
-        <StatCard label="ความสำเร็จ" value={a.count ?? 0} icon={Medal} />
+        <StatCard label="โครงงาน" value={p.count ?? 0} icon={FolderOpen} />
+        <StatCard label="แข่งขัน" value={e.count ?? 0} icon={Trophy} />
+        <StatCard label="สอบแข่งขัน" value={a.count ?? 0} icon={Medal} />
         <StatCard label="ใบประกาศ" value={c.count ?? 0} icon={FileBadge} />
-        <StatCard label="หลักฐานทักษะ" value={ev.count ?? 0} icon={Award} />
+        <StatCard label="หลักฐานพิสูจน์ทักษะ" value={ev.count ?? 0} icon={Award} />
         <StatCard label="ทักษะที่ประเมินแล้ว" value={results.size} icon={isPublic ? Globe : Lock} />
       </div>
       <TwoCol>
-        <Card title="ประวัติการประเมิน" subtitle="บันทึกถาวร แก้ไขย้อนหลังไม่ได้" action={<LinkButton href="/growth" size="sm" variant="ghost">ดูการเติบโต</LinkButton>}>
+        <Card title="ประวัติการประเมิน" subtitle="บันทึกถาวร แก้ไขย้อนหลังไม่ได้">
           {!history?.length ? <EmptyState title="ยังไม่มีผลประเมิน" description="ผลประเมินจะถูกบันทึกเป็นหลักฐานในพอร์ตโฟลิโอโดยอัตโนมัติ" primary={<LinkButton href="/assessments" size="sm">ทำแบบประเมิน</LinkButton>} /> : (
             <div>
               {history.map((h) => (
@@ -78,8 +78,8 @@ export default async function PortfolioOverview() {
         </Card>
       </TwoCol>
       {total === 0 && (
-        <Card><EmptyState icon={FolderOpen} title="เริ่มสร้างพอร์ตโฟลิโอ" description="มีไฟล์พอร์ตโฟลิโออยู่แล้ว ให้ AI ช่วยกรอกจากไฟล์ได้ หรือเพิ่มโครงการและประวัติการแข่งขันเองทีละรายการ"
-          primary={<LinkButton href="/portfolio/import" size="sm" icon={Sparkles}>นำเข้าจากไฟล์ด้วย AI</LinkButton>} secondary={<LinkButton href="/portfolio/projects" size="sm" variant="outline">เพิ่มโครงการเอง</LinkButton>} /></Card>
+        <Card><EmptyState icon={FolderOpen} title="เริ่มสร้างพอร์ตโฟลิโอ" description="มีไฟล์พอร์ตโฟลิโออยู่แล้ว อัปโหลดให้ AI ช่วยกรอกได้ หรือเพิ่มโครงงานและการแข่งขันเองทีละรายการ"
+          primary={<LinkButton href="/portfolio/import" size="sm" icon={Sparkles}>อัปโหลดไฟล์พอร์ตโฟลิโอ</LinkButton>} secondary={<LinkButton href="/portfolio/projects" size="sm" variant="outline">เพิ่มโครงงานเอง</LinkButton>} /></Card>
       )}
     </Page>
   );

@@ -45,7 +45,7 @@ export async function createProject(_: ActionState, fd: FormData): Promise<Actio
   const { data, error } = await supabase.from("projects").insert({ ...row, image_path: up.path, user_id: user.id }).select("id").single();
   if (error || !data) { if (up.path) await supabase.storage.from("portfolio").remove([up.path]); return { error: friendlyDbError(error) }; }
   await linkEvidence(user.id, skill_ids, "project", row.title, row.is_public, { project_id: data.id });
-  return done("เพิ่มโครงการแล้ว");
+  return done("เพิ่มโครงงานแล้ว");
 }
 
 export async function createEntry(_: ActionState, fd: FormData): Promise<ActionState> {
@@ -58,7 +58,7 @@ export async function createEntry(_: ActionState, fd: FormData): Promise<ActionS
   const { data, error } = await supabase.from("competition_entries").insert({ ...row, competition_id: /^[0-9a-f-]{36}$/i.test(cid) ? cid : null, user_id: user.id }).select("id").single();
   if (error || !data) return { error: friendlyDbError(error) };
   await linkEvidence(user.id, skill_ids, "competition", row.competition_name, row.is_public, { competition_entry_id: data.id });
-  return done("บันทึกประวัติการแข่งขันแล้ว");
+  return done("บันทึกการแข่งขันแล้ว");
 }
 
 export async function createAchievement(_: ActionState, fd: FormData): Promise<ActionState> {
@@ -68,7 +68,7 @@ export async function createAchievement(_: ActionState, fd: FormData): Promise<A
   const supabase = await createClient();
   const { error } = await supabase.from("achievements").insert({ ...parsed.data, user_id: user.id });
   if (error) return { error: friendlyDbError(error) };
-  return done("เพิ่มความสำเร็จแล้ว");
+  return done("เพิ่มผลสอบแข่งขันแล้ว");
 }
 
 export async function createCertificate(_: ActionState, fd: FormData): Promise<ActionState> {
@@ -95,7 +95,7 @@ export async function createEvidence(_: ActionState, fd: FormData): Promise<Acti
   const supabase = await createClient();
   const { error } = await supabase.from("skill_evidence").insert({ ...parsed.data, file_path: up.path, user_id: user.id });
   if (error) { if (up.path) await supabase.storage.from("portfolio").remove([up.path]); return { error: friendlyDbError(error) }; }
-  return done("เพิ่มหลักฐานทักษะแล้ว");
+  return done("เพิ่มหลักฐานพิสูจน์ทักษะแล้ว");
 }
 
 function tableOf(fd: FormData): Table | null {

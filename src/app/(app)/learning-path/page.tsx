@@ -32,9 +32,9 @@ export default async function LearningPathPage({ searchParams }: { searchParams:
 
   return (
     <Page>
-      <PageHeader title="เส้นทางการเรียนรู้" description="แผนพัฒนาทีละขั้นจากระดับปัจจุบันไปยังระดับเป้าหมาย สร้างจากช่องว่างทักษะของคุณ" actions={<LinkButton href="/skills/gaps" variant="outline">สร้างจากช่องว่างทักษะ</LinkButton>} />
+      <PageHeader title="เส้นทางการเรียนรู้" description="สิ่งที่ต้องศึกษาก่อน เพื่อให้พร้อมทำแบบประเมินทักษะระดับที่คุณเลือก ทำทีละขั้นแล้วติ๊กว่าเสร็จ" actions={<LinkButton href="/assessments" variant="outline">เลือกทักษะที่จะพัฒนา</LinkButton>} />
       {sp.created && <Alert tone="success" title="สร้างเส้นทางแล้ว">เส้นทางเดิมของทักษะเดียวกัน (ถ้ามี) ถูกเก็บไว้ในประวัติ</Alert>}
-      {!active.length && <Card><EmptyState icon={Route} title="ยังไม่มีเส้นทางการเรียนรู้" description="ไปที่รายงานทักษะหรือช่องว่างทักษะ แล้วกดสร้างเส้นทางสำหรับทักษะที่ต้องการพัฒนา" primary={<LinkButton href="/skills" size="sm">ดูรายงานทักษะ</LinkButton>} /></Card>}
+      {!active.length && <Card><EmptyState icon={Route} title="ยังไม่มีเส้นทางการเรียนรู้" description="ไปที่หน้าแบบประเมินทักษะ เลือกระดับที่อยากทำ แล้วกด “เลือกพัฒนาทักษะนี้” ระบบจะบอกว่าต้องศึกษาอะไรก่อน" primary={<LinkButton href="/assessments" size="sm">ไปที่แบบประเมินทักษะ</LinkButton>} /></Card>}
       {active.map((p) => {
         const steps = [...p.learning_path_steps].sort((a, b) => a.sort - b.sort);
         const done = steps.filter((s) => s.completed_at).length;

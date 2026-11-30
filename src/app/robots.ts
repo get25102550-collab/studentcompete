@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: [
         "/auth/", "/login", "/signup", "/forgot-password", "/reset-password", "/admin", "/setup", "/onboarding",
-        "/dashboard", "/profile", "/settings", "/notifications", "/portfolio", "/skills", "/teams", "/growth",
+        "/dashboard", "/profile", "/settings", "/notifications", "/portfolio", "/skills", "/teams",
         "/search", "/competitions", "/assessments", "/learning-path", "/learn",
       ],
     },

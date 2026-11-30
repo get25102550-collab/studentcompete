@@ -91,7 +91,7 @@ export const COPY = {
   compNote: P("Competitions shown here are fictional samples. Real listings link to the organizer's official site.", "การแข่งขันที่แสดงในส่วนนี้เป็นตัวอย่างสมมติ รายการจริงจะลิงก์ไปยังเว็บไซต์ทางการของผู้จัด"),
   all: P("All", "ทั้งหมด"),
   cats: { data: P("Data & AI", "ข้อมูลและ AI"), innovation: P("Innovation", "นวัตกรรม"), academic: P("Academic", "วิชาการ"), design: P("Design", "การออกแบบ") },
-  rec: { ready: P("Ready to Challenge", "พร้อมท้าทาย"), growth: P("Growth Opportunity", "โอกาสเติบโต"), future: P("Future Target", "เป้าหมายในอนาคต") },
+  rec: { ready: P("Ready to Challenge", "พร้อมท้าทาย"), growth: P("Needs more preparation", "ควรเตรียมตัวเพิ่มเติม"), future: P("Future Target", "เป้าหมายในอนาคต") },
   status: { open: P("Open", "เปิดรับสมัคร"), "closing-soon": P("Closing soon", "ใกล้ปิดรับ"), upcoming: P("Upcoming", "เร็ว ๆ นี้") },
   comps: [
     { key: "data", title: "Open Data Youth Challenge 2027", org: P("Sample Data Foundation", "มูลนิธิข้อมูลตัวอย่าง"), deadline: P("15 Feb 2027", "15 ก.พ. 2570"), format: P("Team · 3–4 members · Online", "ทีม · 3–4 คน · ออนไลน์"), elig: P("University students", "นักศึกษามหาวิทยาลัย"), status: "open", rec: "ready" },

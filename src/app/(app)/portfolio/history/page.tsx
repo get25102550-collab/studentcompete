@@ -14,7 +14,7 @@ import { ItemControls } from "@/components/portfolio/item-controls";
 import { SkillCheckboxes } from "@/components/portfolio/skill-checkboxes";
 import { createEntry } from "../actions";
 
-export const metadata: Metadata = { title: "ประวัติการแข่งขัน · พอร์ตโฟลิโอ" };
+export const metadata: Metadata = { title: "แข่งขัน · พอร์ตโฟลิโอ" };
 
 export default async function History() {
   const { user } = await requireOnboardedUser();
@@ -28,11 +28,11 @@ export default async function History() {
   const skillName = new Map(catalog.skills.map((s) => [s.id, s.name_th]));
   return (
     <Page>
-      <PageHeader title="ประวัติการแข่งขัน" description="การแข่งขันที่คุณเคยเข้าร่วม ทั้งในและนอก StudentCompete" />
+      <PageHeader title="แข่งขัน" description="การแข่งขันที่คุณเคยเข้าร่วม ทั้งในและนอก StudentCompete" />
       <LinkTabs tabs={PORTFOLIO_TABS} active="history" />
       <TwoCol side={400}>
         <Card title="รายการ">
-          {!rows?.length ? <EmptyState icon={Trophy} title="ยังไม่มีประวัติการแข่งขัน" description="บันทึกการแข่งขันที่เคยเข้าร่วม แม้ยังไม่ได้รางวัลก็เป็นหลักฐานการพัฒนาได้" /> : rows.map((r) => (
+          {!rows?.length ? <EmptyState icon={Trophy} title="ยังไม่มีการแข่งขันที่บันทึกไว้" description="บันทึกการแข่งขันที่เคยเข้าร่วม แม้ยังไม่ได้รางวัลก็เป็นหลักฐานการพัฒนาได้" /> : rows.map((r) => (
             <div key={r.id} className="list-row" style={{ alignItems: "flex-start" }}>
               <div className="stack-sm" style={{ gap: 4, flex: "1 1 240px" }}>
                 <strong>{r.competition_id ? <Link href={`/competitions/${r.competition_id}`}>{r.competition_name}</Link> : r.competition_name}</strong>

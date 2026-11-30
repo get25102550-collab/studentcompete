@@ -4,12 +4,13 @@ import { BookOpenCheck, FolderCheck, Puzzle, SquareTerminal } from "@/components
 import { requireOnboardedUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { getCatalog, getMyLatestResults } from "@/lib/data/skills";
-import { toLevelState } from "@/lib/domain/levels";
+import { numericLevel, toLevelState } from "@/lib/domain/levels";
 import { thDate } from "@/lib/format";
 import { Card, Ico, LinkButton } from "@/components/ui/core";
 import { SkillLevelBadge } from "@/components/ui/skill";
 import { Page, PageHeader } from "@/components/ui/page";
 import { BankRowsView, loadBankRows } from "./bank-section";
+import { DevelopChoice } from "./develop-choice";
 import { skillRelevance } from "@/lib/domain/interest-skills";
 
 export const metadata: Metadata = { title: "แบบประเมินทักษะ" };
@@ -17,11 +18,13 @@ export const metadata: Metadata = { title: "แบบประเมินทั
 export default async function AssessmentsPage() {
   const { user, profile } = await requireOnboardedUser();
   const supabase = await createClient();
-  const [{ domains }, results, bank, { data: assessments }, { data: subs }] = await Promise.all([
+  const [{ domains }, results, bank, { data: assessments }, { data: subs }, { data: paths }] = await Promise.all([
     getCatalog(), getMyLatestResults(user.id), loadBankRows(user.id),
     supabase.from("assessments").select("id,skill_id,kind,title,description,time_limit_minutes").eq("is_published", true).order("id"),
     supabase.from("practical_submissions").select("assessment_id,status,created_at").eq("user_id", user.id),
+    supabase.from("learning_paths").select("skill_id,target_level").eq("user_id", user.id).is("archived_at", null),
   ]);
+  const developing = new Map((paths ?? []).map((p) => [p.skill_id, p.target_level]));
   type Skill = (typeof domains)[number]["skills"][number];
   const card = (s: Skill, because?: string[]) => {
               const r = results.get(s.id);
@@ -51,6 +54,8 @@ export default async function AssessmentsPage() {
                       <span className="row sc-body-sm sc-muted"><Ico icon={FolderCheck} size={14} />ทักษะนี้ประเมินจากหลักฐานในพอร์ตโฟลิโอ <Link href="/portfolio/evidence">เพิ่มหลักฐาน</Link></span>
                     )}
                     {r && <span className="row sc-body-sm sc-muted"><Ico icon={BookOpenCheck} size={14} />ประเมินล่าสุด {thDate(r.created_at)}</span>}
+                    <DevelopChoice skillId={s.id} current={numericLevel(toLevelState(r))} target={developing.get(s.id)}
+                      levels={bankRows.filter((x) => x.blueprint.mode === "standardized").map((x) => x.blueprint.proficiency_level)} />
                   </div>
                 </Card>
               );

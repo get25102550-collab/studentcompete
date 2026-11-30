@@ -5,11 +5,11 @@ export const IMPORT_CATEGORIES = ["project", "competition", "achievement", "cert
 export type ImportCategory = (typeof IMPORT_CATEGORIES)[number];
 
 export const CATEGORY_LABEL: Record<ImportCategory, string> = {
-  project: "โครงการ",
-  competition: "ประวัติการแข่งขัน",
-  achievement: "ความสำเร็จ",
+  project: "โครงงาน",
+  competition: "แข่งขัน",
+  achievement: "สอบแข่งขัน",
   certificate: "ใบประกาศ",
-  skill_evidence: "หลักฐานทักษะ",
+  skill_evidence: "หลักฐานพิสูจน์ทักษะ",
 };
 
 export const CATEGORY_HINT: Record<ImportCategory, string> = {

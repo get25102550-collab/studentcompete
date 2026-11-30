@@ -11,9 +11,8 @@ export const NAV: NavNode[] = [
   { id: "development", label: "การพัฒนาของฉัน", icon: "sprout", children: [
     { href: "/profile", label: "โปรไฟล์นักเรียน" },
     { href: "/assessments", label: "แบบประเมินทักษะ" },
-    { href: "/skills", label: "รายงานทักษะ" },
     { href: "/learning-path", label: "เส้นทางการเรียนรู้" },
-    { href: "/growth", label: "ติดตามการเติบโต" },
+    { href: "/skills", label: "รายงานทักษะ" },
   ] },
   { id: "teams", label: "ทีมและพื้นที่ทำงาน", icon: "users", children: [
     { href: "/teams", label: "หาทีม" },
@@ -23,12 +22,12 @@ export const NAV: NavNode[] = [
   ] },
   { id: "portfolio", label: "พอร์ตโฟลิโอ", icon: "briefcase", children: [
     { href: "/portfolio", label: "ภาพรวมและการเผยแพร่" },
-    { href: "/portfolio/projects", label: "โครงการ" },
-    { href: "/portfolio/history", label: "ประวัติการแข่งขัน" },
-    { href: "/portfolio/achievements", label: "รางวัลและความสำเร็จ" },
+    { href: "/portfolio/projects", label: "โครงงาน" },
+    { href: "/portfolio/history", label: "แข่งขัน" },
+    { href: "/portfolio/achievements", label: "สอบแข่งขัน" },
     { href: "/portfolio/certificates", label: "ใบประกาศ" },
-    { href: "/portfolio/evidence", label: "หลักฐานทักษะ" },
-    { href: "/portfolio/import", label: "นำเข้าจากไฟล์ (AI)" },
+    { href: "/portfolio/evidence", label: "หลักฐานพิสูจน์ทักษะ" },
+    { href: "/portfolio/import", label: "อัปโหลดไฟล์พอร์ตโฟลิโอ" },
   ] },
 ];
 
