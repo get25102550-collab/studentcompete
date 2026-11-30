@@ -29,9 +29,9 @@ export function DevelopChoice({ skillId, current, path, levels, canDo }: {
       </div>
     );
   }
-  // Next level this skill can be assessed at (tests confirm up to 3).
-  const next = [...new Set(levels.length ? levels : [1, 2, 3])].filter((l) => l > current).sort()[0];
-  if (!next) return null;
+  // Next level with a test if there is one, otherwise simply the next level (4 is the top).
+  const next = levels.filter((l) => l > current).sort((x, y) => x - y)[0] ?? (current < 4 ? current + 1 : null);
+  if (!next) return <p className="develop-choice sc-body-sm sc-muted" style={{ margin: 0 }}>ทักษะนี้อยู่ระดับสูงสุดแล้ว</p>;
   return (
     <form action={createLearningPath} className="develop-choice">
       <input type="hidden" name="skill_id" value={skillId} />

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, BookOpenCheck, ClipboardCheck, ExternalLink, FileCheck, Info, Target } from "@/components/ui/icons";
+import { BookOpenCheck, ClipboardCheck, ExternalLink, FileCheck, Info } from "@/components/ui/icons";
 import { requireOnboardedUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { getCatalog, getMySelfLevels } from "@/lib/data/skills";
@@ -19,7 +19,8 @@ import { Page, PageHeader, TwoCol } from "@/components/ui/page";
 import { AiButton } from "@/components/ai/ai-button";
 import { AiBadge, AiDisclaimer } from "@/components/ai/ai-notice";
 import { hasLevelTest } from "@/lib/question-bank/assessment-service";
-import { createLearningPath, explainLatest, setSelfLevel } from "../actions";
+import { explainLatest, setSelfLevel } from "../actions";
+import { DevelopChoice } from "@/app/(app)/assessments/develop-choice";
 
 export const metadata: Metadata = { title: "รายงานทักษะ" };
 
@@ -39,6 +40,7 @@ export default async function SkillReport({ params, searchParams }: { params: Pr
     supabase.from("learning_resources").select("id,title,provider,url,level_from,level_to").eq("skill_id", skill.id).order("level_from"),
     supabase.from("assessments").select("id,kind").eq("skill_id", skill.id).eq("is_published", true),
   ]);
+  const { data: activePath } = await supabase.from("learning_paths").select("id,target_level").eq("user_id", user.id).eq("skill_id", skill.id).is("archived_at", null).maybeSingle();
   const latest = history?.[0];
   const level: LevelState = toLevelState(latest ?? null);
   const n = typeof level === "number" ? level : 0;
@@ -133,13 +135,8 @@ export default async function SkillReport({ params, searchParams }: { params: Pr
               ))}
               {!nextResources.length && <li className="sc-body-sm sc-muted">ยังไม่มีแหล่งเรียนรู้ที่คัดไว้สำหรับระดับนี้</li>}
             </ul>
-            {n < 4 && (
-              <form action={createLearningPath} className="stack-sm">
-                <input type="hidden" name="skill_id" value={skill.id} />
-                <input type="hidden" name="target_level" value={n + 1} />
-                <button type="submit" className="sc-btn sc-btn--primary sc-btn--sm"><Ico icon={Target} size={16} />สร้างเส้นทางสู่ระดับ {n + 1}<Ico icon={ArrowRight} size={16} /></button>
-              </form>
-            )}
+            <DevelopChoice skillId={skill.id} current={n} levels={[]} path={activePath ? { id: activePath.id, target: activePath.target_level } : undefined}
+              canDo={(rubric?.descriptors ?? undefined) as Record<string, { can_do?: string }> | undefined} />
           </Card>
           <Card title="ระดับที่ประเมินตนเอง" subtitle="แสดงแยกจากผลการประเมิน ไม่มีผลต่อระดับที่ระบบให้">
             <ActionForm action={setSelfLevel} className="stack-sm">

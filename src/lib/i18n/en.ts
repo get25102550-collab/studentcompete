@@ -1497,6 +1497,7 @@ export const EN_EXACT: Record<string, string> = {
  "เมื่อเรียนจบ คุณจะ": "When you finish, you will be able to: ",
  "เรียนเพื่อไประดับ": "Study to reach level",
  "เรียนเพื่อเตรียมทำแบบประเมินระดับ": "Study to get ready for the level",
+ "ทักษะนี้อยู่ระดับสูงสุดแล้ว": "This skill is already at the top level",
 };
 
 /** Templates: {} is a value (number, name, date). Longest literal text first. */
