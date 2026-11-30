@@ -16,7 +16,7 @@ export default async function SkillsPage() {
   return (
     <Page>
       <PageHeader title="รายงานทักษะ" description="ระดับทักษะตามกรอบสมรรถนะ 5 ด้าน แยกชัดเจนระหว่างระดับที่ประเมินตนเอง ระดับที่ผ่านการประเมิน และระดับที่มีหลักฐานรองรับ"
-        actions={<><LinkButton href="/skills/gaps" variant="outline">ดูช่องว่างทักษะ</LinkButton><LinkButton href="/assessments">ทำแบบประเมิน</LinkButton></>} />
+        actions={<><LinkButton href="/assessments">ทำแบบประเมิน</LinkButton></>} />
       {domains.map((d) => (
         <Card key={d.id} title={d.name_th} subtitle={d.name_en}>
           <div className="divided">
