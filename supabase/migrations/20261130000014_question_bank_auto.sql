@@ -11,3 +11,27 @@ alter table public.learning_objectives
 
 create index if not exists learning_objectives_proposed_idx
   on public.learning_objectives (skill_id) where proposal_status = 'proposed';
+
+-- Level tests: 10 questions per difficulty (50 in all, 60 minutes).
+-- Any active level test still on the old 20-question default (4/5/5/4/2) gets a new
+-- version; the old version stays (inactive) so past attempts keep pointing at it.
+-- Safe to run again: only blueprints still on the old default are touched.
+do $$
+declare b record; v smallint;
+begin
+  for b in
+    select * from public.assessment_blueprints
+    where is_active and mode = 'standardized' and total_questions = 20
+      and difficulty_distribution = '{"1":4,"2":5,"3":5,"4":4,"5":2}'::jsonb
+  loop
+    select max(version) + 1 into v from public.assessment_blueprints
+      where skill_id = b.skill_id and proficiency_level = b.proficiency_level and mode = 'standardized';
+    update public.assessment_blueprints set is_active = false where id = b.id;
+    insert into public.assessment_blueprints
+      (skill_id, proficiency_level, mode, title, version, total_questions, difficulty_distribution,
+       objective_ids, pass_pct, time_limit_minutes, repeat_window_days, supersedes_id, created_by)
+    values
+      (b.skill_id, b.proficiency_level, 'standardized', b.title, v, 50, '{"1":10,"2":10,"3":10,"4":10,"5":10}'::jsonb,
+       b.objective_ids, b.pass_pct, 60, b.repeat_window_days, b.id, b.created_by);
+  end loop;
+end $$;
