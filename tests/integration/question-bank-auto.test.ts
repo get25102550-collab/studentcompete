@@ -52,9 +52,9 @@ describe.skipIf(!run)("question bank automatic mode", () => {
     const { data: objs } = await admin.from("learning_objectives").select("is_active,proposal_status").eq("skill_id", SKILL);
     expect(objs!.every((o) => o.is_active && o.proposal_status === "approved")).toBe(true);
     const { data: bps } = await admin.from("assessment_blueprints").select("mode,total_questions,is_active").eq("skill_id", SKILL).order("mode");
-    expect(bps).toEqual([{ mode: "practice", total_questions: 10, is_active: true }, { mode: "standardized", total_questions: 20, is_active: true }]);
+    expect(bps).toEqual([{ mode: "practice", total_questions: 10, is_active: true }, { mode: "standardized", total_questions: 50, is_active: true }]);
     const need = (await questionNeeds(admin)).find((n) => n.skillId === SKILL)!;
-    // Target: 10 per difficulty in the bank (more than the 4/5/5/4/2 a test uses).
+    // Level test: 10 per difficulty.
     expect(need.short).toEqual({ 1: 10, 2: 10, 3: 10, 4: 10, 5: 10 });
     expect(need.total).toBe(50);
   });

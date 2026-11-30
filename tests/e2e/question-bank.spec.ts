@@ -8,7 +8,8 @@ import { onboard, signUp, uniq } from "./helpers";
 const env = Object.fromEntries(readFileSync(".env.local", "utf8").split("\n").map((l) => l.match(/^([A-Z0-9_]+)=(.*)$/)).filter(Boolean).map((m) => [m![1], m![2].trim()]));
 const H = { apikey: env.SUPABASE_SECRET_KEY, Authorization: `Bearer ${env.SUPABASE_SECRET_KEY}`, "Content-Type": "application/json", Prefer: "return=representation" };
 const rest = (p: string) => `${env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/${p}`;
-const DIST: Record<number, number> = { 1: 4, 2: 5, 3: 5, 4: 4, 5: 2 };
+// Enough for either level-test shape (20 or 50 questions).
+const DIST: Record<number, number> = { 1: 10, 2: 10, 3: 10, 4: 10, 5: 10 };
 
 async function seedPythonBank(request: APIRequestContext, id: string) {
   const objs = await (await request.get(rest("learning_objectives?select=id,code&skill_id=eq.101&proficiency_level=eq.1&is_active=eq.true&order=code"), { headers: H })).json();
@@ -40,14 +41,15 @@ test("student takes a standardized bank assessment; admin sees the bank and cali
   await page.waitForURL(/\/assessments\/bank\/[0-9a-f-]{36}$/);
   await page.screenshot({ path: "test-results/qb-take.png", fullPage: true });
 
-  for (let i = 1; i <= 20; i++) {
-    await expect(page.getByText(`ข้อ ${i} จาก 20`)).toBeVisible();
-    if (i === 20) { await page.getByRole("button", { name: "ข้าม" }).click(); break; }
+  const total = Number((await page.getByText(/^ข้อ 1 จาก \d+$/).textContent())!.match(/\d+$/)![0]);
+  for (let i = 1; i <= total; i++) {
+    await expect(page.getByText(`ข้อ ${i} จาก ${total}`)).toBeVisible();
+    if (i === total) { await page.getByRole("button", { name: "ข้าม" }).click(); break; }
     await page.locator('input[name="choice"][value="a"]').check();
     await page.getByRole("button", { name: /ส่งคำตอบ/ }).click();
     await page.waitForLoadState("networkidle");
   }
-  await expect(page.getByText("ผ่าน 95%")).toBeVisible();
+  await expect(page.getByText(`ผ่าน ${Math.round(((total - 1) / total) * 100)}%`)).toBeVisible();
   await expect(page.getByText("ทบทวนคำตอบ")).toBeVisible();
   await page.screenshot({ path: "test-results/qb-result.png", fullPage: true });
   await page.goto("/skills/101");
