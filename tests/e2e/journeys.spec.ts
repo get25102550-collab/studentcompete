@@ -47,8 +47,8 @@ test("journey 1: sign up, 3-step onboarding, protected routes, logout and login"
 
 test("journey 2: take an assessment and get a server-scored, explained level", async ({ page }) => {
   await login(page, owner.email);
-  await page.goto("/assessments");
-  await page.locator("section.sc-card", { hasText: "การเขียนโปรแกรม Python" }).getByRole("link", { name: /^เริ่ม$/ }).first().click();
+  // The fixed Python test (id 1). It is hidden from /assessments once a question-bank level test exists, but still works.
+  await page.goto("/assessments/1");
   await page.getByRole("button", { name: "เริ่มทำแบบประเมิน" }).click();
   await page.waitForURL(/\/take\//);
   const groups = page.locator('[role="radiogroup"]');

@@ -30,9 +30,11 @@ export default async function AssessmentsPage() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(min(320px,100%),1fr))", gap: 16 }} data-stagger>
             {d.skills.map((s) => {
               const r = results.get(s.id);
-              const tests = (assessments ?? []).filter((a) => a.skill_id === s.id && a.kind !== "practical");
-              const practical = (assessments ?? []).filter((a) => a.skill_id === s.id && a.kind === "practical");
               const bankRows = bank.get(s.id) ?? [];
+              // The old fixed knowledge test is hidden once the skill has a level test from the question bank.
+              const hasLevelTest = bankRows.some((r) => r.blueprint.mode === "standardized");
+              const tests = hasLevelTest ? [] : (assessments ?? []).filter((a) => a.skill_id === s.id && a.kind !== "practical");
+              const practical = (assessments ?? []).filter((a) => a.skill_id === s.id && a.kind === "practical");
               const sub = subs?.find((x) => practical.some((p) => p.id === x.assessment_id) && x.status === "submitted");
               return (
                 <Card key={s.id} title={<Link href={`/skills/${s.id}`} style={{ color: "inherit", textDecoration: "none" }}>{s.name_th}</Link>} subtitle={s.description_th} action={<SkillLevelBadge level={toLevelState(r)} size="sm" />}>

@@ -16,6 +16,7 @@ import { EvidenceTypeTag, SkillLevelBadge, SkillLevelIndicator } from "@/compone
 import { Page, PageHeader, TwoCol } from "@/components/ui/page";
 import { AiButton } from "@/components/ai/ai-button";
 import { AiBadge, AiDisclaimer } from "@/components/ai/ai-notice";
+import { hasLevelTest } from "@/lib/question-bank/assessment-service";
 import { createLearningPath, explainLatest, setSelfLevel } from "../actions";
 
 export const metadata: Metadata = { title: "รายงานทักษะ" };
@@ -47,14 +48,16 @@ export default async function SkillReport({ params, searchParams }: { params: Pr
   const { data: ai } = latest ? await supabase.from("ai_insights").select("output").eq("user_id", user.id).eq("kind", "result_explanation").eq("subject_id", latest.id).maybeSingle() : { data: null };
   const aiParsed = ai ? resultExplanationSchema.safeParse(ai.output) : null;
   const nextResources = (resources ?? []).filter((r) => r.level_to > n).slice(0, 3);
-  const test = assessments?.find((a) => a.kind !== "practical");
+  // A level test from the question bank replaces the old fixed knowledge test.
+  const levelTest = await hasLevelTest(skill.id);
+  const test = levelTest ? null : assessments?.find((a) => a.kind !== "practical");
   const practical = assessments?.find((a) => a.kind === "practical");
 
   return (
     <Page>
       <PageHeader eyebrow={domain?.name_th} title={skill.name_th} description={skill.description_th}
         meta={<div className="row" style={{ marginTop: 4 }}><SkillLevelBadge level={level} />{type && <EvidenceTypeTag type={type} />}</div>}
-        actions={<>{test && <LinkButton href={`/assessments/${test.id}`} variant={latest ? "outline" : "primary"} icon={ClipboardCheck}>{latest ? "ประเมินซ้ำ" : "ทำแบบประเมิน"}</LinkButton>}</>} />
+        actions={<>{levelTest && <LinkButton href="/assessments" variant={latest ? "outline" : "primary"} icon={ClipboardCheck}>{latest ? "ประเมินซ้ำ" : "ทำแบบประเมิน"}</LinkButton>}{test && <LinkButton href={`/assessments/${test.id}`} variant={latest ? "outline" : "primary"} icon={ClipboardCheck}>{latest ? "ประเมินซ้ำ" : "ทำแบบประเมิน"}</LinkButton>}</>} />
       {sp.result && latest?.id === sp.result && <Alert tone="success" title={`ผลการประเมิน: ${levelName(level)}`}>บันทึกผลแล้ว ผลการประเมินครั้งก่อน (ถ้ามี) ยังอยู่ในประวัติด้านล่าง</Alert>}
 
       <TwoCol>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { bankReady } from "@/lib/question-bank/db";
-import { availableBlueprints } from "@/lib/question-bank/assessment-service";
+import { availableBlueprints, blueprintReady } from "@/lib/question-bank/assessment-service";
 import { thDate } from "@/lib/format";
 import { Ico } from "@/components/ui/core";
 import { ClipboardCheck, RefreshCw as Dumbbell } from "@/components/ui/icons";
@@ -23,7 +23,10 @@ export async function loadBankRows(userId: string): Promise<BankRows> {
   // Level checks first, then practice.
   for (const b of [...blueprints].sort((a, c) => a.proficiency_level - c.proficiency_level || (a.mode === "standardized" ? -1 : 1) - (c.mode === "standardized" ? -1 : 1))) {
     const mine = (attempts ?? []).filter((x) => x.blueprint_id === b.id);
-    out.set(b.skill_id, [...(out.get(b.skill_id) ?? []), { blueprint: b, open: mine.find((x) => x.status === "in_progress"), last: mine.find((x) => x.status === "completed") }]);
+    const open = mine.find((x) => x.status === "in_progress");
+    // Students only see tests the bank can fill (an unfinished attempt stays reachable).
+    if (!open && !(await blueprintReady(admin, b))) continue;
+    out.set(b.skill_id, [...(out.get(b.skill_id) ?? []), { blueprint: b, open, last: mine.find((x) => x.status === "completed") }]);
   }
   return out;
 }

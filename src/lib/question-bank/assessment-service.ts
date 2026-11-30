@@ -1,6 +1,7 @@
 import "server-only";
 import type { Database } from "@/lib/database.types";
-import { approvedPool, blueprintObjectives, toBlueprint, type Admin } from "./db";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { approvedPool, bankReady, blueprintObjectives, toBlueprint, type Admin } from "./db";
 import { pickPracticeQuestion, selectStandardized, nextAdaptiveState, START_STATE, type AdaptiveState, type Candidate } from "./selection";
 import { decideStandardized, scoreBank } from "./scoring";
 import type { Blueprint, Choice } from "./types";
@@ -249,7 +250,24 @@ export async function finishAttempt(admin: Admin, userId: string, attemptId: str
 }
 
 /** Blueprints a student can take, with whether the bank can currently fill them. */
+/** Can a student start this blueprint now? (enough approved questions at every difficulty) */
+export async function blueprintReady(admin: Admin, b: { skill_id: number; proficiency_level: number; mode: string; total_questions: number; difficulty_distribution?: unknown }) {
+  const pool = await approvedPool(admin, b.skill_id, b.proficiency_level);
+  if (b.mode === "practice") return pool.length >= Math.min(5, b.total_questions);
+  const dist = (b.difficulty_distribution ?? {}) as Record<string, number>;
+  return Object.entries(dist).every(([d, n]) => pool.filter((q) => q.difficulty === Number(d)).length >= Number(n));
+}
+
+/** Does this skill have a level test from the question bank that students can take now? */
+export async function hasLevelTest(skillId: number) {
+  if (!(await bankReady())) return false;
+  const admin = createAdminClient();
+  const { data } = await admin.from("assessment_blueprints").select("skill_id,proficiency_level,mode,total_questions,difficulty_distribution").eq("skill_id", skillId).eq("mode", "standardized").eq("is_active", true);
+  for (const b of data ?? []) if (await blueprintReady(admin, b)) return true;
+  return false;
+}
+
 export async function availableBlueprints(admin: Admin) {
-  const { data } = await admin.from("assessment_blueprints").select("id,skill_id,proficiency_level,mode,title,total_questions,time_limit_minutes,pass_pct").eq("is_active", true).order("skill_id").order("proficiency_level");
+  const { data } = await admin.from("assessment_blueprints").select("id,skill_id,proficiency_level,mode,title,total_questions,time_limit_minutes,pass_pct,difficulty_distribution").eq("is_active", true).order("skill_id").order("proficiency_level");
   return data ?? [];
 }
