@@ -1149,7 +1149,6 @@
    "app/(app)/admin/import/page.tsx",
    "app/(app)/admin/questions/generate/page.tsx",
    "app/(app)/learn/page.tsx",
-   "app/(app)/skills/[skillId]/page.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -2356,6 +2355,7 @@
    "app/(app)/admin/questions/framework/page.tsx",
    "app/(app)/admin/questions/page.tsx",
    "app/(app)/admin/skill-suggestions.tsx",
+   "app/(app)/assessments/skill/[skillId]/page.tsx",
    "app/(app)/teams/[id]/page.tsx",
    "lib/i18n/en.ts"
   ]
@@ -4980,6 +4980,7 @@
   "kind": "tpl",
   "files": [
    "app/(app)/assessments/bank-section.tsx",
+   "app/(app)/assessments/skill/[skillId]/page.tsx",
    "lib/i18n/en-question-bank.ts"
   ]
  },
@@ -5308,6 +5309,14 @@
   ]
  },
  {
+  "th": "ทักษะนี้อยู่ระดับสูงสุดแล้ว",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/assessments/develop-choice.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "เมื่อเรียนจบ คุณจะ",
   "kind": "jsx",
   "files": [
@@ -5373,6 +5382,14 @@
  },
  {
   "th": "ทักษะทั้งหมด",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/assessments/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ทักษะที่เลือกไว้แล้ว",
   "kind": "jsx",
   "files": [
    "app/(app)/assessments/page.tsx",
@@ -5484,7 +5501,7 @@
   ]
  },
  {
-  "th": "เลือกทักษะ แล้วกดเริ่มทำแบบประเมิน ทำซ้ำได้ ผลเดิมเก็บไว้ในประวัติ กด “เลือกพัฒนาทักษะนี้” เพื่อให้ระบบสร้างเส้นทางการเรียนรู้ ว่าต้องศึกษาอะไรก่อนจึงจะพร้อมทำแบบประเมินระดับถัดไป พร้อมแหล่งเรียนรู้ฟรีและติดตามความคืบหน้าได้",
+  "th": "เลือกทักษะ แล้วกดเริ่มทำแบบประเมิน ทำซ้ำได้ ผลเดิมเก็บไว้ในประวัติ กด “เลือกพัฒนาทักษะนี้” เพื่อให้ระบบสร้างเส้นทางการเรียนรู้ ว่าต้องศึกษาอะไรก่อนจึงจะพร้อมทำแบบประเมินระดับถัดไป และติดตามความคืบหน้าได้ กดชื่อทักษะเพื่อดูเนื้อหาที่ออกสอบในแต่ละระดับ",
   "kind": "str",
   "files": [
    "app/(app)/assessments/page.tsx",
@@ -5496,6 +5513,103 @@
   "kind": "jsx",
   "files": [
    "app/(app)/assessments/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "กำลังพัฒนา",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/assessments/skill/[skillId]/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ด้านล่างคือเนื้อหาที่แบบประเมินแต่ละระดับวัด ใช้เป็นรายการหัวข้อที่ต้องศึกษา ส่วนแหล่งเรียนรู้เลือกได้เองตามที่สะดวก",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/assessments/skill/[skillId]/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ทักษะนี้คืออะไร",
+  "kind": "str",
+  "files": [
+   "app/(app)/assessments/skill/[skillId]/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เนื้อหาทักษะ",
+  "kind": "str",
+  "files": [
+   "app/(app)/assessments/skill/[skillId]/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เนื้อหาที่ออกสอบ",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/assessments/skill/[skillId]/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "แบบประเมิน {} ข้อ{} · ต้องได้ {}% ขึ้นไป",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/assessments/skill/[skillId]/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ประเมินจากงานปฏิบัติที่ผ่านการตรวจ",
+  "kind": "str",
+  "files": [
+   "app/(app)/assessments/skill/[skillId]/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ไปทำแบบประเมิน",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/assessments/skill/[skillId]/page.tsx",
+   "app/(app)/learning-path/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ผลของฉัน",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/assessments/skill/[skillId]/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ผ่านระดับนี้แล้วจะทำได้",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/assessments/skill/[skillId]/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ผ่านแล้ว",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/assessments/skill/[skillId]/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ยังไม่มีรายการหัวข้อย่อยของระดับนี้ ใช้เกณฑ์ “ผ่านระดับนี้แล้วจะทำได้” ด้านบนเป็นแนวทาง",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/assessments/skill/[skillId]/page.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -6685,6 +6799,15 @@
   ]
  },
  {
+  "th": "ดูเนื้อหาทักษะนี้",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/learning-path/page.tsx",
+   "app/(app)/skills/[skillId]/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "ทำเสร็จแล้ว: {}",
   "kind": "tpl",
   "files": [
@@ -6702,14 +6825,6 @@
  },
  {
   "th": "เปิดแหล่งเรียนรู้",
-  "kind": "jsx",
-  "files": [
-   "app/(app)/learning-path/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ไปที่ทักษะนี้",
   "kind": "jsx",
   "files": [
    "app/(app)/learning-path/page.tsx",
@@ -6789,14 +6904,6 @@
   ]
  },
  {
-  "th": "สิ่งที่ต้องศึกษาก่อน เพื่อให้พร้อมทำแบบประเมินทักษะระดับที่คุณเลือก ทำทีละขั้นแล้วติ๊กว่าเสร็จ",
-  "kind": "str",
-  "files": [
-   "app/(app)/learning-path/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "เส้นทางเดิมของทักษะเดียวกัน (ถ้ามี) ถูกเก็บไว้ในประวัติ",
   "kind": "jsx",
   "files": [
@@ -6811,6 +6918,14 @@
    "app/(app)/learning-path/page.tsx",
    "app/(app)/teams/[id]/workspace/page.tsx",
    "components/ui/core.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "หัวข้อที่ต้องศึกษาก่อน เพื่อให้พร้อมทำแบบประเมินทักษะระดับที่คุณเลือก หาแหล่งเรียนรู้ได้เองตามสะดวก ทำทีละขั้นแล้วติ๊กว่าเสร็จ",
+  "kind": "str",
+  "files": [
+   "app/(app)/learning-path/page.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -8732,6 +8847,14 @@
   ]
  },
  {
+  "th": "ดูว่าแบบประเมินแต่ละระดับออกเนื้อหาอะไร แล้วเลือกศึกษาจากแหล่งที่คุณสะดวก",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/skills/[skillId]/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "ทำแบบประเมินเพื่อยืนยัน",
   "kind": "jsx",
   "files": [
@@ -8871,14 +8994,6 @@
   ]
  },
  {
-  "th": "ยังไม่มีแหล่งเรียนรู้ที่คัดไว้สำหรับระดับนี้",
-  "kind": "jsx",
-  "files": [
-   "app/(app)/skills/[skillId]/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "ระดับ {} · {}",
   "kind": "tpl",
   "files": [
@@ -8948,14 +9063,6 @@
  },
  {
   "th": "วิธีที่ได้ระดับนี้:",
-  "kind": "jsx",
-  "files": [
-   "app/(app)/skills/[skillId]/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "สร้างเส้นทางสู่ระดับ",
   "kind": "jsx",
   "files": [
    "app/(app)/skills/[skillId]/page.tsx",
@@ -14164,14 +14271,6 @@
   ]
  },
  {
-  "th": "{} · ครอบคลุมระดับ {}–{}",
-  "kind": "tpl",
-  "files": [
-   "lib/domain/learning-path.ts",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "งานปฏิบัติเป็นหลักฐานที่ช่วยยืนยันความสามารถจริง และจำเป็นสำหรับระดับ 4",
   "kind": "str",
   "files": [
@@ -14182,14 +14281,6 @@
  {
   "th": "เชื่อมโครงงานหรือใบประกาศกับทักษะนี้",
   "kind": "str",
-  "files": [
-   "lib/domain/learning-path.ts",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ทบทวนพื้นฐาน{}",
-  "kind": "tpl",
   "files": [
    "lib/domain/learning-path.ts",
    "lib/i18n/en.ts"
@@ -14236,8 +14327,24 @@
   ]
  },
  {
-  "th": "ยังไม่มีแหล่งเรียนรู้ที่คัดไว้สำหรับช่วงระดับนี้ ใช้แหล่งที่ครูหรือที่ปรึกษาแนะนำ",
-  "kind": "str",
+  "th": "เรื่องที่ต้องศึกษาก่อนสอบระดับ {}",
+  "kind": "tpl",
+  "files": [
+   "lib/domain/learning-path.ts",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ศึกษาพื้นฐาน{}ให้ทำได้ตามเกณฑ์ของระดับนี้",
+  "kind": "tpl",
+  "files": [
+   "lib/domain/learning-path.ts",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ศึกษาให้ทำได้ตามนี้: {}",
+  "kind": "tpl",
   "files": [
    "lib/domain/learning-path.ts",
    "lib/i18n/en.ts"
@@ -15931,6 +16038,13 @@
   ]
  },
  {
+  "th": "{} · ครอบคลุมระดับ {}–{}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "{} (ตัวอย่าง)",
   "kind": "str",
   "files": [
@@ -16728,6 +16842,13 @@
   ]
  },
  {
+  "th": "ทบทวนพื้นฐาน{}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "ทักษะ โครงการ รางวัล และผลการประเมิน เพิ่มภายหลังได้ ไม่ต้องกรอกตอนนี้",
   "kind": "str",
   "files": [
@@ -17033,6 +17154,13 @@
  },
  {
   "th": "โปรไฟล์และพอร์ตโฟลิโอเป็นส่วนตัวตั้งแต่แรก ผู้ใช้เลือกเองว่าจะให้ค้นหาโปรไฟล์ได้หรือเปิดพอร์ตโฟลิโอสาธารณะ และเลือกได้ทีละรายการว่าจะแสดงอะไร อีเมลไม่ถูกแสดงต่อผู้อื่น",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ไปที่ทักษะนี้",
   "kind": "str",
   "files": [
    "lib/i18n/en.ts"
@@ -17410,6 +17538,20 @@
   ]
  },
  {
+  "th": "ยังไม่มีแหล่งเรียนรู้ที่คัดไว้สำหรับช่วงระดับนี้ ใช้แหล่งที่ครูหรือที่ปรึกษาแนะนำ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ยังไม่มีแหล่งเรียนรู้ที่คัดไว้สำหรับระดับนี้",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "แยกปัญหา หารูปแบบ และออกแบบขั้นตอนแก้ปัญหา",
   "kind": "str",
   "files": [
@@ -17593,6 +17735,13 @@
   ]
  },
  {
+  "th": "เลือกทักษะ แล้วกดเริ่มทำแบบประเมิน ทำซ้ำได้ ผลเดิมเก็บไว้ในประวัติ กด “เลือกพัฒนาทักษะนี้” เพื่อให้ระบบสร้างเส้นทางการเรียนรู้ ว่าต้องศึกษาอะไรก่อนจึงจะพร้อมทำแบบประเมินระดับถัดไป พร้อมแหล่งเรียนรู้ฟรีและติดตามความคืบหน้าได้",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "เลือกประสบการณ์",
   "kind": "str",
   "files": [
@@ -17695,6 +17844,13 @@
   ]
  },
  {
+  "th": "สร้างเส้นทางสู่ระดับ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "สร้างหน้าเว็บแบบ responsive ที่มีฟอร์มและการโต้ตอบง่าย ๆ ได้",
   "kind": "str",
   "files": [
@@ -17703,6 +17859,13 @@
  },
  {
   "th": "สร้างหน้าเว็บและเว็บแอปด้วย HTML, CSS และ JavaScript",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "สิ่งที่ต้องศึกษาก่อน เพื่อให้พร้อมทำแบบประเมินทักษะระดับที่คุณเลือก ทำทีละขั้นแล้วติ๊กว่าเสร็จ",
   "kind": "str",
   "files": [
    "lib/i18n/en.ts"
