@@ -17,12 +17,15 @@ import { approveVersion, generateAndValidate } from "./generation-service";
 export const AUTO_LEVELS = [1, 2, 3] as const;
 const BATCH = 8;
 /** Keep at least this many questions per difficulty in each skill + level, so tests vary between students and retakes. */
-export const BANK_TARGET_PER_DIFFICULTY = 10;
-// Level test: 10 questions at each difficulty (50 in all).
-const STD_DIST: Record<string, number> = { "1": 10, "2": 10, "3": 10, "4": 10, "5": 10 };
-const STD_TOTAL = 50, STD_MINUTES = 60;
-// The earlier default level test; active ones are moved to the new default automatically.
-const OLD_STD_DIST: Record<string, number> = { "1": 4, "2": 5, "3": 5, "4": 4, "5": 2 };
+export const BANK_TARGET_PER_DIFFICULTY = 4;
+// Level test: 10 questions, 2 at each difficulty D1-D5.
+const STD_DIST: Record<string, number> = { "1": 2, "2": 2, "3": 2, "4": 2, "5": 2 };
+const STD_TOTAL = 10, STD_MINUTES = 15;
+// Earlier defaults (20 and 50 questions); active ones are moved to the new default automatically.
+const OLD_DEFAULTS: { total: number; dist: Record<string, number> }[] = [
+  { total: 20, dist: { "1": 4, "2": 5, "3": 5, "4": 4, "5": 2 } },
+  { total: 50, dist: { "1": 10, "2": 10, "3": 10, "4": 10, "5": 10 } },
+];
 const PRACTICE_DIST: Record<string, number> = { "1": 2, "2": 2, "3": 2, "4": 2, "5": 2 };
 
 export type AutoResult = { state: "working" | "waiting_approval" | "done" | "error"; message: string; progressed: boolean };
@@ -35,13 +38,14 @@ export const autoReady = cache(async () => {
 
 /* ------------------------------- blueprints ------------------------------- */
 
-/** Active level tests still on the old 20-question default get a new 50-question version (history is kept). */
+/** Active level tests still on an earlier default get a new 10-question version (history is kept). */
 async function upgradeOldDefaults(admin: Admin, actorId: string) {
-  const { data } = await admin.from("assessment_blueprints").select("*").eq("is_active", true).eq("mode", "standardized").eq("total_questions", 20);
+  const { data } = await admin.from("assessment_blueprints").select("*").eq("is_active", true).eq("mode", "standardized").in("total_questions", OLD_DEFAULTS.map((o) => o.total));
   let n = 0;
   for (const b of data ?? []) {
     const d = b.difficulty_distribution as Record<string, number>;
-    if (Object.keys(OLD_STD_DIST).some((k) => Number(d[k]) !== OLD_STD_DIST[k])) continue;
+    const old = OLD_DEFAULTS.find((o) => o.total === b.total_questions);
+    if (!old || Object.keys(old.dist).some((k) => Number(d[k]) !== old.dist[k])) continue;
     const { data: last } = await admin.from("assessment_blueprints").select("version").eq("skill_id", b.skill_id).eq("proficiency_level", b.proficiency_level).eq("mode", "standardized").order("version", { ascending: false }).limit(1).single();
     await admin.from("assessment_blueprints").update({ is_active: false }).eq("id", b.id);
     const { error } = await admin.from("assessment_blueprints").insert({
