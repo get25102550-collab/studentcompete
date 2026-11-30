@@ -520,3 +520,9 @@ html[data-locale="en"]:not([data-i18n-ready]) body { visibility: hidden; }
 .sc-topnav a:has(> .sc-wordmark) { text-decoration: none; }
 /* Phone: a full-width 3:4 poster fills the screen; show a wide crop instead. */
 @media (max-width: 599px) { .sc-comp > .sc-comp__poster { aspect-ratio: 16 / 9; } }
+.legal-doc { gap: 28px; }
+.legal-doc__head { padding-bottom: 20px; border-bottom: 1px solid var(--color-border); }
+.legal-doc__eyebrow { margin: 0; font-weight: 600; letter-spacing: .04em; color: var(--color-primary-text); }
+.legal-doc ul { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+.legal-doc li { line-height: 1.7; }
+.legal-doc__foot { padding-top: 16px; border-top: 1px solid var(--color-border); }
