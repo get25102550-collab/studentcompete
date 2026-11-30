@@ -1,14 +1,13 @@
 import { expect, test } from "@playwright/test";
-import { onboard, signUp, uniq } from "./helpers";
+import { myHandle, onboard, signUp, uniq } from "./helpers";
 
 test("find teammates links to a student's public portfolio", async ({ page, browser }) => {
   const id = uniq().slice(-6);
   await signUp(page, `เพื่อนมีพอร์ต ${id}`, `tm-${id}@example.test`);
   await onboard(page);
-  await page.goto("/settings");
+  const handle = await myHandle(page);
   await page.getByRole("switch", { name: /^ให้นักเรียนคนอื่นค้นหาโปรไฟล์ของฉันได้/ }).click();
   await page.getByRole("switch", { name: /^เปิด portfolio สาธารณะ/ }).click();
-  await page.locator('input[name="public_handle"]').fill(`tm-${id}`);
   await page.getByRole("button", { name: "บันทึก", exact: true }).first().click();
   await expect(page.getByText("บันทึกการตั้งค่าความเป็นส่วนตัวแล้ว")).toBeVisible();
 
@@ -18,7 +17,7 @@ test("find teammates links to a student's public portfolio", async ({ page, brow
   await onboard(other);
   await other.goto(`/teams/teammates?q=${encodeURIComponent(`เพื่อนมีพอร์ต ${id}`)}`);
   const card = other.locator("article", { hasText: `เพื่อนมีพอร์ต ${id}` });
-  await expect(card.getByRole("link", { name: "ดู portfolio ฉบับเต็ม" })).toHaveAttribute("href", `/p/tm-${id}`);
+  await expect(card.getByRole("link", { name: "ดู portfolio ฉบับเต็ม" })).toHaveAttribute("href", `/p/${handle}`);
 
   // A team owner can invite a discoverable student.
   await other.goto("/teams/new");

@@ -29,7 +29,8 @@ test("one account per person: same name or same email is refused", async ({ page
 
   // Same name, different spacing and case, different email
   await page.goto("/signup");
-  await page.getByLabel("ชื่อ-นามสกุล").fill(`  ${person.name.toUpperCase().replace(" ", "   ")} `);
+  await page.getByLabel("ชื่อ-นามสกุล (ภาษาไทย)").fill(`  ${person.name.toUpperCase().replace(" ", "   ")} `);
+  await page.getByLabel("ชื่อ-นามสกุล (ภาษาอังกฤษ)").fill("Second Person");
   await page.getByLabel("อีเมล").fill(`two-${id}@example.test`);
   await page.getByLabel("รหัสผ่าน").fill(PASSWORD);
   await page.locator('input[name="accept"]').check();
@@ -38,7 +39,7 @@ test("one account per person: same name or same email is refused", async ({ page
   await expect(page).toHaveURL(/\/signup/);
 
   // Same email, different name
-  await page.getByLabel("ชื่อ-นามสกุล").fill(`คนใหม่ ${id.slice(-6)}`);
+  await page.getByLabel("ชื่อ-นามสกุล (ภาษาไทย)").fill(`คนใหม่ ${id.slice(-6)}`);
   await page.getByLabel("อีเมล").fill(person.email);
   await page.getByLabel("รหัสผ่าน").fill(PASSWORD);
   await page.locator('input[name="accept"]').check();

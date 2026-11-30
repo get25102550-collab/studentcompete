@@ -9,7 +9,7 @@ import { list, onboardingStep1, onboardingStep2, onboardingStep3, str } from "@/
 export async function saveStep1(_: ActionState, fd: FormData): Promise<ActionState> {
   const user = await requireUser();
   const parsed = onboardingStep1.safeParse({
-    full_name: str(fd, "full_name"), education_level: str(fd, "education_level") || undefined,
+    full_name: str(fd, "full_name"), full_name_en: str(fd, "full_name_en"), education_level: str(fd, "education_level") || undefined,
     institution: str(fd, "institution"), faculty: str(fd, "faculty"), academic_year: str(fd, "academic_year") || undefined,
   });
   if (!parsed.success) return { fieldErrors: fieldErrorsFrom(parsed.error) };

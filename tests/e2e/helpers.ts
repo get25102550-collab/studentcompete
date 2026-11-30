@@ -3,9 +3,19 @@ import { expect, type Page } from "@playwright/test";
 export const PASSWORD = "Journey-pass-123";
 export const uniq = () => `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 
+/** A Latin-letter English name derived from the email, so each test user gets its own. */
+export const englishName = (email: string) => `Test ${email.split("@")[0].replace(/[^a-z]/gi, "").slice(0, 20) || "user"}`;
+
+/** The portfolio link name the system generated for the signed-in user (shown on /settings). */
+export async function myHandle(page: Page) {
+  await page.goto("/settings");
+  return (await page.locator('[data-testid="public-handle"]').innerText()).trim();
+}
+
 export async function signUp(page: Page, name: string, email: string) {
   await page.goto("/signup");
-  await page.getByLabel("ชื่อ-นามสกุล").fill(name);
+  await page.getByLabel("ชื่อ-นามสกุล (ภาษาไทย)").fill(name);
+  await page.getByLabel("ชื่อ-นามสกุล (ภาษาอังกฤษ)").fill(englishName(email));
   await page.getByLabel("อีเมล").fill(email);
   await page.getByLabel("รหัสผ่าน").fill(PASSWORD);
   await page.locator('input[name="accept"]').check();

@@ -9,13 +9,14 @@ import { fieldErrorsFrom, friendlyDbError, type ActionState } from "@/lib/action
 import { bool, newPasswordSchema, privacySchema, str } from "@/lib/validation";
 
 export async function updatePrivacy(_: ActionState, fd: FormData): Promise<ActionState> {
-  const { user } = await requireOnboardedUser();
-  const parsed = privacySchema.safeParse({ is_discoverable: bool(fd, "is_discoverable"), portfolio_public: bool(fd, "portfolio_public"), show_skills_public: bool(fd, "show_skills_public"), public_handle: str(fd, "public_handle") });
+  const { user, profile } = await requireOnboardedUser();
+  const parsed = privacySchema.safeParse({ is_discoverable: bool(fd, "is_discoverable"), portfolio_public: bool(fd, "portfolio_public"), show_skills_public: bool(fd, "show_skills_public") });
   if (!parsed.success) return { fieldErrors: fieldErrorsFrom(parsed.error) };
-  if (parsed.data.portfolio_public && !parsed.data.public_handle) return { fieldErrors: { public_handle: "ตั้งชื่อลิงก์ก่อนเปิด portfolio สาธารณะ" } };
+  // The link name is generated from the English name (database trigger), never typed.
+  if (parsed.data.portfolio_public && !profile.public_handle) return { fieldErrors: { public_handle: "เพิ่มชื่อภาษาอังกฤษที่หน้าโปรไฟล์ก่อน ระบบจะสร้างลิงก์ให้อัตโนมัติ" } };
   const supabase = await createClient();
   const { error } = await supabase.from("profiles").update(parsed.data).eq("id", user.id);
-  if (error) return error.code === "23505" ? { fieldErrors: { public_handle: "ชื่อลิงก์นี้มีคนใช้แล้ว" } } : { error: friendlyDbError(error) };
+  if (error) return { error: friendlyDbError(error) };
   revalidatePath("/", "layout");
   return { ok: true, message: "บันทึกการตั้งค่าความเป็นส่วนตัวแล้ว" };
 }

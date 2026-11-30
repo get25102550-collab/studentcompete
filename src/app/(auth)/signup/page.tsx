@@ -15,8 +15,11 @@ export default function SignUpPage() {
         <p className="sc-secondary" style={{ margin: 0 }}>มีบัญชีแล้ว? <Link href="/login">เข้าสู่ระบบ</Link></p>
       </div>
       <ActionForm action={signUp} className="stack" refreshOnSuccess={false}>
-        <Field label="ชื่อ-นามสกุล" htmlFor="full_name" name="full_name" required>
-          <TextInput id="full_name" name="full_name" autoComplete="name" icon={UserRound} maxLength={120} required />
+        <Field label="ชื่อ-นามสกุล (ภาษาไทย)" htmlFor="full_name" name="full_name" required>
+          <TextInput id="full_name" name="full_name" autoComplete="name" icon={UserRound} maxLength={120} placeholder="สมชาย ใจดี" required />
+        </Field>
+        <Field label="ชื่อ-นามสกุล (ภาษาอังกฤษ)" htmlFor="full_name_en" name="full_name_en" required hint="ใช้สร้างลิงก์ portfolio ของคุณ เช่น Somchai Jaidee จะได้ลิงก์ somchai-j">
+          <TextInput id="full_name_en" name="full_name_en" autoComplete="off" lang="en" icon={UserRound} maxLength={120} placeholder="Somchai Jaidee" required />
         </Field>
         <Field label="อีเมล" htmlFor="email" name="email" required>
           <TextInput id="email" name="email" type="email" autoComplete="email" icon={Mail} placeholder="name@school.ac.th" required />

@@ -13,10 +13,10 @@ test("switches between Thai and English and remembers the choice", async ({ page
 
   // Choice is kept across pages.
   await page.goto("/signup");
-  await expect(page.getByLabel("Full name")).toBeVisible();
+  await expect(page.getByLabel("Full name (Thai)")).toBeVisible();
 
   await page.getByRole("button", { name: "เปลี่ยนเป็นภาษาไทย" }).click();
-  await expect(page.getByLabel("ชื่อ-นามสกุล")).toBeVisible();
+  await expect(page.getByLabel("ชื่อ-นามสกุล (ภาษาไทย)")).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "th");
 
   expect(errors).toEqual([]);

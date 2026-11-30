@@ -1359,11 +1359,23 @@ export const EN_EXACT: Record<string, string> = {
  "การแข่งขันทุกประเภท ยกเว้นการสอบแข่งขันที่วัดด้วยข้อสอบอย่างเดียว": "Any competition except those judged by an exam alone",
  "การสอบแข่งขันที่วัดด้วยข้อสอบ เช่น สอบโอลิมปิกวิชาการ สอบชิงทุน": "Exam-based competitions, such as academic olympiads or scholarship exams",
  "ผลงานที่ไม่ใช่การแข่งขัน เช่น โครงงานวิชาการ งานวิจัย งานอาสา": "Work outside competitions, such as academic projects, research or volunteering",
- "เอกสารหรือหลักฐานที่แสดงว่ามีทักษะนั้นจริง": "Documents or proof that show you have the skill"
+ "เอกสารหรือหลักฐานที่แสดงว่ามีทักษะนั้นจริง": "Documents or proof that show you have the skill",
+ "ชื่อ-นามสกุล (ภาษาไทย)": "Full name (Thai)",
+ "ชื่อ-นามสกุล (ภาษาอังกฤษ)": "Full name (English)",
+ "ใช้สร้างลิงก์ portfolio ของคุณ เช่น Somchai Jaidee จะได้ลิงก์ somchai-j": "Used to create your portfolio link, e.g. Somchai Jaidee gets somchai-j",
+ "กรอกชื่อ-นามสกุลภาษาอังกฤษ": "Enter your full name in English",
+ "ใช้ตัวอักษรภาษาอังกฤษเท่านั้น เช่น Somchai Jaidee": "Use English letters only, e.g. Somchai Jaidee",
+ "ลิงก์ portfolio": "Portfolio link",
+ "(สร้างจากชื่อภาษาอังกฤษโดยอัตโนมัติ)": "(created automatically from your English name)",
+ "ระบบจะสร้างลิงก์ให้อัตโนมัติจากชื่อภาษาอังกฤษ": "Your link is created automatically from your English name",
+ "เพิ่มชื่อภาษาอังกฤษที่หน้าโปรไฟล์": "Add your English name on the profile page",
+ "เพิ่มชื่อภาษาอังกฤษที่หน้าโปรไฟล์ก่อน ระบบจะสร้างลิงก์ให้อัตโนมัติ": "Add your English name on the profile page first. Your link will be created automatically",
+ "สมชาย ใจดี": "Somchai Jaidee"
 };
 
 /** Templates: {} is a value (number, name, date). Longest literal text first. */
 export const EN_PATTERNS: [string, string][] = [
+  ["ลิงก์ portfolio ของคุณคือ /p/{} และจะไม่เปลี่ยนตามชื่อ", "Your portfolio link is /p/{} and does not change with your name"],
   ["ใช้ AI วิเคราะห์ไฟล์ได้ {} ครั้งต่อชั่วโมง ลองใหม่ภายหลัง", "AI file analysis is limited to {} runs per hour. Try again later"],
   ["ไฟล์ {} ไม่รองรับ ใช้ได้เฉพาะ PDF, JPG, PNG หรือ WebP", "The file {} is not supported. Use PDF, JPG, PNG or WebP"],
   ["PDF หรือรูปภาพ สูงสุด {} ไฟล์ ไฟล์ละไม่เกิน 10 MB รวมไม่เกิน 14 MB", "PDF or images, up to {} files, 10 MB each, 14 MB in total"],

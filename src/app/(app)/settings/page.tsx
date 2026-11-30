@@ -27,8 +27,10 @@ export default async function SettingsPage() {
           <Switch name="portfolio_public" defaultChecked={p.portfolio_public} label="เปิด portfolio สาธารณะ"
             description="ทุกคนที่มีลิงก์เห็นเฉพาะรายการที่คุณตั้งเป็น “แสดงต่อสาธารณะ” ไม่แสดงอีเมล" />
           <Switch name="show_skills_public" defaultChecked={p.show_skills_public} label="แสดงระดับทักษะที่ประเมินแล้วใน portfolio สาธารณะ" />
-          <Field label="ชื่อลิงก์ portfolio" name="public_handle" hint="a-z, 0-9 และ - ความยาว 3–31 ตัว เช่น nicha-w">
-            <TextInput name="public_handle" defaultValue={p.public_handle ?? ""} maxLength={31} placeholder="nicha-w" />
+          <Field label="ลิงก์ portfolio" name="public_handle">
+            {p.public_handle
+              ? <p className="sc-body-sm" style={{ margin: 0, overflowWrap: "anywhere" }}>studentcompete.online/p/<strong data-no-translate data-testid="public-handle">{p.public_handle}</strong> <span className="sc-muted">(สร้างจากชื่อภาษาอังกฤษโดยอัตโนมัติ)</span></p>
+              : <p className="sc-body-sm sc-muted" style={{ margin: 0 }}>ระบบจะสร้างลิงก์ให้อัตโนมัติจากชื่อภาษาอังกฤษ <Link href="/profile">เพิ่มชื่อภาษาอังกฤษที่หน้าโปรไฟล์</Link></p>}
           </Field>
           <FormMessage />
           <div><SubmitButton icon={ShieldCheck}>บันทึก</SubmitButton></div>

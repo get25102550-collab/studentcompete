@@ -1,5 +1,5 @@
 import { expect, test, type Browser } from "@playwright/test";
-import { PASSWORD, login, logout, onboard, signUp, uniq } from "./helpers";
+import { PASSWORD, login, logout, myHandle, onboard, signUp, uniq } from "./helpers";
 
 const id = uniq();
 const owner = { name: `เจ้าของทีม ทดสอบ ${id.slice(-5)}`, email: `owner-${id}@example.test` };
@@ -138,10 +138,9 @@ test("journey 5: build a portfolio, publish it and view it anonymously", async (
   await page.getByRole("button", { name: "เพิ่มโครงการ" }).click();
   await expect(page.getByRole("heading", { name: "โครงการลับ" })).toBeVisible();
 
-  const handle = `e2e-${id}`.slice(0, 31).toLowerCase();
-  await page.goto("/settings");
+  const handle = await myHandle(page);
+  expect(handle).toMatch(/^test-?[a-z0-9-]*$/);
   await page.getByRole("switch", { name: /เปิด portfolio สาธารณะ/ }).check();
-  await page.getByLabel("ชื่อลิงก์ portfolio").fill(handle);
   await page.getByRole("button", { name: "บันทึก" }).first().click();
   await expect(page.getByText("บันทึกการตั้งค่าความเป็นส่วนตัวแล้ว")).toBeVisible();
 

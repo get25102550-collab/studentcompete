@@ -23,7 +23,10 @@ export default async function ProfilePage() {
       <TwoCol side={340}>
         <Card>
           <ActionForm action={updateProfile} className="stack">
-            <Field label="ชื่อ-นามสกุล" name="full_name" required><TextInput name="full_name" defaultValue={p.full_name ?? ""} maxLength={120} /></Field>
+            <Field label="ชื่อ-นามสกุล (ภาษาไทย)" name="full_name" required><TextInput name="full_name" defaultValue={p.full_name ?? ""} maxLength={120} /></Field>
+            <Field label="ชื่อ-นามสกุล (ภาษาอังกฤษ)" name="full_name_en" required hint={p.public_handle ? `ลิงก์ portfolio ของคุณคือ /p/${p.public_handle} และจะไม่เปลี่ยนตามชื่อ` : "ใช้สร้างลิงก์ portfolio ของคุณ เช่น Somchai Jaidee จะได้ลิงก์ somchai-j"}>
+              <TextInput name="full_name_en" defaultValue={p.full_name_en ?? ""} lang="en" maxLength={120} placeholder="Somchai Jaidee" />
+            </Field>
             <Field label="ระดับการศึกษา" name="education_level" required>
               <CardChoice name="education_level" defaultValue={p.education_level ?? undefined} options={[
                 { value: "high_school", title: "นักเรียนมัธยม", icon: School }, { value: "university", title: "นักศึกษามหาวิทยาลัย", icon: GraduationCap },

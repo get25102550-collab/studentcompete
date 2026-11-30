@@ -36,8 +36,11 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
           {step === 1 && (
             <ActionForm action={saveStep1} className="stack" refreshOnSuccess={false}>
               <div className="stack-sm"><h1 className="sc-h2">ข้อมูลพื้นฐาน</h1><p className="sc-secondary" style={{ margin: 0 }}>ใช้ปรับคำแนะนำให้เหมาะกับระดับการศึกษาของคุณ</p></div>
-              <Field label="ชื่อ-นามสกุล" htmlFor="full_name" name="full_name" required>
+              <Field label="ชื่อ-นามสกุล (ภาษาไทย)" htmlFor="full_name" name="full_name" required>
                 <TextInput id="full_name" name="full_name" defaultValue={p.full_name ?? ""} icon={UserRound} maxLength={120} />
+              </Field>
+              <Field label="ชื่อ-นามสกุล (ภาษาอังกฤษ)" htmlFor="full_name_en" name="full_name_en" required hint="ใช้สร้างลิงก์ portfolio ของคุณ เช่น Somchai Jaidee จะได้ลิงก์ somchai-j">
+                <TextInput id="full_name_en" name="full_name_en" defaultValue={p.full_name_en ?? ""} lang="en" icon={UserRound} maxLength={120} placeholder="Somchai Jaidee" />
               </Field>
               <Field label="ระดับการศึกษา" name="education_level" required>
                 <CardChoice name="education_level" defaultValue={p.education_level ?? undefined} options={[

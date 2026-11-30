@@ -29,8 +29,16 @@ export const passwordSchema = z
   .regex(/[A-Za-z]/, "ต้องมีตัวอักษรอย่างน้อย 1 ตัว")
   .regex(/[0-9]/, "ต้องมีตัวเลขอย่างน้อย 1 ตัว");
 
+/** English name, used for the portfolio link name (e.g. "Varongwet Thongjamroon" -> varongwet-t). */
+export const fullNameEn = z
+  .string()
+  .trim()
+  .transform((v) => v.replace(/\s+/g, " "))
+  .pipe(z.string().min(2, "กรอกชื่อ-นามสกุลภาษาอังกฤษ").max(120, "ไม่เกิน 120 ตัวอักษร").regex(/^[A-Za-z][A-Za-z .'-]*$/, "ใช้ตัวอักษรภาษาอังกฤษเท่านั้น เช่น Somchai Jaidee"));
+
 export const signUpSchema = z.object({
   full_name: z.string().trim().min(1, "กรอกชื่อ-นามสกุล").max(120),
+  full_name_en: fullNameEn,
   email: emailSchema,
   password: passwordSchema,
   accept: z.literal("on", { error: "กรุณายอมรับข้อกำหนดและนโยบายความเป็นส่วนตัว" }),
@@ -44,6 +52,7 @@ export const newPasswordSchema = z
 export const onboardingStep1 = z
   .object({
     full_name: z.string().trim().min(1, "กรอกชื่อ-นามสกุล").max(120),
+    full_name_en: fullNameEn,
     education_level: z.enum(["high_school", "university"], { error: "เลือกระดับการศึกษา" }),
     institution: z.string().trim().min(2, "กรอกชื่อโรงเรียนหรือมหาวิทยาลัย").max(160),
     faculty: optionalText(160),
@@ -85,13 +94,6 @@ export const privacySchema = z.object({
   is_discoverable: z.boolean(),
   portfolio_public: z.boolean(),
   show_skills_public: z.boolean(),
-  public_handle: z
-    .string()
-    .trim()
-    .toLowerCase()
-    .transform((v) => (v === "" ? null : v))
-    .nullable()
-    .refine((v) => v == null || /^[a-z0-9][a-z0-9-]{2,30}$/.test(v), "ใช้ a-z, 0-9 และ - ความยาว 3–31 ตัว ขึ้นต้นด้วยตัวอักษรหรือตัวเลข"),
 });
 
 export const selfSkillSchema = z.object({

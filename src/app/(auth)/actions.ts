@@ -34,7 +34,7 @@ function authMessage(msg: string): string {
 }
 
 export async function signUp(_: ActionState, fd: FormData): Promise<ActionState> {
-  const parsed = signUpSchema.safeParse({ full_name: str(fd, "full_name"), email: str(fd, "email"), password: str(fd, "password"), accept: fd.get("accept") ?? undefined });
+  const parsed = signUpSchema.safeParse({ full_name: str(fd, "full_name"), full_name_en: str(fd, "full_name_en"), email: str(fd, "email"), password: str(fd, "password"), accept: fd.get("accept") ?? undefined });
   if (!parsed.success) return { fieldErrors: fieldErrorsFrom(parsed.error) };
   const blocked = await guard(fd, (ip) => [["signup_ip", ip]]);
   if (blocked) return { error: blocked };
@@ -44,7 +44,7 @@ export async function signUp(_: ActionState, fd: FormData): Promise<ActionState>
   const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
-    options: { data: { full_name: parsed.data.full_name }, emailRedirectTo: `${SITE_URL}/auth/callback?next=/onboarding` },
+    options: { data: { full_name: parsed.data.full_name, full_name_en: parsed.data.full_name_en }, emailRedirectTo: `${SITE_URL}/auth/callback?next=/onboarding` },
   });
   if (error) {
     const m = authMessage(error.message);

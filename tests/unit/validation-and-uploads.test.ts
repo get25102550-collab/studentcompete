@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { onboardingStep1, privacySchema, signUpSchema, taskSchema } from "@/lib/validation";
+import { fullNameEn, onboardingStep1, privacySchema, signUpSchema, taskSchema } from "@/lib/validation";
 import { validateUpload } from "@/lib/uploads";
 import { planLearningPath } from "@/lib/domain/learning-path";
 import { safeNext as safeRedirect } from "@/lib/safe-redirect";
@@ -10,12 +10,18 @@ describe("validation", () => {
     expect(signUpSchema.safeParse({ full_name: "A", email: "a@b.co", password: "goodpass1", accept: undefined }).success).toBe(false);
   });
   it("high school year must be 1–6", () => {
-    expect(onboardingStep1.safeParse({ full_name: "A", education_level: "high_school", institution: "School", faculty: "", academic_year: "7" }).success).toBe(false);
-    expect(onboardingStep1.safeParse({ full_name: "A", education_level: "high_school", institution: "School", faculty: "", academic_year: "5" }).success).toBe(true);
+    expect(onboardingStep1.safeParse({ full_name: "A", full_name_en: "Ann B", education_level: "high_school", institution: "School", faculty: "", academic_year: "7" }).success).toBe(false);
+    expect(onboardingStep1.safeParse({ full_name: "A", full_name_en: "Ann B", education_level: "high_school", institution: "School", faculty: "", academic_year: "5" }).success).toBe(true);
   });
-  it("public handle format", () => {
-    expect(privacySchema.safeParse({ is_discoverable: false, portfolio_public: true, show_skills_public: false, public_handle: "Bad Handle!" }).success).toBe(false);
-    expect(privacySchema.safeParse({ is_discoverable: false, portfolio_public: true, show_skills_public: false, public_handle: "nicha-w" }).success).toBe(true);
+  it("privacy settings never take a link name from the form (it is generated)", () => {
+    const r = privacySchema.safeParse({ is_discoverable: false, portfolio_public: true, show_skills_public: false, public_handle: "someone-else" });
+    expect(r.success && "public_handle" in r.data).toBe(false);
+  });
+  it("English name: Latin letters only, spaces tidied", () => {
+    expect(fullNameEn.safeParse("สมชาย ใจดี").success).toBe(false);
+    expect(fullNameEn.safeParse("x").success).toBe(false);
+    expect(fullNameEn.parse("  Varongwet   Thongjamroon ")).toBe("Varongwet Thongjamroon");
+    expect(fullNameEn.safeParse("Mary-Jane O'Neil").success).toBe(true);
   });
   it("task ids must be UUIDs (no trusting arbitrary client ids)", () => {
     expect(taskSchema.safeParse({ team_id: "1 OR 1=1", title: "Do it" }).success).toBe(false);

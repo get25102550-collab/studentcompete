@@ -9,7 +9,7 @@ import { validateUpload } from "@/lib/uploads";
 export async function updateProfile(_: ActionState, fd: FormData): Promise<ActionState> {
   const { user } = await requireOnboardedUser();
   const parsed = profileSchema.safeParse({
-    full_name: str(fd, "full_name"), education_level: str(fd, "education_level"), institution: str(fd, "institution"), faculty: str(fd, "faculty"),
+    full_name: str(fd, "full_name"), full_name_en: str(fd, "full_name_en"), education_level: str(fd, "education_level"), institution: str(fd, "institution"), faculty: str(fd, "faculty"),
     academic_year: str(fd, "academic_year"), bio: str(fd, "bio"), learning_goals: str(fd, "learning_goals"), interests: list(fd, "interests"),
     skills_to_develop: list(fd, "skills_to_develop"), career_interests: list(fd, "career_interests"), competition_categories: list(fd, "competition_categories"),
     team_preference: str(fd, "team_preference"), experience_level: str(fd, "experience_level"),

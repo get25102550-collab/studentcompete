@@ -533,3 +533,19 @@ html[data-locale="en"]:not([data-i18n-ready]) body { visibility: hidden; }
 .qb-choice{display:flex;gap:8px;padding:6px 10px;border-radius:8px;border:1px solid var(--color-border)}
 .qb-choice--key{border-color:var(--color-success);background:var(--color-success-subtle)}
 .qb-choice--wrong{border-color:var(--color-error);background:var(--color-error-subtle)}
+
+/* Public portfolio (/p/[handle]): long names, URLs and team names wrap instead of spilling out of cards. */
+.pub-portfolio { overflow-wrap: anywhere; }
+.pub-portfolio .sc-card, .pub-portfolio .sc-card > * { min-width: 0; }
+.pub-head { flex-direction: row !important; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+.pub-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: start; }
+.pub-grid--skills { gap: 4px 24px; }
+.pub-skill { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; min-width: 0; }
+.pub-skill > span:first-child { min-width: 0; }
+.pub-skill > :last-child { flex: none; }
+.pub-row-text { flex: 1 1 200px; min-width: 0; }
+.pub-title { display: inline-flex; gap: 8px; align-items: center; }
+.pub-link { display: inline-flex; gap: 4px; align-items: center; width: fit-content; }
+.pub-links { gap: 12px; }
+.pub-links a { display: inline-flex; gap: 4px; align-items: center; }
+.pub-portfolio .sc-card__head + .list-row { border-top: 0; padding-top: 0; }
