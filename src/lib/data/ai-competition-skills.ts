@@ -68,18 +68,28 @@ export async function getAiSuggestedSkills(competitionId: string, opts: { compet
  */
 export async function analyseMissingSkills(admin: AiDb, max: number, gapMs = 0) {
   const actor = await systemActor(admin);
-  if (!actor || !aiConfigured()) return { analysed: 0, left: 0, stuck: [] as { id: string; rows: string }[] };
+  if (!actor || !aiConfigured()) return { analysed: 0, left: 0, restored: 0 };
   const [{ data: comps }, { data: reqs }, { data: sugg }] = await Promise.all([
     admin.from("competitions").select(COMP_AI_COLS).eq("is_published", true).order("deadline", { ascending: true, nullsFirst: false }),
     admin.from("competition_requirements").select("competition_id"),
-    admin.from("competition_skill_suggestions").select("competition_id,status,skill_id"),
+    admin.from("competition_skill_suggestions").select("competition_id,status,skill_id,required_level"),
   ]);
   const done = new Set([...(reqs ?? []), ...(sugg ?? [])].map((r) => r.competition_id));
+  // Repair: skills an admin approved but that are missing from the requirements (a competition
+  // form opened before the approval and saved afterwards used to wipe them). Restore them.
   const hasReq = new Set((reqs ?? []).map((r) => r.competition_id));
-  const stuck = (comps ?? []).filter((c) => !hasReq.has(c.id) && done.has(c.id)).map((c) => ({
-    id: c.id.slice(0, 8),
-    rows: (sugg ?? []).filter((r) => r.competition_id === c.id).map((r) => `${r.status}:${r.skill_id ?? "new"}`).join(","),
-  }));
+  let restored = 0;
+  for (const c of comps ?? []) {
+    if (hasReq.has(c.id)) continue;
+    const approved = new Map<number, number>();
+    for (const r of sugg ?? []) if (r.competition_id === c.id && r.status === "approved" && r.skill_id != null) approved.set(r.skill_id, r.required_level);
+    if (!approved.size) continue;
+    const { error } = await admin.from("competition_requirements").upsert(
+      [...approved].slice(0, 10).map(([skill_id, required_level]) => ({ competition_id: c.id, skill_id, required_level })),
+      { onConflict: "competition_id,skill_id" });
+    if (!error) restored++;
+    else console.error("[skills repair]", c.id, error.message);
+  }
   const todo = (comps ?? []).filter((c) => !done.has(c.id));
   let analysed = 0;
   for (const c of todo.slice(0, max)) {
@@ -89,7 +99,7 @@ export async function analyseMissingSkills(admin: AiDb, max: number, gapMs = 0) 
     if (!res.ok) { if (res.reason === "rate_limited") break; continue; }
     analysed++;
   }
-  return { analysed, left: todo.length - analysed, stuck };
+  return { analysed, left: todo.length - analysed, restored };
 }
 
 /** Stored AI suggestions (pending, catalog skills only) for many competitions at once. Never calls the AI. */

@@ -43,7 +43,7 @@ export default async function EditCompetition({ params, searchParams }: { params
       {sp.saved && <Alert tone="success">สร้างการแข่งขันแล้ว{suggestions?.length ? " AI เสนอทักษะที่แนะนำไว้ด้านล่าง กดอนุมัติเพื่อใช้คำนวณความพร้อม" : ""}</Alert>}
       {sp.imported && <Alert tone="info" title="สร้างฉบับร่างจากข้อมูลที่ AI ดึงมาแล้ว">ยังไม่เผยแพร่ ตรวจสอบทุกช่องกับเว็บไซต์ทางการ ใส่วันที่ตรวจสอบ แล้วจึงติ๊ก “เผยแพร่”</Alert>}
       <SkillSuggestions competitionId={id} suggestions={suggestions ?? []} current={new Map((reqs ?? []).map((r) => [r.skill_id, r.required_level]))} catalog={catalog.domains} aiReady={aiConfigured()} />
-      <Card><CompetitionForm c={c} reqs={reqs ?? []} catalog={catalog.domains} categories={lists.compCategories} /></Card>
+      <Card><CompetitionForm key={(reqs ?? []).map((r) => `${r.skill_id}:${r.required_level}`).join(",")} c={c} reqs={reqs ?? []} catalog={catalog.domains} categories={lists.compCategories} /></Card>
       <Card title="ลบการแข่งขัน" variant="muted">
         <p className="sc-body-sm sc-secondary" style={{ marginTop: 0 }}>บุ๊กมาร์กของนักเรียนจะหายไป ทีมที่ผูกกับการแข่งขันนี้จะยังอยู่แต่ไม่มีการแข่งขันกำกับ</p>
         <form action={deleteCompetition}><input type="hidden" name="id" value={id} /><ConfirmSubmit icon={Trash2} title="ลบการแข่งขันนี้?" confirmLabel="ลบถาวร">ลบ</ConfirmSubmit></form>

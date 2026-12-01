@@ -52,6 +52,15 @@ export async function saveCompetition(_: ActionState, fd: FormData): Promise<Act
     const { error } = await supabase.from("competition_requirements").insert(reqs.map((r) => ({ ...r, competition_id: cid })));
     if (error) return { error: friendlyDbError(error) };
   }
+  // An approved AI skill the admin has now removed from the form counts as no longer wanted
+  // (the daily job restores approved skills that are missing from the requirements).
+  if (id) {
+    const kept = reqs.map((r) => r.skill_id);
+    let q = supabase.from("competition_skill_suggestions").update({ status: "rejected", decided_by: user.id, decided_at: new Date().toISOString() })
+      .eq("competition_id", cid).eq("status", "approved");
+    if (kept.length) q = q.not("skill_id", "in", `(${kept.join(",")})`);
+    await q;
+  }
   let note = "";
   if (aiConfigured()) {
     const v = await embed(`${row.title}\n${row.category}\n${row.organizer}\n${row.description ?? ""}`);
