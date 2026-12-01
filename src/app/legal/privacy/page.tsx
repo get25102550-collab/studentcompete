@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: "StudentCompete เก็บ ใช้ และดูแลข้อมูลส่วนบุคคลของผู้ใช้อย่างไร และผู้ใช้มีสิทธิ์อะไรบ้าง",
 };
 
-type Section = { title: string; paras?: string[]; items?: string[]; after?: string[] };
+type Section = { title: string; paras?: string[]; items?: string[]; after?: string[]; email?: string };
 
 const SECTIONS: Section[] = [
   {
@@ -104,6 +104,7 @@ const SECTIONS: Section[] = [
   {
     title: "13. ติดต่อเรา",
     paras: ["หากมีคำถามเกี่ยวกับนโยบายนี้ หรือต้องการใช้สิทธิ์ของคุณ ติดต่อทีมผู้ดูแล StudentCompete"],
+    email: "studentcompete@gmail.com",
   },
 ];
 
@@ -121,6 +122,7 @@ export default function Privacy() {
           {s.paras?.map((p) => <p key={p}>{p}</p>)}
           {s.items && <ul>{s.items.map((i) => <li key={i}>{i}</li>)}</ul>}
           {s.after?.map((p) => <p key={p}>{p}</p>)}
+          {s.email && <p>อีเมล: <a href={`mailto:${s.email}`}>{s.email}</a></p>}
         </section>
       ))}
       <p className="sc-body-sm sc-muted legal-doc__foot">ดูเพิ่มเติม: <Link href="/legal/terms">ข้อกำหนดการใช้งาน</Link></p>

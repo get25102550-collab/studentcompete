@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: "ข้อตกลงการใช้งาน StudentCompete สิทธิ์และหน้าที่ของผู้ใช้ การใช้ AI ข้อมูลการแข่งขัน และการลบบัญชี",
 };
 
-type Section = { title: string; paras?: string[]; items?: string[]; after?: string[] };
+type Section = { title: string; paras?: string[]; items?: string[]; after?: string[]; email?: string };
 
 const SECTIONS: Section[] = [
   {
@@ -132,6 +132,7 @@ const SECTIONS: Section[] = [
     paras: [
       "หากมีคำถามเกี่ยวกับข้อกำหนดนี้ ติดต่อทีมผู้ดูแล StudentCompete",
     ],
+    email: "studentcompete@gmail.com",
   },
 ];
 
@@ -149,6 +150,7 @@ export default function Terms() {
           {s.paras?.map((p) => <p key={p}>{p}</p>)}
           {s.items && <ul>{s.items.map((i) => <li key={i}>{i}</li>)}</ul>}
           {s.after?.map((p) => <p key={p}>{p}</p>)}
+          {s.email && <p>อีเมล: <a href={`mailto:${s.email}`}>{s.email}</a></p>}
         </section>
       ))}
       <p className="sc-body-sm sc-muted legal-doc__foot">ดูเพิ่มเติม: <Link href="/legal/privacy">นโยบายความเป็นส่วนตัว</Link></p>
