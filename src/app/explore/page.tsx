@@ -77,7 +77,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
       {rows.some((r) => r.is_sample) && <Alert tone="warning" title="มีข้อมูลตัวอย่าง">รายการที่ติดป้าย &quot;ตัวอย่างสมมติ&quot; ใช้สำหรับทดสอบระบบเท่านั้น ไม่ใช่การแข่งขันจริง</Alert>}
       <p className="sc-body-sm sc-muted" style={{ margin: 0 }} aria-live="polite">พบ {items.length} รายการ</p>
       {items.length ? (
-        <Grid min={240}>
+        <Grid min={280}>
           {items.map(({ c, status }) => {
             const d = describeCompetition(c);
             return <CompetitionCard key={c.id} href={`/explore/${c.id}`} title={c.title} organizer={c.organizer} category={c.category} status={status} deadline={d.deadline}

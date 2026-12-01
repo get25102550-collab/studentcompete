@@ -11,7 +11,7 @@ export default function Loading() {
       <SearchBarSkeleton />
       <ChipsSkeleton rows={[8, 6]} />
       <SkelText cls="sc-body-sm" width={90} />
-      <Grid min={240}>{Array.from({ length: 8 }, (_, i) => <CompetitionCardSkeleton key={i} metaLines={4} />)}</Grid>
+      <Grid min={280}>{Array.from({ length: 8 }, (_, i) => <CompetitionCardSkeleton key={i} metaLines={4} />)}</Grid>
     </PageSkeleton>
   );
 }

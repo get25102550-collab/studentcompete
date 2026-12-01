@@ -34,7 +34,7 @@ export default async function MatchesPage() {
           <section key={s.type} className="stack" data-reveal>
             <SectionTitle>{s.title} <span className="sc-body-sm sc-muted" style={{ fontWeight: 400 }}>({list.length})</span></SectionTitle>
             <p className="sc-body-sm sc-secondary" style={{ margin: "-8px 0 0" }}>{s.desc}</p>
-            <Grid min={240}>
+            <Grid min={280}>
               {list.map(({ c, m }) => {
                 const d = describeCompetition(c);
                 return <CompetitionCard key={c.id} href={`/competitions/${c.id}`} title={c.title} organizer={c.organizer} category={c.category} status={m.status} deadline={d.deadline}

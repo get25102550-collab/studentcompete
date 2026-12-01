@@ -10,7 +10,7 @@ export default function Loading() {
       <SearchBarSkeleton />
       <ChipsSkeleton rows={[8, 4]} />
       <SkelText cls="sc-body-sm" width={90} />
-      <Grid min={240}>{Array.from({ length: 8 }, (_, i) => <CompetitionCardSkeleton key={i} metaLines={4} actions />)}</Grid>
+      <Grid min={280}>{Array.from({ length: 8 }, (_, i) => <CompetitionCardSkeleton key={i} metaLines={4} actions />)}</Grid>
     </PageSkeleton>
   );
 }

@@ -104,7 +104,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
 
           <SectionTitle action={<LinkButton href="/competitions/matches" variant="ghost" size="sm" iconRight={ArrowRight}>ดูทั้งหมด</LinkButton>}>การแข่งขันที่เหมาะกับคุณ</SectionTitle>
           {matches.length ? (
-            <Grid min={220}>
+            <Grid min={260}>
               {matches.map(({ c, m }) => {
                 const d = describeCompetition(c);
                 return <CompetitionCard key={c.id} href={`/competitions/${c.id}`} title={c.title} organizer={c.organizer} category={c.category} status={m.status}

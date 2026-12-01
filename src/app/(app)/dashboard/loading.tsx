@@ -27,7 +27,7 @@ export default function Loading() {
             <div><SkelButton width={210} /></div>
           </CardSkeleton>
           <SectionTitle action={<LinkButton href="/competitions/matches" variant="ghost" size="sm" iconRight={ArrowRight}>ดูทั้งหมด</LinkButton>}>การแข่งขันที่เหมาะกับคุณ</SectionTitle>
-          <Grid min={220}>{[0, 1, 2].map((i) => <CompetitionCardSkeleton key={i} metaLines={2} />)}</Grid>
+          <Grid min={260}>{[0, 1, 2].map((i) => <CompetitionCardSkeleton key={i} metaLines={2} />)}</Grid>
         </div>
         <div className="stack">
           <CardSkeleton title="ภาพรวมทักษะ" action="button"><ListRowsSkeleton rows={4} secondary={false} trailing="badge" padding="0" divided={false} /></CardSkeleton>
