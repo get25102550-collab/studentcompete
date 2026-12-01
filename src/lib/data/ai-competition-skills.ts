@@ -68,13 +68,18 @@ export async function getAiSuggestedSkills(competitionId: string, opts: { compet
  */
 export async function analyseMissingSkills(admin: AiDb, max: number, gapMs = 0) {
   const actor = await systemActor(admin);
-  if (!actor || !aiConfigured()) return { analysed: 0, left: 0 };
+  if (!actor || !aiConfigured()) return { analysed: 0, left: 0, stuck: [] as { id: string; rows: string }[] };
   const [{ data: comps }, { data: reqs }, { data: sugg }] = await Promise.all([
     admin.from("competitions").select(COMP_AI_COLS).eq("is_published", true).order("deadline", { ascending: true, nullsFirst: false }),
     admin.from("competition_requirements").select("competition_id"),
-    admin.from("competition_skill_suggestions").select("competition_id"),
+    admin.from("competition_skill_suggestions").select("competition_id,status,skill_id"),
   ]);
   const done = new Set([...(reqs ?? []), ...(sugg ?? [])].map((r) => r.competition_id));
+  const hasReq = new Set((reqs ?? []).map((r) => r.competition_id));
+  const stuck = (comps ?? []).filter((c) => !hasReq.has(c.id) && done.has(c.id)).map((c) => ({
+    id: c.id.slice(0, 8),
+    rows: (sugg ?? []).filter((r) => r.competition_id === c.id).map((r) => `${r.status}:${r.skill_id ?? "new"}`).join(","),
+  }));
   const todo = (comps ?? []).filter((c) => !done.has(c.id));
   let analysed = 0;
   for (const c of todo.slice(0, max)) {
@@ -84,7 +89,7 @@ export async function analyseMissingSkills(admin: AiDb, max: number, gapMs = 0) 
     if (!res.ok) { if (res.reason === "rate_limited") break; continue; }
     analysed++;
   }
-  return { analysed, left: todo.length - analysed };
+  return { analysed, left: todo.length - analysed, stuck };
 }
 
 /** Stored AI suggestions (pending, catalog skills only) for many competitions at once. Never calls the AI. */

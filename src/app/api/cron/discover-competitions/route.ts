@@ -66,7 +66,7 @@ export async function GET(req: Request) {
     }
   }
   // Then make sure published competitions with no listed skills have AI suggestions on their pages.
-  const skills = stopped ? { analysed: 0, left: -1 } : await analyseMissingSkills(db, 6, GAP_MS);
+  const skills = stopped ? { analysed: 0, left: -1, stuck: [] } : await analyseMissingSkills(db, 6, GAP_MS);
   const summary = { skills, leads: leads.leads.length, new: fresh.length, added, skipped, closed, failed, waiting: fresh.length - todo.length, stopped };
 
   if (added.length > 0 && admins?.length) {
