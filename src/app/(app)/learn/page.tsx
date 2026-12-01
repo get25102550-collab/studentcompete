@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { ExternalLink, BookOpen } from "@/components/ui/icons";
 import { requireOnboardedUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -9,9 +10,12 @@ import { Alert, EmptyState } from "@/components/ui/feedback";
 import { Grid, Page, PageHeader } from "@/components/ui/page";
 
 export const metadata: Metadata = { title: "แหล่งเรียนรู้" };
+/** Hidden for now (kept for later): turn on and add { href: "/learn", label: "แหล่งเรียนรู้" } back to the menu in nav.ts. */
+const LEARN_ENABLED = false;
 const KIND: Record<string, string> = { course: "คอร์ส", video: "วิดีโอ", article: "บทความ", practice: "แบบฝึก", docs: "เอกสาร" };
 
 export default async function LearnPage({ searchParams }: { searchParams: Promise<{ skill?: string }> }) {
+  if (!LEARN_ENABLED) redirect("/dashboard");
   const sp = await searchParams;
   const { user, profile } = await requireOnboardedUser();
   const supabase = await createClient();

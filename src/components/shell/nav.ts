@@ -7,7 +7,7 @@ export const NAV: NavNode[] = [
     { href: "/competitions", label: "ค้นหาการแข่งขัน" },
     { href: "/competitions/matches", label: "การแข่งขันที่เหมาะกับคุณ" },
     { href: "/camps", label: "ค่ายวิชาการ" },
-    { href: "/learn", label: "แหล่งเรียนรู้" },
+    // "แหล่งเรียนรู้" (/learn) is hidden for now; the page is kept for later. Set LEARN_ENABLED in src/app/(app)/learn/page.tsx too.
   ] },
   { id: "development", label: "การพัฒนาของฉัน", icon: "sprout", children: [
     { href: "/profile", label: "โปรไฟล์นักเรียน" },
