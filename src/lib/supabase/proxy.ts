@@ -55,6 +55,14 @@ export async function updateSession(request: NextRequest) {
     dest.pathname = `${user ? "/competitions" : "/explore"}${(comp ?? pub)![1] ?? ""}`;
     return NextResponse.redirect(dest);
   }
+  // Academic camps work the same way: /camps signed in, /explore/camps for visitors.
+  const camp = pathname.match(/^\/camps(\/[0-9a-f-]{36})?\/?$/i);
+  const pubCamp = pathname.match(/^\/explore\/camps(\/[0-9a-f-]{36})?\/?$/i);
+  if ((!user && camp) || (user && pubCamp)) {
+    const dest = request.nextUrl.clone();
+    dest.pathname = `${user ? "/camps" : "/explore/camps"}${(camp ?? pubCamp)![1] ?? ""}`;
+    return NextResponse.redirect(dest);
+  }
   if (!user && !isPublic(pathname)) {
     const login = request.nextUrl.clone();
     login.pathname = pathname.startsWith("/admin") ? "/admin/login" : "/login";

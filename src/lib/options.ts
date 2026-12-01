@@ -10,6 +10,7 @@ export const CAREERS = [
   "นักพัฒนาซอฟต์แวร์", "นักวิทยาศาสตร์ข้อมูล", "วิศวกร", "นักออกแบบ", "นักวิจัย", "ผู้ประกอบการ", "แพทย์และสาธารณสุข", "ครูและการศึกษา", "ยังไม่แน่ใจ",
 ];
 export const COMP_CATEGORIES = ["Data & AI", "Programming", "Innovation", "Academic", "Design", "Robotics", "Business", "Science", "Social Impact"];
+export const CAMP_CATEGORIES = ["วิทยาศาสตร์", "คณิตศาสตร์", "คอมพิวเตอร์และ AI", "วิศวกรรมศาสตร์", "แพทย์และสุขภาพ", "สถาปัตย์และการออกแบบ", "ธุรกิจและเศรษฐศาสตร์", "ภาษาและมนุษยศาสตร์", "สังคมศาสตร์และกฎหมาย", "สิ่งแวดล้อม", "อื่น ๆ"];
 export const FORMAT_LABEL = { online: "ออนไลน์", onsite: "ออนไซต์", hybrid: "ไฮบริด" } as const;
 export const COMP_FORMAT_LABEL = { individual: "แข่งเดี่ยว", team: "แข่งเป็นทีม", either: "เดี่ยวหรือทีม" } as const;
 export const EDU_LABEL = { high_school: "นักเรียนมัธยม", university: "นักศึกษามหาวิทยาลัย" } as const;

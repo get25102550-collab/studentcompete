@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = [
     { url: PUBLIC_BASE_URL, lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: `${PUBLIC_BASE_URL}/explore`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
+    { url: `${PUBLIC_BASE_URL}/explore/camps`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${PUBLIC_BASE_URL}/legal/terms`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${PUBLIC_BASE_URL}/legal/privacy`, changeFrequency: "yearly", priority: 0.2 },
   ];
@@ -32,6 +33,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
     for (const c of data ?? []) {
       pages.push({ url: `${PUBLIC_BASE_URL}/explore/${c.id}`, lastModified: c.updated_at ?? undefined, changeFrequency: "weekly", priority: 0.7 });
+    }
+    // Academic camps: one list page per category, then each camp.
+    const { data: camps } = await supabase.from("camps").select("id,updated_at,category").eq("is_published", true).limit(5000);
+    for (const cat of new Set((camps ?? []).map((c) => c.category).filter(Boolean))) {
+      pages.push({ url: `${PUBLIC_BASE_URL}/explore/camps?category=${encodeURIComponent(cat)}`, lastModified: now, changeFrequency: "daily", priority: 0.8 });
+    }
+    for (const c of camps ?? []) {
+      pages.push({ url: `${PUBLIC_BASE_URL}/explore/camps/${c.id}`, lastModified: c.updated_at ?? undefined, changeFrequency: "weekly", priority: 0.7 });
     }
   } catch {
     // A database hiccup should not break the sitemap: serve the static pages.

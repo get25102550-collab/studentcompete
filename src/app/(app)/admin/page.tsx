@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ClipboardCheck, Plus, Sparkles, ListChecks } from "@/components/ui/icons";
+import { ClipboardCheck, Plus, Sparkles, ListChecks, Tent } from "@/components/ui/icons";
 import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { thDate } from "@/lib/format";
@@ -27,12 +27,14 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
     competitionsMissingSkills(),
     supabase.from("competition_skill_suggestions").select("competition_id").eq("status", "pending"),
   ]);
+  const { count: campDrafts } = await supabase.from("camps").select("id", { count: "exact", head: true }).eq("is_published", false);
   const pendingByComp = new Map<string, number>();
   for (const s of pendingSugg ?? []) pendingByComp.set(s.competition_id, (pendingByComp.get(s.competition_id) ?? 0) + 1);
   return (
     <Page>
       <PageHeader title="ผู้ดูแลระบบ" description="จัดการข้อมูลการแข่งขันที่ตรวจสอบแล้ว และตรวจงานปฏิบัติจริงตามเกณฑ์"
         actions={<div className="inline-form"><LinkButton href="/admin/competitions/new" icon={Plus}>เพิ่มการแข่งขัน</LinkButton>
+          <LinkButton href="/admin/camps" variant="outline" icon={Tent}>ค่ายวิชาการ{campDrafts ? ` (${campDrafts})` : ""}</LinkButton>
           <LinkButton href="/admin/import" variant="outline" icon={Sparkles}>นำเข้าด้วย AI{imports ? ` (${imports})` : ""}</LinkButton>
           <LinkButton href="/admin/catalog" variant="outline" icon={ListChecks}>รายการตัวเลือก{entries ? ` (${entries})` : ""}</LinkButton>
           <LinkButton href="/admin/questions" variant="outline" icon={ListChecks}>คลังข้อสอบ AI</LinkButton>

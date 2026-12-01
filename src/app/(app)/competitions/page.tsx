@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Search, SearchX, Sparkles } from "@/components/ui/icons";
+import { Search, SearchX, Sparkles, Tent } from "@/components/ui/icons";
 import { requireOnboardedUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { describeCompetition, listCompetitions, profileForMatch, toMatchInput } from "@/lib/data/competitions";
@@ -55,7 +55,7 @@ export default async function CompetitionsPage({ searchParams }: { searchParams:
   return (
     <Page>
       <PageHeader title="ค้นหาการแข่งขัน" description="ข้อมูลการแข่งขันมาจากผู้จัดอย่างเป็นทางการ ตรวจสอบรายละเอียดล่าสุดที่เว็บไซต์ผู้จัดก่อนสมัครเสมอ"
-        actions={<LinkButton href="/competitions/matches" icon={Sparkles}>ดูงานแข่งที่เหมาะสมกับคุณ</LinkButton>} />
+        actions={<><LinkButton href="/camps" icon={Tent} variant="ghost">ดูค่ายวิชาการ</LinkButton><LinkButton href="/competitions/matches" icon={Sparkles}>ดูงานแข่งที่เหมาะสมกับคุณ</LinkButton></>} />
       <form className="row" role="search" action="/competitions" style={{ gap: 8 }}>
         <div className="sc-control" style={{ flex: "1 1 280px" }}>
           <Ico icon={Search} size={16} />

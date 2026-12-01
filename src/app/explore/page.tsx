@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Lock, Search, SearchX } from "@/components/ui/icons";
+import { Lock, Search, SearchX, Tent } from "@/components/ui/icons";
 import { describeCompetition, listCompetitions } from "@/lib/data/competitions";
 import { competitionStatus, type CompetitionStatus } from "@/lib/domain/matching";
 import { getOptionLists } from "@/lib/catalog/options";
@@ -60,7 +60,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(jsonLd)} />
       <PageHeader title={sp.category ? `รวมงานแข่ง ${sp.category}` : "รวมงานแข่งขันสำหรับนักเรียนและนักศึกษา"}
         description={`งานแข่งขันปี ${thaiYear()} ที่เปิดรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัย ข้อมูลมาจากผู้จัดอย่างเป็นทางการ ตรวจสอบรายละเอียดล่าสุดที่เว็บไซต์ผู้จัดก่อนสมัครเสมอ`}
-        actions={<LinkButton href="/signup" icon={Lock} variant="outline">สมัครฟรีเพื่อดูความพร้อมของคุณ</LinkButton>} />
+        actions={<><LinkButton href="/explore/camps" icon={Tent} variant="ghost">ดูค่ายวิชาการ</LinkButton><LinkButton href="/signup" icon={Lock} variant="outline">สมัครฟรีเพื่อดูความพร้อมของคุณ</LinkButton></>} />
       <form className="row" role="search" action="/explore" style={{ gap: 8 }}>
         <div className="sc-control" style={{ flex: "1 1 280px" }}>
           <Ico icon={Search} size={16} />

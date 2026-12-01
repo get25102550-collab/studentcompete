@@ -65,6 +65,8 @@ import {
   UserRound as UserRoundIcon,
   UserSearch as UserSearchIcon,
   Users as UsersIcon,
+  Wallet as WalletIcon,
+  Tent as TentIcon,
   X as XIcon,
 } from "lucide-react";
 
@@ -130,3 +132,5 @@ export const X = XIcon;
 export const RefreshCw = RefreshCwIcon;
 export const Link2 = Link2Icon;
 export const Languages = LanguagesIcon;
+export const Wallet = WalletIcon;
+export const Tent = TentIcon;

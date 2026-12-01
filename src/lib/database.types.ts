@@ -379,6 +379,40 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"camp_bookmarks": {
+                  Row: {
+                    "camp_id": string,"created_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "camp_id": string,"created_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "camp_id"?: string,"created_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "camp_bookmarks_camp_id_fkey"
+      columns: ["camp_id"]
+isOneToOne: false
+      referencedRelation: "camps"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"camps": {
+                  Row: {
+                    "category": string,"created_at": string,"created_by": string | null,"deadline": string | null,"description": string | null,"eligibility_levels": (Database["public"]['Enums']["education_level"])[],"eligibility_note": string | null,"ends_on": string | null,"fee": number | null,"id": string,"is_published": boolean,"location": string | null,"location_type": Database["public"]['Enums']["location_type"],"max_year": number | null,"min_year": number | null,"official_url": string,"organizer": string,"poster_url": string | null,"seats": number | null,"source_checked_at": string | null,"starts_on": string | null,"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "category": string,"created_at"?: string,"created_by"?: string | null,"deadline"?: string | null,"description"?: string | null,"eligibility_levels"?: (Database["public"]['Enums']["education_level"])[],"eligibility_note"?: string | null,"ends_on"?: string | null,"fee"?: number | null,"id"?: string,"is_published"?: boolean,"location"?: string | null,"location_type"?: Database["public"]['Enums']["location_type"],"max_year"?: number | null,"min_year"?: number | null,"official_url": string,"organizer": string,"poster_url"?: string | null,"seats"?: number | null,"source_checked_at"?: string | null,"starts_on"?: string | null,"title": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "category"?: string,"created_at"?: string,"created_by"?: string | null,"deadline"?: string | null,"description"?: string | null,"eligibility_levels"?: (Database["public"]['Enums']["education_level"])[],"eligibility_note"?: string | null,"ends_on"?: string | null,"fee"?: number | null,"id"?: string,"is_published"?: boolean,"location"?: string | null,"location_type"?: Database["public"]['Enums']["location_type"],"max_year"?: number | null,"min_year"?: number | null,"official_url"?: string,"organizer"?: string,"poster_url"?: string | null,"seats"?: number | null,"source_checked_at"?: string | null,"starts_on"?: string | null,"title"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"certificates": {
                   Row: {
                     "created_at": string,"credential_url": string | null,"file_path": string | null,"id": string,"is_public": boolean,"issued_on": string | null,"issuer": string,"title": string,"user_id": string

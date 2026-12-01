@@ -145,6 +145,31 @@ export const competitionSchema = z
     path: ["max_year"],
   });
 
+export const campSchema = z
+  .object({
+    title: z.string().trim().min(3).max(200),
+    organizer: z.string().trim().min(2).max(200),
+    category: z.string().trim().min(2).max(60),
+    description: optionalText(4000),
+    deadline: optionalDate,
+    starts_on: optionalDate,
+    ends_on: optionalDate,
+    eligibility_levels: z.array(z.enum(["high_school", "university"])).min(1, "เลือกอย่างน้อย 1 ระดับ"),
+    min_year: z.coerce.number().int().min(1).max(8).nullable().optional(),
+    max_year: z.coerce.number().int().min(1).max(8).nullable().optional(),
+    eligibility_note: optionalText(500),
+    fee: z.coerce.number().int("ใส่เป็นจำนวนเต็ม (บาท)").min(0).max(1_000_000).nullable().optional(),
+    seats: z.coerce.number().int().min(1).max(100_000).nullable().optional(),
+    location_type: z.enum(["online", "onsite", "hybrid"]),
+    location: optionalText(200),
+    official_url: z.string().trim().url("ใส่ลิงก์เว็บไซต์ทางการ").refine((v) => /^https?:\/\//i.test(v)),
+    poster_url: optionalUrl.refine((v) => v == null || v.startsWith("https://"), "ลิงก์โปสเตอร์ต้องเป็น https://"),
+    is_published: z.boolean(),
+    source_checked_at: optionalDate,
+  })
+  .refine((v) => v.min_year == null || v.max_year == null || v.min_year <= v.max_year, { message: "ชั้นปีต่ำสุดต้องไม่มากกว่าสูงสุด", path: ["max_year"] })
+  .refine((v) => !v.starts_on || !v.ends_on || v.starts_on <= v.ends_on, { message: "วันสิ้นสุดค่ายต้องไม่ก่อนวันเริ่ม", path: ["ends_on"] });
+
 export const teamSchema = z.object({
   name: z.string().trim().min(2, "ชื่อทีมอย่างน้อย 2 ตัวอักษร").max(80),
   description: optionalText(1000),

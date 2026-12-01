@@ -10,7 +10,7 @@ export default function robots(): MetadataRoute.Robots {
       disallow: [
         "/auth/", "/login", "/signup", "/forgot-password", "/reset-password", "/admin", "/setup", "/onboarding",
         "/dashboard", "/profile", "/settings", "/notifications", "/portfolio", "/skills", "/teams",
-        "/search", "/competitions", "/assessments", "/learning-path", "/learn",
+        "/search", "/competitions", "/camps", "/assessments", "/learning-path", "/learn",
       ],
     },
     sitemap: `${PUBLIC_BASE_URL}/sitemap.xml`,

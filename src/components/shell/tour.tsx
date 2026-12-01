@@ -38,6 +38,11 @@ const STEPS: Step[] = [
     targets: ['[data-tour="nav:/competitions/matches"]', '[data-tour="group:explore"]'], group: "explore", drawer: true,
   },
   {
+    title: "ค่ายวิชาการ",
+    body: "รวมค่ายวิชาการสำหรับนักเรียนและนักศึกษา ดูวันจัดค่าย ค่าใช้จ่าย คุณสมบัติผู้สมัคร และวันปิดรับสมัคร แล้วกดบันทึกค่ายที่สนใจไว้ดูทีหลังได้",
+    targets: ['[data-tour="nav:/camps"]', '[data-tour="group:explore"]'], group: "explore", drawer: true,
+  },
+  {
     title: "แบบประเมินทักษะ (สอบวัดระดับ)",
     body: "ทำแบบทดสอบเพื่อวัดระดับทักษะของคุณ ผลที่ได้ใช้แนะนำการแข่งขันและเส้นทางการเรียนรู้ ยิ่งประเมินหลายทักษะ คำแนะนำยิ่งแม่นยำ",
     targets: ['[data-tour="nav:/assessments"]', '[data-tour="group:development"]'], group: "development", drawer: true,

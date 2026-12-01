@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowUp, BadgeCheck, CalendarClock, Check, CircleCheckBig, CircleHelp, ClipboardCheck, FileCheck, Flag, GraduationCap, ImageOff, MapPin, TrendingUp, UserRound, Users } from "lucide-react";
+import { ArrowUp, BadgeCheck, CalendarClock, CalendarDays, Check, CircleCheckBig, CircleHelp, ClipboardCheck, FileCheck, Flag, GraduationCap, ImageOff, MapPin, Wallet, TrendingUp, UserRound, Users } from "lucide-react";
 import { LEVELS, levelName, EVIDENCE_TYPES, type EvidenceType, type LevelState } from "@/lib/domain/levels";
 import type { RecommendationType } from "@/lib/domain/matching";
 import { Ico, StatusBadge, cx } from "./core";
@@ -98,9 +98,11 @@ export function PosterPlaceholder({ category }: { category?: string | null }) {
   );
 }
 
-export function CompetitionCard({ href, title, organizer, category, deadline, format, eligibility, status, poster, recommendation, reason, actions, sample, location }: {
+export function CompetitionCard({ href, title, organizer, category, deadline, format, eligibility, status, poster, recommendation, reason, actions, sample, location, dates, fee }: {
   href: string; title: string; organizer: string; category?: string | null; deadline?: string | null; format?: string; eligibility?: string;
   status: string; poster?: string | null; recommendation?: RecommendationType | null; reason?: string; actions?: ReactNode; sample?: boolean; location?: string;
+  /** Camps: when the camp runs, and what it costs. */
+  dates?: string; fee?: string;
 }) {
   return (
     <article className="sc-comp" data-tilt>
@@ -121,7 +123,9 @@ export function CompetitionCard({ href, title, organizer, category, deadline, fo
         </div>
         <div className="sc-meta" style={{ flexDirection: "column", gap: 4 }}>
           {deadline && <span><Ico icon={CalendarClock} size={14} />สมัครภายใน {deadline}</span>}
+          {dates && <span><Ico icon={CalendarDays} size={14} />{dates}</span>}
           {format && <span><Ico icon={Users} size={14} />{format}</span>}
+          {fee && <span><Ico icon={Wallet} size={14} />{fee}</span>}
           {location && <span><Ico icon={MapPin} size={14} />{location}</span>}
           {eligibility && <span><Ico icon={GraduationCap} size={14} />{eligibility}</span>}
         </div>
