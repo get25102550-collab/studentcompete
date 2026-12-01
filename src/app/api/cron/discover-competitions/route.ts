@@ -3,6 +3,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { aiConfigured } from "@/lib/ai/gemini";
 import { importCompetitionPage, knownCompetitions } from "@/lib/competitions/discovery";
 import { readLeads } from "@/lib/competitions/sources";
+import { analyseMissingSkills } from "@/lib/data/ai-competition-skills";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
@@ -64,7 +65,9 @@ export async function GET(req: Request) {
       if ("reason" in r && (r.reason === "rate_limited" || r.reason === "not_configured")) { stopped = r.reason; break; }
     }
   }
-  const summary = { leads: leads.leads.length, new: fresh.length, added, skipped, closed, failed, waiting: fresh.length - todo.length, stopped };
+  // Then make sure published competitions with no listed skills have AI suggestions on their pages.
+  const skills = stopped ? { analysed: 0, left: -1 } : await analyseMissingSkills(db, 6, GAP_MS);
+  const summary = { skills, leads: leads.leads.length, new: fresh.length, added, skipped, closed, failed, waiting: fresh.length - todo.length, stopped };
 
   if (added.length > 0 && admins?.length) {
     await db.from("notifications").insert(admins.map((a) => ({

@@ -90,8 +90,11 @@ export default async function PublicCompetition({ params }: { params: Promise<{ 
   const d = describeCompetition(c);
   const status = competitionStatus(c.deadline);
   const reqs = (c.competition_requirements ?? []).map((r) => ({ name: catalog.byId.get(r.skill_id)?.name_th ?? "ทักษะ", level: LEVELS.find((l) => l.level === r.required_level) }));
-  // No listed skills: show the AI's suggestions if a signed-in visitor already had them made (never generated here).
-  const aiSkills = reqs.length ? [] : await getAiSuggestedSkills(c.id);
+  // No listed skills: show the AI's suggestions (analysed once per competition, then stored).
+  const aiSkills = reqs.length ? [] : await getAiSuggestedSkills(c.id, { competition: {
+    title: c.title, organizer: c.organizer, category: c.category, description: c.description, eligibility_levels: c.eligibility_levels ?? [],
+    eligibility_note: c.eligibility_note, format: c.format, team_size_min: c.team_size_min, team_size_max: c.team_size_max,
+  } });
   const next = encodeURIComponent(`/competitions/${c.id}`);
 
   return (

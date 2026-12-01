@@ -64,10 +64,10 @@ function cleanAnalysis(a: SkillAnalysis, domains: Domain[]) {
 }
 export type CleanSuggestions = ReturnType<typeof cleanAnalysis>;
 
-export async function analyzeCompetitionSkills(userId: string, competition: CompetitionForAi, domains: Domain[], rateLimit?: number):
+export async function analyzeCompetitionSkills(userId: string, competition: CompetitionForAi, domains: Domain[], rateLimit?: number, db?: AiDb):
   Promise<{ ok: true; data: CleanSuggestions; model: string } | { ok: false; reason: AiFailure }> {
   const res = await generateStructured({
-    userId, feature: "competition_skills", schema: skillAnalysisSchema, instruction: ANALYSIS_INSTRUCTION, rateLimit,
+    userId, feature: "competition_skills", schema: skillAnalysisSchema, instruction: ANALYSIS_INSTRUCTION, rateLimit, db,
     input: { competition, catalog: catalogInput(domains) },
   });
   if (!res.ok) return res;
