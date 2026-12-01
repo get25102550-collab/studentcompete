@@ -123,8 +123,8 @@ a.sc-btn { text-decoration: none; }
 .ms-toggle { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--color-border-strong, #9aa8b3); background: transparent; cursor: pointer; flex: none; transition: background .15s, border-color .15s; }
 .ms-toggle[aria-pressed="true"] { background: var(--color-green-600, #16954B); border-color: var(--color-green-600, #16954B); box-shadow: inset 0 0 0 3px var(--color-surface, #fff); }
 .ms-toggle:focus-visible { outline: 2px solid var(--color-green-600, #16954B); outline-offset: 2px; }
-.sc-file { font: inherit; font-size: 14px; }
-.sc-file::file-selector-button { font: inherit; font-size: 13px; margin-right: 10px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--color-border); background: var(--color-surface); cursor: pointer; }
+input.sc-file { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: inherit; font-size: 14px; padding: 8px; }
+input.sc-file::file-selector-button { font: inherit; font-size: 13px; margin-right: 10px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--color-border); background: var(--color-surface); cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .kanban-card, .ms-toggle { transition: none; } .kanban-card:hover { transform: none; } }
 .skill-fieldset { border: 0; padding: 0; margin: 0; }
 .skill-checks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }

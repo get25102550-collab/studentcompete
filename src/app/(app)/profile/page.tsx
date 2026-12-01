@@ -62,7 +62,7 @@ export default async function ProfilePage() {
           <Card title="รูปโปรไฟล์">
             <div className="stack-sm" style={{ alignItems: "flex-start" }}>
               <Avatar name={p.full_name} src={avatar} size={88} />
-              <ActionForm action={uploadAvatar} resetOnSuccess className="stack-sm">
+              <ActionForm action={uploadAvatar} resetOnSuccess className="stack-sm" style={{ alignSelf: "stretch", minWidth: 0 }}>
                 <Field label="เลือกรูป" name="avatar" hint="JPG, PNG หรือ WebP ไม่เกิน 2 MB"><FileInput name="avatar" accept="image/jpeg,image/png,image/webp" /></Field>
                 <FormMessage />
                 <div><SubmitButton size="sm" variant="secondary" icon={Upload} pendingText="กำลังอัปโหลด">อัปโหลด</SubmitButton></div>
