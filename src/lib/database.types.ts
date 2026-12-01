@@ -1413,6 +1413,9 @@ isOneToOne: false
 "notify":
 { Args: { "p_body": string,"p_kind": string,"p_link": string,"p_title": string,"p_user": string }; Returns: undefined
                            },
+"admin_usage_stats":
+{ Args: never; Returns: Json
+                           },
 "portfolio_is_public":
 { Args: { "p_user": string }; Returns: boolean
                            },
