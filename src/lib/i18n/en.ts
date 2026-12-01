@@ -237,7 +237,7 @@ export const EN_EXACT: Record<string, string> = {
  "รายละเอียดการแข่งขัน": "Competition details",
  "รายละเอียดอาจเปลี่ยนแปลง ตรวจสอบที่เว็บไซต์ทางการก่อนสมัคร": "Details may change. Check the official website before applying",
  "เริ่มแข่งขัน": "Competition starts",
- "วางแผนปิดช่องว่าง": "Plan to close the gaps",
+ "วางแผนพัฒนาทักษะที่ยังขาด": "Plan to build missing skills",
  "สมัครที่เว็บไซต์ทางการ": "Apply on the official website",
  "สิ่งที่ควรเตรียม": "What to prepare",
  "เหตุผลของคำแนะนำ (คำนวณจากเกณฑ์ที่เปิดเผย)": "Why this is recommended (calculated from transparent rules)",

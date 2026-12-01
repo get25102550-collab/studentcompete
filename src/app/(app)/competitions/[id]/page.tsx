@@ -79,7 +79,7 @@ export default async function CompetitionDetail({ params }: { params: Promise<{ 
               <span className="sc-overline">เหตุผลของคำแนะนำ (คำนวณจากเกณฑ์ที่เปิดเผย)</span>
               <ul style={{ margin: 0, paddingLeft: 18 }}>{m.reasons.map((r, i) => <li key={i} className="sc-body-sm">{r}</li>)}</ul>
             </div>
-            <div className="row"><LinkButton href={`/skills/gaps?competition=${c.id}`} variant="outline" size="sm">วางแผนปิดช่องว่าง</LinkButton></div>
+            <div className="row"><LinkButton href={`/skills/gaps?competition=${c.id}`} variant="outline" size="sm">วางแผนพัฒนาทักษะที่ยังขาด</LinkButton></div>
           </Card>
 
           <Card title={<span className="row">AI วิเคราะห์แนวทางการแข่งขัน <AiBadge /></span>}>
