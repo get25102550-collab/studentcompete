@@ -1,7 +1,7 @@
 import { requireOnboardedUser, isAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { Sidebar } from "@/components/shell/sidebar";
-import { MobileNav, TopBar } from "@/components/shell/topbar";
+import { TopBar } from "@/components/shell/topbar";
 import { signOut } from "@/app/(auth)/actions";
 import { getCatalog } from "@/lib/data/skills";
 import { getOptionLists } from "@/lib/catalog/options";
@@ -42,7 +42,6 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             signOut={signOut} markAll={markAllNotificationsRead} />
         </div>
         <main className="app-content" id="main">{children}</main>
-        <div className="app-shell__mobile"><MobileNav /></div>
       </div>
     </div>
   );

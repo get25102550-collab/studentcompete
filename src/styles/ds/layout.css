@@ -1,7 +1,7 @@
 :root{
 --layout-content-max:1280px;--layout-reading-max:720px;
 --layout-sidebar-width:264px;--layout-sidebar-collapsed:72px;
---layout-topnav-height:64px;--layout-mobilenav-height:64px;
+--layout-topnav-height:64px;
 --layout-content-padding:32px;--layout-content-padding-md:24px;--layout-content-padding-sm:16px;
 --grid-columns:12; /* @kind other */
 --grid-gutter:24px;--grid-gutter-sm:16px;

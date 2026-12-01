@@ -6,8 +6,8 @@ import { useEffect, useRef, useState } from "react";
 import { Bell, Briefcase, ChevronDown, ChevronRight, GraduationCap, LogOut, Menu, School, Settings, UserRound } from "lucide-react";
 import { Avatar, Ico } from "@/components/ui/core";
 import { relative } from "@/lib/format";
-import { Sidebar, NAV_ICONS } from "./sidebar";
-import { MOBILE_NAV, activeHref, sectionCrumb, sectionTitle } from "./nav";
+import { Sidebar } from "./sidebar";
+import { sectionCrumb, sectionTitle } from "./nav";
 import { ThemeChoice, ThemeToggle } from "./theme-toggle";
 
 type Notif = { id: string; title: string; body: string | null; link: string | null; read_at: string | null; created_at: string };
@@ -128,23 +128,5 @@ export function TopBar(props: { name: string; email: string; edu: string | null;
         </div>
       )}
     </>
-  );
-}
-
-export function MobileNav() {
-  const pathname = usePathname();
-  const prefixes: Record<string, string[]> = {
-    dashboard: ["/dashboard"], explore: ["/competitions", "/learn", "/search"], development: ["/profile", "/assessments", "/skills", "/learning-path"],
-    teams: ["/teams"], portfolio: ["/portfolio"],
-  };
-  const active = Object.entries(prefixes).find(([, ps]) => activeHref(pathname, ps))?.[0];
-  return (
-    <nav className="sc-mobilenav" aria-label="เมนูหลัก">
-      {MOBILE_NAV.map((m) => (
-        <Link key={m.id} href={m.href} className="sc-mobilenav__item" aria-current={active === m.id ? "page" : undefined}>
-          <Ico icon={NAV_ICONS[m.icon]} size={20} />{m.label}
-        </Link>
-      ))}
-    </nav>
   );
 }

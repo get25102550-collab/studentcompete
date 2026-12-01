@@ -31,14 +31,6 @@ export const NAV: NavNode[] = [
   ] },
 ];
 
-export const MOBILE_NAV = [
-  { id: "dashboard", label: "หน้าหลัก", icon: "dashboard", href: "/dashboard" },
-  { id: "explore", label: "สำรวจ", icon: "compass", href: "/competitions" },
-  { id: "development", label: "พัฒนา", icon: "sprout", href: "/skills" },
-  { id: "teams", label: "ทีม", icon: "users", href: "/teams/mine" },
-  { id: "portfolio", label: "พอร์ต", icon: "briefcase", href: "/portfolio" },
-];
-
 /** Longest matching nav href wins (so /competitions/matches beats /competitions). */
 export function activeHref(pathname: string, hrefs: string[]) {
   let best = "";
