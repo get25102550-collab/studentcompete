@@ -53,7 +53,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   // deterministic next step
   let next = { title: "ทำแบบประเมินทักษะแรกของคุณ", reason: "ระดับทักษะของคุณยังไม่ถูกประเมิน การจับคู่การแข่งขันและทีมจะแม่นยำขึ้นเมื่อมีผลประเมิน", href: "/assessments", cta: "เลือกแบบประเมิน" };
   if (assessed > 0 && evidenceTotal === 0) next = { title: "เพิ่มหลักฐานให้ทักษะที่ประเมินแล้ว", reason: "ผลจากแบบทดสอบอย่างเดียวยังไม่ได้แสดงความสามารถเชิงปฏิบัติ การแนบโครงงานหรือผลงานทำให้ทักษะของคุณมีหลักฐานรองรับ", href: "/portfolio/evidence", cta: "เพิ่มหลักฐาน" };
-  else if (assessed > 0 && !path) next = { title: "สร้างเส้นทางการเรียนรู้จากช่องว่างทักษะ", reason: "ดูว่าทักษะใดยังไม่ถึงระดับที่การแข่งขันต้องการ แล้วสร้างแผนพัฒนาทีละขั้น", href: "/skills/gaps", cta: "ดูช่องว่างทักษะ" };
+  else if (assessed > 0 && !path) next = { title: "สร้างเส้นทางการเรียนรู้จากทักษะที่ควรพัฒนา", reason: "ดูว่าทักษะใดยังไม่ถึงระดับที่การแข่งขันต้องการ แล้วสร้างแผนพัฒนาทีละขั้น", href: "/skills/gaps", cta: "ดูทักษะที่ควรพัฒนา" };
   else if (path) next = { title: "ทำเส้นทางการเรียนรู้ต่อ", reason: `คุณทำไปแล้ว ${pathDone} จาก ${path.learning_path_steps.length} ขั้น`, href: "/learning-path", cta: "ทำต่อ" };
 
   return (
@@ -144,7 +144,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
                 <ProgressBar label="ขั้นที่ทำแล้ว" value={pathDone} max={path.learning_path_steps.length} valueText={`${pathDone} จาก ${path.learning_path_steps.length}`} />
                 <div><LinkButton href="/learning-path" variant="outline" size="sm">ทำต่อ</LinkButton></div>
               </>
-            ) : <p className="sc-body-sm sc-muted" style={{ margin: 0 }}>ยังไม่มีเส้นทาง สร้างได้จากหน้าช่องว่างทักษะ</p>}
+            ) : <p className="sc-body-sm sc-muted" style={{ margin: 0 }}>ยังไม่มีเส้นทาง สร้างได้จากหน้าทักษะที่ควรพัฒนา</p>}
           </Card>
         </div>
       </TwoCol>

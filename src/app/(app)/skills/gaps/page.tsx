@@ -15,7 +15,7 @@ import { SkillComparison } from "@/components/ui/skill";
 import { Page, PageHeader, TwoCol } from "@/components/ui/page";
 import { createLearningPath } from "../actions";
 
-export const metadata: Metadata = { title: "ช่องว่างทักษะ" };
+export const metadata: Metadata = { title: "ทักษะที่ควรพัฒนา" };
 
 export default async function GapsPage({ searchParams }: { searchParams: Promise<{ competition?: string }> }) {
   const sp = await searchParams;
@@ -41,7 +41,7 @@ export default async function GapsPage({ searchParams }: { searchParams: Promise
 
   return (
     <Page>
-      <PageHeader title="ช่องว่างทักษะ" description="เทียบระดับทักษะปัจจุบันกับสิ่งที่การแข่งขันต้องการ แล้วสร้างเส้นทางพัฒนาเฉพาะทักษะที่ขาด" />
+      <PageHeader title="ทักษะที่ควรพัฒนา" description="เทียบระดับทักษะปัจจุบันกับสิ่งที่การแข่งขันต้องการ แล้วสร้างเส้นทางพัฒนาเฉพาะทักษะที่ขาด" />
       {!selected ? (
         <Card><EmptyState icon={Target} title="ยังไม่มีการแข่งขันที่ระบุทักษะที่ต้องการ" description="เมื่อมีการแข่งขันที่ผู้ดูแลระบุทักษะไว้ คุณจะเปรียบเทียบได้ที่นี่" primary={<LinkButton href="/skills" variant="outline" size="sm">ดูรายงานทักษะ</LinkButton>} /></Card>
       ) : (
