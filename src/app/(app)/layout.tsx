@@ -6,7 +6,7 @@ import { signOut } from "@/app/(auth)/actions";
 import { getCatalog } from "@/lib/data/skills";
 import { getOptionLists } from "@/lib/catalog/options";
 import { ExtraTranslations } from "@/components/i18n/translator";
-import { markAllNotificationsRead } from "./shared-actions";
+import { markAllNotificationsRead, markTourSeen } from "./shared-actions";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const { user, profile } = await requireOnboardedUser();
@@ -39,7 +39,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         <div className="app-shell__top">
           <TopBar name={profile.full_name ?? user.email ?? ""} email={user.email ?? ""} edu={profile.education_level}
             notifications={notifs.data ?? []} unread={unread.count ?? 0} admin={admin} counts={counts}
-            signOut={signOut} markAll={markAllNotificationsRead} />
+            signOut={signOut} markAll={markAllNotificationsRead}
+            userId={user.id} tourSeen={!!user.user_metadata?.onboarding_tour_seen_at} markTourSeen={markTourSeen} />
         </div>
         <main className="app-content" id="main">{children}</main>
       </div>

@@ -2,13 +2,14 @@
 import Link from "next/link";
 import { LanguageSwitch } from "@/components/i18n/language-switch";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Bell, Briefcase, ChevronDown, ChevronRight, GraduationCap, LogOut, Menu, School, Settings, UserRound } from "lucide-react";
 import { Avatar, Ico } from "@/components/ui/core";
 import { relative } from "@/lib/format";
 import { Sidebar } from "./sidebar";
 import { sectionCrumb, sectionTitle } from "./nav";
 import { ThemeChoice, ThemeToggle } from "./theme-toggle";
+import { Tour, TourButton, useTour } from "./tour";
 
 type Notif = { id: string; title: string; body: string | null; link: string | null; read_at: string | null; created_at: string };
 
@@ -99,23 +100,28 @@ function UserMenu({ name, email, edu, signOut }: { name: string; email: string; 
 }
 
 export function TopBar(props: { name: string; email: string; edu: string | null; notifications: Notif[]; unread: number; admin: boolean;
-  signOut: () => Promise<void>; markAll: () => Promise<void>; counts: Record<string, number> }) {
+  signOut: () => Promise<void>; markAll: () => Promise<void>; counts: Record<string, number>;
+  userId: string; tourSeen: boolean; markTourSeen: () => Promise<void> }) {
   // The drawer remembers the path it was opened on, so it closes itself after navigation.
   const [drawerPath, setDrawerPath] = useState<string | null>(null);
   const pathname = usePathname();
   const drawer = drawerPath === pathname;
   const crumb = sectionCrumb(pathname);
-  const setDrawer = (open: boolean) => setDrawerPath(open ? pathname : null);
+  const setDrawer = useCallback((open: boolean) => setDrawerPath(open ? pathname : null), [pathname]);
+  const tour = useTour({ userId: props.userId, seen: props.tourSeen, markSeen: props.markTourSeen, setDrawer });
   return (
     <>
       <header className="sc-topnav">
         <button type="button" className="sc-btn sc-btn--ghost sc-iconbtn show-mobile" aria-label="เปิดเมนู" onClick={() => setDrawer(true)}><Ico icon={Menu} size={20} /></button>
+        {/* On a phone the help button sits beside ☰ so the centred page title keeps equal room on both sides. */}
+        <TourButton onClick={tour.start} className="show-mobile" />
         <span className="sc-topnav__title show-mobile">{sectionTitle(pathname)}</span>
         <nav className="sc-topnav__crumb hide-mobile" aria-label="ตำแหน่งปัจจุบัน">
           {crumb.group && <><span>{crumb.group}</span><Ico icon={ChevronRight} size={14} /></>}
           <strong aria-current="page">{crumb.page}</strong>
         </nav>
         <div className="sc-topnav__actions">
+          <TourButton onClick={tour.start} className="hide-mobile" />
           <ThemeToggle className="hide-mobile" />
           <LanguageSwitch compact className="hide-mobile" />
           <Notifications items={props.notifications} unread={props.unread} markAll={props.markAll} />
@@ -127,6 +133,7 @@ export function TopBar(props: { name: string; email: string; edu: string | null;
           <div onClick={(e) => e.stopPropagation()} style={{ height: "100%" }}><Sidebar counts={props.counts} admin={props.admin} onNavigate={() => setDrawer(false)} /></div>
         </div>
       )}
+      <Tour step={tour.step} setStep={tour.setStep} end={tour.end} setDrawer={setDrawer} />
     </>
   );
 }

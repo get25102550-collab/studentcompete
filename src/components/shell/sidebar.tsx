@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { TOUR_OPEN_GROUP } from "./tour-events";
 import { Briefcase, ChevronDown, Compass, LayoutDashboard, Settings, ShieldCheck, Sprout, Users, type LucideIcon } from "lucide-react";
 import { Ico, Wordmark } from "@/components/ui/core";
 import { NAV, activeHref, type NavNode } from "./nav";
@@ -12,22 +13,28 @@ function Group({ node, current, counts, onNavigate }: { node: NavNode; current: 
   const has = node.children?.some((c) => c.href === current) ?? false;
   const [open, setOpen] = useState(has);
   const I = NAV_ICONS[node.icon];
+  // The onboarding tour opens a group so it can point at one of its pages.
+  useEffect(() => {
+    const h = (e: Event) => { if ((e as CustomEvent<string>).detail === node.id) setOpen(true); };
+    window.addEventListener(TOUR_OPEN_GROUP, h);
+    return () => window.removeEventListener(TOUR_OPEN_GROUP, h);
+  }, [node.id]);
   if (!node.children) {
     return (
-      <Link href={node.href!} className="sc-navitem" aria-current={current === node.href ? "page" : undefined} title={node.label} onClick={onNavigate}>
+      <Link href={node.href!} data-tour={`nav:${node.href}`} className="sc-navitem" aria-current={current === node.href ? "page" : undefined} title={node.label} onClick={onNavigate}>
         <Ico icon={I} size={20} /><span className="sc-navitem__label">{node.label}</span>
       </Link>
     );
   }
   return (
     <div className="sc-navgroup">
-      <button type="button" className="sc-navitem" aria-expanded={open} aria-current={!open && has ? "page" : undefined} onClick={() => setOpen(!open)} title={node.label}>
+      <button type="button" data-tour={`group:${node.id}`} className="sc-navitem" aria-expanded={open} aria-current={!open && has ? "page" : undefined} onClick={() => setOpen(!open)} title={node.label}>
         <Ico icon={I} size={20} /><span className="sc-navitem__label">{node.label}</span><Ico icon={ChevronDown} size={16} className="sc-chev" />
       </button>
       {open && (
         <div className="sc-navgroup sc-navgroup__children">
           {node.children.map((c) => (
-            <Link key={c.href} href={c.href} className="sc-navitem sc-navitem--sub" aria-current={current === c.href ? "page" : undefined} onClick={onNavigate}>
+            <Link key={c.href} href={c.href} data-tour={`nav:${c.href}`} className="sc-navitem sc-navitem--sub" aria-current={current === c.href ? "page" : undefined} onClick={onNavigate}>
               <span className="sc-navitem__label">{c.label}</span>
               {counts[c.href] ? <span className="sc-navitem__count">{counts[c.href]}</span> : null}
             </Link>

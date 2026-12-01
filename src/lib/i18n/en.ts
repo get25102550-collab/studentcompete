@@ -1575,10 +1575,27 @@ export const EN_EXACT: Record<string, string> = {
  "หากมีคำถามเกี่ยวกับข้อกำหนดนี้ ติดต่อทีมผู้ดูแล StudentCompete": "If you have questions about these Terms, contact the StudentCompete team",
  "ข้อตกลงการใช้งาน StudentCompete สิทธิ์และหน้าที่ของผู้ใช้ การใช้ AI ข้อมูลการแข่งขัน และการลบบัญชี": "The StudentCompete user agreement: your rights and duties, use of AI, competition information and account deletion",
  "มีผลบังคับใช้ตั้งแต่ 1 ธันวาคม 2569": "Effective 1 December 2026",
+ "ข้าม": "Skip",
+ "เสร็จสิ้น": "Done",
+ "เริ่มเลย": "Let's go",
+ "แนะนำการใช้งาน": "Guided tour",
+ "ปิดคำแนะนำ": "Close the tour",
+ "ยินดีต้อนรับสู่ StudentCompete": "Welcome to StudentCompete",
+ "มาดูฟังก์ชันหลักกันสั้น ๆ ใช้เวลาไม่ถึง 1 นาที กด “ถัดไป” เพื่อเริ่ม หรือกด “ข้าม” ถ้ายังไม่สนใจ แล้วกลับมาดูใหม่ได้ทุกเมื่อจากปุ่ม ? ด้านบน": "A quick look at the main features, in under a minute. Press “Next” to start, or “Skip” if you're not interested. You can open it again any time from the ? button at the top",
+ "รวมการแข่งขันสำหรับนักเรียนและนักศึกษา ค้นหาตามความสนใจ แล้วดูรายละเอียด คุณสมบัติผู้สมัคร และวันปิดรับสมัครได้ในที่เดียว": "Competitions for school and university students in one place. Search by interest and see details, eligibility and deadlines",
+ "ระบบเทียบทักษะของคุณกับสิ่งที่แต่ละรายการต้องการ แล้วจัดเป็น “พร้อมท้าทาย” “ควรเตรียมตัวเพิ่มเติม” หรือ “เป้าหมายในอนาคต” พร้อมบอกเหตุผลทุกข้อ": "We compare your skills with what each competition needs and sort them into “Ready to Challenge”, “Needs more preparation” or “Future Target”, with every reason listed",
+ "แบบประเมินทักษะ (สอบวัดระดับ)": "Skill assessments (level tests)",
+ "ทำแบบทดสอบเพื่อวัดระดับทักษะของคุณ ผลที่ได้ใช้แนะนำการแข่งขันและเส้นทางการเรียนรู้ ยิ่งประเมินหลายทักษะ คำแนะนำยิ่งแม่นยำ": "Take tests to measure your skill levels. Results drive your competition matches and learning path, so the more skills you assess, the better the advice",
+ "รายงานทักษะแสดงระดับของคุณทุกด้าน และบอกว่าทักษะไหนยังไม่ถึงระดับที่การแข่งขันต้องการ จากนั้นสร้างเส้นทางการเรียนรู้เพื่อพัฒนาทีละขั้นได้ทันที": "The skill report shows your level in every area and which skills are still below what competitions need. Then build a learning path to improve step by step",
+ "มีพอร์ตอยู่แล้ว? อัปโหลดไฟล์ แล้ว AI จะช่วยแยกเป็นโครงงาน การแข่งขัน ใบประกาศ และหลักฐานทักษะให้ คุณตรวจและแก้ไขได้ก่อนบันทึก": "Already have a portfolio? Upload the file and AI sorts it into projects, competitions, certificates and skill evidence. You can check and edit everything before saving",
+ "หาทีมหรือเพื่อนร่วมทีมที่มีทักษะเสริมกัน สร้างทีมของคุณเอง และทำงานร่วมกันในพื้นที่ทำงานส่วนตัวของทีม": "Find a team or teammates with complementary skills, create your own team, and work together in the team's private workspace",
+ "ดูคำแนะนำอีกครั้งได้ทุกเมื่อ": "Replay the tour any time",
+ "กดปุ่มนี้เมื่อไหร่ก็ได้เพื่อเริ่มทัวร์ใหม่ ขอให้สนุกกับการแข่งขันนะ!": "Press this button whenever you like to start the tour again. Have fun competing!",
 };
 
 /** Templates: {} is a value (number, name, date). Longest literal text first. */
 export const EN_PATTERNS: [string, string][] = [
+  ["ขั้นที่ {} จาก {}", "Step {} of {}"],
   ["แบบประเมิน {} ข้อ{} · ต้องได้ {}% ขึ้นไป", "Assessment: {} questions{} · pass mark {}%"],
   ["เรื่องที่ต้องศึกษาก่อนสอบระดับ {}", "What to study before the level {} test"],
   ["ศึกษาพื้นฐาน{}ให้ทำได้ตามเกณฑ์ของระดับนี้", "Study the basics of {} until you meet this level's criteria"],
