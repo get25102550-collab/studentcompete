@@ -1,6 +1,5 @@
 "use client";
 import { useEffect } from "react";
-import { addTranslations, toEnglish } from "@/lib/i18n/translate";
 import { readClientLocale } from "@/lib/i18n/locale";
 
 /**
@@ -15,6 +14,26 @@ const SKIP = "script,style,noscript,textarea,code,pre,[contenteditable],[data-no
 // Attributes (placeholder, aria-label…) are translated on form fields too.
 const SKIP_ATTR = "[data-no-translate],.lp";
 const ATTRS = ["placeholder", "title", "aria-label", "alt"] as const;
+
+// The Thai → English dictionary is large (~300 KB) and only English visitors need it,
+// so it is loaded on demand instead of shipping with every page.
+type TranslateModule = typeof import("@/lib/i18n/translate");
+let dict: TranslateModule | null = null;
+let loading: Promise<TranslateModule> | null = null;
+const pendingPairs: Record<string, string>[] = [];
+function loadDict() {
+  loading ??= import("@/lib/i18n/translate").then((m) => {
+    dict = m;
+    pendingPairs.splice(0).forEach((p) => m.addTranslations(p));
+    return m;
+  });
+  return loading;
+}
+function addTranslations(pairs: Record<string, string>) {
+  if (dict) dict.addTranslations(pairs);
+  else pendingPairs.push(pairs);
+}
+const toEnglish = (text: string) => (dict ? dict.toEnglish(text) : null);
 
 function translateText(node: Text) {
   const p = node.parentElement;
@@ -85,7 +104,9 @@ export function Translator({ extra }: { extra?: Record<string, string> }) {
       mo.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: [...ATTRS] });
       if (title?.parentNode) mo.observe(title.parentNode, { subtree: true, childList: true, characterData: true });
     };
-    const idle = () => ("requestIdleCallback" in window ? window.requestIdleCallback(start, { timeout: 400 }) : setTimeout(start, 50));
+    const ready = loadDict();
+    const begin = () => { void ready.then(start); };
+    const idle = () => ("requestIdleCallback" in window ? window.requestIdleCallback(begin, { timeout: 400 }) : setTimeout(begin, 50));
     if (document.readyState === "complete") idle(); else window.addEventListener("load", idle, { once: true });
     return () => { cancelled = true; started = false; window.removeEventListener("load", idle); mo?.disconnect(); };
   }, [extra]);

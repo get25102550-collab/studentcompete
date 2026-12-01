@@ -15,7 +15,7 @@ export default async function ExploreLayout({ children }: { children: React.Reac
     <div style={{ minHeight: "100vh", background: "var(--color-background)" }}>
       <ExtraTranslations pairs={names} />
       <header className="sc-topnav">
-        <Link href="/" aria-label="StudentCompete หน้าแรก"><Wordmark size={18} /></Link>
+        <Link href="/" prefetch={false} aria-label="StudentCompete หน้าแรก"><Wordmark size={18} /></Link>
         <span className="sc-topnav__actions">
           <LanguageSwitch compact />
           <ThemeToggle className="sc-btn--sm" />

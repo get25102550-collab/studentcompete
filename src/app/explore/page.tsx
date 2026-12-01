@@ -75,6 +75,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
           {chip("level", "high_school", "สำหรับนักเรียนมัธยม")}{chip("level", "university", "สำหรับนักศึกษามหาวิทยาลัย")}</div>
       </div>
       {rows.some((r) => r.is_sample) && <Alert tone="warning" title="มีข้อมูลตัวอย่าง">รายการที่ติดป้าย &quot;ตัวอย่างสมมติ&quot; ใช้สำหรับทดสอบระบบเท่านั้น ไม่ใช่การแข่งขันจริง</Alert>}
+      <h2 className="sc-sr-only">รายการการแข่งขัน</h2>
       <p className="sc-body-sm sc-muted" style={{ margin: 0 }} aria-live="polite">พบ {items.length} รายการ</p>
       {items.length ? (
         <Grid min={280}>

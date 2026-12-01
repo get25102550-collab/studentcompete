@@ -14,7 +14,8 @@ export function LanguageSwitch({ className, compact }: { className?: string; com
   const next: Locale = lang === "en" ? "th" : "en";
   return (
     <button type="button" data-no-translate className={`sc-btn sc-btn--ghost sc-btn--sm lang-switch ${className ?? ""}`}
-      aria-label={lang === "en" ? "เปลี่ยนเป็นภาษาไทย" : "Switch to English"} title={lang === "en" ? "ภาษาไทย" : "English"}
+      // The accessible name starts with the visible text (TH / EN) so voice control users can say what they see.
+      aria-label={compact ? (lang === "en" ? "TH, เปลี่ยนเป็นภาษาไทย" : "EN, Switch to English") : (lang === "en" ? "เปลี่ยนเป็นภาษาไทย" : "Switch to English")} title={lang === "en" ? "ภาษาไทย" : "English"}
       onClick={() => { writeClientLocale(next); window.location.reload(); }}>
       <Languages size={16} aria-hidden />
       {compact ? (lang === "en" ? "TH" : "EN") : (lang === "en" ? "ภาษาไทย" : "English")}

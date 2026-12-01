@@ -248,23 +248,23 @@ function Hero({ lang, primaryHref, primaryLabel, reduce }: { lang: Lang; primary
       <div className="lp-hero__glow" aria-hidden="true" />
       <div className="lp-wrap lp-hero__grid">
         <motion.div className="lp-hero__copy" style={{ y: textY, opacity: fade }}>
-          <motion.span className="lp-pill" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }}>{t(COPY.tagline)}</motion.span>
+          <span className="lp-pill lp-in" style={{ ["--rise" as string]: "8px", ["--dur" as string]: "0.5s" }}>{t(COPY.tagline)}</span>
           <h1 className="lp-h1" key={lang}>
             {words.map((w, i) => (
-              <motion.span key={i} className="lp-word" initial={{ opacity: 0, y: "0.5em" }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE, delay: 0.08 + i * 0.06 }}>
+              <span key={i} className="lp-word lp-in" style={{ ["--rise" as string]: "0.5em", ["--d" as string]: `${0.08 + i * 0.06}s` }}>
                 {w}
-              </motion.span>
+              </span>
             ))}
           </h1>
-          <motion.p className="lp-lead" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE, delay: 0.35 }}>{t(COPY.heroP)}</motion.p>
-          <motion.div className="lp-ctas" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE, delay: 0.45 }}>
+          <p className="lp-lead lp-in" style={{ ["--d" as string]: "0.35s" }}>{t(COPY.heroP)}</p>
+          <div className="lp-ctas lp-in" style={{ ["--d" as string]: "0.45s" }}>
             <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}><Link href={primaryHref} className="sc-btn sc-btn--primary sc-btn--lg">{primaryLabel}<ArrowRight size={18} aria-hidden /></Link></motion.span>
             <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}><Link href="/explore" className="sc-btn sc-btn--outline sc-btn--lg"><Trophy size={18} aria-hidden />{t(COPY.viewComps)}</Link></motion.span>
-          </motion.div>
-          <motion.div className="lp-trust" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.6 }}>
+          </div>
+          <div className="lp-trust lp-in" style={{ ["--rise" as string]: "0px", ["--d" as string]: "0.6s" }}>
             <span className="sc-avatar-stack">{["Arun P", "Beam K", "Chalisa M", "Dao S"].map((n) => <Avatar key={n} name={n} size={28} />)}</span>
             <p>{t(COPY.trust)}</p>
-          </motion.div>
+          </div>
         </motion.div>
 
         <motion.div className="lp-hero__preview" style={{ y }} initial={{ opacity: 0, y: 40, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, ease: EASE, delay: 0.2 }}
