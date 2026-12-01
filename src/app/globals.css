@@ -163,6 +163,11 @@ html { scroll-behavior: smooth; }
 .lp-nav__pill { position: absolute; inset: 0; background: #F0F3F5; border-radius: 6px; }
 .lp-nav__actions { display: flex; gap: 12px; align-items: center; flex: none; }
 .lp-nav__burger { margin-left: auto; }
+.lp-nav__theme { flex: none; margin-left: -12px; }
+@media (max-width: 1099px) {
+  .lp-nav__theme { margin-left: auto; margin-right: -16px; }
+  .lp-nav__theme + .lp-nav__burger { margin-left: 0; }
+}
 .lp-menu { flex-direction: column; padding: 8px clamp(16px, 4vw, 32px) 16px; background: #fff; border-bottom: 1px solid var(--color-border); box-shadow: 0 12px 24px rgba(1,35,52,.08); }
 @media (max-width: 767px) { .lp-menu.show-mobile { display: flex !important; } }
 .lp-menu__link { display: flex; justify-content: space-between; align-items: center; padding: 14px 8px; border-bottom: 1px solid var(--color-border); color: var(--sc-navy-600); font-weight: 500; text-decoration: none; }
@@ -627,3 +632,82 @@ html { -webkit-tap-highlight-color: transparent; text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .sc-skel { animation: none !important; background: var(--sc-neutral-100); }
 }
+
+/* Landing page in dark mode: the colours the landing CSS sets outside the tokens. */
+html[data-theme="dark"] .lp {
+  --sc-navy-600: #F1F6F9; /* headings and ink; fills below get their own dark colour */
+  --lp-fill: #2A6383;
+  --sc-green-700: #6FD097; /* green text (eyebrows, pills) */
+}
+html[data-theme="dark"] .lp-nav { background: rgba(11,20,26,.9); }
+html[data-theme="dark"] .lp-nav.is-scrolled { box-shadow: 0 4px 16px rgba(0,0,0,.35); }
+html[data-theme="dark"] .lp-skip,
+html[data-theme="dark"] .lp-menu,
+html[data-theme="dark"] .lp-lang,
+html[data-theme="dark"] .lp-sec--white,
+html[data-theme="dark"] .lp-hero,
+html[data-theme="dark"] .lp-app__search,
+html[data-theme="dark"] .lp-card,
+html[data-theme="dark"] .lp-problem,
+html[data-theme="dark"] .lp-stage__node,
+html[data-theme="dark"] .lp-panel,
+html[data-theme="dark"] .lp-evidence,
+html[data-theme="dark"] .lp-step__mark,
+html[data-theme="dark"] .lp-filter,
+html[data-theme="dark"] .lp-comp,
+html[data-theme="dark"] .lp-task,
+html[data-theme="dark"] .lp-ms__dot,
+html[data-theme="dark"] .lp-footer { background: var(--color-surface); }
+html[data-theme="dark"] .lp-nav__pill,
+html[data-theme="dark"] .lp-chip,
+html[data-theme="dark"] .lp-chip--next,
+html[data-theme="dark"] .lp-seg,
+html[data-theme="dark"] .lp-step--last .lp-step__mark,
+html[data-theme="dark"] .lp-sample { background: var(--color-surface-muted); }
+html[data-theme="dark"] .lp-seg__pill { background: var(--color-surface-elevated); box-shadow: 0 1px 2px rgba(0,0,0,.5); }
+html[data-theme="dark"] .lp-nav__link,
+html[data-theme="dark"] .lp-lang button,
+html[data-theme="dark"] .lp-chip--next,
+html[data-theme="dark"] .lp-chip--last,
+html[data-theme="dark"] .lp-seg button,
+html[data-theme="dark"] .lp-step__mark,
+html[data-theme="dark"] .lp-sample,
+html[data-theme="dark"] .lp-task.is-done .lp-task__title { color: var(--color-text-secondary); }
+html[data-theme="dark"] .lp-filter { color: var(--color-text-primary); }
+html[data-theme="dark"] .lp-nav__link:hover, html[data-theme="dark"] .lp-nav__link.on,
+html[data-theme="dark"] .lp-seg button.on { color: var(--color-text-heading); }
+html[data-theme="dark"] .lp-lang button.on,
+html[data-theme="dark"] .lp-filter.on { color: #fff; }
+html[data-theme="dark"] .lp-stage__node,
+html[data-theme="dark"] .lp-step__mark,
+html[data-theme="dark"] .lp-filter,
+html[data-theme="dark"] .lp-ms__dot,
+html[data-theme="dark"] .lp-task__box,
+html[data-theme="dark"] .lp-task:hover { border-color: var(--color-border-strong); }
+html[data-theme="dark"] .lp-step:not(:last-child)::before,
+html[data-theme="dark"] .lp-ms__item:not(:last-child)::after { background: var(--color-border-strong); }
+html[data-theme="dark"] .lp-step--done .lp-step__mark { color: #fff; }
+html[data-theme="dark"] .lp-filter.on { border-color: var(--lp-fill); }
+html[data-theme="dark"] .lp-lang__pill,
+html[data-theme="dark"] .lp-filter__pill { background: var(--lp-fill); }
+html[data-theme="dark"] .lp-app__rail { background: #08222F; }
+html[data-theme="dark"] .lp-meter__fill,
+html[data-theme="dark"] .lp-chip .sc-bars i.on { background: #6FA7C6; }
+html[data-theme="dark"] .lp-meter__seg--target { background: repeating-linear-gradient(135deg, var(--sc-green-100) 0 4px, var(--color-surface) 4px 7px); }
+html[data-theme="dark"] .lp-chip--warn,
+html[data-theme="dark"] .lp-status--closing-soon { background: var(--color-warning-subtle); color: var(--color-warning-text); }
+html[data-theme="dark"] .lp-warn { color: var(--color-warning-text); }
+html[data-theme="dark"] .lp-ok { color: var(--color-success-text); }
+html[data-theme="dark"] .lp-hero__glow { opacity: .6; }
+html[data-theme="dark"] .lp-cta { background: #08222F; }
+html[data-theme="dark"] .lp-stage__node.is-last { color: #fff; }
+/* Put back the state colours the dark overrides above would otherwise hide. */
+html[data-theme="dark"] .lp-chip--done { background: var(--color-success-subtle); color: var(--color-success-text); }
+html[data-theme="dark"] .lp-chip--now { background: var(--sc-navy-50); color: var(--color-text-heading); }
+html[data-theme="dark"] .lp-chip--last { background: transparent; }
+html[data-theme="dark"] .lp-stage__node.is-last { background: var(--sc-green-600); border-color: var(--sc-green-600); }
+html[data-theme="dark"] .lp-step--done .lp-step__mark { background: var(--sc-green-600); border-color: var(--sc-green-600); }
+html[data-theme="dark"] .lp-step--now .lp-step__mark { border-color: var(--sc-green-500); color: var(--color-success-text); box-shadow: 0 0 0 4px var(--color-success-subtle); }
+html[data-theme="dark"] .lp-task.is-done .lp-task__box { border-color: var(--sc-green-600); }
+html[data-theme="dark"] .lp-ms__item--done .lp-ms__dot { background: var(--sc-green-500); border-color: var(--sc-green-500); }
+html[data-theme="dark"] .lp-ms__item--now .lp-ms__dot { border-color: var(--sc-green-500); }

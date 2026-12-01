@@ -10,6 +10,7 @@ import {
   GraduationCap, Kanban, LayoutDashboard, Menu, School, Search, Sparkles, Sprout, SquareTerminal, TrendingUp, Trophy, UserPlus, UserRound, Users, X,
 } from "lucide-react";
 import { Wordmark } from "@/components/ui/core";
+import { ThemeToggle } from "@/components/shell/theme-toggle";
 import { COPY, pick, type Lang } from "./copy";
 
 const EASE = [0.2, 0, 0, 1] as const;
@@ -153,6 +154,7 @@ export function Landing() {
               <Link href="/signup" className="sc-btn sc-btn--ghost sc-btn--sm">{t(COPY.signup)}</Link>
               <Link href="/login" className="sc-btn sc-btn--primary sc-btn--sm">{t(COPY.login)}</Link>
             </div>
+            <ThemeToggle className="sc-btn--sm lp-nav__theme" />
             <button type="button" className="sc-btn sc-btn--outline sc-btn--sm show-mobile lp-nav__burger" aria-expanded={menu} aria-controls="lp-menu"
               aria-label={menu ? "Close menu" : "Open menu"} onClick={() => setMenu((m) => !m)}>
               {menu ? <X size={18} /> : <Menu size={18} />}

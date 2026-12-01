@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LanguageSwitch } from "@/components/i18n/language-switch";
 import { ExtraTranslations } from "@/components/i18n/translator";
 import { Wordmark } from "@/components/ui/core";
+import { ThemeToggle } from "@/components/shell/theme-toggle";
 import { getCatalog } from "@/lib/data/skills";
 import { getOptionLists } from "@/lib/catalog/options";
 
@@ -17,6 +18,7 @@ export default async function ExploreLayout({ children }: { children: React.Reac
         <Link href="/" aria-label="StudentCompete หน้าแรก"><Wordmark size={18} /></Link>
         <span className="sc-topnav__actions">
           <LanguageSwitch compact />
+          <ThemeToggle className="sc-btn--sm" />
           <Link href="/signup" className="sc-btn sc-btn--ghost sc-btn--sm hide-mobile" style={{ textDecoration: "none" }}>สมัครใช้งานฟรี</Link>
           <Link href="/login?next=/competitions" className="sc-btn sc-btn--primary sc-btn--sm" style={{ textDecoration: "none" }}>เข้าสู่ระบบ</Link>
         </span>

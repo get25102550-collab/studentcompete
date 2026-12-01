@@ -1,10 +1,10 @@
 /*
  * Dark theme. Turned on by <html data-theme="dark"> (set before paint from the
- * user's choice or the device setting). The landing page keeps its light look.
+ * user's choice or the device setting).
  * Raw neutral ramp is inverted so components that use it directly follow along;
  * semantic tokens are set to dark values with text contrast of at least 4.5:1.
  */
-html[data-theme="dark"]:not(:has(.lp)) {
+html[data-theme="dark"] {
   color-scheme: dark;
   --sc-neutral-0:#121E25;--sc-neutral-25:#0B141A;--sc-neutral-50:#17252D;--sc-neutral-100:#1F2F38;--sc-neutral-200:#2C3F49;
   --sc-neutral-300:#3D525D;--sc-neutral-400:#62757F;--sc-neutral-500:#8C9DA7;--sc-neutral-600:#AAB8C1;--sc-neutral-700:#C8D3D9;
@@ -72,12 +72,12 @@ html[data-theme="dark"]:not(:has(.lp)) {
 }
 
 /* Things that are coloured outside the tokens. */
-html[data-theme="dark"]:not(:has(.lp)) .sc-avatar { background: #1D3C4E; color: #CFE3EE; }
-html[data-theme="dark"]:not(:has(.lp)) .sc-sidebar { border-right: 1px solid var(--color-border); }
-html[data-theme="dark"]:not(:has(.lp)) .code-block,
-html[data-theme="dark"]:not(:has(.lp)) .sc-code { background: #060D11; border: 1px solid var(--color-border); }
-html[data-theme="dark"]:not(:has(.lp)) .sc-toast,
-html[data-theme="dark"]:not(:has(.lp)) .sc-tooltip { background: #24343E; }
-html[data-theme="dark"]:not(:has(.lp)) .sc-tooltip::after { border-top-color: #24343E; }
-html[data-theme="dark"]:not(:has(.lp)) img:not([src$=".svg"]) { filter: brightness(.92); }
-html[data-theme="dark"]:not(:has(.lp)) ::selection { background: #1F5A39; color: #fff; }
+html[data-theme="dark"] .sc-avatar { background: #1D3C4E; color: #CFE3EE; }
+html[data-theme="dark"] .sc-sidebar { border-right: 1px solid var(--color-border); }
+html[data-theme="dark"] .code-block,
+html[data-theme="dark"] .sc-code { background: #060D11; border: 1px solid var(--color-border); }
+html[data-theme="dark"] .sc-toast,
+html[data-theme="dark"] .sc-tooltip { background: #24343E; }
+html[data-theme="dark"] .sc-tooltip::after { border-top-color: #24343E; }
+html[data-theme="dark"] img:not([src$=".svg"]) { filter: brightness(.92); }
+html[data-theme="dark"] ::selection { background: #1F5A39; color: #fff; }
