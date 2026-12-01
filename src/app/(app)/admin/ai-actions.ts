@@ -7,9 +7,11 @@ import { getCatalog } from "@/lib/data/skills";
 import { friendlyDbError, type ActionState } from "@/lib/action";
 import { str } from "@/lib/validation";
 import { AI_FAILURE_TEXT, aiConfigured, type AiFailure } from "@/lib/ai/gemini";
-import { analyzeCompetitionSkills, type CleanSuggestions, type ExtractedCompetition } from "@/lib/ai/competitions";
+import { analyzeCompetitionSkills, extractCompetition, type CleanSuggestions, type ExtractedCompetition } from "@/lib/ai/competitions";
 import { findNewCompetitionPages, importCompetitionPage } from "@/lib/competitions/discovery";
 import { competitionsMissingSkills, createCatalogSkill, storeSkillSuggestions } from "./ai-store";
+import { getOptionLists } from "@/lib/catalog/options";
+import { docFailureText, prepareDocUploadFor, readDocInput } from "@/lib/admin-doc-import";
 
 // Web search uses Gemini's Google Search grounding, which free-tier keys have no quota for.
 const SEARCH_FAILURE_TEXT: Partial<Record<AiFailure, string>> = {
@@ -137,6 +139,40 @@ export async function importFromUrl(_: ActionState, fd: FormData): Promise<Actio
   return r.ok ? { ok: true, message: "AI อ่านหน้าเว็บและกรอกข้อมูลแล้ว ตรวจสอบและอนุมัติด้านล่าง" } : { error: r.error };
 }
 
+/** Step 1 of a file import (competitions and camps): a one-time upload URL for the admin's browser. */
+export async function prepareDocUpload(file: { name: string; size: number; type: string }) {
+  const { user } = await requireAdmin();
+  return prepareDocUploadFor(user.id, file);
+}
+
+export type DocImportInput = { path?: string; name?: string; text?: string; link?: string };
+
+
+/** Step 2: AI reads the uploaded file (deleted right after) or the pasted text, and the result waits for approval. */
+export async function importCompetitionFromDoc(input: DocImportInput): Promise<ActionState> {
+  const { user } = await requireAdmin();
+  if (!aiConfigured()) return { error: AI_FAILURE_TEXT.not_configured };
+  const r = await readDocInput(user.id, input ?? {});
+  if (!r.ok) return r.field ? { fieldErrors: { [r.field]: r.error } } : { error: r.error };
+  const doc = r.doc;
+  const { domains } = await getCatalog();
+  const res = await extractCompetition(user.id, doc, domains, (await getOptionLists()).compCategories);
+  if (!res.ok) return { error: docFailureText(res.reason) };
+  if (!res.data.is_competition) return { error: "AI อ่านแล้วไม่พบประกาศการแข่งขันในเอกสารนี้" };
+  const f = res.data.fields;
+  const supabase = await createClient();
+  const { error } = await supabase.from("competition_imports").insert({
+    source_url: f.official_url || doc.url || null, source_kind: doc.source, query: doc.name.slice(0, 300), status: "pending",
+    data: f as never, skill_suggestions: res.data.suggestions as never, model: res.model, created_by: user.id,
+  });
+  if (error) {
+    console.error("[import-doc]", error.message);
+    return { error: /check|null value/i.test(error.message) ? "ฐานข้อมูลยังไม่รองรับการนำเข้าจากไฟล์ (รัน migration 20261201000020_import_from_document.sql ก่อน)" : friendlyDbError(error) };
+  }
+  revalidatePath("/admin/import");
+  return { ok: true, message: `AI อ่าน${doc.source === "file" ? "ไฟล์" : "ข้อความ"}และกรอกข้อมูลแล้ว ตรวจสอบและอนุมัติด้านล่าง${f.official_url ? "" : " (ไม่พบลิงก์ทางการ ใส่ลิงก์ก่อนอนุมัติ)"}` };
+}
+
 export async function searchAndImport(_: ActionState, fd: FormData): Promise<ActionState> {
   const { user } = await requireAdmin();
   if (!aiConfigured()) return { error: AI_FAILURE_TEXT.not_configured };
@@ -163,11 +199,15 @@ export async function approveImport(fd: FormData) {
   const f = imp.data as unknown as ExtractedCompetition["fields"];
   const title = (f.title ?? "").slice(0, 200);
   if (title.length < 3 || !(f.organizer ?? "").trim()) redirect(`/admin/import?error=incomplete`);
+  // Imports from a file or pasted text may have no web address; the admin types it on the approve form.
+  const typed = str(fd, "official_url").trim();
+  const officialUrl = /^https?:\/\/\S+$/i.test(typed) ? typed.slice(0, 500) : f.official_url;
+  if (!/^https?:\/\/\S+$/i.test(officialUrl ?? "")) redirect(`/admin/import?error=nourl`);
   const { data: c, error } = await supabase.from("competitions").insert({
     title, organizer: f.organizer.slice(0, 200), category: f.category, description: f.description, deadline: f.deadline, starts_on: f.starts_on,
     eligibility_levels: f.eligibility_levels, min_year: f.min_year, max_year: f.min_year && f.max_year && f.max_year < f.min_year ? null : f.max_year,
     eligibility_note: f.eligibility_note, format: f.format, team_size_min: f.team_size_min, team_size_max: f.team_size_max,
-    location_type: f.location_type, location: f.location, official_url: f.official_url, poster_url: f.poster_url,
+    location_type: f.location_type, location: f.location, official_url: officialUrl, poster_url: f.poster_url,
     is_published: false, created_by: user.id,
   }).select("id").single();
   if (error || !c) { console.error("[import-approve]", error?.message); redirect(`/admin/import?error=save`); }

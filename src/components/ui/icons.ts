@@ -27,6 +27,7 @@ import {
   EyeOff as EyeOffIcon,
   FileBadge as FileBadgeIcon,
   FileCheck as FileCheckIcon,
+  FileText as FileTextIcon,
   Flag as FlagIcon,
   FolderCheck as FolderCheckIcon,
   FolderKanban as FolderKanbanIcon,
@@ -90,6 +91,7 @@ export const Eye = EyeIcon;
 export const EyeOff = EyeOffIcon;
 export const FileBadge = FileBadgeIcon;
 export const FileCheck = FileCheckIcon;
+export const FileText = FileTextIcon;
 export const Flag = FlagIcon;
 export const FolderCheck = FolderCheckIcon;
 export const FolderKanban = FolderKanbanIcon;

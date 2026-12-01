@@ -3,6 +3,8 @@ import { z } from "zod";
 import { generateGroundedText, generateStructured, type AiDb, type AiFailure } from "./gemini";
 import { COMP_CATEGORIES } from "@/lib/options";
 import type { Domain } from "@/lib/data/skills";
+import { docPreamble } from "@/lib/admin-doc-import";
+import { DOC_IMPORT_LIMITS } from "@/lib/doc-import-limits";
 
 /* ---------------------------------------------------------------------------
    Skill analysis: which catalog skills (and levels) a competition needs, plus
@@ -124,10 +126,12 @@ const isoDate = (s: string) => (/^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(D
 const nz = (n: number) => (n > 0 ? n : null);
 const ns = (s: string) => (s.trim() ? s.trim() : null);
 
-export async function extractCompetition(userId: string, page: { url: string; title: string; text: string; image: string | null }, domains: Domain[], categories: string[] = COMP_CATEGORIES, opts: { db?: AiDb; rateLimit?: number } = {}):
+export async function extractCompetition(userId: string, page: { url: string; title: string; text: string; image: string | null; files?: { mimeType: string; data: string }[]; source?: "web" | "file" | "text" }, domains: Domain[], categories: string[] = COMP_CATEGORIES, opts: { db?: AiDb; rateLimit?: number } = {}):
   Promise<{ ok: true; data: ExtractedCompetition; model: string } | { ok: false; reason: AiFailure }> {
+  const doc = page.source && page.source !== "web";
   const res = await generateStructured({
-    userId, feature: "competition_import", schema: extractionSchemaFor(categories), instruction: EXTRACT_INSTRUCTION, ...opts,
+    userId, feature: doc ? "competition_import_doc" : "competition_import", schema: extractionSchemaFor(categories), instruction: docPreamble(page.source ?? "web") + EXTRACT_INSTRUCTION, ...opts,
+    ...(doc ? { files: page.files, featureLimit: DOC_IMPORT_LIMITS.perHour, timeoutMs: 90_000, maxOutputTokens: 4096 } : {}),
     input: { url: page.url, page_title: page.title, page: page.text, today: new Date().toISOString().slice(0, 10), catalog: catalogInput(domains) },
   });
   if (!res.ok) return res;

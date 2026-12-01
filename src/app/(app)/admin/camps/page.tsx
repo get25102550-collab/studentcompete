@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Eye, EyeOff, Plus, Sparkles } from "@/components/ui/icons";
+import { Eye, EyeOff, FileText, Plus, Sparkles } from "@/components/ui/icons";
 import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { thDate } from "@/lib/format";
@@ -10,11 +10,12 @@ import { Badge, Card, LinkButton, StatusBadge } from "@/components/ui/core";
 import { Alert, EmptyState } from "@/components/ui/feedback";
 import { ActionForm, Field, FormMessage, SubmitButton, TextInput } from "@/components/ui/forms";
 import { Page, PageHeader } from "@/components/ui/page";
-import { importCampFromUrl, setCampPublished } from "./actions";
+import { importCampFromDoc, importCampFromUrl, setCampPublished } from "./actions";
+import { DocImportForm } from "@/components/admin/doc-import";
 
 export const metadata: Metadata = { title: "จัดการค่ายวิชาการ" };
 // Reading a page and asking the AI can take a while.
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 type SP = { deleted?: string; published?: string; unpublished?: string; show?: string };
 
@@ -47,6 +48,12 @@ export default async function AdminCamps({ searchParams }: { searchParams: Promi
           </ActionForm>
         ) : <Alert tone="info">AI ยังไม่พร้อมใช้งาน เพิ่มค่ายด้วยตนเองได้จากปุ่ม “เพิ่มค่าย”</Alert>}
       </Card>
+      {aiConfigured() && (
+        <Card title={<span className="inline-form"><FileText size={18} aria-hidden /> นำเข้าจากไฟล์ PDF หรือข้อความด้วย AI</span>}
+          subtitle="อัปโหลดไฟล์ประกาศหรือโปสเตอร์ หรือวางข้อความยาว ๆ ที่คัดลอกมา AI จะกรอกข้อมูลให้เป็นฉบับร่าง คุณตรวจสอบก่อนกดเผยแพร่">
+          <DocImportForm action={importCampFromDoc} what="ค่าย" />
+        </Card>
+      )}
       <Card title="ค่ายทั้งหมด" subtitle={`${all?.length ?? 0} รายการ · ฉบับร่างรอตรวจ ${drafts.length} รายการ`}>
         <div className="row" aria-label="แสดง">{tab(undefined, "ทั้งหมด")}{tab("drafts", `ฉบับร่าง (${drafts.length})`)}{tab("published", "เผยแพร่แล้ว")}</div>
         {!camps.length ? <EmptyState title="ยังไม่มีค่าย" primary={<LinkButton href="/admin/camps/new" size="sm">เพิ่มค่าย</LinkButton>} /> : camps.map((c) => (

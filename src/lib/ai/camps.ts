@@ -2,6 +2,8 @@ import "server-only";
 import { z } from "zod";
 import { generateStructured, type AiFailure } from "./gemini";
 import { CAMP_CATEGORIES } from "@/lib/options";
+import { docPreamble } from "@/lib/admin-doc-import";
+import { DOC_IMPORT_LIMITS } from "@/lib/doc-import-limits";
 
 /* ---------------------------------------------------------------------------
    Read an academic-camp announcement page and fill in the camp form.
@@ -50,10 +52,12 @@ const isoDate = (s: string) => (/^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(D
 const nz = (n: number) => (n > 0 ? n : null);
 const ns = (s: string) => (s.trim() ? s.trim() : null);
 
-export async function extractCamp(userId: string, page: { url: string; title: string; text: string; image: string | null }):
+export async function extractCamp(userId: string, page: { url: string; title: string; text: string; image: string | null; files?: { mimeType: string; data: string }[]; source?: "web" | "file" | "text" }):
   Promise<{ ok: true; isCamp: boolean; data: ExtractedCamp } | { ok: false; reason: AiFailure }> {
+  const doc = page.source && page.source !== "web";
   const res = await generateStructured({
-    userId, feature: "camp_import", schema: campExtractionSchema, instruction: INSTRUCTION, language: "th",
+    userId, feature: doc ? "camp_import_doc" : "camp_import", schema: campExtractionSchema, instruction: docPreamble(page.source ?? "web") + INSTRUCTION, language: "th",
+    ...(doc ? { files: page.files, featureLimit: DOC_IMPORT_LIMITS.perHour, timeoutMs: 90_000, maxOutputTokens: 4096 } : {}),
     input: { url: page.url, page_title: page.title, page: page.text, today: new Date().toISOString().slice(0, 10) },
   });
   if (!res.ok) return res;
