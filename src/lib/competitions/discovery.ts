@@ -77,7 +77,7 @@ export async function knownCompetitions(db: AiDb, statuses: string[]) {
   ]);
   const known = new Set([
     ...(comps ?? []).map((c) => c.official_url ?? ""),
-    ...(imps ?? []).flatMap((i) => [i.source_url, String((i.data as { official_url?: string } | null)?.official_url ?? "")]),
+    ...(imps ?? []).flatMap((i) => [i.source_url ?? "", String((i.data as { official_url?: string } | null)?.official_url ?? "")]),
   ].filter(Boolean).map(normUrl));
   const knownTitles = new Set([
     ...(comps ?? []).map((c) => c.title),

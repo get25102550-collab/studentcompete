@@ -8,6 +8,8 @@ import { bool, campSchema, list, str } from "@/lib/validation";
 import { AI_FAILURE_TEXT, aiConfigured } from "@/lib/ai/gemini";
 import { fetchPage } from "@/lib/fetch-page";
 import { extractCamp } from "@/lib/ai/camps";
+import { docFailureText, readDocInput } from "@/lib/admin-doc-import";
+import type { DocImportInput } from "../ai-actions";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 const nOrNull = (v: string) => (v === "" ? null : v);
@@ -95,6 +97,27 @@ export async function importCampFromUrl(_: ActionState, fd: FormData): Promise<A
   if (!r.isCamp) return { error: "AI อ่านแล้วไม่พบประกาศรับสมัครค่ายวิชาการในหน้านี้ ลองวางลิงก์หน้ารับสมัครโดยตรง" };
   const f = r.data;
   if (f.title.length < 3 || f.organizer.length < 2) return { error: "ข้อมูลไม่พอสร้างค่าย (ต้องมีชื่อและผู้จัด) เพิ่มเองด้วยปุ่ม “เพิ่มค่าย” แทน" };
+  const { data, error } = await supabase.from("camps").insert({ ...f, is_published: false, created_by: user.id }).select("id").single();
+  if (error || !data) return { error: friendlyDbError(error) };
+  revalidateCamps();
+  redirect(`/admin/camps/${data.id}?imported=1`);
+}
+
+/** AI reads an uploaded file (deleted right after) or pasted text and creates an unpublished draft. */
+export async function importCampFromDoc(input: DocImportInput): Promise<ActionState> {
+  const { user } = await requireAdmin();
+  if (!aiConfigured()) return { error: AI_FAILURE_TEXT.not_configured };
+  const r = await readDocInput(user.id, input ?? {});
+  if (!r.ok) return r.field ? { fieldErrors: { [r.field]: r.error } } : { error: r.error };
+  const res = await extractCamp(user.id, r.doc);
+  if (!res.ok) return { error: docFailureText(res.reason) };
+  if (!res.isCamp) return { error: "AI อ่านแล้วไม่พบประกาศรับสมัครค่ายวิชาการในเอกสารนี้" };
+  const f = res.data;
+  if (f.title.length < 3 || f.organizer.length < 2) return { error: "ข้อมูลไม่พอสร้างค่าย (ต้องมีชื่อและผู้จัด) เพิ่มเองด้วยปุ่ม “เพิ่มค่าย” แทน" };
+  if (!/^https?:\/\//i.test(f.official_url)) return { fieldErrors: { link: "ไม่พบลิงก์ทางการในเอกสาร ใส่ลิงก์หน้ารับสมัครหรือเว็บไซต์ผู้จัดแล้วลองใหม่" } };
+  const supabase = await createClient();
+  const { data: dup } = await supabase.from("camps").select("id").eq("official_url", f.official_url).eq("title", f.title).limit(1).maybeSingle();
+  if (dup) redirect(`/admin/camps/${dup.id}?exists=1`);
   const { data, error } = await supabase.from("camps").insert({ ...f, is_published: false, created_by: user.id }).select("id").single();
   if (error || !data) return { error: friendlyDbError(error) };
   revalidateCamps();

@@ -469,14 +469,14 @@ isOneToOne: false
                   ]
                 },"competition_imports": {
                   Row: {
-                    "competition_id": string | null,"created_at": string,"created_by": string | null,"data": NonNullable<Json>,"decided_at": string | null,"decided_by": string | null,"error": string | null,"id": string,"model": string | null,"query": string | null,"skill_suggestions": NonNullable<Json>,"source_kind": string,"source_url": string,"status": string
+                    "competition_id": string | null,"created_at": string,"created_by": string | null,"data": NonNullable<Json>,"decided_at": string | null,"decided_by": string | null,"error": string | null,"id": string,"model": string | null,"query": string | null,"skill_suggestions": NonNullable<Json>,"source_kind": string,"source_url": string | null,"status": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "competition_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"data"?: NonNullable<Json>,"decided_at"?: string | null,"decided_by"?: string | null,"error"?: string | null,"id"?: string,"model"?: string | null,"query"?: string | null,"skill_suggestions"?: NonNullable<Json>,"source_kind": string,"source_url": string,"status"?: string
+                    "competition_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"data"?: NonNullable<Json>,"decided_at"?: string | null,"decided_by"?: string | null,"error"?: string | null,"id"?: string,"model"?: string | null,"query"?: string | null,"skill_suggestions"?: NonNullable<Json>,"source_kind": string,"source_url"?: string | null,"status"?: string
                   }
                   Update: {
-                    "competition_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"data"?: NonNullable<Json>,"decided_at"?: string | null,"decided_by"?: string | null,"error"?: string | null,"id"?: string,"model"?: string | null,"query"?: string | null,"skill_suggestions"?: NonNullable<Json>,"source_kind"?: string,"source_url"?: string,"status"?: string
+                    "competition_id"?: string | null,"created_at"?: string,"created_by"?: string | null,"data"?: NonNullable<Json>,"decided_at"?: string | null,"decided_by"?: string | null,"error"?: string | null,"id"?: string,"model"?: string | null,"query"?: string | null,"skill_suggestions"?: NonNullable<Json>,"source_kind"?: string,"source_url"?: string | null,"status"?: string
                   }
                   Relationships: [
                     {

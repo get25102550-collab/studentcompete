@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Check, ExternalLink, Globe, Link2, Search, Sparkles, X } from "@/components/ui/icons";
+import { Check, ExternalLink, FileText, Globe, Link2, Search, Sparkles, X } from "@/components/ui/icons";
 import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { getCatalog } from "@/lib/data/skills";
@@ -12,7 +12,8 @@ import { Badge, Card, LinkButton } from "@/components/ui/core";
 import { Alert, EmptyState } from "@/components/ui/feedback";
 import { ActionForm, Field, FormMessage, Select, SubmitButton, TextInput } from "@/components/ui/forms";
 import { Page, PageHeader } from "@/components/ui/page";
-import { approveImport, importFromUrl, rejectImport, searchAndImport } from "../ai-actions";
+import { approveImport, importCompetitionFromDoc, importFromUrl, rejectImport, searchAndImport } from "../ai-actions";
+import { DocImportForm } from "@/components/admin/doc-import";
 
 export const metadata: Metadata = { title: "นำเข้าการแข่งขันด้วย AI" };
 // Searching and reading several pages can take a while.
@@ -22,7 +23,11 @@ const ERR: Record<string, string> = {
   gone: "รายการนี้ถูกตัดสินไปแล้ว",
   incomplete: "ข้อมูลไม่พอสร้างการแข่งขัน (ต้องมีชื่อและผู้จัด) ไม่อนุมัติรายการนี้ แล้วเพิ่มเองจากหน้าผู้ดูแล",
   save: "บันทึกไม่สำเร็จ ข้อมูลบางช่องอาจไม่ผ่านเงื่อนไข ลองเพิ่มเองจากหน้าผู้ดูแล",
+  nourl: "ใส่ลิงก์เว็บไซต์ทางการหรือหน้ารับสมัคร (ขึ้นต้นด้วย https://) ก่อนอนุมัติ",
 };
+
+const SOURCE_LABEL = (kind: string, query: string | null) =>
+  kind === "search" ? `ค้นหา: ${query}` : kind === "file" ? `ไฟล์: ${query}` : kind === "text" ? "จากข้อความที่วาง" : "จากลิงก์";
 
 export default async function ImportPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const sp = await searchParams;
@@ -41,7 +46,7 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
   return (
     <Page>
       <PageHeader title="นำเข้าการแข่งขันด้วย AI" eyebrow="ผู้ดูแลระบบ"
-        description="ให้ AI ค้นหาการแข่งขันจากเว็บไซต์อื่น หรืออ่านจากลิงก์ที่คุณวาง แล้วกรอกข้อมูลให้ ทุกรายการต้องผ่านการอนุมัติของคุณก่อน และจะถูกสร้างเป็นฉบับร่างที่ยังไม่เผยแพร่"
+        description="ให้ AI ค้นหาการแข่งขันจากเว็บไซต์อื่น หรืออ่านจากลิงก์ ไฟล์ PDF หรือข้อความที่คุณวาง แล้วกรอกข้อมูลให้ ทุกรายการต้องผ่านการอนุมัติของคุณก่อน และจะถูกสร้างเป็นฉบับร่างที่ยังไม่เผยแพร่"
         actions={<LinkButton href="/admin" variant="ghost">กลับ</LinkButton>} />
       {!ready && <Alert tone="warning" title="ยังไม่ได้ตั้งค่า AI">เพิ่ม GEMINI_API_KEY ในตัวแปรสภาพแวดล้อมของเซิร์ฟเวอร์ก่อนใช้หน้านี้</Alert>}
       {sp.error && <Alert tone="error">{ERR[sp.error] ?? "ดำเนินการไม่สำเร็จ"}</Alert>}
@@ -69,9 +74,12 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
           </ActionForm>
         </Card>
       </div>
+      <Card title={<span className="inline-form"><FileText size={18} aria-hidden /> จากไฟล์ PDF หรือข้อความ</span>} subtitle="อัปโหลดไฟล์ประกาศหรือโปสเตอร์ หรือวางข้อความยาว ๆ ที่คัดลอกมา AI จะอ่านแล้วกรอกข้อมูลให้รออนุมัติด้านล่าง">
+        <DocImportForm action={importCompetitionFromDoc} disabled={!ready} what="การแข่งขัน" />
+      </Card>
 
       <Card title="รอการอนุมัติ" subtitle={`${pending.length} รายการ · ตรวจสอบกับลิงก์ต้นทางก่อนอนุมัติ ข้อมูลจาก AI อาจผิดพลาดได้`}>
-        {!pending.length ? <EmptyState title="ยังไม่มีรายการรออนุมัติ" description="ค้นหาหรือวางลิงก์ด้านบนเพื่อเริ่ม" /> : pending.map((i) => {
+        {!pending.length ? <EmptyState title="ยังไม่มีรายการรออนุมัติ" description="ค้นหา วางลิงก์ อัปโหลดไฟล์ หรือวางข้อความด้านบนเพื่อเริ่ม" /> : pending.map((i) => {
           const f = i.data as unknown as ExtractedCompetition["fields"];
           const s = i.skill_suggestions as unknown as CleanSuggestions;
           const dup = dupOf(f);
@@ -81,7 +89,7 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
                 <div className="inline-form">
                   <strong>{f.title}</strong>
                   <Badge size="sm">{f.category}</Badge>
-                  <Badge size="sm" tone="neutral">{i.source_kind === "search" ? `ค้นหา: ${i.query}` : "จากลิงก์"}</Badge>
+                  <Badge size="sm" tone="neutral">{SOURCE_LABEL(i.source_kind, i.query)}</Badge>
                   {dup && <Badge size="sm" tone="warning">อาจซ้ำกับ “{dup.title}”</Badge>}
                 </div>
                 <span className="sc-body-sm sc-secondary">
@@ -97,10 +105,14 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
                     {s.newSkills.map((x) => <Badge key={x.new_name_en} size="sm" tone="info">ใหม่: {x.new_name_th} · ระดับ {x.required_level}</Badge>)}
                   </div>
                 ) : null}
-                <span className="sc-body-sm"><a href={i.source_url} target="_blank" rel="noopener noreferrer nofollow" className="inline-form" style={{ display: "inline-flex" }}>ต้นทาง <ExternalLink size={14} aria-hidden /></a>{f.official_url !== i.source_url && <> · <a href={f.official_url} target="_blank" rel="noopener noreferrer nofollow">เว็บไซต์ทางการ</a></>}</span>
+                <span className="sc-body-sm">
+                  {i.source_url && <a href={i.source_url} target="_blank" rel="noopener noreferrer nofollow" className="inline-form" style={{ display: "inline-flex" }}>ต้นทาง <ExternalLink size={14} aria-hidden /></a>}
+                  {f.official_url && f.official_url !== i.source_url && <>{i.source_url ? " · " : ""}<a href={f.official_url} target="_blank" rel="noopener noreferrer nofollow">เว็บไซต์ทางการ</a></>}
+                  {!f.official_url && <span className="sc-muted">ไม่พบลิงก์ทางการในเอกสาร ใส่ลิงก์ก่อนอนุมัติ</span>}
+                </span>
               </div>
               <div className="inline-form">
-                <form action={approveImport}><input type="hidden" name="import_id" value={i.id} /><SubmitButton size="sm" icon={Check} pendingText="กำลังสร้าง">อนุมัติเป็นฉบับร่าง</SubmitButton></form>
+                <form action={approveImport} className="inline-form"><input type="hidden" name="import_id" value={i.id} />{!f.official_url && <input name="official_url" type="url" required placeholder="https:// ลิงก์ทางการ" aria-label="ลิงก์ทางการ" className="sc-control" style={{ minWidth: 200 }} />}<SubmitButton size="sm" icon={Check} pendingText="กำลังสร้าง">อนุมัติเป็นฉบับร่าง</SubmitButton></form>
                 <form action={rejectImport}><input type="hidden" name="import_id" value={i.id} /><SubmitButton size="sm" variant="ghost" icon={X}>ไม่อนุมัติ</SubmitButton></form>
               </div>
             </article>
@@ -112,7 +124,7 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
         <Card title="อ่านไม่สำเร็จ" variant="muted" subtitle="หน้าที่ AI อ่านไม่ได้หรือไม่ใช่ประกาศการแข่งขัน">
           {failed.map((i) => (
             <div key={i.id} className="list-row">
-              <span className="sc-body-sm" style={{ minWidth: 0, overflowWrap: "anywhere" }}><a href={i.source_url} target="_blank" rel="noopener noreferrer nofollow">{i.source_url}</a> · <span className="sc-muted">{i.error}</span></span>
+              <span className="sc-body-sm" style={{ minWidth: 0, overflowWrap: "anywhere" }}>{i.source_url ? <a href={i.source_url} target="_blank" rel="noopener noreferrer nofollow">{i.source_url}</a> : i.query} · <span className="sc-muted">{i.error}</span></span>
               <form action={rejectImport}><input type="hidden" name="import_id" value={i.id} /><SubmitButton size="sm" variant="ghost" icon={X}>ลบออก</SubmitButton></form>
             </div>
           ))}
