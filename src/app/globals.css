@@ -373,9 +373,11 @@ html { scroll-behavior: smooth; }
 .lp-ms__item:not(:last-child)::after { content: ""; position: absolute; left: 7px; top: 28px; height: calc(100% - 20px); width: 2px; background: #CCD4DA; }
 .lp-ms__dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #CCD4DA; background: #fff; }
 .lp-ms__item--done .lp-ms__dot { background: var(--sc-green-500); border-color: var(--sc-green-500); }
-.lp-ms__item--now .lp-ms__dot { border-color: var(--sc-green-500); animation: lp-pulse 1.8s ease-out infinite; }
-@keyframes lp-pulse { 0% { box-shadow: 0 0 0 0 rgba(22,149,75,.45); } 100% { box-shadow: 0 0 0 10px rgba(22,149,75,0); } }
-@media (prefers-reduced-motion: reduce) { .lp-ms__item--now .lp-ms__dot { animation: none; } }
+.lp-ms__item--now .lp-ms__dot { border-color: var(--sc-green-500); position: relative; z-index: 1; }
+/* Pulse halo sits behind the dot and animates transform/opacity only, so it runs on the compositor. */
+.lp-ms__item--now::before { content: ""; position: absolute; left: 0; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: rgba(22,149,75,.45); animation: lp-pulse 1.8s ease-out infinite; }
+@keyframes lp-pulse { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(2.25); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .lp-ms__item--now::before { animation: none; opacity: 0; } }
 
 /* portfolio */
 .lp-pf__head { display: flex; gap: 16px; align-items: center; padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid var(--color-border); }
