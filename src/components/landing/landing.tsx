@@ -755,6 +755,7 @@ function Footer({ lang }: { lang: Lang }) {
   const t = (p: readonly [string, string]) => pick(p, lang);
   return (
     <footer className="lp-footer">
+      <NeuralField variant="panel" />
       <div className="lp-wrap lp-footer__grid lp-footer__grid--4">
         <div className="stack-sm">
           <Wordmark size={18} />

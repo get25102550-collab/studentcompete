@@ -2,10 +2,12 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { LanguageSwitch } from "@/components/i18n/language-switch";
 import { Wordmark } from "@/components/ui/core";
+import { NeuralField } from "@/components/motion/neural-field";
 
 export default function NotFound() {
   return (
     <main className="sc-night nf">
+      <NeuralField />
       <div style={{ position: "absolute", top: 16, left: 20 }}><Link href="/" aria-label="StudentCompete หน้าแรก" style={{ textDecoration: "none" }}><Wordmark size={18} /></Link></div>
       <div style={{ position: "absolute", top: 12, right: 12 }}><LanguageSwitch /></div>
       <div className="nf__inner" data-pop>

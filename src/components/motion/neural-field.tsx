@@ -19,7 +19,8 @@ const LINK = 180; // px: max distance for a link
 const GREEN = "95,174,116";
 const SLATE = "150,180,200";
 
-export function NeuralField({ className }: { className?: string }) {
+/** variant sets the mask: "hero" softens the centre, "band" the left where page titles sit, "panel" is dimmer all over. */
+export function NeuralField({ variant = "hero", className }: { variant?: "hero" | "band" | "panel"; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -151,5 +152,5 @@ export function NeuralField({ className }: { className?: string }) {
     };
   }, []);
 
-  return <canvas ref={ref} className={`neural-field ${className ?? ""}`} aria-hidden="true" />;
+  return <canvas ref={ref} className={`neural-field neural-field--${variant} ${className ?? ""}`} aria-hidden="true" />;
 }
