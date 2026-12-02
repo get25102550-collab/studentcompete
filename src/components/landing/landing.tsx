@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { LOCALE_EVENT, readClientLocale, writeClientLocale } from "@/lib/i18n/locale";
 import {
-  AnimatePresence, LayoutGroup, MotionConfig, animate, motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform,
+  AnimatePresence, LayoutGroup, MotionConfig, animate, motion, useInView, useReducedMotion, useScroll, useSpring,
 } from "motion/react";
 import {
   ArrowRight, Award, BookOpenCheck, Briefcase, CalendarClock, Check, CircleCheckBig, ClipboardCheck, Compass, FileBadge, Flag, FolderCheck,
@@ -180,7 +180,7 @@ export function Landing({ data }: { data: LandingData }) {
         </header>
 
         <main id="main">
-          <Hero lang={lang} primaryHref={primaryHref} primaryLabel={primaryLabel} reduce={!!reduce} data={data} />
+          <Hero lang={lang} primaryHref={primaryHref} primaryLabel={primaryLabel} data={data} />
           <Proof lang={lang} data={data} />
           <Problem lang={lang} />
           <Platform lang={lang} reduce={!!reduce} />
@@ -190,7 +190,7 @@ export function Landing({ data }: { data: LandingData }) {
           <TeamsSection lang={lang} />
           <PortfolioSection lang={lang} />
           <Audience lang={lang} />
-          <FinalCta lang={lang} primaryHref={primaryHref} reduce={!!reduce} />
+          <FinalCta lang={lang} primaryHref={primaryHref} />
         </main>
         <Footer lang={lang} />
       </div>
@@ -218,24 +218,8 @@ function splitWords(text: string): string[] {
   return text.split(/\u200b|(?<= )/).filter(Boolean);
 }
 
-function Hero({ lang, primaryHref, primaryLabel, reduce, data }: { lang: Lang; primaryHref: string; primaryLabel: string; reduce: boolean; data: LandingData }) {
+function Hero({ lang, primaryHref, primaryLabel, data }: { lang: Lang; primaryHref: string; primaryLabel: string; data: LandingData }) {
   const t = (p: readonly [string, string]) => pick(p, lang);
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, 90]);
-  const textY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, -40]);
-  const fade = useTransform(scrollYProgress, [0, 0.8], [1, reduce ? 1 : 0.3]);
-  // Pointer tilt on the product preview
-  const mx = useMotionValue(0), my = useMotionValue(0);
-  const rx = useSpring(useTransform(my, [-0.5, 0.5], reduce ? [0, 0] : [5, -5]), { stiffness: 150, damping: 18 });
-  const ry = useSpring(useTransform(mx, [-0.5, 0.5], reduce ? [0, 0] : [-6, 6]), { stiffness: 150, damping: 18 });
-  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "mouse") return;
-    const r = e.currentTarget.getBoundingClientRect();
-    mx.set((e.clientX - r.left) / r.width - 0.5);
-    my.set((e.clientY - r.top) / r.height - 0.5);
-  };
-  const reset = () => { mx.set(0); my.set(0); };
   const words = splitWords(t(COPY.heroH));
 
   const skills = [
@@ -249,10 +233,10 @@ function Hero({ lang, primaryHref, primaryLabel, reduce, data }: { lang: Lang; p
   ];
 
   return (
-    <section id="top" ref={ref} className="lp-hero">
-      <div className="lp-hero__glow" aria-hidden="true" />
-      <div className="lp-wrap lp-hero__grid">
-        <motion.div className="lp-hero__copy" style={{ y: textY, opacity: fade }}>
+    <section id="top" className="lp-hero">
+      <div className="sc-night lp-hero__band">
+      <div className="lp-wrap">
+        <div className="lp-hero__copy">
           <span className="lp-pill lp-in" style={{ ["--rise" as string]: "8px", ["--dur" as string]: "0.5s" }}>{t(COPY.tagline)}</span>
           <h1 className="lp-h1" key={lang}>
             {words.map((w, i) => (
@@ -263,8 +247,8 @@ function Hero({ lang, primaryHref, primaryLabel, reduce, data }: { lang: Lang; p
           </h1>
           <p className="lp-lead lp-in" style={{ ["--d" as string]: "0.35s" }}>{t(COPY.heroP)}</p>
           <div className="lp-ctas lp-in" style={{ ["--d" as string]: "0.45s" }}>
-            <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}><Link href={primaryHref} className="sc-btn sc-btn--primary sc-btn--lg">{primaryLabel}<ArrowRight size={18} aria-hidden /></Link></motion.span>
-            <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}><Link href="/explore" className="sc-btn sc-btn--outline sc-btn--lg"><Trophy size={18} aria-hidden />{t(COPY.viewComps)}</Link></motion.span>
+            <span><Link href={primaryHref} className="sc-btn sc-btn--primary sc-btn--lg">{primaryLabel}<ArrowRight size={18} aria-hidden /></Link></span>
+            <span><Link href="/explore" className="sc-btn sc-btn--lg lp-btn-ghost-light">{t(COPY.viewComps)}</Link></span>
           </div>
           <div className="lp-trust lp-in" style={{ ["--rise" as string]: "0px", ["--d" as string]: "0.6s" }}>
             {data.openCompetitions > 0 ? (
@@ -278,11 +262,13 @@ function Hero({ lang, primaryHref, primaryLabel, reduce, data }: { lang: Lang; p
               </>
             ) : <p>{t(COPY.trust)}</p>}
           </div>
-        </motion.div>
+        </div>
+      </div>
+      </div>
 
-        <motion.div className="lp-hero__preview" style={{ y }} initial={{ opacity: 0, y: 40, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, ease: EASE, delay: 0.2 }}
-          onPointerMove={onMove} onPointerLeave={reset}>
-          <motion.div className="lp-app" style={{ rotateX: rx, rotateY: ry, transformPerspective: 1200 }}>
+      <div className="lp-wrap lp-hero__stage">
+        <div className="lp-hero__preview">
+          <div className="lp-app">
             <div className="lp-app__rail hide-mobile" aria-hidden="true">
               {[LayoutDashboard, Compass, Sprout, Trophy, Users, Briefcase].map((I, i) => <span key={i} className={i === 0 ? "on" : ""}><I size={18} /></span>)}
             </div>
@@ -327,9 +313,9 @@ function Hero({ lang, primaryHref, primaryLabel, reduce, data }: { lang: Lang; p
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
           <p className="lp-note">{t(COPY.previewNote)}</p>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
@@ -345,7 +331,7 @@ function Problem({ lang }: { lang: Lang }) {
         <Reveal className="lp-sechead lp-sechead--center"><Eyebrow>{t(COPY.probEyebrow)}</Eyebrow><h2 className="lp-h2">{t(COPY.probH)}</h2></Reveal>
         <Stagger className="lp-grid3">
           {COPY.problems.map(([title, body], i) => (
-            <motion.article key={i} variants={item} className="lp-problem" whileHover={{ y: -4 }}>
+            <motion.article key={i} variants={item} className="lp-problem">
               <span className="lp-problem__n">0{i + 1}</span>
               <h3>{t(title)}</h3>
               <p>{t(body)}</p>
@@ -376,7 +362,7 @@ function Platform({ lang, reduce }: { lang: Lang; reduce: boolean }) {
             const I = icons[i];
             return (
               <Reveal key={i} delay={i * 0.08} className="lp-stage">
-                <motion.span className={`lp-stage__node${i === 4 ? " is-last" : ""}`} whileHover={{ scale: 1.08, rotate: -4 }}><I size={22} aria-hidden /></motion.span>
+                <motion.span className={`lp-stage__node${i === 4 ? " is-last" : ""}`}><I size={22} aria-hidden /></motion.span>
                 <span className="lp-stage__n">0{i + 1}</span>
                 <h3>{t(title)}</h3>
                 <p>{t(body)}</p>
@@ -414,7 +400,7 @@ function Intelligence({ lang }: { lang: Lang }) {
               {COPY.evidence.map(([title, meta], i) => {
                 const I = evIcons[i];
                 return (
-                  <motion.div key={i} variants={item} className="lp-evidence" whileHover={{ x: 4 }}>
+                  <motion.div key={i} variants={item} className="lp-evidence">
                     <span className="lp-iconbox lp-iconbox--sm"><I size={16} aria-hidden /></span>
                     <div><strong>{t(title)}</strong><span className="lp-muted">{t(meta)}</span></div>
                     <LevelChip level={3} lang={lang} />
@@ -611,7 +597,7 @@ function TeamsSection({ lang }: { lang: Lang }) {
           {COPY.teamFeatures.map(([title, body], i) => {
             const I = icons[i];
             return (
-              <motion.div key={i} variants={item} className="lp-feature" whileHover={{ y: -4 }}>
+              <motion.div key={i} variants={item} className="lp-feature">
                 <span className="lp-iconbox"><I size={18} aria-hidden /></span><strong>{t(title)}</strong><p>{t(body)}</p>
               </motion.div>
             );
@@ -721,7 +707,7 @@ function Audience({ lang }: { lang: Lang }) {
             const I = i === 0 ? School : GraduationCap;
             return (
               <Reveal key={i} delay={i * 0.1}>
-                <motion.article className="lp-aud" whileHover={{ y: -6 }}>
+                <motion.article className="lp-aud">
                   <span className="lp-iconbox"><I size={22} aria-hidden /></span>
                   <span className="lp-label">{t(a.who)}</span>
                   <h3>{t(a.title)}</h3>
@@ -746,22 +732,16 @@ function Audience({ lang }: { lang: Lang }) {
 
 /* ---------- FINAL CTA ---------- */
 
-function FinalCta({ lang, primaryHref, reduce }: { lang: Lang; primaryHref: string; reduce: boolean }) {
+function FinalCta({ lang, primaryHref }: { lang: Lang; primaryHref: string }) {
   const t = (p: readonly [string, string]) => pick(p, lang);
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const o1 = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [-60, 60]);
-  const o2 = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [60, -60]);
   return (
-    <section ref={ref} className="lp-cta">
-      <motion.span className="lp-cta__orb lp-cta__orb--a" style={{ y: o1 }} aria-hidden="true" />
-      <motion.span className="lp-cta__orb lp-cta__orb--b" style={{ y: o2 }} aria-hidden="true" />
+    <section className="lp-cta sc-night">
       <Reveal className="lp-wrap lp-cta__inner">
         <h2>{t(COPY.ctaH)}</h2>
         <p>{t(COPY.ctaP)}</p>
         <div className="lp-ctas" style={{ justifyContent: "center" }}>
-          <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}><Link href={primaryHref} className="sc-btn sc-btn--primary sc-btn--lg">{t(COPY.ctaBtn)}<ArrowRight size={18} aria-hidden /></Link></motion.span>
-          <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}><a href="#platform" className="sc-btn sc-btn--lg lp-btn-ghost-light">{t(COPY.ctaBtn2)}</a></motion.span>
+          <span><Link href={primaryHref} className="sc-btn sc-btn--primary sc-btn--lg">{t(COPY.ctaBtn)}<ArrowRight size={18} aria-hidden /></Link></span>
+          <span><a href="#platform" className="sc-btn sc-btn--lg lp-btn-ghost-light">{t(COPY.ctaBtn2)}</a></span>
         </div>
       </Reveal>
     </section>

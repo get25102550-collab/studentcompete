@@ -9,16 +9,14 @@ import { useEffect } from "react";
  * list row and form section inside <main> fade up as they enter the viewport.
  * Elements already on screen at load are left alone so nothing flickers.
  *
- * Interaction: cards follow the pointer with a soft spotlight and a slight
- * tilt; buttons get a click ripple from the press point.
+ * Pointer effects (card tilt, spotlight, button ripple) were removed in the
+ * redesign: motion is kept for entrances and for answering a person's action.
  *
  * Everything is skipped with prefers-reduced-motion, and content stays visible
  * if JavaScript never runs (styles are only applied from here).
  */
 const AUTO = ".sc-card, .list-row, .sc-alert, .kanban-col, table";
 const SKIP = ".lp, [data-motion-off], .sc-modal, [role=dialog]";
-const TILT = ".sc-card--interactive, .sc-comp";
-const GLOW = ".sc-card, .sc-comp";
 
 export function RevealOnScroll() {
   const pathname = usePathname();
@@ -68,64 +66,6 @@ export function RevealOnScroll() {
     mo.observe(document.body, { childList: true, subtree: true });
     return () => { io.disconnect(); mo.disconnect(); };
   }, [pathname]);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    let current: HTMLElement | null = null;
-    let raf = 0;
-
-    const onMove = (ev: PointerEvent) => {
-      if (!fine) return;
-      const t = ev.target as Element | null;
-      const card = t?.closest<HTMLElement>(GLOW) ?? null;
-      if (card && card.closest(SKIP)) return;
-      if (current && current !== card) reset(current);
-      current = card;
-      if (!card) return;
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const r = card.getBoundingClientRect();
-        const x = (ev.clientX - r.left) / r.width;
-        const y = (ev.clientY - r.top) / r.height;
-        card.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
-        card.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
-        card.classList.add("is-lit");
-        if (card.matches(TILT)) {
-          card.style.setProperty("--tilt-x", `${((0.5 - y) * 4).toFixed(2)}deg`);
-          card.style.setProperty("--tilt-y", `${((x - 0.5) * 5).toFixed(2)}deg`);
-        }
-      });
-    };
-    const reset = (el: HTMLElement) => {
-      el.classList.remove("is-lit");
-      el.style.removeProperty("--tilt-x");
-      el.style.removeProperty("--tilt-y");
-    };
-    const onLeave = () => { if (current) reset(current); current = null; };
-
-    const onDown = (ev: PointerEvent) => {
-      const btn = (ev.target as Element | null)?.closest<HTMLElement>(".sc-btn");
-      if (!btn || btn.closest(".lp") || btn.matches(":disabled, [aria-disabled=true]")) return;
-      const r = btn.getBoundingClientRect();
-      btn.style.setProperty("--rip-x", `${ev.clientX - r.left}px`);
-      btn.style.setProperty("--rip-y", `${ev.clientY - r.top}px`);
-      btn.classList.remove("is-rippling");
-      void btn.offsetWidth; // restart the animation
-      btn.classList.add("is-rippling");
-      window.setTimeout(() => btn.classList.remove("is-rippling"), 600);
-    };
-
-    document.addEventListener("pointermove", onMove, { passive: true });
-    document.addEventListener("pointerleave", onLeave);
-    document.addEventListener("pointerdown", onDown, { passive: true });
-    return () => {
-      document.removeEventListener("pointermove", onMove);
-      document.removeEventListener("pointerleave", onLeave);
-      document.removeEventListener("pointerdown", onDown);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
 
   return null;
 }

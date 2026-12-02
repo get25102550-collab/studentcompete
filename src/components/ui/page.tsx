@@ -6,7 +6,7 @@ export function Page({ children, narrow }: { children: ReactNode; narrow?: boole
 
 export function PageHeader({ title, description, actions, meta, eyebrow }: { title: ReactNode; description?: ReactNode; actions?: ReactNode; meta?: ReactNode; eyebrow?: ReactNode }) {
   return (
-    <header style={{ display: "flex", flexDirection: "column", gap: 12 }} data-reveal>
+    <header className="sc-pagehead" style={{ display: "flex", flexDirection: "column", gap: 12 }} data-reveal>
       <div className="sc-pagehead-row">
         <div style={{ display: "flex", flexDirection: "column", gap: 6, minWidth: 0, maxWidth: 760 }}>
           {eyebrow && <span className="sc-overline">{eyebrow}</span>}

@@ -15,7 +15,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
           <pre style={{ whiteSpace: "pre-wrap", fontSize: 12, background: "#f1f4f5", padding: 12, borderRadius: 8, margin: "0 0 16px" }}>
             {error.message || "Unknown error"}{error.digest ? `\nรหัสอ้างอิง: ${error.digest}` : ""}
           </pre>
-          <button type="button" onClick={reset} style={{ padding: "8px 16px", borderRadius: 8, border: 0, background: "#013B55", color: "#fff", cursor: "pointer" }}>ลองอีกครั้ง</button>{" "}
+          <button type="button" onClick={reset} style={{ padding: "8px 16px", borderRadius: 8, border: 0, background: "#3A7D46", color: "#fff", cursor: "pointer" }}>ลองอีกครั้ง</button>{" "}
           <Link href="/" style={{ marginLeft: 8 }}>กลับหน้าแรก</Link>
         </main>
       </body>
