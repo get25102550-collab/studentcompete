@@ -35,7 +35,7 @@ function Notifications({ items, unread, markAll }: { items: Notif[]; unread: num
         {unread > 0 && <span className="sc-dot" aria-hidden="true" />}
       </button>
       {open && (
-        <div className="sc-menu sc-notif" role="menu" style={{ width: 360, maxWidth: "calc(100vw - 24px)" }} data-pop>
+        <div className="sc-menu sc-notif" role="menu" data-pop>
           <div className="sc-notif__head" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 10px" }}>
             <strong style={{ fontSize: 14 }}>การแจ้งเตือน</strong>
             {unread > 0 && <button type="button" className="sc-btn sc-btn--ghost sc-btn--sm" onClick={async () => { await markAll(); router.refresh(); }}>อ่านทั้งหมด</button>}
@@ -44,7 +44,7 @@ function Notifications({ items, unread, markAll }: { items: Notif[]; unread: num
           {items.map((n) => (
             <Link key={n.id} href={n.link ?? "/notifications"} className="sc-notif__item sc-menu__item" role="menuitem" onClick={() => setOpen(false)}
               style={{ alignItems: "flex-start", padding: "10px", minHeight: 0, flexDirection: "column", gap: 2 }}>
-              <span style={{ fontSize: 13, fontWeight: n.read_at ? 400 : 600, display: "flex", gap: 6 }}>
+              <span className="sc-notif__title" style={{ fontSize: 13, fontWeight: n.read_at ? 400 : 600, display: "flex", gap: 6 }}>
                 {!n.read_at && <span className="sc-notif__unread" aria-label="ยังไม่อ่าน" />}{n.title}
               </span>
               <span style={{ fontSize: 12, color: "var(--color-text-muted)" }}>{relative(n.created_at)}</span>

@@ -767,3 +767,14 @@ html[data-theme="dark"] .sc-tour__spot { box-shadow: 0 0 0 200vmax rgba(0, 0, 0,
 
 /* Small (18px) wordmark on white needs the darker green for 4.5:1 text contrast. */
 html:not([data-theme="dark"]) .sc-wordmark--light .sc-wordmark__accent { color: var(--sc-green-600); }
+
+/* ---------------- Notification panel ---------------- */
+/* The bell is not the last button in the top bar, so a panel anchored to its right edge ran off the
+   left side of a phone screen. On phones the panel spans the screen just below the bar instead. */
+.sc-notif { max-width: calc(100vw - 24px); max-height: min(520px, calc(100dvh - var(--layout-topnav-height) - 24px)); overflow-y: auto; overscroll-behavior: contain; }
+.sc-notif__item { min-width: 0; max-width: 100%; }
+.sc-notif__title { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.sc-notif__item > span { overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  .sc-topnav .sc-notif { position: fixed; top: calc(var(--layout-topnav-height) + 6px); left: 8px; right: 8px; width: auto; max-width: none; }
+}
