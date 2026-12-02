@@ -9,12 +9,14 @@ export const revalidate = 3600;
 /** Public pages only. Sign-in, account and admin pages are left out on purpose. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
+  // Bump when the terms or privacy policy change, so search engines re-read them.
+  const legalUpdated = new Date("2026-12-02");
   const pages: MetadataRoute.Sitemap = [
     { url: PUBLIC_BASE_URL, lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: `${PUBLIC_BASE_URL}/explore`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${PUBLIC_BASE_URL}/explore/camps`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
-    { url: `${PUBLIC_BASE_URL}/legal/terms`, changeFrequency: "yearly", priority: 0.2 },
-    { url: `${PUBLIC_BASE_URL}/legal/privacy`, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${PUBLIC_BASE_URL}/legal/terms`, lastModified: legalUpdated, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${PUBLIC_BASE_URL}/legal/privacy`, lastModified: legalUpdated, changeFrequency: "yearly", priority: 0.2 },
   ];
 
   if (!isSupabaseConfigured()) return pages;
