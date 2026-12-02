@@ -6,6 +6,7 @@ import { TOUR_OPEN_GROUP } from "./tour-events";
 import { Briefcase, ChevronDown, Compass, LayoutDashboard, Settings, ShieldCheck, Sprout, Users, type LucideIcon } from "lucide-react";
 import { Ico, Wordmark } from "@/components/ui/core";
 import { NAV, activeHref, type NavNode } from "./nav";
+import { NeuralField } from "@/components/motion/neural-field";
 
 export const NAV_ICONS: Record<string, LucideIcon> = { dashboard: LayoutDashboard, compass: Compass, sprout: Sprout, users: Users, briefcase: Briefcase };
 
@@ -51,6 +52,7 @@ export function Sidebar({ counts = {}, admin = false, onNavigate }: { counts?: R
   const current = activeHref(pathname, hrefs);
   return (
     <aside className="sc-sidebar" aria-label="เมนูหลัก">
+      <NeuralField variant="panel" />
       <div className="sc-sidebar__brand">
         <Link href="/dashboard" style={{ textDecoration: "none", color: "inherit" }} aria-label="StudentCompete แดชบอร์ด">
           <span className="wm-full"><Wordmark tone="dark" /></span><span className="wm-compact"><Wordmark tone="dark" compact /></span>

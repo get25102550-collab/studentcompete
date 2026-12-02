@@ -3,6 +3,7 @@ import { LanguageSwitch } from "@/components/i18n/language-switch";
 import { ThemeToggle } from "@/components/shell/theme-toggle";
 import { Wordmark } from "@/components/ui/core";
 import { SiteNav } from "@/components/shell/site-nav";
+import { NeuralField } from "@/components/motion/neural-field";
 
 export const CONTACT_EMAIL = "studentcompete@gmail.com";
 
@@ -29,6 +30,7 @@ export function SiteHeader({ loginNext }: { loginNext?: string }) {
 export function SiteFooter() {
   return (
     <footer className="lp-footer site-footer">
+      <NeuralField variant="panel" />
       <div className="lp-wrap lp-footer__grid lp-footer__grid--4">
         <div className="stack-sm">
           <Wordmark size={18} />
