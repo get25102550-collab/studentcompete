@@ -2,6 +2,7 @@ import "server-only";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { SC_MARK_SVG } from "@/components/ui/sc-mark";
 
 /**
  * Link-preview cards (Facebook, LINE, X…) for competition and camp pages.
@@ -74,6 +75,8 @@ export type ShareCard = {
   poster?: string | null; // data URL from fetchPoster
 };
 
+const SC_MARK_URL = `data:image/svg+xml;utf8,${encodeURIComponent(SC_MARK_SVG)}`;
+
 const C = { bg: "#1A3A33", bgDeep: "#0F212E", text: "#FFFFFF", muted: "#B9C9D3", accent: "#B5FFBC" };
 
 export async function renderShareCard(card: ShareCard, headers: Record<string, string> = {}) {
@@ -95,7 +98,8 @@ export async function renderShareCard(card: ShareCard, headers: Record<string, s
               <div key={f} style={{ display: "flex", fontSize: 26, color: C.text, marginTop: 8 }}>{`• ${f}`}</div>
             ))}
             <div style={{ display: "flex", alignItems: "center", marginTop: 26, fontSize: 28, fontWeight: 700 }}>
-              <div style={{ display: "flex", width: 14, height: 14, borderRadius: 7, background: C.accent, marginRight: 12 }} />
+              {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+              <img src={SC_MARK_URL} width={44} height={44} style={{ width: 44, height: 44, marginRight: 14 }} />
               studentcompete.online
             </div>
           </div>
