@@ -2,7 +2,7 @@
  * Brand palette, 60 / 30 / 10:
  *   60  Night navy  #16303F family (existing): page frames, headings, text, fills
  *   30  Mint        #B5FFBC: accents on navy, chips, pills, highlights, subtle backgrounds
- *   10  Yellow      #FFFF00: primary call-to-action buttons only
+ *   10  Yellow      #FFEE00: primary call-to-action buttons only
  *
  * Mint and yellow are too light to be text on white, so on light surfaces they are
  * always backgrounds with navy text, and links/text accents there use navy.
@@ -11,7 +11,7 @@
  */
 :root {
   --sc-mint: #B5FFBC;
-  --sc-yellow: #FFFF00;
+  --sc-yellow: #FFEE00;
 
   --sc-green-50: #EEFFF0;
   --sc-green-100: #B5FFBC;
@@ -29,10 +29,10 @@
   --color-primary-hover: var(--sc-navy-700);
   --color-primary-active: var(--sc-navy-800);
   --color-on-primary: #FFFFFF;
-  /* The 10%: call-to-action buttons. Navy text on yellow: 14:1. */
-  --color-cta: #FFFF00;
-  --color-cta-hover: #EBEB00;
-  --color-cta-active: #D6D600;
+  /* The 10%: call-to-action buttons. Navy text on yellow: about 14:1. */
+  --color-cta: #FFEE00;
+  --color-cta-hover: #EBDB00;
+  --color-cta-active: #D6C800;
   --color-on-cta: var(--sc-navy-600);
   --color-primary-subtle: #EEFFF0;
   --color-primary-subtle-hover: #B5FFBC;
