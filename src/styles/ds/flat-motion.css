@@ -4,7 +4,7 @@
  * 1. No colour gradients: every surface that used a glow or a fade is a solid colour.
  *    Kept on purpose: hatched "target" stripes (a pattern, not a fade), the switch knob
  *    shape, and mask fades on the neural-network canvas and scrolling tabs.
- * 2. Every transition and one-shot animation is ease-in and lasts 0.2s.
+ * 2. Every transition and one-shot animation is ease-in-out and lasts 0.2s.
  *    Kept on purpose: looping indicators (spinner, tour pulse), the page-load progress
  *    trickle, and the neural-network canvas, which animates continuously by design.
  */
@@ -13,8 +13,8 @@
   --duration-fast: 200ms;
   --duration-base: 200ms;
   --duration-slow: 200ms;
-  --ease-standard: ease-in;
-  --ease-exit: ease-in;
+  --ease-standard: ease-in-out;
+  --ease-exit: ease-in-out;
 }
 
 /* ---------- 1. Solid colours ---------- */
@@ -30,10 +30,10 @@
 .sc-skel { background: var(--sc-neutral-100); animation: none; }
 html[data-theme="dark"] .sc-skel { background: var(--color-surface-muted); }
 
-/* ---------- 2. Motion: ease-in, 0.2s ---------- */
+/* ---------- 2. Motion: ease-in-out, 0.2s ---------- */
 *, *::before, *::after {
   transition-duration: .2s !important;
-  transition-timing-function: ease-in !important;
+  transition-timing-function: ease-in-out !important;
 }
 .lp-in,
 .lp-hero__stage .lp-hero__preview,
@@ -44,9 +44,9 @@ html[data-theme="dark"] .sc-skel { background: var(--color-surface-muted); }
 .auth-card, .auth-card > *,
 .sc-tour {
   animation-duration: .2s !important;
-  animation-timing-function: ease-in !important;
+  animation-timing-function: ease-in-out !important;
 }
 /* The hero used to slide its glow in; with a solid background there is nothing to animate. */
 .lp-hero.sc-night { animation: none !important; }
 /* Page-load progress line: a slow trickle while the next page loads, not a transition. */
-.nav-progress--loading { transition-duration: 8s, .2s !important; transition-timing-function: cubic-bezier(.1, .7, .2, 1), ease-in !important; }
+.nav-progress--loading { transition-duration: 8s, .2s !important; transition-timing-function: cubic-bezier(.1, .7, .2, 1), ease-in-out !important; }
