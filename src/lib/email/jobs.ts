@@ -1,0 +1,216 @@
+import "server-only";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/lib/database.types";
+import { SITE_URL } from "@/lib/env";
+import { todayISO } from "@/lib/format";
+import { isoWeek, matchCamps, matchCompetitions, matchTeams, suggestSkills, type DigestCamp, type DigestCompetition, type DigestProfile, type DigestTeam } from "./matching";
+import { announcementEmail, digestEmail, invitationEmail, reminderEmail, type EmailKind, type Rendered } from "./templates";
+import { sendEmail, sendMany, type Outgoing, type SendResult } from "./send";
+
+type Db = SupabaseClient<Database>;
+type Prefs = Database["public"]["Tables"]["email_preferences"]["Row"];
+
+/** Which preference switch controls each email type. */
+export const PREF_FOR: Record<EmailKind, "admin_news" | "daily_digest" | "team_updates" | "assessment_reminder"> = {
+  announcement: "admin_news", daily_digest: "daily_digest", team_invitation: "team_updates", assessment_reminder: "assessment_reminder",
+};
+
+export const prefsUrl = (token: string) => `${SITE_URL}/email/preferences?t=${token}`;
+export const unsubscribeUrl = (token: string, kind: EmailKind) => `${SITE_URL}/email/preferences?t=${token}&off=${kind}`;
+export const oneClickUrl = (token: string, kind: EmailKind) => `${SITE_URL}/api/email/unsubscribe?t=${token}&k=${kind}`;
+
+const firstName = (full: string | null) => full?.trim().split(/\s+/)[0] || null;
+
+export type Recipient = DigestProfile & { id: string; email: string; name: string | null; prefs: Prefs };
+
+/** Onboarded students with a confirmed email, with their preferences. */
+export async function loadRecipients(db: Db): Promise<Recipient[]> {
+  const emails = new Map<string, string>();
+  for (let page = 1; ; page++) {
+    const { data, error } = await db.auth.admin.listUsers({ page, perPage: 1000 });
+    if (error) throw new Error(`listUsers: ${error.message}`);
+    for (const u of data.users) if (u.email && u.email_confirmed_at && !u.banned_until) emails.set(u.id, u.email);
+    if (data.users.length < 1000) break;
+  }
+  const [{ data: prefs, error: pe }, { data: profiles, error: pre }] = await Promise.all([
+    db.from("email_preferences").select("*"),
+    db.from("profiles").select("id,full_name,education_level,academic_year,interests,skills_to_develop,career_interests,competition_categories").not("onboarding_completed_at", "is", null),
+  ]);
+  if (pe) throw new Error(`email_preferences: ${pe.message}`);
+  if (pre) throw new Error(`profiles: ${pre.message}`);
+  const prefBy = new Map((prefs ?? []).map((p) => [p.user_id, p]));
+  const out: Recipient[] = [];
+  for (const p of profiles ?? []) {
+    const email = emails.get(p.id), pr = prefBy.get(p.id);
+    if (!email || !pr) continue;
+    out.push({ ...p, email, name: firstName(p.full_name), prefs: pr });
+  }
+  return out;
+}
+
+async function log(db: Db, rows: { user_id: string | null; kind: string; ref: string; r: SendResult }[]) {
+  if (!rows.length) return;
+  const data = rows.map(({ user_id, kind, ref, r }) => ({
+    user_id, kind, ref, status: r.ok ? "sent" : r.skipped ? "skipped" : "failed",
+    provider_id: r.ok ? r.id : null, error: r.ok ? null : r.error.slice(0, 300),
+  }));
+  for (let i = 0; i < data.length; i += 500) {
+    const { error } = await db.from("email_log").insert(data.slice(i, i + 500));
+    if (error) console.error("[email log]", error.message);
+  }
+}
+
+async function alreadySent(db: Db, kind: string, ref: string) {
+  const { data } = await db.from("email_log").select("user_id").eq("kind", kind).eq("ref", ref).eq("status", "sent");
+  return new Set((data ?? []).map((r) => r.user_id));
+}
+
+function outgoing(r: Recipient, kind: EmailKind, rendered: Rendered): Outgoing {
+  return { ...rendered, to: r.email, tag: kind, oneClickUrl: oneClickUrl(r.prefs.unsubscribe_token, kind) };
+}
+const common = (r: { name: string | null; prefs: Prefs }, kind: EmailKind) => ({
+  name: r.name, siteUrl: SITE_URL, prefsUrl: prefsUrl(r.prefs.unsubscribe_token), unsubscribeUrl: unsubscribeUrl(r.prefs.unsubscribe_token, kind),
+});
+
+// ---------------------------------------------------------------------------
+// 1. Admin announcement
+// ---------------------------------------------------------------------------
+export async function sendAnnouncement(db: Db, id: string) {
+  const { data: a } = await db.from("email_announcements").select("*").eq("id", id).single();
+  if (!a) throw new Error("announcement not found");
+  const all = await loadRecipients(db);
+  const done = await alreadySent(db, "announcement", id);
+  const to = all.filter((r) => r.prefs.admin_news && !done.has(r.id) && (a.audience === "all" || r.education_level === a.audience));
+  await db.from("email_announcements").update({ recipient_count: to.length + done.size }).eq("id", id);
+
+  const results = await sendMany(to.map((r) => outgoing(r, "announcement", announcementEmail({
+    ...common(r, "announcement"), subject: a.subject, body: a.body, linkUrl: a.link_url, linkLabel: a.link_label,
+  }))));
+  await log(db, to.map((r, i) => ({ user_id: r.id, kind: "announcement", ref: id, r: results[i] })));
+
+  // Also show it in the in-app notification list.
+  const notes = to.map((r) => ({ user_id: r.id, kind: "announcement", title: a.subject, body: a.body.slice(0, 280), link: null }));
+  for (let i = 0; i < notes.length; i += 500) await db.from("notifications").insert(notes.slice(i, i + 500));
+
+  const sent = results.filter((r) => r.ok).length, failed = results.filter((r) => !r.ok && !("skipped" in r && r.skipped)).length;
+  await db.from("email_announcements").update({
+    status: failed && !sent ? "failed" : "sent", sent_count: done.size + sent, failed_count: failed, finished_at: new Date().toISOString(),
+  }).eq("id", id);
+  return { recipients: to.length, sent, failed, skipped: results.length - sent - failed };
+}
+
+// ---------------------------------------------------------------------------
+// 2 + 3b. Daily digest
+// ---------------------------------------------------------------------------
+export async function runDailyDigest(db: Db, now = new Date()) {
+  const today = todayISO();
+  const since = new Date(now.getTime() - 3 * 86_400_000).toISOString();
+  const [{ data: comps }, { data: camps }, { data: teams }, { data: skills }] = await Promise.all([
+    db.from("competitions").select("id,title,organizer,category,deadline,eligibility_levels,min_year,max_year,competition_requirements(skill_id)")
+      .eq("is_published", true).eq("is_sample", false).gte("published_at", since),
+    db.from("camps").select("id,title,organizer,category,deadline,starts_on,eligibility_levels,min_year,max_year,fee")
+      .eq("is_published", true).gte("published_at", since),
+    db.from("teams").select("id,name,owner_id,team_members(user_id),team_positions(title,skill_id,is_open),competitions(title,category,eligibility_levels,min_year,max_year)")
+      .eq("is_recruiting", true).gte("created_at", since),
+    db.from("skills").select("id,code,name_th,name_en"),
+  ]);
+  const C: DigestCompetition[] = (comps ?? []).map((c) => ({ ...c, skill_ids: (c.competition_requirements ?? []).map((r) => r.skill_id) }));
+  const K: DigestCamp[] = camps ?? [];
+  const T: DigestTeam[] = (teams ?? []).map((t) => {
+    const open = (t.team_positions ?? []).filter((p) => p.is_open);
+    return {
+      id: t.id, name: t.name, owner_id: t.owner_id, member_ids: (t.team_members ?? []).map((m) => m.user_id),
+      competition: t.competitions ?? null,
+      open_skill_ids: open.map((p) => p.skill_id).filter((x): x is number => x != null), open_positions: open.map((p) => p.title),
+    };
+  });
+  if (!C.length && !K.length && !T.length) return { candidates: 0, sent: 0, failed: 0, skipped: 0 };
+
+  const recipients = (await loadRecipients(db)).filter((r) => r.prefs.daily_digest || r.prefs.team_updates);
+  const done = await alreadySent(db, "daily_digest", today);
+  const { data: seenRows } = await db.from("email_digest_items").select("user_id,item_type,item_id")
+    .in("item_id", [...C.map((x) => x.id), ...K.map((x) => x.id), ...T.map((x) => x.id)]);
+  const seen = new Set((seenRows ?? []).map((s) => `${s.user_id}:${s.item_type}:${s.item_id}`));
+  const unseen = (uid: string, type: string) => <X extends { item: { id: string } }>(m: X) => !seen.has(`${uid}:${type}:${m.item.id}`);
+
+  const MAX = 6;
+  const plans: { r: Recipient; msg: Outgoing; items: { item_type: string; item_id: string }[] }[] = [];
+  for (const r of recipients) {
+    if (done.has(r.id)) continue;
+    const comp = r.prefs.daily_digest ? matchCompetitions(r, C, skills ?? [], today).filter(unseen(r.id, "competition")).slice(0, MAX) : [];
+    const camp = r.prefs.daily_digest ? matchCamps(r, K, today).filter(unseen(r.id, "camp")).slice(0, MAX) : [];
+    const team = r.prefs.team_updates ? matchTeams(r.id, r, T, skills ?? []).filter(unseen(r.id, "team")).slice(0, MAX) : [];
+    if (!comp.length && !camp.length && !team.length) continue;
+    const kind: EmailKind = comp.length || camp.length ? "daily_digest" : "team_invitation";
+    plans.push({
+      r, msg: outgoing(r, kind, digestEmail({ ...common(r, kind), competitions: comp, camps: camp, teams: team })),
+      items: [...comp.map((m) => ({ item_type: "competition", item_id: m.item.id })), ...camp.map((m) => ({ item_type: "camp", item_id: m.item.id })), ...team.map((m) => ({ item_type: "team", item_id: m.item.id }))],
+    });
+  }
+  const results = await sendMany(plans.map((p) => p.msg));
+  await log(db, plans.map((p, i) => ({ user_id: p.r.id, kind: "daily_digest", ref: today, r: results[i] })));
+  const delivered = plans.flatMap((p, i) => (results[i].ok ? p.items.map((it) => ({ user_id: p.r.id, ...it })) : []));
+  for (let i = 0; i < delivered.length; i += 500) await db.from("email_digest_items").upsert(delivered.slice(i, i + 500), { ignoreDuplicates: true });
+  const sent = results.filter((r) => r.ok).length, failed = results.filter((r) => !r.ok && !("skipped" in r && r.skipped)).length;
+  return { candidates: C.length + K.length + T.length, sent, failed, skipped: results.length - sent - failed };
+}
+
+// ---------------------------------------------------------------------------
+// 3a. Team invitation (called right after the invitation is created)
+// ---------------------------------------------------------------------------
+export async function sendInvitationEmail(db: Db, invitationId: string) {
+  const { data: inv } = await db.from("team_invitations")
+    .select("id,invitee_id,inviter_id,message,status,teams(name,competitions(title)),team_positions(title)").eq("id", invitationId).single();
+  if (!inv || inv.status !== "pending") return { skipped: "not pending" };
+  const [{ data: prefs }, { data: invitee }, { data: inviter }, { data: user }] = await Promise.all([
+    db.from("email_preferences").select("*").eq("user_id", inv.invitee_id).maybeSingle(),
+    db.from("profiles").select("full_name").eq("id", inv.invitee_id).maybeSingle(),
+    db.from("profiles").select("full_name").eq("id", inv.inviter_id).maybeSingle(),
+    db.auth.admin.getUserById(inv.invitee_id),
+  ]);
+  const email = user?.user?.email;
+  if (!prefs?.team_updates || !email || !user?.user?.email_confirmed_at) return { skipped: "opted out or no email" };
+  const r = { name: firstName(invitee?.full_name ?? null), prefs };
+  const rendered = invitationEmail({
+    ...common(r, "team_invitation"), inviter: inviter?.full_name ?? "เพื่อนนักเรียน", team: inv.teams?.name ?? "ทีม",
+    competition: inv.teams?.competitions?.title ?? null, position: inv.team_positions?.title ?? null, message: inv.message,
+  });
+  const res = await sendEmail({ ...rendered, to: email, tag: "team_invitation", oneClickUrl: oneClickUrl(prefs.unsubscribe_token, "team_invitation") });
+  await log(db, [{ user_id: inv.invitee_id, kind: "team_invitation", ref: inv.id, r: res }]);
+  return res;
+}
+
+// ---------------------------------------------------------------------------
+// 4. Weekly assessment reminder
+// ---------------------------------------------------------------------------
+export async function runWeeklyReminder(db: Db, now = new Date()) {
+  const ref = isoWeek(now);
+  const weekAgo = new Date(now.getTime() - 7 * 86_400_000).toISOString();
+  const recipients = (await loadRecipients(db)).filter((r) => r.prefs.assessment_reminder);
+  const done = await alreadySent(db, "assessment_reminder", ref);
+  const [{ data: skills }, { data: results }, { data: recentBank }] = await Promise.all([
+    db.from("skills").select("id,code,name_th,name_en"),
+    db.from("assessment_results").select("user_id,skill_id,created_at").eq("status", "assessed"),
+    db.from("bank_attempts").select("user_id").gte("started_at", weekAgo),
+  ]);
+  const last = new Map<string, Map<number, string>>();
+  const activeThisWeek = new Set((recentBank ?? []).map((b) => b.user_id));
+  for (const x of results ?? []) {
+    const m = last.get(x.user_id) ?? new Map<number, string>();
+    if (!m.has(x.skill_id) || m.get(x.skill_id)! < x.created_at) m.set(x.skill_id, x.created_at);
+    last.set(x.user_id, m);
+    if (x.created_at >= weekAgo) activeThisWeek.add(x.user_id);
+  }
+  const plans: { r: Recipient; msg: Outgoing }[] = [];
+  for (const r of recipients) {
+    // Already assessed something this week: no nudge needed.
+    if (done.has(r.id) || activeThisWeek.has(r.id)) continue;
+    const mine = last.get(r.id) ?? new Map<number, string>();
+    const suggested = suggestSkills(r, skills ?? [], mine, now);
+    plans.push({ r, msg: outgoing(r, "assessment_reminder", reminderEmail({ ...common(r, "assessment_reminder"), skills: suggested, assessedCount: mine.size })) });
+  }
+  const sentRes = await sendMany(plans.map((p) => p.msg));
+  await log(db, plans.map((p, i) => ({ user_id: p.r.id, kind: "assessment_reminder", ref, r: sentRes[i] })));
+  const sent = sentRes.filter((r) => r.ok).length, failed = sentRes.filter((r) => !r.ok && !("skipped" in r && r.skipped)).length;
+  return { week: ref, sent, failed, skipped: sentRes.length - sent - failed };
+}

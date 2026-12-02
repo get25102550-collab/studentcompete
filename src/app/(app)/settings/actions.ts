@@ -21,6 +21,18 @@ export async function updatePrivacy(_: ActionState, fd: FormData): Promise<Actio
   return { ok: true, message: "บันทึกการตั้งค่าความเป็นส่วนตัวแล้ว" };
 }
 
+export async function updateEmailPrefs(_: ActionState, fd: FormData): Promise<ActionState> {
+  const { user } = await requireOnboardedUser();
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("email_preferences").update({
+    admin_news: bool(fd, "admin_news"), daily_digest: bool(fd, "daily_digest"),
+    team_updates: bool(fd, "team_updates"), assessment_reminder: bool(fd, "assessment_reminder"),
+  }).eq("user_id", user.id).select("user_id");
+  if (error) return { error: friendlyDbError(error) };
+  if (!data?.length) return { error: "ยังบันทึกการตั้งค่าอีเมลไม่ได้ กรุณาลองใหม่ภายหลัง" };
+  return { ok: true, message: "บันทึกการตั้งค่าอีเมลแล้ว" };
+}
+
 export async function changePassword(_: ActionState, fd: FormData): Promise<ActionState> {
   const { user } = await requireOnboardedUser();
   const current = str(fd, "current");

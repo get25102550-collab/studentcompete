@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { KeyRound, LogOut, ShieldCheck, Trash2 } from "@/components/ui/icons";
+import { KeyRound, LogOut, Mail, ShieldCheck, Trash2 } from "@/components/ui/icons";
 import { createClient } from "@/lib/supabase/server";
 import { Alert } from "@/components/ui/feedback";
 import { requireOnboardedUser } from "@/lib/auth";
@@ -8,7 +8,8 @@ import { Card } from "@/components/ui/core";
 import { ActionForm, Field, FormMessage, SubmitButton, Switch, TextInput } from "@/components/ui/forms";
 import { Page, PageHeader } from "@/components/ui/page";
 import { signOut } from "@/app/(auth)/actions";
-import { changePassword, deleteAccount, updatePrivacy } from "./actions";
+import { changePassword, deleteAccount, updateEmailPrefs, updatePrivacy } from "./actions";
+import { EmailPrefFields } from "@/components/email/email-pref-fields";
 import { DELETE_CONFIRM_WORD } from "@/lib/accounts-shared";
 
 export const metadata: Metadata = { title: "ตั้งค่า" };
@@ -16,10 +17,14 @@ export const metadata: Metadata = { title: "ตั้งค่า" };
 export default async function SettingsPage() {
   const { user, profile: p } = await requireOnboardedUser();
   const supabase = await createClient();
-  const { data: ownedTeams } = await supabase.from("teams").select("id,name").eq("owner_id", user.id);
+  const [{ data: ownedTeams }, { data: emailPrefs }] = await Promise.all([
+    supabase.from("teams").select("id,name").eq("owner_id", user.id),
+    // Missing until the email migration is applied; the card is hidden then.
+    supabase.from("email_preferences").select("admin_news,daily_digest,team_updates,assessment_reminder").eq("user_id", user.id).maybeSingle(),
+  ]);
   return (
     <Page narrow>
-      <PageHeader title="ตั้งค่า" description="ความเป็นส่วนตัว ความปลอดภัยของบัญชี และการออกจากระบบ" />
+      <PageHeader title="ตั้งค่า" description="ความเป็นส่วนตัว อีเมลแจ้งเตือน ความปลอดภัยของบัญชี และการออกจากระบบ" />
       <Card id="privacy" title="ความเป็นส่วนตัว" subtitle="ค่าเริ่มต้นเป็นส่วนตัวทั้งหมด คุณเลือกเองว่าจะเปิดอะไร">
         <ActionForm action={updatePrivacy} className="stack">
           <Switch name="is_discoverable" defaultChecked={p.is_discoverable} label="ให้นักเรียนคนอื่นค้นหาโปรไฟล์ของฉันได้"
@@ -36,6 +41,15 @@ export default async function SettingsPage() {
           <div><SubmitButton icon={ShieldCheck}>บันทึก</SubmitButton></div>
         </ActionForm>
       </Card>
+      {emailPrefs && (
+        <Card id="email" title="อีเมลแจ้งเตือน" subtitle={`ส่งไปที่ ${user.email ?? ""} · อีเมลยืนยันการสมัครและรีเซ็ตรหัสผ่านจะส่งเสมอ`}>
+          <ActionForm action={updateEmailPrefs} className="stack">
+            <EmailPrefFields prefs={emailPrefs} />
+            <FormMessage />
+            <div><SubmitButton icon={Mail}>บันทึก</SubmitButton></div>
+          </ActionForm>
+        </Card>
+      )}
       <Card title="เปลี่ยนรหัสผ่าน">
         <ActionForm action={changePassword} resetOnSuccess className="stack">
           <input type="email" name="email" autoComplete="username" value={user.email ?? ""} readOnly hidden />

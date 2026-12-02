@@ -691,6 +691,7 @@
    "app/(app)/skills/[skillId]/page.tsx",
    "app/(app)/teams/[id]/manage/page.tsx",
    "app/(app)/teams/[id]/workspace/page.tsx",
+   "app/email/preferences/page.tsx",
    "components/camps/camp-bookmark-button.tsx",
    "components/competitions/bookmark-button.tsx",
    "lib/i18n/en.ts"
@@ -1619,6 +1620,8 @@
    "app/(app)/teams/loading.tsx",
    "app/(app)/teams/page.tsx",
    "components/shell/nav.ts",
+   "lib/email/jobs.ts",
+   "lib/email/templates.ts",
    "lib/i18n/en.ts"
   ]
  },
@@ -1733,6 +1736,446 @@
   "files": [
    "app/(app)/admin/competitions/[id]/page.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "· ไม่สำเร็จ {} คน",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/admin/email/actions.ts"
+  ]
+ },
+ {
+  "th": "[ตัวอย่าง] {}",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/admin/email/actions.ts"
+  ]
+ },
+ {
+  "th": "[ทดสอบ] {}",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/admin/email/actions.ts"
+  ]
+ },
+ {
+  "th": "กรอกเนื้อหา",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/actions.ts"
+  ]
+ },
+ {
+  "th": "ข้อความปุ่มยาวเกิน 40 ตัวอักษร",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/actions.ts"
+  ]
+ },
+ {
+  "th": "ติ๊กยืนยันก่อนส่งจริง",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/actions.ts"
+  ]
+ },
+ {
+  "th": "เนื้อหายาวเกิน 8,000 ตัวอักษร",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/actions.ts"
+  ]
+ },
+ {
+  "th": "บันทึกประกาศไม่สำเร็จ ตรวจสอบว่ารัน migration อีเมลแล้ว",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/actions.ts"
+  ]
+ },
+ {
+  "th": "ยังไม่ได้ตั้งค่าบริการส่งอีเมล (RESEND_API_KEY) ใน Vercel จึงยังส่งจริงไม่ได้",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/actions.ts"
+  ]
+ },
+ {
+  "th": "ลิงก์ต้องขึ้นต้นด้วย https://",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/actions.ts",
+   "app/(app)/teams/actions.ts",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ส่งตัวอย่าง {} ฉบับไปที่ {} แล้ว",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/admin/email/actions.ts"
+  ]
+ },
+ {
+  "th": "ส่งตัวอย่างไม่สำเร็จ",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/actions.ts"
+  ]
+ },
+ {
+  "th": "ส่งไม่สำเร็จ ลองใหม่อีกครั้ง (คนที่ได้รับแล้วจะไม่ได้รับซ้ำ)",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/actions.ts"
+  ]
+ },
+ {
+  "th": "ส่งไม่สำเร็จ: {}",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/admin/email/actions.ts"
+  ]
+ },
+ {
+  "th": "ส่งแล้ว {} คน{}",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/admin/email/actions.ts"
+  ]
+ },
+ {
+  "th": "ส่งอีเมลทดสอบไปที่ {} แล้ว",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/admin/email/actions.ts"
+  ]
+ },
+ {
+  "th": "หัวข้อยาวเกิน 150 ตัวอักษร",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/actions.ts"
+  ]
+ },
+ {
+  "th": "หัวข้ออย่างน้อย 3 ตัวอักษร",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/actions.ts"
+  ]
+ },
+ {
+  "th": "{}/{} คน",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/admin/email/page.tsx",
+   "app/(app)/competitions/[id]/page.tsx",
+   "app/(app)/teams/[id]/manage/page.tsx",
+   "app/(app)/teams/[id]/page.tsx",
+   "app/(app)/teams/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "7 วันที่ผ่านมามีอีเมลส่งไม่สำเร็จ {} ฉบับ ตรวจสอบโดเมนและโควตาใน Resend",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "กำลังส่ง",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx",
+   "app/(app)/assessments/[id]/page.tsx",
+   "app/(app)/teams/[id]/page.tsx",
+   "app/(app)/teams/teammates/page.tsx",
+   "app/(auth)/forgot-password/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ข้อความบนปุ่ม",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "ข้อมูลในตัวอย่างเป็นข้อมูลสมมติ",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "ฉันตรวจเนื้อหาแล้ว และต้องการส่งถึงนักเรียนจริง",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "ดูรายละเอียด",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx",
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "ตั้งค่า RESEND_API_KEY และ EMAIL_FROM ใน Vercel แล้ว deploy ใหม่ ระหว่างนี้ระบบจะไม่ส่งอีเมลใด ๆ (ดูตัวอย่างได้ด้านล่าง)",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "ตัวอย่างอีเมล",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "ทันทีที่มีคนเชิญ · ทีมใหม่ที่หาสมาชิกรวมในสรุปรายวัน",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "ทุกคน",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "ทุกวัน 18:00 น. เฉพาะคนที่มีรายการใหม่ตรงความสนใจ",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "ทุกวันอาทิตย์ 18:00 น.",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "นักเรียนมัธยม",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx",
+   "app/(app)/admin/import/page.tsx",
+   "app/(app)/dashboard/page.tsx",
+   "app/(app)/profile/page.tsx",
+   "app/onboarding/page.tsx",
+   "components/shell/topbar.tsx",
+   "lib/domain/matching.ts",
+   "lib/i18n/en.ts",
+   "lib/options.ts"
+  ]
+ },
+ {
+  "th": "นักศึกษามหาวิทยาลัย",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx",
+   "app/(app)/admin/import/page.tsx",
+   "app/(app)/dashboard/page.tsx",
+   "app/(app)/profile/page.tsx",
+   "app/onboarding/page.tsx",
+   "components/shell/topbar.tsx",
+   "lib/ai/competitions.ts",
+   "lib/domain/matching.ts",
+   "lib/i18n/en.ts",
+   "lib/options.ts"
+  ]
+ },
+ {
+  "th": "เนื้อหา",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "ประกาศที่ส่งแล้ว",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "เปิดรับ {} คน",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "ผู้ใช้ที่มีการตั้งค่าอีเมล {} คน",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "เมื่อแอดมินกดส่งจากหน้านี้",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "ไม่สำเร็จ",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "ไม่สำเร็จ {}",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "ยังไม่เคยส่งประกาศ",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "ยังไม่ได้เชื่อมบริการส่งอีเมล",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "ยังไม่ได้รัน migration อีเมล",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "ยืนยัน",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx",
+   "components/ui/forms.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "รันไฟล์ 20261202000022_email_notifications.sql ใน Supabase SQL Editor ก่อนใช้งานหน้านี้",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "ลิงก์ปุ่ม",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "เว้นบรรทัดว่างเพื่อขึ้นย่อหน้าใหม่ ลิงก์ที่ขึ้นต้นด้วย https:// จะกดได้",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "ส่ง 7 วัน {}",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "ส่งตัวอย่างทั้ง 4 แบบถึงอีเมลของฉัน",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "ส่งถึง",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "ส่งถึงนักเรียนที่เปิดรับ “ประกาศจากทีมงาน” และแสดงในหน้าการแจ้งเตือนด้วย",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "ส่งทดสอบถึงตัวเองก่อน",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "ส่งประกาศ",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "ส่งประกาศถึงนักเรียน ดูตัวอย่างอีเมลอัตโนมัติ และสถิติการส่ง",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "ส่งแล้ว",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "หัวข้ออีเมล",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "อีเมล 4 ประเภท",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx"
+  ]
+ },
+ {
+  "th": "อีเมลแจ้งเตือน",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/email/page.tsx",
+   "app/(app)/admin/page.tsx",
+   "app/(app)/settings/page.tsx"
   ]
  },
  {
@@ -1935,35 +2378,6 @@
   ]
  },
  {
-  "th": "นักเรียนมัธยม",
-  "kind": "str",
-  "files": [
-   "app/(app)/admin/import/page.tsx",
-   "app/(app)/dashboard/page.tsx",
-   "app/(app)/profile/page.tsx",
-   "app/onboarding/page.tsx",
-   "components/shell/topbar.tsx",
-   "lib/domain/matching.ts",
-   "lib/i18n/en.ts",
-   "lib/options.ts"
-  ]
- },
- {
-  "th": "นักศึกษามหาวิทยาลัย",
-  "kind": "str",
-  "files": [
-   "app/(app)/admin/import/page.tsx",
-   "app/(app)/dashboard/page.tsx",
-   "app/(app)/profile/page.tsx",
-   "app/onboarding/page.tsx",
-   "components/shell/topbar.tsx",
-   "lib/ai/competitions.ts",
-   "lib/domain/matching.ts",
-   "lib/i18n/en.ts",
-   "lib/options.ts"
-  ]
- },
- {
   "th": "นำเข้าการแข่งขันด้วย AI",
   "kind": "str",
   "files": [
@@ -1984,6 +2398,7 @@
   "kind": "tpl",
   "files": [
    "app/(app)/admin/import/page.tsx",
+   "lib/email/templates.ts",
    "lib/i18n/en.ts"
   ]
  },
@@ -2168,7 +2583,8 @@
   "th": "อาจซ้ำกับ “{}”",
   "kind": "run",
   "files": [
-   "app/(app)/admin/import/page.tsx"
+   "app/(app)/admin/import/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -3137,7 +3553,8 @@
   "th": "· {} คน · ตอบถูก {}",
   "kind": "run",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -3304,7 +3721,8 @@
   "th": "ข้อเสนอที่รอคุณตัดสิน ({})",
   "kind": "run",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -3344,7 +3762,8 @@
   "th": "ฉบับเสนอ v{}",
   "kind": "run",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -3412,7 +3831,8 @@
   "th": "เนื้อหาเดิม เปลี่ยนเฉพาะระดับความยากเป็น D{} (สร้างเป็นเวอร์ชันใหม่ เมื่ออนุมัติ)",
   "kind": "run",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -3636,7 +4056,8 @@
   "th": "หลักฐาน: ตอบถูก {} · point-biserial {} · นักเรียน {} คน · {}",
   "kind": "run",
   "files": [
-   "app/(app)/admin/questions/calibration/page.tsx"
+   "app/(app)/admin/questions/calibration/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -4225,7 +4646,8 @@
   "th": "{} · ระดับ {} · D{} · ขาด {} ข้อ",
   "kind": "run",
   "files": [
-   "app/(app)/admin/questions/generate/page.tsx"
+   "app/(app)/admin/questions/generate/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -4235,6 +4657,7 @@
    "app/(app)/admin/questions/generate/page.tsx",
    "app/(app)/admin/questions/page.tsx",
    "app/(app)/assessments/[id]/page.tsx",
+   "lib/i18n/en-extra.ts",
    "lib/i18n/en-question-bank.ts"
   ]
  },
@@ -4447,7 +4870,8 @@
   "th": "{} หัวข้อ · ระดับ {}",
   "kind": "run",
   "files": [
-   "app/(app)/admin/questions/page.tsx"
+   "app/(app)/admin/questions/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -4510,7 +4934,8 @@
   "th": "ข้อมูลยังน้อย {} ข้อ · ข้อมูลพอให้ปรับปรุง {} ข้อ",
   "kind": "run",
   "files": [
-   "app/(app)/admin/questions/page.tsx"
+   "app/(app)/admin/questions/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -4749,7 +5174,8 @@
   "th": "v{} (หน้านี้)",
   "kind": "run",
   "files": [
-   "app/(app)/admin/questions/q/[id]/page.tsx"
+   "app/(app)/admin/questions/q/[id]/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -5054,7 +5480,8 @@
   "th": "{} / {} (ข้าม {})",
   "kind": "run",
   "files": [
-   "app/(app)/admin/questions/shared.tsx"
+   "app/(app)/admin/questions/shared.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -5353,7 +5780,8 @@
   "th": "ตอนนี้กำหนดไว้ระดับ {}",
   "kind": "run",
   "files": [
-   "app/(app)/admin/skill-suggestions.tsx"
+   "app/(app)/admin/skill-suggestions.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -5432,7 +5860,8 @@
   "th": "อนุมัติทั้งหมด ({})",
   "kind": "run",
   "files": [
-   "app/(app)/admin/skill-suggestions.tsx"
+   "app/(app)/admin/skill-suggestions.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -5832,6 +6261,14 @@
   ]
  },
  {
+  "th": "แปลข้อสอบเป็นภาษาอังกฤษ",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/usage/page.tsx",
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
   "th": "ผลงานในพอร์ต",
   "kind": "str",
   "files": [
@@ -6107,7 +6544,8 @@
   "th": "สูงสุด {} {}/วัน",
   "kind": "run",
   "files": [
-   "app/(app)/admin/usage/page.tsx"
+   "app/(app)/admin/usage/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -6139,7 +6577,8 @@
   "th": "อัปเดต {} · รีเฟรชหน้าเพื่อดูค่าล่าสุด",
   "kind": "run",
   "files": [
-   "app/(app)/admin/usage/page.tsx"
+   "app/(app)/admin/usage/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -6148,17 +6587,6 @@
   "files": [
    "app/(app)/assessments/[id]/page.tsx",
    "app/(app)/portfolio/evidence/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "กำลังส่ง",
-  "kind": "str",
-  "files": [
-   "app/(app)/assessments/[id]/page.tsx",
-   "app/(app)/teams/[id]/page.tsx",
-   "app/(app)/teams/teammates/page.tsx",
-   "app/(auth)/forgot-password/page.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -6182,7 +6610,8 @@
   "th": "เกณฑ์การประเมิน ฉบับ {}",
   "kind": "run",
   "files": [
-   "app/(app)/assessments/[id]/page.tsx"
+   "app/(app)/assessments/[id]/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -6303,6 +6732,7 @@
   "kind": "jsx",
   "files": [
    "app/(app)/assessments/[id]/page.tsx",
+   "lib/email/templates.ts",
    "lib/i18n/en.ts"
   ]
  },
@@ -6318,7 +6748,8 @@
   "th": "เวลาแนะนำ {} นาที",
   "kind": "run",
   "files": [
-   "app/(app)/assessments/[id]/page.tsx"
+   "app/(app)/assessments/[id]/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -6693,14 +7124,16 @@
   "kind": "run",
   "files": [
    "app/(app)/assessments/bank/[attemptId]/page.tsx",
-   "components/assessment/question-list.tsx"
+   "components/assessment/question-list.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
   "th": "ข้อ {} · {} · {}",
   "kind": "run",
   "files": [
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -6872,7 +7305,8 @@
   "th": "ระดับความยาก {}",
   "kind": "run",
   "files": [
-   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -6903,7 +7337,8 @@
   "th": "กำลังพัฒนาเพื่อทำแบบประเมินระดับ {}",
   "kind": "run",
   "files": [
-   "app/(app)/assessments/develop-choice.tsx"
+   "app/(app)/assessments/develop-choice.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -6949,7 +7384,8 @@
   "th": "เรียนเพื่อเตรียมทำแบบประเมินระดับ {}",
   "kind": "run",
   "files": [
-   "app/(app)/assessments/develop-choice.tsx"
+   "app/(app)/assessments/develop-choice.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -7071,7 +7507,8 @@
   "th": "แบบทดสอบความรู้และการประยุกต์ · {} นาที",
   "kind": "run",
   "files": [
-   "app/(app)/assessments/page.tsx"
+   "app/(app)/assessments/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -7096,7 +7533,8 @@
   "th": "ประเมินล่าสุด {}",
   "kind": "run",
   "files": [
-   "app/(app)/assessments/page.tsx"
+   "app/(app)/assessments/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -7389,17 +7827,6 @@
   ]
  },
  {
-  "th": "{}/{} คน",
-  "kind": "run",
-  "files": [
-   "app/(app)/competitions/[id]/page.tsx",
-   "app/(app)/teams/[id]/manage/page.tsx",
-   "app/(app)/teams/[id]/page.tsx",
-   "app/(app)/teams/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "AI ยังไม่ได้ตั้งค่า เหตุผลด้านบนคำนวณจากข้อมูลของคุณโดยตรง",
   "kind": "jsx",
   "files": [
@@ -7519,6 +7946,7 @@
   "kind": "str",
   "files": [
    "app/(app)/competitions/[id]/page.tsx",
+   "lib/email/templates.ts",
    "lib/i18n/en.ts"
   ]
  },
@@ -7539,7 +7967,8 @@
    "app/explore/[id]/page.tsx",
    "app/explore/camps/[id]/og/route.tsx",
    "app/explore/camps/[id]/page.tsx",
-   "components/camps/camp-views.tsx"
+   "components/camps/camp-views.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -7636,7 +8065,8 @@
   "kind": "run",
   "files": [
    "app/(app)/competitions/[id]/page.tsx",
-   "app/explore/[id]/page.tsx"
+   "app/explore/[id]/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -7897,6 +8327,7 @@
    "app/(app)/competitions/page.tsx",
    "app/about/page.tsx",
    "app/explore/page.tsx",
+   "lib/email/samples.ts",
    "lib/i18n/en.ts"
   ]
  },
@@ -7937,7 +8368,8 @@
   "files": [
    "app/(app)/competitions/page.tsx",
    "app/explore/page.tsx",
-   "components/camps/camp-views.tsx"
+   "components/camps/camp-views.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -8415,7 +8847,8 @@
   "th": "อัปเดตล่าสุด {}",
   "kind": "run",
   "files": [
-   "app/(app)/dashboard/page.tsx"
+   "app/(app)/dashboard/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -8496,6 +8929,7 @@
   "kind": "jsx",
   "files": [
    "app/(app)/learn/page.tsx",
+   "lib/email/templates.ts",
    "lib/i18n/en.ts"
   ]
  },
@@ -10341,6 +10775,14 @@
   ]
  },
  {
+  "th": "บันทึกการตั้งค่าอีเมลแล้ว",
+  "kind": "str",
+  "files": [
+   "app/(app)/settings/actions.ts",
+   "app/email/preferences/actions.ts"
+  ]
+ },
+ {
   "th": "เปลี่ยนรหัสผ่านไม่สำเร็จ ลองใหม่อีกครั้ง",
   "kind": "str",
   "files": [
@@ -10362,6 +10804,13 @@
   "files": [
    "app/(app)/settings/actions.ts",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ยังบันทึกการตั้งค่าอีเมลไม่ได้ กรุณาลองใหม่ภายหลัง",
+  "kind": "str",
+  "files": [
+   "app/(app)/settings/actions.ts"
   ]
  },
  {
@@ -10472,11 +10921,10 @@
   ]
  },
  {
-  "th": "ความเป็นส่วนตัว ความปลอดภัยของบัญชี และการออกจากระบบ",
+  "th": "ความเป็นส่วนตัว อีเมลแจ้งเตือน ความปลอดภัยของบัญชี และการออกจากระบบ",
   "kind": "str",
   "files": [
-   "app/(app)/settings/page.tsx",
-   "lib/i18n/en.ts"
+   "app/(app)/settings/page.tsx"
   ]
  },
  {
@@ -10639,6 +11087,13 @@
   "files": [
    "app/(app)/settings/page.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ส่งไปที่ {} · อีเมลยืนยันการสมัครและรีเซ็ตรหัสผ่านจะส่งเสมอ",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/settings/page.tsx"
   ]
  },
  {
@@ -10996,7 +11451,8 @@
   "th": "สิ่งที่ยังขาดเพื่อไประดับ {} ({})",
   "kind": "run",
   "files": [
-   "app/(app)/skills/[skillId]/page.tsx"
+   "app/(app)/skills/[skillId]/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -11173,7 +11629,8 @@
   "th": "· ล่าสุด {}",
   "kind": "run",
   "files": [
-   "app/(app)/skills/page.tsx"
+   "app/(app)/skills/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -11645,7 +12102,8 @@
   "th": "เข้าร่วมเมื่อ {}",
   "kind": "run",
   "files": [
-   "app/(app)/teams/[id]/page.tsx"
+   "app/(app)/teams/[id]/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -11839,7 +12297,8 @@
   "th": "ส่งเมื่อ {} กำลังรอหัวหน้าทีมพิจารณา",
   "kind": "run",
   "files": [
-   "app/(app)/teams/[id]/page.tsx"
+   "app/(app)/teams/[id]/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -12263,7 +12722,8 @@
   "th": "เห็นได้เฉพาะสมาชิก {} คน",
   "kind": "run",
   "files": [
-   "app/(app)/teams/[id]/workspace/page.tsx"
+   "app/(app)/teams/[id]/workspace/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -12405,14 +12865,6 @@
  },
  {
   "th": "ไม่เกิน 4,000 ตัวอักษร",
-  "kind": "str",
-  "files": [
-   "app/(app)/teams/actions.ts",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ลิงก์ต้องขึ้นต้นด้วย https://",
   "kind": "str",
   "files": [
    "app/(app)/teams/actions.ts",
@@ -12763,7 +13215,8 @@
   "th": "งานของคุณที่ยังไม่เสร็จ {} งาน",
   "kind": "run",
   "files": [
-   "app/(app)/teams/mine/page.tsx"
+   "app/(app)/teams/mine/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -12812,7 +13265,8 @@
   "th": "สมาชิก {}/{} คน · {}",
   "kind": "run",
   "files": [
-   "app/(app)/teams/mine/page.tsx"
+   "app/(app)/teams/mine/page.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -12948,6 +13402,7 @@
   "kind": "str",
   "files": [
    "app/(app)/teams/team-form.tsx",
+   "lib/email/templates.ts",
    "lib/i18n/en.ts"
   ]
  },
@@ -13824,6 +14279,111 @@
   ]
  },
  {
+  "th": "ลิงก์นี้ใช้ไม่ได้แล้ว เข้าสู่ระบบแล้วไปที่หน้าตั้งค่าเพื่อเปลี่ยนการรับอีเมล",
+  "kind": "str",
+  "files": [
+   "app/email/preferences/actions.ts"
+  ]
+ },
+ {
+  "th": "เลิกรับอีเมลแจ้งเตือนทั้งหมดแล้ว",
+  "kind": "str",
+  "files": [
+   "app/email/preferences/actions.ts"
+  ]
+ },
+ {
+  "th": "เลิกรับอีเมลประเภทนี้แล้ว",
+  "kind": "str",
+  "files": [
+   "app/email/preferences/actions.ts"
+  ]
+ },
+ {
+  "th": "กดยืนยันแล้วเราจะหยุดส่งอีเมลประเภทนี้ทันที",
+  "kind": "str",
+  "files": [
+   "app/email/preferences/page.tsx"
+  ]
+ },
+ {
+  "th": "เข้าสู่ระบบแล้วไปที่หน้าตั้งค่า",
+  "kind": "jsx",
+  "files": [
+   "app/email/preferences/page.tsx"
+  ]
+ },
+ {
+  "th": "ตั้งค่าอีเมล",
+  "kind": "str",
+  "files": [
+   "app/email/preferences/page.tsx"
+  ]
+ },
+ {
+  "th": "ตั้งค่าอีเมลแจ้งเตือน",
+  "kind": "jsx",
+  "files": [
+   "app/email/preferences/page.tsx"
+  ]
+ },
+ {
+  "th": "เพื่อเปลี่ยนการรับอีเมล",
+  "kind": "jsx",
+  "files": [
+   "app/email/preferences/page.tsx"
+  ]
+ },
+ {
+  "th": "ยืนยันเลิกรับ",
+  "kind": "jsx",
+  "files": [
+   "app/email/preferences/page.tsx"
+  ]
+ },
+ {
+  "th": "ลิงก์นี้ใช้ไม่ได้",
+  "kind": "str",
+  "files": [
+   "app/email/preferences/page.tsx"
+  ]
+ },
+ {
+  "th": "ลิงก์อาจไม่ครบหรือบัญชีถูกลบไปแล้ว",
+  "kind": "jsx",
+  "files": [
+   "app/email/preferences/page.tsx"
+  ]
+ },
+ {
+  "th": "เลิกรับ “{}”?",
+  "kind": "tpl",
+  "files": [
+   "app/email/preferences/page.tsx"
+  ]
+ },
+ {
+  "th": "เลิกรับอีเมลแจ้งเตือนทั้งหมด",
+  "kind": "jsx",
+  "files": [
+   "app/email/preferences/page.tsx"
+  ]
+ },
+ {
+  "th": "เลือกอีเมลที่อยากได้รับ",
+  "kind": "str",
+  "files": [
+   "app/email/preferences/page.tsx"
+  ]
+ },
+ {
+  "th": "อีเมลยืนยันการสมัครและรีเซ็ตรหัสผ่านจะส่งเสมอ",
+  "kind": "str",
+  "files": [
+   "app/email/preferences/page.tsx"
+  ]
+ },
+ {
   "th": "ทักษะที่ควรมี",
   "kind": "str",
   "files": [
@@ -14394,6 +14954,13 @@
   ]
  },
  {
+  "th": "Resend: ส่งอีเมลแจ้งเตือน (ได้รับเฉพาะอีเมล ชื่อ และเนื้อหาของอีเมลที่ส่ง)",
+  "kind": "str",
+  "files": [
+   "app/legal/privacy/page.tsx"
+  ]
+ },
+ {
   "th": "StudentCompete (“เรา”) เป็นแพลตฟอร์มที่ช่วยนักเรียนและนักศึกษาประเมินทักษะ วางแผนการเรียนรู้ ค้นหาการแข่งขัน หาทีม และจัดทำพอร์ตโฟลิโอ",
   "kind": "str",
   "files": [
@@ -14688,6 +15255,13 @@
   "files": [
    "app/legal/privacy/page.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ส่งอีเมลแจ้งเตือน ได้แก่ ประกาศจากทีมงาน งานแข่งและค่ายใหม่ที่ตรงกับความสนใจ คำเชิญเข้าทีม และการชวนทำแบบประเมิน ปิดแต่ละประเภทได้ทุกเมื่อที่หน้าตั้งค่า หรือจากลิงก์ท้ายอีเมล",
+  "kind": "str",
+  "files": [
+   "app/legal/privacy/page.tsx"
   ]
  },
  {
@@ -15628,7 +16202,8 @@
   "th": "ข้อ {} · {}",
   "kind": "run",
   "files": [
-   "components/assessment/question-list.tsx"
+   "components/assessment/question-list.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -15661,6 +16236,64 @@
   "files": [
    "components/camps/camp-views.tsx",
    "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ข่าวสำคัญ การเปลี่ยนแปลงของระบบ และกิจกรรมใหม่ ส่งเฉพาะเมื่อมีเรื่องแจ้ง",
+  "kind": "str",
+  "files": [
+   "components/email/email-pref-fields.tsx"
+  ]
+ },
+ {
+  "th": "คำเชิญเข้าทีมและทีมที่หาสมาชิก",
+  "kind": "str",
+  "files": [
+   "components/email/email-pref-fields.tsx",
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "งานแข่งและค่ายใหม่ที่ตรงกับความสนใจ",
+  "kind": "str",
+  "files": [
+   "components/email/email-pref-fields.tsx"
+  ]
+ },
+ {
+  "th": "แจ้งทันทีเมื่อมีคนเชิญคุณเข้าทีม และรวมทีมใหม่ที่กำลังหาสมาชิกไว้ในสรุปรายวัน",
+  "kind": "str",
+  "files": [
+   "components/email/email-pref-fields.tsx"
+  ]
+ },
+ {
+  "th": "ชวนทำแบบประเมินทักษะ",
+  "kind": "str",
+  "files": [
+   "components/email/email-pref-fields.tsx"
+  ]
+ },
+ {
+  "th": "ประกาศจากทีมงาน",
+  "kind": "str",
+  "files": [
+   "components/email/email-pref-fields.tsx",
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "สรุปวันละไม่เกิน 1 ฉบับ ตอนเย็น เฉพาะวันที่มีรายการใหม่ที่ตรงกับความสนใจในโปรไฟล์",
+  "kind": "str",
+  "files": [
+   "components/email/email-pref-fields.tsx"
+  ]
+ },
+ {
+  "th": "สัปดาห์ละไม่เกิน 1 ฉบับ ไม่ส่งถ้าสัปดาห์นั้นคุณทำแบบประเมินไปแล้ว",
+  "kind": "str",
+  "files": [
+   "components/email/email-pref-fields.tsx"
   ]
  },
  {
@@ -15713,7 +16346,8 @@
   "th": "ใช้ชื่อ “{}” ที่คุณเพิ่มเอง เมื่อบันทึก นักเรียนคนอื่นจะค้นหาและเลือกชื่อนี้ได้ ตรวจตัวสะกดให้ตรงกับชื่อทางการ",
   "kind": "run",
   "files": [
-   "components/onboarding/institution-picker.tsx"
+   "components/onboarding/institution-picker.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -16606,14 +17240,6 @@
   ]
  },
  {
-  "th": "ยืนยัน",
-  "kind": "str",
-  "files": [
-   "components/ui/forms.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "เลือกแล้ว",
   "kind": "jsx",
   "files": [
@@ -16720,7 +17346,8 @@
   "th": "สมัครภายใน {}",
   "kind": "run",
   "files": [
-   "components/ui/skill.tsx"
+   "components/ui/skill.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -17255,6 +17882,7 @@
   "kind": "str",
   "files": [
    "lib/domain/interest-skills.ts",
+   "lib/email/matching.ts",
    "lib/i18n/en.ts",
    "lib/options.ts"
   ]
@@ -17264,6 +17892,7 @@
   "kind": "str",
   "files": [
    "lib/domain/interest-skills.ts",
+   "lib/email/samples.ts",
    "lib/i18n/en.ts",
    "lib/options.ts"
   ]
@@ -17273,6 +17902,7 @@
   "kind": "str",
   "files": [
    "lib/domain/interest-skills.ts",
+   "lib/email/samples.ts",
    "lib/i18n/en.ts",
    "lib/options.ts"
   ]
@@ -17282,6 +17912,8 @@
   "kind": "str",
   "files": [
    "lib/domain/interest-skills.ts",
+   "lib/email/matching.ts",
+   "lib/email/samples.ts",
    "lib/i18n/en.ts",
    "lib/options.ts"
   ]
@@ -17291,6 +17923,7 @@
   "kind": "str",
   "files": [
    "lib/domain/interest-skills.ts",
+   "lib/email/matching.ts",
    "lib/i18n/en.ts",
    "lib/options.ts"
   ]
@@ -17300,6 +17933,7 @@
   "kind": "str",
   "files": [
    "lib/domain/interest-skills.ts",
+   "lib/email/matching.ts",
    "lib/i18n/en.ts",
    "lib/options.ts"
   ]
@@ -17309,6 +17943,7 @@
   "kind": "str",
   "files": [
    "lib/domain/interest-skills.ts",
+   "lib/email/matching.ts",
    "lib/i18n/en.ts",
    "lib/options.ts"
   ]
@@ -17318,6 +17953,7 @@
   "kind": "str",
   "files": [
    "lib/domain/interest-skills.ts",
+   "lib/email/matching.ts",
    "lib/i18n/en.ts",
    "lib/options.ts"
   ]
@@ -17327,6 +17963,7 @@
   "kind": "str",
   "files": [
    "lib/domain/interest-skills.ts",
+   "lib/email/matching.ts",
    "lib/i18n/en.ts",
    "lib/options.ts"
   ]
@@ -17336,6 +17973,7 @@
   "kind": "str",
   "files": [
    "lib/domain/interest-skills.ts",
+   "lib/email/matching.ts",
    "lib/i18n/en.ts",
    "lib/options.ts"
   ]
@@ -17345,6 +17983,7 @@
   "kind": "str",
   "files": [
    "lib/domain/interest-skills.ts",
+   "lib/email/matching.ts",
    "lib/i18n/en.ts",
    "lib/options.ts"
   ]
@@ -17354,6 +17993,8 @@
   "kind": "str",
   "files": [
    "lib/domain/interest-skills.ts",
+   "lib/email/matching.ts",
+   "lib/email/samples.ts",
    "lib/i18n/en.ts",
    "lib/options.ts"
   ]
@@ -17363,6 +18004,7 @@
   "kind": "str",
   "files": [
    "lib/domain/interest-skills.ts",
+   "lib/email/matching.ts",
    "lib/i18n/en.ts",
    "lib/options.ts"
   ]
@@ -17381,6 +18023,7 @@
   "kind": "str",
   "files": [
    "lib/domain/interest-skills.ts",
+   "lib/email/matching.ts",
    "lib/i18n/en.ts",
    "lib/options.ts"
   ]
@@ -17390,6 +18033,8 @@
   "kind": "str",
   "files": [
    "lib/domain/interest-skills.ts",
+   "lib/email/matching.ts",
+   "lib/email/samples.ts",
    "lib/i18n/en.ts",
    "lib/options.ts"
   ]
@@ -17399,6 +18044,7 @@
   "kind": "str",
   "files": [
    "lib/domain/interest-skills.ts",
+   "lib/email/matching.ts",
    "lib/i18n/en.ts",
    "lib/options.ts"
   ]
@@ -17408,6 +18054,7 @@
   "kind": "str",
   "files": [
    "lib/domain/interest-skills.ts",
+   "lib/email/matching.ts",
    "lib/i18n/en.ts",
    "lib/options.ts"
   ]
@@ -17417,6 +18064,7 @@
   "kind": "str",
   "files": [
    "lib/domain/interest-skills.ts",
+   "lib/email/matching.ts",
    "lib/i18n/en.ts",
    "lib/options.ts"
   ]
@@ -17426,6 +18074,7 @@
   "kind": "str",
   "files": [
    "lib/domain/interest-skills.ts",
+   "lib/email/matching.ts",
    "lib/i18n/en.ts",
    "lib/options.ts"
   ]
@@ -17435,6 +18084,7 @@
   "kind": "str",
   "files": [
    "lib/domain/interest-skills.ts",
+   "lib/email/matching.ts",
    "lib/i18n/en.ts",
    "lib/options.ts"
   ]
@@ -17444,6 +18094,8 @@
   "kind": "str",
   "files": [
    "lib/domain/interest-skills.ts",
+   "lib/email/matching.ts",
+   "lib/email/samples.ts",
    "lib/i18n/en.ts",
    "lib/options.ts"
   ]
@@ -17462,6 +18114,7 @@
   "kind": "str",
   "files": [
    "lib/domain/interest-skills.ts",
+   "lib/email/matching.ts",
    "lib/i18n/en.ts",
    "lib/options.ts"
   ]
@@ -17543,6 +18196,7 @@
   "kind": "tpl",
   "files": [
    "lib/domain/learning-path.ts",
+   "lib/i18n/en-extra.ts",
    "lib/i18n/en.ts"
   ]
  },
@@ -17940,6 +18594,494 @@
   ]
  },
  {
+  "th": "เพื่อนนักเรียน",
+  "kind": "str",
+  "files": [
+   "lib/email/jobs.ts"
+  ]
+ },
+ {
+  "th": "ครูและการศึกษา",
+  "kind": "str",
+  "files": [
+   "lib/email/matching.ts",
+   "lib/i18n/en.ts",
+   "lib/options.ts"
+  ]
+ },
+ {
+  "th": "คอมพิวเตอร์และ AI",
+  "kind": "str",
+  "files": [
+   "lib/email/matching.ts",
+   "lib/email/samples.ts",
+   "lib/i18n/en-extra.ts",
+   "lib/options.ts"
+  ]
+ },
+ {
+  "th": "ธุรกิจและเศรษฐศาสตร์",
+  "kind": "str",
+  "files": [
+   "lib/email/matching.ts",
+   "lib/i18n/en-extra.ts",
+   "lib/options.ts"
+  ]
+ },
+ {
+  "th": "แพทย์และสาธารณสุข",
+  "kind": "str",
+  "files": [
+   "lib/email/matching.ts",
+   "lib/i18n/en.ts",
+   "lib/options.ts"
+  ]
+ },
+ {
+  "th": "แพทย์และสุขภาพ",
+  "kind": "str",
+  "files": [
+   "lib/email/matching.ts",
+   "lib/i18n/en-extra.ts",
+   "lib/options.ts"
+  ]
+ },
+ {
+  "th": "ภาษาและมนุษยศาสตร์",
+  "kind": "str",
+  "files": [
+   "lib/email/matching.ts",
+   "lib/i18n/en-extra.ts",
+   "lib/options.ts"
+  ]
+ },
+ {
+  "th": "วิศวกรรมศาสตร์",
+  "kind": "str",
+  "files": [
+   "lib/email/matching.ts",
+   "lib/i18n/en-extra.ts",
+   "lib/options.ts"
+  ]
+ },
+ {
+  "th": "สถาปัตย์และการออกแบบ",
+  "kind": "str",
+  "files": [
+   "lib/email/matching.ts",
+   "lib/i18n/en-extra.ts",
+   "lib/options.ts"
+  ]
+ },
+ {
+  "th": "สังคมศาสตร์และกฎหมาย",
+  "kind": "str",
+  "files": [
+   "lib/email/matching.ts",
+   "lib/i18n/en-extra.ts",
+   "lib/options.ts"
+  ]
+ },
+ {
+  "th": "หมวด{}",
+  "kind": "tpl",
+  "files": [
+   "lib/email/matching.ts"
+  ]
+ },
+ {
+  "th": "(ตัวอย่าง) Data Science Challenge 2027",
+  "kind": "str",
+  "files": [
+   "lib/email/samples.ts"
+  ]
+ },
+ {
+  "th": "(ตัวอย่าง) Young Coder Hackathon",
+  "kind": "str",
+  "files": [
+   "lib/email/samples.ts"
+  ]
+ },
+ {
+  "th": "(ตัวอย่าง) ค่าย AI สำหรับนักเรียนมัธยมปลาย",
+  "kind": "str",
+  "files": [
+   "lib/email/samples.ts"
+  ]
+ },
+ {
+  "th": "(ตัวอย่าง) ทีม Pine Data",
+  "kind": "str",
+  "files": [
+   "lib/email/samples.ts"
+  ]
+ },
+ {
+  "th": "(ตัวอย่าง) ภูมิ",
+  "kind": "str",
+  "files": [
+   "lib/email/samples.ts"
+  ]
+ },
+ {
+  "th": "StudentCompete เพิ่มหมวดค่ายวิชาการแล้ว",
+  "kind": "str",
+  "files": [
+   "lib/email/samples.ts"
+  ]
+ },
+ {
+  "th": "คณะวิศวกรรมศาสตร์ ตัวอย่าง",
+  "kind": "str",
+  "files": [
+   "lib/email/samples.ts"
+  ]
+ },
+ {
+  "th": "ชมรมตัวอย่าง",
+  "kind": "str",
+  "files": [
+   "lib/email/samples.ts"
+  ]
+ },
+ {
+  "th": "ตอนนี้คุณค้นหาค่ายวิชาการจากมหาวิทยาลัยต่าง ๆ ได้ในเมนู “ค่ายวิชาการ” กดบันทึกค่ายที่สนใจไว้ ระบบจะเตือนก่อนวันปิดรับสมัคร",
+  "kind": "str",
+  "files": [
+   "lib/email/samples.ts"
+  ]
+ },
+ {
+  "th": "นักวิเคราะห์ข้อมูล",
+  "kind": "str",
+  "files": [
+   "lib/email/samples.ts"
+  ]
+ },
+ {
+  "th": "นักออกแบบ UX",
+  "kind": "str",
+  "files": [
+   "lib/email/samples.ts"
+  ]
+ },
+ {
+  "th": "มหาวิทยาลัยตัวอย่าง",
+  "kind": "str",
+  "files": [
+   "lib/email/samples.ts"
+  ]
+ },
+ {
+  "th": "มายด์",
+  "kind": "str",
+  "files": [
+   "lib/email/samples.ts"
+  ]
+ },
+ {
+  "th": "หมวดข้อมูลและ AI",
+  "kind": "str",
+  "files": [
+   "lib/email/samples.ts"
+  ]
+ },
+ {
+  "th": "เห็นว่าสนใจ Data & AI เหมือนกัน อยากชวนมาแข่งด้วยกันครับ",
+  "kind": "str",
+  "files": [
+   "lib/email/samples.ts"
+  ]
+ },
+ {
+  "th": "— ตั้งค่าอีเมล: {} เลิกรับอีเมลประเภทนี้: {}",
+  "kind": "tpl",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "{} {} {} เริ่มทำแบบประเมิน: {}/assessments{}",
+  "kind": "tpl",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "{} {}{} ดูคำเชิญ: {}/teams/invitations{}",
+  "kind": "tpl",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "{} ชวนคุณเข้าร่วมทีม {}",
+  "kind": "tpl",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "{} ที่ตรงกับความสนใจของคุณ",
+  "kind": "tpl",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "<!DOCTYPE html> <html lang=\"th\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"color-scheme\" content=\"light only\"><title>{}</title></head> <body style=\"margin:0;padding:0;background:{};font-family:{};color:{};\"> <div style=\"display:none;max-height:0;overflow:hidden;opacity:0;\">{}</div> <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:{};padding:28px 12px;\"><tr><td align=\"center\"> <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:580px;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid {};\"> <tr><td style=\"background:{};padding:20px 28px;border-bottom:3px solid {};\"> <span style=\"font-size:19px;font-weight:700;color:#ffffff;letter-spacing:.2px;\">Student<span style=\"color:{};\">Compete</span></span> </td></tr> <tr><td style=\"padding:28px 28px 12px;\"> <h1 style=\"margin:0 0 14px;font-size:21px;line-height:1.45;color:{};\">{}</h1> {} </td></tr> <tr><td style=\"background:{};padding:18px 28px;border-top:1px solid {};\"> <p style=\"margin:0 0 6px;font-size:12px;line-height:1.7;color:{};\">{}</p> <p style=\"margin:0;font-size:12px;line-height:1.7;color:{};\"><a href=\"{}\" style=\"color:{};\">ตั้งค่าอีเมล</a> · <a href=\"{}\" style=\"color:{};\">เลิกรับอีเมลประเภทนี้</a> · Manage email settings</p> </td></tr> </table> <p style=\"margin:14px 0 0;font-size:11px;color:{};\">StudentCompete · studentcompete.online · อีเมลนี้ส่งอัตโนมัติ กรุณาอย่าตอบกลับ</p> </td></tr></table> </body></html>",
+  "kind": "tpl",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "<p style=\"margin:0 0 14px;font-size:15px;line-height:1.75;color:{};\"><strong>{}</strong> ส่งคำเชิญให้คุณเข้าร่วมทีม</p>",
+  "kind": "tpl",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "<p style=\"margin:0 0 14px;font-size:15px;line-height:1.75;color:{};\">สวัสดี{}</p>",
+  "kind": "tpl",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "<p style=\"margin:0 0 6px;font-size:15px;line-height:1.75;color:{};\">วันนี้มีรายการใหม่ที่ตรงกับความสนใจในโปรไฟล์ของคุณ</p>",
+  "kind": "tpl",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "<p style=\"margin:12px 0 0;font-size:13px;line-height:1.7;color:{};\">คุณตอบรับหรือปฏิเสธได้ในหน้าคำเชิญ ถ้าไม่สนใจก็ไม่ต้องทำอะไร</p>",
+  "kind": "tpl",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "<tr><td style=\"padding:10px 0;border-top:1px solid {};\"> <a href=\"{}\" style=\"font-size:15px;font-weight:600;color:{};text-decoration:none;\">{}</a> <div style=\"font-size:12px;line-height:1.6;color:{};margin-top:2px;\">{}เกี่ยวกับ: {}</div></td></tr>",
+  "kind": "tpl",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "<tr><td style=\"padding:12px 0;border-top:1px solid {};\"> <a href=\"{}\" style=\"font-size:15px;font-weight:600;color:{};text-decoration:none;\">{}</a> <div style=\"font-size:13px;line-height:1.6;color:{};margin-top:2px;\">{}</div> <div style=\"font-size:12px;line-height:1.6;color:{};margin-top:2px;\">ตรงกับความสนใจ: {}</div> </td></tr>",
+  "kind": "tpl",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "แข่ง {}",
+  "kind": "tpl",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "ครับ/ค่ะ",
+  "kind": "str",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "ค่ายวิชาการใหม่",
+  "kind": "str",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "ค่ายใหม่ {} ค่าย",
+  "kind": "tpl",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "ค่าสมัคร {} บาท",
+  "kind": "tpl",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "คำเชิญเข้าร่วมทีม {}",
+  "kind": "tpl",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "คุณได้รับอีเมลนี้เพราะเปิดรับ “{}”",
+  "kind": "tpl",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "คุณได้รับอีเมลนี้เพราะเปิดรับ “{}” (สัปดาห์ละไม่เกิน 1 ฉบับ)",
+  "kind": "tpl",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "คุณได้รับอีเมลนี้เพราะเปิดรับ “{}” จาก StudentCompete",
+  "kind": "tpl",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "คุณได้รับอีเมลนี้เพราะเปิดรับ “{}” หรือ “{}” (ส่งไม่เกินวันละ 1 ฉบับ และเฉพาะวันที่มีรายการใหม่)",
+  "kind": "tpl",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "คุณประเมินทักษะไปแล้ว {} ทักษะ ทำเพิ่มอีกนิดเพื่อให้ระบบแนะนำงานแข่งและเพื่อนร่วมทีมได้แม่นขึ้น",
+  "kind": "tpl",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "งานแข่ง",
+  "kind": "str",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "งานแข่งขันใหม่",
+  "kind": "str",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "งานแข่งใหม่ {} รายการ",
+  "kind": "tpl",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "ชวนทำแบบประเมินรายสัปดาห์",
+  "kind": "str",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "ดูคำเชิญและตอบรับ",
+  "kind": "str",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "ดูทั้งหมดในเว็บไซต์",
+  "kind": "str",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "ดูทีมทั้งหมด",
+  "kind": "str",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "ต้องการ: {}",
+  "kind": "tpl",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "ตำแหน่ง",
+  "kind": "str",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "ทักษะที่แนะนำสำหรับคุณ",
+  "kind": "str",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "ทีมที่หาสมาชิก {} ทีม",
+  "kind": "tpl",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "แบบประเมินช่วยให้รู้ระดับทักษะจริงของคุณ และทำให้ระบบแนะนำงานแข่งที่พร้อมลงสนามได้ตรงขึ้น ใช้เวลาประมาณ 10–15 นาที",
+  "kind": "str",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "ผลเดิมเกิน 3 เดือนแล้ว ลองวัดใหม่ดู ·",
+  "kind": "str",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "มี {} ทีมกำลังหาสมาชิกที่ตรงกับความสนใจของคุณ",
+  "kind": "tpl",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "ไม่ระบุวันปิดรับ",
+  "kind": "str",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "สรุปงานแข่งและค่ายใหม่รายวัน",
+  "kind": "str",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "สัปดาห์นี้มาวัดระดับทักษะกันไหม?",
+  "kind": "str",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
+  "th": "สัปดาห์นี้ลองวัดระดับ “{}” ไหม?",
+  "kind": "tpl",
+  "files": [
+   "lib/email/templates.ts"
+  ]
+ },
+ {
   "th": "เข้าถึงที่อยู่นี้ไม่ได้",
   "kind": "str",
   "files": [
@@ -18068,6 +19210,41 @@
   ]
  },
  {
+  "th": "\"Abstraction\" หมายถึงข้อใด",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "\"Decomposition\" ในการคิดเชิงคำนวณหมายถึงอะไร",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "\"Hallucination\" ของโมเดลภาษาขนาดใหญ่หมายถึงอะไร",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "{} ข้อ · {} นาที",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "{*} → ระดับ {} · {}/{} ขั้น · {}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
   "th": "{*} จัดโดย {*}",
   "kind": "str",
   "files": [
@@ -18083,6 +19260,13 @@
  },
  {
   "th": "{*} ดูรายละเอียดและลิงก์สมัครที่เว็บไซต์ผู้จัด",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "{*} ถ้าอยากให้ทีมอยู่ต่อ ให้ลบทีมหรือคุยกับสมาชิกก่อนลบบัญชี",
   "kind": "str",
   "files": [
    "lib/i18n/en-extra.ts"
@@ -18110,6 +19294,62 @@
   ]
  },
  {
+  "th": "{*}: ตอบถูก {}% จาก {} ข้อ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "Box plot แสดงค่ากลาง ช่วง และค่าผิดปกติของแต่ละกลุ่มได้ชัด",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "dict ค้นหาและเพิ่มค่าตาม key ได้รวดเร็ว",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "f-string อย่างง่าย",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "groupby แบ่งกลุ่มตาม class แล้ว mean คำนวณค่าเฉลี่ยของ score ในแต่ละกลุ่ม",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "input() คืนค่าเป็น str",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "key ที่ซ้ำกันใน dict จะถูกแทนที่ จึงเหลือ 2 key",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "len([]) เป็น 0 การหารด้วย 0 ทำให้เกิด ZeroDivisionError ควรตรวจกรณี list ว่างก่อน",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
   "th": "StudentCompete รวมงานแข่งขันสำหรับนักเรียนและนักศึกษา",
   "kind": "str",
   "files": [
@@ -18118,15 +19358,231 @@
   ]
  },
  {
-  "th": "คอมพิวเตอร์และ AI",
+  "th": "Supervised learning ต้องใช้อะไร",
   "kind": "str",
   "files": [
-   "lib/i18n/en-extra.ts",
-   "lib/options.ts"
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "try / except ใช้จัดการ exception",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "tuple เป็น immutable ส่วน list, dict และ set แก้ไขได้",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "Wireframe คืออะไร",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "กฎการตั้งชื่อตัวแปร",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "กรรมการไม่มีพื้นฐานเทคนิค คุณจะอธิบายโมเดล AI ของทีมอย่างไร",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "การกำหนดค่า (assignment)",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "การกำหนดค่าใหม่ให้ตัวแปรเดิม",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "การต่อสตริงด้วย +",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "การแปลงชนิดข้อมูล int() float() str()",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "การพิตช์ที่ดีควรเริ่มด้วยอะไร",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "การเยื้องบรรทัดเบื้องต้น",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "การรับและแสดงผลข้อมูลอย่างง่าย",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "การแสดงผลหลายค่าใน print",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "เกิดอะไรขึ้นเมื่อเรียก average([])",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ข้อความแจ้งข้อผิดพลาดใดดีที่สุดเมื่อกรอกอีเมลผิดรูปแบบ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ข้อความรู้: เข้าใจแนวคิดและหลักการของ{*}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ข้อผิดพลาดทางไวยากรณ์ที่พบบ่อย (SyntaxError, NameError)",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ข้อมูลจากผู้จัด ตรวจสอบล่าสุด {} รายละเอียดอาจเปลี่ยนแปลง ตรวจสอบที่เว็บไซต์ทางการก่อนสมัคร",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ข้อมูลจากผู้จัด รายละเอียดอาจเปลี่ยนแปลง ตรวจสอบที่เว็บไซต์ทางการก่อนสมัคร",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "เข้าสู่ระบบอยู่ในชื่อ {*}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ค้นหาแบบ binary search ในรายการที่เรียงแล้ว 1,024 รายการ กรณีแย่ที่สุดต้องเปรียบเทียบประมาณกี่ครั้ง",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ครั้งล่าสุด {}: {}%",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ครั้งล่าสุด {}: {}% ผ่าน",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ครั้งล่าสุด {}: {}% ยังไม่ผ่าน",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ควรใส่ข้อมูลส่วนตัวของเพื่อน (ชื่อ เบอร์ ที่อยู่) ลงใน AI chatbot สาธารณะหรือไม่",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ความเห็นผู้ตรวจ: {*}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "คอมเมนต์ (#)",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "คัดเฉพาะเลขคู่ (2, 4) แล้วคูณ 2",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ค่าเฉลี่ยของข้อมูล 10 ค่าคือ 50 ถ้าแก้ค่าหนึ่งจาก 50 เป็น 150 ค่าเฉลี่ยใหม่คือเท่าไร",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ค่ามัธยฐาน (median) ของ 2, 9, 4, 7, 3 คือเท่าไร",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
   "th": "ค่ายที่บันทึกไว้ ({})",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ค่ายวิชาการ ({})",
   "kind": "str",
   "files": [
    "lib/i18n/en-extra.ts"
@@ -18147,6 +19603,41 @@
   ]
  },
  {
+  "th": "คำที่ถ้าพบในข้อสอบจะถูกปฏิเสธทันที: {*}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "คำสั่งใดใช้ดักจับและจัดการข้อผิดพลาดขณะโปรแกรมทำงาน",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "โค้ด pandas นี้ทำอะไร",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "โค้ดนี้พิมพ์ค่าอะไร",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "เงื่อนไขเพิ่มเติม: {*}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
   "th": "จัดโดย {*}",
   "kind": "str",
   "files": [
@@ -18154,11 +19645,220 @@
   ]
  },
  {
-  "th": "ธุรกิจและเศรษฐศาสตร์",
+  "th": "จำแนกชนิดข้อมูลพื้นฐาน int, float, str, bool และแปลงชนิดข้อมูลด้วย int(), float(), str() ได้",
   "kind": "str",
   "files": [
-   "lib/i18n/en-extra.ts",
-   "lib/options.ts"
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "จุดประสงค์หลักของ usability testing คืออะไร",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "เฉพาะคนจาก{*}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ชนิดข้อมูลใดแก้ไขค่าภายในไม่ได้ (immutable)",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ชนิดข้อมูลพื้นฐาน",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ชุดข้อมูลมีค่า \"อายุ\" หายไป 3% ของแถว ควรทำอะไรก่อน",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ใช้ AI ช่วยเขียนรายงานที่อ้างตัวเลขสถิติ ขั้นตอนที่รับผิดชอบที่สุดคือข้อใด",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ใช้ print() และ input() รับและแสดงผลข้อมูล รวมถึงรู้ว่า input() คืนค่าเป็น str",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ได้แบบสอบถาม 200 ชุดจากชมรมวิทยาศาสตร์ของโรงเรียนเดียว จะสรุปความชอบวิทยาศาสตร์ของนักเรียนทั้งประเทศได้หรือไม่",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ตรวจงาน ({})",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ต้องการ {*} ระดับ{}ขึ้นไป · ของคุณ: {}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ต้องการเปรียบเทียบการกระจายของคะแนนสอบระหว่าง 3 ห้อง กราฟใดเหมาะที่สุด",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ต้องเข้าใจสาเหตุก่อน และบันทึกการตัดสินใจเพื่อให้ตรวจสอบได้",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ต้องนับว่าคำแต่ละคำในข้อความปรากฏกี่ครั้ง โครงสร้างข้อมูลใดเหมาะที่สุด",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ตัวดำเนินการคณิตศาสตร์พื้นฐาน + - * / // %",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ตัวแปร (variables)",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ตัวแปรและการกำหนดค่า",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ตัวเลขถัดไปของลำดับ 2, 6, 12, 20, 30, ... คืออะไร",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ตามแนวทาง WCAG ระดับ AA ข้อความขนาดปกติต้องมีอัตราส่วนคอนทราสต์อย่างน้อยเท่าไร",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ถ้ากรรมการถามคำถามที่คุณไม่รู้คำตอบ ควรทำอย่างไร",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ถ้าข้อมูลที่ใช้ฝึกโมเดลมีอคติ จะเกิดอะไรขึ้นได้",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ถ้าข้อมูลมีค่าผิดปกติ (outlier) สูงมากบางค่า ค่ากลางใดได้รับผลกระทบน้อยที่สุด",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ทักษะใหม่ · {*}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ทีมต้องจัดงานของโรงเรียนที่มีงานย่อยจำนวนมากและบางงานต้องรองานอื่น ควรเริ่มอย่างไร",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "นำเข้าด้วย AI ({})",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "แนวทางการทำสไลด์ใดเหมาะที่สุด",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ใน Python 3 ตัวดำเนินการ / ให้ผลเป็น float เสมอ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "บวกเฉพาะค่าที่มากกว่า 2: 3 + 8 + 6 = 17",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "บอกว่าเกิดอะไรขึ้นและแก้อย่างไร และไม่ใช้สีเป็นสัญญาณเดียว",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "แบ่งครึ่งทุกครั้ง log2(1024) = 10",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ปุ่มบนมือถือควรมีพื้นที่แตะอย่างน้อยประมาณเท่าไร",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -18169,23 +19869,77 @@
   ]
  },
  {
-  "th": "แพทย์และสุขภาพ",
+  "th": "ผลต่างเพิ่มทีละ 2 (4, 6, 8, 10, 12) หรือ n(n+1)",
   "kind": "str",
   "files": [
-   "lib/i18n/en-extra.ts",
-   "lib/options.ts"
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
-  "th": "ภาษาและมนุษยศาสตร์",
+  "th": "ผลรวมเพิ่มขึ้น 100 หารด้วย 10 ค่าเฉลี่ยเพิ่มขึ้น 10",
   "kind": "str",
   "files": [
-   "lib/i18n/en-extra.ts",
-   "lib/options.ts"
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ผลลัพธ์ของโค้ดนี้คืออะไร",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ผู้ใช้จำนวนมากเลิกกรอกฟอร์มสมัครที่ช่อง \"เบอร์โทรศัพท์\" ควรทำอะไรต่อ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "มัธยฐานขึ้นกับลำดับ ไม่ใช่ขนาดของค่าสุดโต่ง",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "มีกล่อง 3 ใบติดป้าย \"แอปเปิล\" \"ส้ม\" และ \"ผสม\" ทุกป้ายติดผิด ต้องหยิบผลไม้อย่างน้อยกี่ผลจึงติดป้ายใหม่ได้ถูกทั้งหมด",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
   "th": "มีผลบังคับใช้ตั้งแต่ {}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "มีเวลาพิตช์ 3 นาทีแต่มีประเด็น 10 ข้อ ควรทำอย่างไร",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "เมื่อเรียนจบ คุณจะ{*}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "โมเดลจดจำใบหน้าแม่นยำ 99% โดยรวม แต่แม่นยำต่ำมากกับคนกลุ่มหนึ่ง ปัญหาคืออะไร",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ยอดขายไอศกรีมกับจำนวนคนจมน้ำมีสหสัมพันธ์ 0.9 ข้อสรุปใดถูกต้องที่สุด",
   "kind": "str",
   "files": [
    "lib/i18n/en-extra.ts"
@@ -18256,6 +20010,48 @@
   ]
  },
  {
+  "th": "รายการตัวเลือก ({})",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "เรียงเป็น 2, 3, 4, 7, 9 ค่ากลางคือ 4",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "เรียนเพื่อไประดับ {}: {*}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ลำดับการทำงานของคำสั่ง",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "เลือกแล้ว {}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "เลือกแล้ว {} / {}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
   "th": "วันสิ้นสุดค่ายต้องไม่ก่อนวันเริ่ม",
   "kind": "str",
   "files": [
@@ -18264,27 +20060,38 @@
   ]
  },
  {
-  "th": "วิศวกรรมศาสตร์",
+  "th": "วิธีซ้อมนำเสนอที่ได้ผลที่สุดคือข้อใด",
   "kind": "str",
   "files": [
-   "lib/i18n/en-extra.ts",
-   "lib/options.ts"
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
-  "th": "สถาปัตย์และการออกแบบ",
+  "th": "ไวยากรณ์พื้นฐาน",
   "kind": "str",
   "files": [
-   "lib/i18n/en-extra.ts",
-   "lib/options.ts"
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
-  "th": "สังคมศาสตร์และกฎหมาย",
+  "th": "สมาชิกชมรมวิทยาศาสตร์มีแนวโน้มชอบวิทยาศาสตร์มากกว่าปกติ จึงเกิดอคติในการเลือกตัวอย่าง",
   "kind": "str",
   "files": [
-   "lib/i18n/en-extra.ts",
-   "lib/options.ts"
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "สหสัมพันธ์ไม่ใช่เหตุและผล อาจมีตัวแปรร่วม เช่น อากาศร้อน",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "สำหรับบัญชี {*}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -18293,6 +20100,34 @@
   "files": [
    "lib/i18n/en-extra.ts",
    "lib/validation.ts"
+  ]
+ },
+ {
+  "th": "หยิบจากกล่อง \"ผสม\" ซึ่งต้องมีผลไม้ชนิดเดียว แล้วอนุมานกล่องที่เหลือได้",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ใหม่: {*} · ระดับ {}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "อธิบายและใช้ตัวแปร การตั้งชื่อตัวแปร และการกำหนดค่าด้วยเครื่องหมาย = ได้ถูกต้อง",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "อ่านและเขียนคำสั่ง Python พื้นฐานได้ถูกไวยากรณ์ รวมถึงคอมเมนต์ และลำดับการทำงานของคำสั่งจากบนลงล่าง",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -20014,11 +21849,10 @@
   ]
  },
  {
-  "th": "ครูและการศึกษา",
+  "th": "ความเป็นส่วนตัว ความปลอดภัยของบัญชี และการออกจากระบบ",
   "kind": "str",
   "files": [
-   "lib/i18n/en.ts",
-   "lib/options.ts"
+   "lib/i18n/en.ts"
   ]
  },
  {
@@ -20931,14 +22765,6 @@
  },
  {
   "th": "เพื่อสังคม",
-  "kind": "str",
-  "files": [
-   "lib/i18n/en.ts",
-   "lib/options.ts"
-  ]
- },
- {
-  "th": "แพทย์และสาธารณสุข",
   "kind": "str",
   "files": [
    "lib/i18n/en.ts",

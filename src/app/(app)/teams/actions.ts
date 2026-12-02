@@ -1,5 +1,9 @@
 "use server";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { sendInvitationEmail } from "@/lib/email/jobs";
+import { emailConfigured } from "@/lib/email/send";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { requireOnboardedUser } from "@/lib/auth";
@@ -117,8 +121,15 @@ export async function inviteStudent(_: ActionState, fd: FormData): Promise<Actio
   const supabase = await createClient();
   const { data: member } = await supabase.from("team_members").select("user_id").eq("team_id", parsed.data.team_id).eq("user_id", parsed.data.invitee_id).maybeSingle();
   if (member) return { error: "นักเรียนคนนี้อยู่ในทีมแล้ว" };
-  const { error } = await supabase.from("team_invitations").insert({ ...parsed.data, position_id: parsed.data.position_id ?? null, inviter_id: user.id });
-  if (error) return { error: error.code === "23505" ? "มีคำเชิญที่รอตอบอยู่แล้ว" : friendlyDbError(error) };
+  const { data: inv, error } = await supabase.from("team_invitations").insert({ ...parsed.data, position_id: parsed.data.position_id ?? null, inviter_id: user.id }).select("id").single();
+  if (error || !inv) return { error: error?.code === "23505" ? "มีคำเชิญที่รอตอบอยู่แล้ว" : friendlyDbError(error) };
+  // Email the invitee after the response is sent, so inviting never waits on the mail provider.
+  if (emailConfigured()) {
+    after(async () => {
+      try { await sendInvitationEmail(createAdminClient(), inv.id); }
+      catch (e) { console.error("[invite email]", (e as Error).message); }
+    });
+  }
   return ok("ส่งคำเชิญแล้ว", "/teams/teammates", "/teams/invitations");
 }
 

@@ -10,6 +10,7 @@ import {
   Languages as LanguagesIcon,
   Award as AwardIcon,
   Bell as BellIcon,
+  BellOff as BellOffIcon,
   BookOpen as BookOpenIcon,
   BookOpenCheck as BookOpenCheckIcon,
   Bookmark as BookmarkIcon,
@@ -51,6 +52,7 @@ import {
   School as SchoolIcon,
   Search as SearchIcon,
   SearchX as SearchXIcon,
+  Save as SaveIcon,
   Send as SendIcon,
   Settings as SettingsIcon,
   ShieldCheck as ShieldCheckIcon,
@@ -74,6 +76,7 @@ import {
 export const ArrowRight = ArrowRightIcon;
 export const Award = AwardIcon;
 export const Bell = BellIcon;
+export const BellOff = BellOffIcon;
 export const BookOpen = BookOpenIcon;
 export const BookOpenCheck = BookOpenCheckIcon;
 export const Bookmark = BookmarkIcon;
@@ -115,6 +118,7 @@ export const Route = RouteIcon;
 export const School = SchoolIcon;
 export const Search = SearchIcon;
 export const SearchX = SearchXIcon;
+export const Save = SaveIcon;
 export const Send = SendIcon;
 export const Settings = SettingsIcon;
 export const ShieldCheck = ShieldCheckIcon;

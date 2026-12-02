@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ClipboardCheck, Plus, Sparkles, ListChecks, Tent, TrendingUp } from "@/components/ui/icons";
+import { ClipboardCheck, Mail, Plus, Sparkles, ListChecks, Tent, TrendingUp } from "@/components/ui/icons";
 import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { thDate } from "@/lib/format";
@@ -39,6 +39,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
           <LinkButton href="/admin/catalog" variant="outline" icon={ListChecks}>รายการตัวเลือก{entries ? ` (${entries})` : ""}</LinkButton>
           <LinkButton href="/admin/questions" variant="outline" icon={ListChecks}>คลังข้อสอบ AI</LinkButton>
           <LinkButton href="/admin/usage" variant="outline" icon={TrendingUp}>การใช้งานระบบ</LinkButton>
+          <LinkButton href="/admin/email" variant="outline" icon={Mail}>อีเมลแจ้งเตือน</LinkButton>
           <LinkButton href="/admin/reviews" variant="outline" icon={ClipboardCheck}>ตรวจงาน{count ? ` (${count})` : ""}</LinkButton></div>} />
       {sp.deleted && <Alert tone="success">ลบการแข่งขันแล้ว</Alert>}
       <Alert tone="info" title="ข้อมูลการแข่งขันต้องมาจากแหล่งจริง">เพิ่มเฉพาะการแข่งขันที่ตรวจสอบกับเว็บไซต์ผู้จัดแล้ว รายการ “ตัวอย่าง” มีไว้ทดสอบในเครื่องเท่านั้น และไม่ควรมีใน production</Alert>

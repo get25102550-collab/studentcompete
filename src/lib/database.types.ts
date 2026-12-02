@@ -401,14 +401,14 @@ isOneToOne: false
                   ]
                 },"camps": {
                   Row: {
-                    "category": string,"created_at": string,"created_by": string | null,"deadline": string | null,"description": string | null,"eligibility_levels": (Database["public"]['Enums']["education_level"])[],"eligibility_note": string | null,"ends_on": string | null,"fee": number | null,"id": string,"is_published": boolean,"location": string | null,"location_type": Database["public"]['Enums']["location_type"],"max_year": number | null,"min_year": number | null,"official_url": string,"organizer": string,"poster_url": string | null,"seats": number | null,"source_checked_at": string | null,"starts_on": string | null,"title": string,"updated_at": string
+                    "published_at": string | null,"category": string,"created_at": string,"created_by": string | null,"deadline": string | null,"description": string | null,"eligibility_levels": (Database["public"]['Enums']["education_level"])[],"eligibility_note": string | null,"ends_on": string | null,"fee": number | null,"id": string,"is_published": boolean,"location": string | null,"location_type": Database["public"]['Enums']["location_type"],"max_year": number | null,"min_year": number | null,"official_url": string,"organizer": string,"poster_url": string | null,"seats": number | null,"source_checked_at": string | null,"starts_on": string | null,"title": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "category": string,"created_at"?: string,"created_by"?: string | null,"deadline"?: string | null,"description"?: string | null,"eligibility_levels"?: (Database["public"]['Enums']["education_level"])[],"eligibility_note"?: string | null,"ends_on"?: string | null,"fee"?: number | null,"id"?: string,"is_published"?: boolean,"location"?: string | null,"location_type"?: Database["public"]['Enums']["location_type"],"max_year"?: number | null,"min_year"?: number | null,"official_url": string,"organizer": string,"poster_url"?: string | null,"seats"?: number | null,"source_checked_at"?: string | null,"starts_on"?: string | null,"title": string,"updated_at"?: string
+                    "published_at"?: string | null,"category": string,"created_at"?: string,"created_by"?: string | null,"deadline"?: string | null,"description"?: string | null,"eligibility_levels"?: (Database["public"]['Enums']["education_level"])[],"eligibility_note"?: string | null,"ends_on"?: string | null,"fee"?: number | null,"id"?: string,"is_published"?: boolean,"location"?: string | null,"location_type"?: Database["public"]['Enums']["location_type"],"max_year"?: number | null,"min_year"?: number | null,"official_url": string,"organizer": string,"poster_url"?: string | null,"seats"?: number | null,"source_checked_at"?: string | null,"starts_on"?: string | null,"title": string,"updated_at"?: string
                   }
                   Update: {
-                    "category"?: string,"created_at"?: string,"created_by"?: string | null,"deadline"?: string | null,"description"?: string | null,"eligibility_levels"?: (Database["public"]['Enums']["education_level"])[],"eligibility_note"?: string | null,"ends_on"?: string | null,"fee"?: number | null,"id"?: string,"is_published"?: boolean,"location"?: string | null,"location_type"?: Database["public"]['Enums']["location_type"],"max_year"?: number | null,"min_year"?: number | null,"official_url"?: string,"organizer"?: string,"poster_url"?: string | null,"seats"?: number | null,"source_checked_at"?: string | null,"starts_on"?: string | null,"title"?: string,"updated_at"?: string
+                    "published_at"?: string | null,"category"?: string,"created_at"?: string,"created_by"?: string | null,"deadline"?: string | null,"description"?: string | null,"eligibility_levels"?: (Database["public"]['Enums']["education_level"])[],"eligibility_note"?: string | null,"ends_on"?: string | null,"fee"?: number | null,"id"?: string,"is_published"?: boolean,"location"?: string | null,"location_type"?: Database["public"]['Enums']["location_type"],"max_year"?: number | null,"min_year"?: number | null,"official_url"?: string,"organizer"?: string,"poster_url"?: string | null,"seats"?: number | null,"source_checked_at"?: string | null,"starts_on"?: string | null,"title"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -547,14 +547,14 @@ isOneToOne: false
                   ]
                 },"competitions": {
                   Row: {
-                    "category": string,"created_at": string,"created_by": string | null,"deadline": string | null,"description": string | null,"eligibility_levels": (Database["public"]['Enums']["education_level"])[],"eligibility_note": string | null,"embedding": string | null,"format": Database["public"]['Enums']["competition_format"],"id": string,"is_published": boolean,"is_sample": boolean,"location": string | null,"location_type": Database["public"]['Enums']["location_type"],"max_year": number | null,"min_year": number | null,"official_url": string,"organizer": string,"poster_url": string | null,"search_tsv": unknown,"source_checked_at": string | null,"starts_on": string | null,"team_size_max": number | null,"team_size_min": number | null,"title": string,"updated_at": string
+                    "published_at": string | null,"category": string,"created_at": string,"created_by": string | null,"deadline": string | null,"description": string | null,"eligibility_levels": (Database["public"]['Enums']["education_level"])[],"eligibility_note": string | null,"embedding": string | null,"format": Database["public"]['Enums']["competition_format"],"id": string,"is_published": boolean,"is_sample": boolean,"location": string | null,"location_type": Database["public"]['Enums']["location_type"],"max_year": number | null,"min_year": number | null,"official_url": string,"organizer": string,"poster_url": string | null,"search_tsv": unknown,"source_checked_at": string | null,"starts_on": string | null,"team_size_max": number | null,"team_size_min": number | null,"title": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "category": string,"created_at"?: string,"created_by"?: string | null,"deadline"?: string | null,"description"?: string | null,"eligibility_levels"?: (Database["public"]['Enums']["education_level"])[],"eligibility_note"?: string | null,"embedding"?: string | null,"format"?: Database["public"]['Enums']["competition_format"],"id"?: string,"is_published"?: boolean,"is_sample"?: boolean,"location"?: string | null,"location_type"?: Database["public"]['Enums']["location_type"],"max_year"?: number | null,"min_year"?: number | null,"official_url": string,"organizer": string,"poster_url"?: string | null,"search_tsv"?: never,"source_checked_at"?: string | null,"starts_on"?: string | null,"team_size_max"?: number | null,"team_size_min"?: number | null,"title": string,"updated_at"?: string
+                    "published_at"?: string | null,"category": string,"created_at"?: string,"created_by"?: string | null,"deadline"?: string | null,"description"?: string | null,"eligibility_levels"?: (Database["public"]['Enums']["education_level"])[],"eligibility_note"?: string | null,"embedding"?: string | null,"format"?: Database["public"]['Enums']["competition_format"],"id"?: string,"is_published"?: boolean,"is_sample"?: boolean,"location"?: string | null,"location_type"?: Database["public"]['Enums']["location_type"],"max_year"?: number | null,"min_year"?: number | null,"official_url": string,"organizer": string,"poster_url"?: string | null,"search_tsv"?: never,"source_checked_at"?: string | null,"starts_on"?: string | null,"team_size_max"?: number | null,"team_size_min"?: number | null,"title": string,"updated_at"?: string
                   }
                   Update: {
-                    "category"?: string,"created_at"?: string,"created_by"?: string | null,"deadline"?: string | null,"description"?: string | null,"eligibility_levels"?: (Database["public"]['Enums']["education_level"])[],"eligibility_note"?: string | null,"embedding"?: string | null,"format"?: Database["public"]['Enums']["competition_format"],"id"?: string,"is_published"?: boolean,"is_sample"?: boolean,"location"?: string | null,"location_type"?: Database["public"]['Enums']["location_type"],"max_year"?: number | null,"min_year"?: number | null,"official_url"?: string,"organizer"?: string,"poster_url"?: string | null,"search_tsv"?: never,"source_checked_at"?: string | null,"starts_on"?: string | null,"team_size_max"?: number | null,"team_size_min"?: number | null,"title"?: string,"updated_at"?: string
+                    "published_at"?: string | null,"category"?: string,"created_at"?: string,"created_by"?: string | null,"deadline"?: string | null,"description"?: string | null,"eligibility_levels"?: (Database["public"]['Enums']["education_level"])[],"eligibility_note"?: string | null,"embedding"?: string | null,"format"?: Database["public"]['Enums']["competition_format"],"id"?: string,"is_published"?: boolean,"is_sample"?: boolean,"location"?: string | null,"location_type"?: Database["public"]['Enums']["location_type"],"max_year"?: number | null,"min_year"?: number | null,"official_url"?: string,"organizer"?: string,"poster_url"?: string | null,"search_tsv"?: never,"source_checked_at"?: string | null,"starts_on"?: string | null,"team_size_max"?: number | null,"team_size_min"?: number | null,"title"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -932,6 +932,30 @@ Row: { "created_at": string,"en": string,"hash": string,"model": string,"th": st
 ComputedFields: never;
 Insert: { "created_at"?: string,"en": string,"hash": string,"model": string,"th": string };
 Update: { "created_at"?: string,"en"?: string,"hash"?: string,"model"?: string,"th"?: string };
+Relationships: [];
+                },"email_preferences": {
+Row: { "admin_news": boolean,"assessment_reminder": boolean,"daily_digest": boolean,"team_updates": boolean,"unsubscribe_token": string,"updated_at": string,"user_id": string };
+ComputedFields: never;
+Insert: { "admin_news"?: boolean,"assessment_reminder"?: boolean,"daily_digest"?: boolean,"team_updates"?: boolean,"unsubscribe_token"?: string,"updated_at"?: string,"user_id": string };
+Update: { "admin_news"?: boolean,"assessment_reminder"?: boolean,"daily_digest"?: boolean,"team_updates"?: boolean,"unsubscribe_token"?: string,"updated_at"?: string,"user_id"?: string };
+Relationships: [];
+                },"email_announcements": {
+Row: { "audience": string,"body": string,"created_at": string,"created_by": string | null,"failed_count": number,"finished_at": string | null,"id": string,"link_label": string | null,"link_url": string | null,"recipient_count": number,"sent_count": number,"status": string,"subject": string };
+ComputedFields: never;
+Insert: { "audience"?: string,"body": string,"created_at"?: string,"created_by"?: string | null,"failed_count"?: number,"finished_at"?: string | null,"id"?: string,"link_label"?: string | null,"link_url"?: string | null,"recipient_count"?: number,"sent_count"?: number,"status"?: string,"subject": string };
+Update: { "audience"?: string,"body"?: string,"created_at"?: string,"created_by"?: string | null,"failed_count"?: number,"finished_at"?: string | null,"id"?: string,"link_label"?: string | null,"link_url"?: string | null,"recipient_count"?: number,"sent_count"?: number,"status"?: string,"subject"?: string };
+Relationships: [];
+                },"email_log": {
+Row: { "created_at": string,"error": string | null,"id": number,"kind": string,"provider_id": string | null,"ref": string,"status": string,"user_id": string | null };
+ComputedFields: never;
+Insert: { "created_at"?: string,"error"?: string | null,"id"?: number,"kind": string,"provider_id"?: string | null,"ref": string,"status": string,"user_id"?: string | null };
+Update: { "created_at"?: string,"error"?: string | null,"id"?: number,"kind"?: string,"provider_id"?: string | null,"ref"?: string,"status"?: string,"user_id"?: string | null };
+Relationships: [];
+                },"email_digest_items": {
+Row: { "item_id": string,"item_type": string,"sent_at": string,"user_id": string };
+ComputedFields: never;
+Insert: { "item_id": string,"item_type": string,"sent_at"?: string,"user_id": string };
+Update: { "item_id"?: string,"item_type"?: string,"sent_at"?: string,"user_id"?: string };
 Relationships: [];
                 },"explore_visits": {
 Row: { "created_at": string,"day": string,"signed_in": boolean,"visitor": string };
