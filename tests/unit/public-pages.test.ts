@@ -29,6 +29,7 @@ describe("organizer strip", () => {
     expect(shortOrganizer("กองทุนบำเหน็จบำนาญข้าราชการ (กบข. / GPF) ร่วมกับ คณะพาณิชยศาสตร์และการบัญชี มหาวิทยาลัยธรรมศาสตร์")).toBe("กองทุนบำเหน็จบำนาญข้าราชการ");
     expect(shortOrganizer("สกมช. / NCSA")).toBe("สกมช.");
     expect(shortOrganizer("The Next Decade × PassionSeed")).toBe("The Next Decade");
+    expect(shortOrganizer("AIS อุ่นใจ CYBER ร่วมกับกระทรวงการอุดมศึกษา")).toBe("AIS อุ่นใจ CYBER");
     expect(shortOrganizer("คณะรัฐศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย")).toBe("คณะรัฐศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย");
   });
 });

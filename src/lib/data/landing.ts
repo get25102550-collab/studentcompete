@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/database.types";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL, isSupabaseConfigured } from "@/lib/env";
 import { competitionStatus } from "@/lib/domain/matching";
+import { categoryLabel } from "@/lib/options";
 
 /** A real, published competition as the landing page shows it. Dates stay ISO so the client can format them per language. */
 export type LandingCompetition = {
@@ -10,6 +11,8 @@ export type LandingCompetition = {
   title: string;
   organizer: string;
   category: string;
+  /** Thai display name of the category. */
+  categoryTh: string;
   deadline: string | null;
   status: "open" | "closing-soon";
   posterUrl: string | null;
@@ -32,8 +35,8 @@ const EMPTY: LandingData = { openCompetitions: 0, openCamps: 0, organizerCount: 
 /** "กองทุน... (กบข. / GPF) ร่วมกับ คณะ..." → "กองทุน..." : keeps the strip short and readable. */
 export function shortOrganizer(name: string): string {
   const noParens = name.replace(/\s*\([^)]*\)?/g, " ").replace(/\s+/g, " ").trim();
-  const s = (noParens.split(/\s+(?:ร่วมกับ|x|×)\s+|\s*\/\s*|\s+และ\s+/i)[0] ?? noParens).trim();
-  return s.length > 40 ? s.slice(0, 38).trimEnd() + "…" : s;
+  const s = (noParens.split(/\s*ร่วมกับ\s*|\s+(?:x|×)\s+|\s*\/\s*|\s+และ\s+/i)[0] ?? noParens).trim();
+  return s.length > 36 ? s.slice(0, 34).trimEnd() + "…" : s;
 }
 
 /** Real numbers and listings for the public landing page. Anonymous client: RLS returns only published rows. */
@@ -61,7 +64,7 @@ export async function getLandingData(): Promise<LandingData> {
     const lastChecked = checked.sort().at(-1) ?? null;
 
     const featured: LandingCompetition[] = open.slice(0, 4).map(({ c, status }) => ({
-      id: c.id, title: c.title, organizer: c.organizer, category: c.category, deadline: c.deadline,
+      id: c.id, title: c.title, organizer: c.organizer, category: c.category, categoryTh: categoryLabel(c.category), deadline: c.deadline,
       status: status as "open" | "closing-soon", posterUrl: c.poster_url, levels: c.eligibility_levels,
     }));
 

@@ -554,11 +554,11 @@ function RealCompCard({ c, lang }: { c: LandingCompetition; lang: Lang }) {
         {c.posterUrl
           // eslint-disable-next-line @next/next/no-img-element -- organizer posters come from many hosts
           ? <img src={c.posterUrl} alt="" loading="lazy" decoding="async" />
-          : <div className="lp-poster lp-poster--data" aria-hidden="true"><Trophy size={28} /><span>{c.category}</span></div>}
+          : <div className="lp-poster lp-poster--data" aria-hidden="true"><Trophy size={28} /><span>{lang === "th" ? c.categoryTh : c.category}</span></div>}
         <span className={`lp-status lp-status--${c.status}`}>{t(COPY.status[c.status])}</span>
       </div>
       <div className="lp-comp__body">
-        <span className="lp-minicomp__cat">{c.category}</span>
+        <span className="lp-minicomp__cat">{lang === "th" ? c.categoryTh : c.category}</span>
         <h3>{c.title}</h3>
         <span className="lp-muted lp-small">{c.organizer}</span>
         <ul className="lp-comp__meta">
