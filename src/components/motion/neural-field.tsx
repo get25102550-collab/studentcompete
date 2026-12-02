@@ -37,7 +37,7 @@ export function NeuralField({ className }: { className?: string }) {
       const count = Math.max(18, Math.min(w < 640 ? 34 : 80, Math.round(area / 11000)));
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.12, vy: (Math.random() - 0.5) * 0.12,
+        vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4,
         r: 1.3 + Math.random() * 1.5, g: Math.random() < 0.45,
       }));
     };
@@ -110,9 +110,9 @@ export function NeuralField({ className }: { className?: string }) {
         pulses[i].t += pulses[i].speed * dt;
         if (pulses[i].t >= 1) pulses.splice(i, 1);
       }
-      if (pulses.length < 3 && links.length && Math.random() < 0.02 * dt) {
+      if (pulses.length < 5 && links.length && Math.random() < 0.05 * dt) {
         const [a, b] = links[(Math.random() * links.length) | 0];
-        pulses.push(Math.random() < 0.5 ? { a, b, t: 0, speed: 0.008 } : { a: b, b: a, t: 0, speed: 0.008 });
+        pulses.push(Math.random() < 0.5 ? { a, b, t: 0, speed: 0.018 } : { a: b, b: a, t: 0, speed: 0.018 });
       }
       draw();
       raf = requestAnimationFrame(step);
