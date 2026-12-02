@@ -1,6 +1,7 @@
 import type { Tables } from "@/lib/database.types";
 import { CAMP_CATEGORIES } from "@/lib/options";
 import { ActionForm, Checkbox, Field, FormMessage, Select, SubmitButton, TextInput, Textarea } from "@/components/ui/forms";
+import { PosterField } from "@/components/admin/poster-field";
 import { saveCamp } from "./actions";
 
 export function CampForm({ c }: { c?: Tables<"camps"> }) {
@@ -40,7 +41,7 @@ export function CampForm({ c }: { c?: Tables<"camps"> }) {
         <Field label="สถานที่" name="location" optional><TextInput name="location" defaultValue={c?.location ?? ""} maxLength={200} placeholder="เช่น มหาวิทยาลัยขอนแก่น จ.ขอนแก่น" /></Field>
       </div>
       <Field label="เว็บไซต์ทางการ / หน้ารับสมัคร" name="official_url" required hint="ต้องเป็นแหล่งข้อมูลจริงของผู้จัด"><TextInput name="official_url" type="url" defaultValue={c?.official_url ?? ""} placeholder="https://" /></Field>
-      <Field label="ลิงก์โปสเตอร์" name="poster_url" optional hint="https:// เท่านั้น ถ้าไม่มีระบบจะแสดงภาพแทน"><TextInput name="poster_url" type="url" defaultValue={c?.poster_url ?? ""} /></Field>
+      <PosterField defaultValue={c?.poster_url} />
       <div className="form-grid">
         <Field label="ตรวจสอบกับแหล่งทางการเมื่อ" name="source_checked_at" optional hint="จำเป็นก่อนเผยแพร่"><TextInput name="source_checked_at" type="date" defaultValue={c?.source_checked_at ?? ""} /></Field>
       </div>

@@ -20,6 +20,20 @@ export const EXTRA_EXACT: Record<string, string> = {
   "นี่เป็นการคาดการณ์ ยังไม่ใช่ระดับจริง ต้องทำแบบประเมินเพื่อยืนยันระดับ และไม่ใช้ในการจับคู่การแข่งขันหรือทีม": "This is an estimate, not a confirmed level. Take an assessment to confirm it. Estimates are not used to match competitions or teams.",
   "นี่เป็นการคาดการณ์ ยังไม่ใช่ระดับจริง ต้องทำแบบประเมินหรือส่งงานปฏิบัติเพื่อยืนยันระดับ และไม่ใช้ในการจับคู่การแข่งขันหรือทีม": "This is an estimate, not a confirmed level. Take an assessment or submit a practical task to confirm it. Estimates are not used to match competitions or teams.",
 
+  // Poster upload (admin)
+  "โปสเตอร์": "Poster",
+  "อัปโหลดรูปจากเครื่อง (JPG, PNG, WebP ไม่เกิน 10 MB) หรือวางลิงก์ https:// ถ้าไม่มีระบบจะแสดงภาพแทน": "Upload an image from your computer (JPG, PNG or WebP, up to 10 MB) or paste an https:// link. Without one, a placeholder is shown.",
+  "ตัวอย่างโปสเตอร์": "Poster preview",
+  "เลือกรูปจากเครื่อง": "Choose image",
+  "เปลี่ยนรูป": "Change image",
+  "เอารูปออก": "Remove image",
+  "อัปโหลดแล้ว กดบันทึกเพื่อใช้รูปนี้": "Uploaded. Save to use this image.",
+  "รองรับเฉพาะไฟล์ JPG, PNG หรือ WebP": "Only JPG, PNG or WebP files are supported",
+  "อัปโหลดไม่สำเร็จ กรุณาลองใหม่": "Upload failed. Please try again.",
+  "ยังอัปโหลดไม่ได้ เซิร์ฟเวอร์ยังไม่ได้ตั้งค่าที่เก็บไฟล์": "Uploads aren't available yet: file storage isn't configured on the server.",
+  "สร้างที่เก็บโปสเตอร์ไม่สำเร็จ กรุณาลองใหม่": "Couldn't set up poster storage. Please try again.",
+  "เตรียมอัปโหลดไม่สำเร็จ กรุณาลองใหม่": "Couldn't start the upload. Please try again.",
+
   // Camp categories
   "คอมพิวเตอร์และ AI": "Computing & AI",
   "ธุรกิจและเศรษฐศาสตร์": "Business & economics",
