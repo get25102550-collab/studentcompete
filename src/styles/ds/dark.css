@@ -21,7 +21,7 @@ html[data-theme="dark"] {
   --color-primary-subtle:#16301F;
   --color-primary-subtle-hover:#1C3E28;
   --color-primary-brand:var(--sc-green-400);
-  --color-primary-text:#8FD0A0;
+  --color-primary-text:#B5FFBC;
 
   --color-secondary:#385264;
   --color-secondary-hover:#425E72;
@@ -38,7 +38,7 @@ html[data-theme="dark"] {
   --color-border:#24323A;
   --color-border-strong:#2F3F48;
   --color-border-input:#41535C;
-  --color-border-focus:#74B385;
+  --color-border-focus:#B5FFBC;
 
   --color-text-primary:#E7EEF2;
   --color-text-heading:#F1F6F9;
@@ -46,15 +46,15 @@ html[data-theme="dark"] {
   --color-text-muted:#93A4AE;
   --color-text-disabled:#62757F;
   --color-text-inverse-muted:#9FB9C8;
-  --color-link:#8FD0A0;
-  --color-link-hover:#ABDDB8;
+  --color-link:#B5FFBC;
+  --color-link-hover:#B5FFBC;
 
-  --color-success:var(--sc-green-500);--color-success-text:#8FD0A0;--color-success-subtle:#16301F;--color-success-border:#255436;
+  --color-success:var(--sc-green-500);--color-success-text:#B5FFBC;--color-success-subtle:#16301F;--color-success-border:#255436;
   --color-warning:#E0952B;--color-warning-text:#F5C67A;--color-warning-subtle:#2C2210;--color-warning-border:#6B4A17;
   --color-error:#E0594D;--color-error-text:#F4A89F;--color-error-subtle:#321816;--color-error-border:#6E2E28;
   --color-info:#5A9FDC;--color-info-text:#9CC6EE;--color-info-subtle:#10263A;--color-info-border:#24507A;
 
-  --focus-ring:#74B385;
+  --focus-ring:#B5FFBC;
   --focus-ring-offset:#0F171D;
 
   --level-1:#2E4A5C;--level-2:#4C6F86;--level-3:#7896AA;--level-4:#B9C9D3;
@@ -62,7 +62,7 @@ html[data-theme="dark"] {
   --level-insufficient:#E0952B;
   --level-not-assessed:#4A5F6A;
 
-  --rec-ready:#8FD0A0;--rec-ready-bg:#16301F;
+  --rec-ready:#B5FFBC;--rec-ready-bg:#16301F;
   --rec-growth:#9CC6EE;--rec-growth-bg:#10263A;
   --rec-future:#C9D3D7;--rec-future-bg:#1A252C;
 

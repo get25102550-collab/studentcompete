@@ -74,7 +74,7 @@ export type ShareCard = {
   poster?: string | null; // data URL from fetchPoster
 };
 
-const C = { bg: "#1A3A33", bgDeep: "#0F212E", text: "#FFFFFF", muted: "#B9C9D3", accent: "#8FD0A0" };
+const C = { bg: "#1A3A33", bgDeep: "#0F212E", text: "#FFFFFF", muted: "#B9C9D3", accent: "#B5FFBC" };
 
 export async function renderShareCard(card: ShareCard, headers: Record<string, string> = {}) {
   const fonts = await loadFonts();
@@ -85,7 +85,7 @@ export async function renderShareCard(card: ShareCard, headers: Record<string, s
   const facts = card.facts.filter((f): f is string => !!f).map((f) => clip(f, 60)).slice(0, 3);
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: `linear-gradient(135deg, ${C.bg} 0%, ${C.bgDeep} 100%)`, fontFamily: "Plex latin, Plex thai", color: C.text }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", background: C.bg, fontFamily: "Plex latin, Plex thai", color: C.text }}>
         <div style={{ flex: 1, display: "flex", flexDirection: "column", padding: "56px 56px 48px 64px", minWidth: 0 }}>
           <div style={{ display: "flex", fontSize: 26, color: C.accent, fontWeight: 700 }}>{clip(card.kicker, 48)}</div>
           <div style={{ display: "flex", fontSize: titleSize, fontWeight: 700, lineHeight: 1.25, marginTop: 20 }}>{title}</div>
