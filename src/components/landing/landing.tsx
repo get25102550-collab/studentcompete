@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Wordmark } from "@/components/ui/core";
 import { ThemeToggle } from "@/components/shell/theme-toggle";
+import { NeuralField } from "@/components/motion/neural-field";
 import { COPY, pick, type Lang } from "./copy";
 import type { LandingCompetition, LandingData } from "@/lib/data/landing";
 
@@ -235,6 +236,7 @@ function Hero({ lang, primaryHref, primaryLabel, data }: { lang: Lang; primaryHr
   return (
     <section id="top" className="lp-hero">
       <div className="sc-night lp-hero__band">
+        <NeuralField />
       <div className="lp-wrap">
         <div className="lp-hero__copy">
           <span className="lp-pill lp-in" style={{ ["--rise" as string]: "8px", ["--dur" as string]: "0.5s" }}>{t(COPY.tagline)}</span>
@@ -736,6 +738,7 @@ function FinalCta({ lang, primaryHref }: { lang: Lang; primaryHref: string }) {
   const t = (p: readonly [string, string]) => pick(p, lang);
   return (
     <section className="lp-cta sc-night">
+      <NeuralField />
       <Reveal className="lp-wrap lp-cta__inner">
         <h2>{t(COPY.ctaH)}</h2>
         <p>{t(COPY.ctaP)}</p>

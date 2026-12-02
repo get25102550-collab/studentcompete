@@ -216,3 +216,16 @@ html:not([data-theme="dark"]) .lp-footer .sc-wordmark--light .sc-wordmark__accen
 .nf__code { font-size: clamp(88px, 18vw, 160px); line-height: 1; font-weight: 700; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.5px rgba(169,221,181,.55); }
 .nf h1 { margin: 0; font-size: clamp(26px, 4vw, 36px); line-height: 1.35; color: #fff; }
 .nf p { margin: 0; color: #C7D4DB; line-height: 1.8; }
+
+/* Neural-network background (src/components/motion/neural-field.tsx) */
+.neural-field {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
+  opacity: 0; transition: opacity 1.2s var(--ease-standard);
+  /* Quieter behind the centred copy so the headline stays easy to read. */
+  -webkit-mask-image: radial-gradient(ellipse 42% 40% at 50% 42%, rgba(0,0,0,.28), #000 85%);
+  mask-image: radial-gradient(ellipse 42% 40% at 50% 42%, rgba(0,0,0,.28), #000 85%);
+}
+.neural-field[data-ready] { opacity: 1; }
+@media (max-width: 640px) {
+  .neural-field { -webkit-mask-image: linear-gradient(180deg, #000, rgba(0,0,0,.35) 30%, rgba(0,0,0,.35) 70%, #000); mask-image: linear-gradient(180deg, #000, rgba(0,0,0,.35) 30%, rgba(0,0,0,.35) 70%, #000); }
+}
