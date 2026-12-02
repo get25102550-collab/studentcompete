@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
+import { ScMark } from "./sc-mark";
 import {
   Calendar, Check, CircleDot, Clock, Hourglass, Loader, Lock, Minus, Pencil, X, ArrowDownRight, ArrowUpRight,
 } from "lucide-react";
@@ -122,8 +123,9 @@ export function Tag({ children, icon }: { children: ReactNode; icon?: LucideIcon
 
 export function Wordmark({ tone = "light", size = 18, compact = false }: { tone?: "light" | "dark"; size?: number; compact?: boolean }) {
   return (
-    <span className={cx("sc-wordmark", tone === "light" && "sc-wordmark--light")} style={{ fontSize: size }}>
-      {compact ? <>S<span className="sc-wordmark__accent">C</span></> : <>Student<span className="sc-wordmark__accent">Compete</span></>}
+    <span className={cx("sc-wordmark", tone === "light" && "sc-wordmark--light", compact && "sc-wordmark--compact")} style={{ fontSize: size }}>
+      <ScMark size={Math.round(size * 1.5)} className="sc-wordmark__mark" />
+      {!compact && <span className="sc-wordmark__text">Student<span className="sc-wordmark__accent">Compete</span></span>}
     </span>
   );
 }

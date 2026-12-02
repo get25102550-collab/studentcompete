@@ -104,3 +104,8 @@ html[data-theme="dark"] .lp-proof { background: rgba(181,255,188,.08); }
 .sc-wordmark--light .sc-wordmark__accent { background: linear-gradient(transparent 58%, var(--sc-mint) 58%, var(--sc-mint) 90%, transparent 90%); }
 .lp-nav .sc-wordmark__accent, .site-header .sc-wordmark__accent, .lp-footer .sc-wordmark__accent,
 .sc-night .sc-wordmark__accent, .sc-sidebar .sc-wordmark__accent, html[data-theme="dark"] .sc-wordmark__accent { background: none; }
+
+/* SC monogram (logo 03) sits before the wordmark text everywhere. */
+.sc-wordmark { display: inline-flex; align-items: center; gap: .4em; }
+.sc-wordmark__mark { flex: none; display: block; }
+.sc-sidebar .sc-wordmark__mark, .lp-nav .sc-wordmark__mark, .site-header .sc-wordmark__mark, .lp-footer .sc-wordmark__mark, .sc-night .sc-wordmark__mark { box-shadow: 0 0 0 1px rgba(181,255,188,.22); border-radius: 22%; }
