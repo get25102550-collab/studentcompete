@@ -3,6 +3,8 @@ import { Inter, IBM_Plex_Sans_Thai, JetBrains_Mono } from "next/font/google";
 import { Suspense } from "react";
 import "./globals.css";
 import "../styles/ds/night.css";
+import "../styles/ds/palette.css";
+import "../styles/ds/flat-motion.css";
 import { NavProgress } from "@/components/shell/nav-progress";
 import { RevealOnScroll } from "@/components/motion/reveal";
 import { Translator } from "@/components/i18n/translator";

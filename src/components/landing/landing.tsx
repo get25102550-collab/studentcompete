@@ -17,7 +17,9 @@ import type { LandingCompetition, LandingData } from "@/lib/data/landing";
 
 const CONTACT_EMAIL = "studentcompete@gmail.com";
 
-const EASE = [0.2, 0, 0, 1] as const;
+/** Site motion rule: every transition is ease-in and lasts 0.2s. */
+const EASE = [0.42, 0, 1, 1] as const;
+const DUR = 0.2;
 const NAV_IDS = ["platform", "how", "competitions", "students"] as const;
 
 /* ---------- small building blocks ---------- */
@@ -25,14 +27,14 @@ const NAV_IDS = ["platform", "how", "competitions", "students"] as const;
 function Reveal({ children, delay = 0, y = 18, className, style }: { children: ReactNode; delay?: number; y?: number; className?: string; style?: React.CSSProperties }) {
   return (
     <motion.div className={className} style={style} initial={{ opacity: 0, y }} whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -60px 0px" }} transition={{ duration: 0.55, ease: EASE, delay }}>
+      viewport={{ once: true, margin: "0px 0px -60px 0px" }} transition={{ duration: DUR, ease: EASE, delay }}>
       {children}
     </motion.div>
   );
 }
 
 const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.08 } } };
-const item = { hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } } };
+const item = { hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: DUR, ease: EASE } } };
 
 function Stagger({ children, className, style, as = "div" }: { children: ReactNode; className?: string; style?: React.CSSProperties; as?: "div" | "ul" }) {
   const M = as === "ul" ? motion.ul : motion.div;
@@ -49,7 +51,7 @@ function LevelMeter({ level, target, labels }: { level: number; target?: number 
         <div key={i} className="lp-meter__cell">
           <div className={`lp-meter__seg${target && i > level && i <= target ? " lp-meter__seg--target" : ""}`}>
             <motion.span className="lp-meter__fill" initial={{ scaleX: 0 }} animate={{ scaleX: seen && i <= level ? 1 : 0 }}
-              transition={{ duration: 0.45, ease: EASE, delay: 0.12 * i }} />
+              transition={{ duration: DUR, ease: EASE, delay: 0.12 * i }} />
           </div>
           {labels && <span className={`lp-meter__lbl${i === level ? " on" : ""}`}>{labels[i - 1]}</span>}
         </div>
@@ -75,7 +77,7 @@ function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
   const [v, setV] = useState(0);
   useEffect(() => {
     if (!seen || reduce) return;
-    const c = animate(0, to, { duration: 1.1, ease: EASE, onUpdate: (x) => setV(Math.round(x)) });
+    const c = animate(0, to, { duration: DUR, ease: EASE, onUpdate: (x) => setV(Math.round(x)) });
     return () => c.stop();
   }, [seen, to, reduce]);
   return <span ref={ref}>{reduce ? to : v}{suffix}</span>;
@@ -133,7 +135,7 @@ export function Landing({ data }: { data: LandingData }) {
   const primaryLabel = t(COPY.heroCta);
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion="user" transition={{ duration: DUR, ease: EASE }}>
       <div className="lp" lang={lang}>
         <a href="#main" className="lp-skip">{lang === "th" ? "ข้ามไปยังเนื้อหา" : "Skip to content"}</a>
         <motion.div className="lp-progress" style={{ scaleX: progress }} aria-hidden="true" />
@@ -146,7 +148,7 @@ export function Landing({ data }: { data: LandingData }) {
               <LayoutGroup id="nav">
                 {NAV_IDS.map((id) => (
                   <a key={id} href={`#${id}`} className={`lp-nav__link${active === id ? " on" : ""}`} aria-current={active === id ? "true" : undefined}>
-                    {active === id && <motion.span layoutId="nav-pill" className="lp-nav__pill" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
+                    {active === id && <motion.span layoutId="nav-pill" className="lp-nav__pill" transition={{ duration: DUR, ease: EASE }} />}
                     <span style={{ position: "relative" }}>{t(COPY.nav[id])}</span>
                   </a>
                 ))}
@@ -166,7 +168,7 @@ export function Landing({ data }: { data: LandingData }) {
           </div>
           <AnimatePresence>
             {menu && (
-              <motion.div id="lp-menu" className="lp-menu show-mobile" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.2 }}>
+              <motion.div id="lp-menu" className="lp-menu show-mobile" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: DUR, ease: EASE }}>
                 {NAV_IDS.map((id) => <a key={id} href={`#${id}`} onClick={() => setMenu(false)} className="lp-menu__link">{t(COPY.nav[id])}<ArrowRight size={16} /></a>)}
                 <div className="lp-menu__row"><span className="sc-body-sm sc-secondary">{t(COPY.language)}</span><LangSwitch lang={lang} setLang={setLang} label={t(COPY.language)} /></div>
                 <div className="lp-menu__ctas">
@@ -204,7 +206,7 @@ function LangSwitch({ lang, setLang, label }: { lang: Lang; setLang: (l: Lang) =
     <div role="group" aria-label={label} className="lp-lang">
       {(["th", "en"] as const).map((l) => (
         <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)} className={lang === l ? "on" : ""}>
-          {lang === l && <motion.span layoutId={`lang-pill-${label}`} className="lp-lang__pill" transition={{ type: "spring", stiffness: 500, damping: 36 }} />}
+          {lang === l && <motion.span layoutId={`lang-pill-${label}`} className="lp-lang__pill" transition={{ duration: DUR, ease: EASE }} />}
           <span style={{ position: "relative" }}>{l === "th" ? "ไทย" : "EN"}</span>
         </button>
       ))}
@@ -291,7 +293,7 @@ function Hero({ lang, primaryHref, primaryLabel, data }: { lang: Lang; primaryHr
               </div>
               <div className="lp-app__greet">
                 <div><strong>{t(COPY.morning)}{lang === "th" ? "ณิชา" : "Nicha"}</strong><span>{t(COPY.pfMeta)}</span></div>
-                <div className="lp-app__growth"><span>{t(COPY.growthTerm)}</span><div className="lp-dots">{[1, 2, 3, 4, 5].map((i) => <motion.i key={i} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.6 + i * 0.08, type: "spring", stiffness: 400, damping: 20 }} className={i <= 3 ? "on" : ""} />)}</div></div>
+                <div className="lp-app__growth"><span>{t(COPY.growthTerm)}</span><div className="lp-dots">{[1, 2, 3, 4, 5].map((i) => <motion.i key={i} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.6 + i * 0.08, duration: DUR, ease: EASE }} className={i <= 3 ? "on" : ""} />)}</div></div>
               </div>
               <div className="lp-app__grid">
                 <div className="lp-card">
@@ -464,13 +466,13 @@ function LearningPath({ lang }: { lang: Lang }) {
           <div className="lp-seg" role="tablist" aria-label={t(COPY.pathEyebrow)}>
             {(["hs", "uni"] as const).map((s) => (
               <button key={s} role="tab" aria-selected={stage === s} type="button" onClick={() => setStage(s)} className={stage === s ? "on" : ""}>
-                {stage === s && <motion.span layoutId="seg-pill" className="lp-seg__pill" transition={{ type: "spring", stiffness: 450, damping: 34 }} />}
+                {stage === s && <motion.span layoutId="seg-pill" className="lp-seg__pill" transition={{ duration: DUR, ease: EASE }} />}
                 <span style={{ position: "relative", display: "inline-flex", gap: 6, alignItems: "center" }}>{s === "hs" ? <School size={15} aria-hidden /> : <GraduationCap size={15} aria-hidden />}{t(s === "hs" ? COPY.hsBtn : COPY.uniBtn)}</span>
               </button>
             ))}
           </div>
           <AnimatePresence mode="wait">
-            <motion.div key={stage} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }} className="lp-focus">
+            <motion.div key={stage} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: DUR, ease: EASE }} className="lp-focus">
               <span className="lp-label">{t(COPY.focusFor)}{t(p.stageName)}</span>
               <p>{t(p.focus)}</p>
               <div className="lp-fromto">
@@ -479,13 +481,13 @@ function LearningPath({ lang }: { lang: Lang }) {
                 <div><span className="lp-muted">{t(COPY.target)}</span><LevelChip level={p.to} lang={lang} /></div>
               </div>
               <div className="lp-pathprog"><span>{t(COPY.pathProg)}</span><span className="lp-muted">{t(COPY.stepsDone)}</span></div>
-              <div className="lp-bar"><motion.div className="lp-bar__fill" initial={{ width: 0 }} whileInView={{ width: "25%" }} viewport={{ once: true }} transition={{ duration: 0.8, ease: EASE }} /></div>
+              <div className="lp-bar"><motion.div className="lp-bar__fill" initial={{ width: 0 }} whileInView={{ width: "25%" }} viewport={{ once: true }} transition={{ duration: DUR, ease: EASE }} /></div>
             </motion.div>
           </AnimatePresence>
         </Reveal>
         <div className="lp-panel">
           <AnimatePresence mode="wait">
-            <motion.ol key={stage} className="lp-steps" initial="hidden" animate="show" exit={{ opacity: 0, transition: { duration: 0.15 } }} variants={stagger}>
+            <motion.ol key={stage} className="lp-steps" initial="hidden" animate="show" exit={{ opacity: 0, transition: { duration: DUR, ease: EASE } }} variants={stagger}>
               {p.steps.map(([title, body], i) => {
                 const st = states[i];
                 return (
@@ -628,7 +630,7 @@ function TeamsSection({ lang }: { lang: Lang }) {
               <div className="lp-ws__row"><span className="lp-label">{t(COPY.tasksLbl)}</span><span className="lp-muted lp-small">{lang === "th" ? `เสร็จ ${n} จาก 5` : `${n} of 5 done`} · {t(COPY.tryIt)}</span></div>
               {COPY.tasks.map(([title, who], i) => (
                 <button key={i} type="button" className={`lp-task${done[i] ? " is-done" : ""}`} aria-pressed={done[i]} onClick={() => setDone((d) => d.map((x, j) => (j === i ? !x : x)))}>
-                  <motion.span className="lp-task__box" animate={{ scale: done[i] ? [1, 1.25, 1] : 1 }} transition={{ duration: 0.25 }}>
+                  <motion.span className="lp-task__box" animate={{ scale: done[i] ? [1, 1.25, 1] : 1 }} transition={{ duration: DUR, ease: EASE }}>
                     <AnimatePresence>{done[i] && <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}><Check size={12} /></motion.span>}</AnimatePresence>
                   </motion.span>
                   <span className="lp-task__title">{t(title)}</span>
@@ -636,7 +638,7 @@ function TeamsSection({ lang }: { lang: Lang }) {
                 </button>
               ))}
               <div className="lp-ws__row" style={{ marginTop: 8 }}><span className="lp-label">{t(COPY.projProg)}</span><span className="lp-small">{Math.round((n / 5) * 100)}%</span></div>
-              <div className="lp-bar"><motion.div className="lp-bar__fill" animate={{ width: `${(n / 5) * 100}%` }} transition={{ type: "spring", stiffness: 160, damping: 22 }} /></div>
+              <div className="lp-bar"><motion.div className="lp-bar__fill" animate={{ width: `${(n / 5) * 100}%` }} transition={{ duration: DUR, ease: EASE }} /></div>
             </div>
             <div className="stack-sm">
               <div className="lp-ws__row"><span className="lp-label">{t(COPY.msLbl)}</span><span className="lp-muted lp-small">{t(COPY.msDone)}</span></div>
@@ -698,7 +700,7 @@ function GrowthBars({ lang }: { lang: Lang }) {
     <div ref={ref} className="lp-growth" role="img" aria-label={lang === "th" ? "ระดับ Python เพิ่มจาก 1 เป็น 3 ในหนึ่งปี" : "Python level grew from 1 to 3 over a year"}>
       {COPY.growth.map(([lbl, date, lvl], i) => (
         <div key={i} className="lp-growth__col">
-          <div className="lp-growth__track"><motion.div className={`lp-growth__bar lv${lvl}`} initial={{ height: 0 }} animate={{ height: seen ? `${lvl * 25}%` : 0 }} transition={{ duration: 0.6, ease: EASE, delay: i * 0.12 }}><span>{lbl}</span></motion.div></div>
+          <div className="lp-growth__track"><motion.div className={`lp-growth__bar lv${lvl}`} initial={{ height: 0 }} animate={{ height: seen ? `${lvl * 25}%` : 0 }} transition={{ duration: DUR, ease: EASE, delay: i * 0.12 }}><span>{lbl}</span></motion.div></div>
           <span className="lp-muted lp-small">{pick(date, lang)}</span>
         </div>
       ))}

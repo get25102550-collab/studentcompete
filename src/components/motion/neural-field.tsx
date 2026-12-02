@@ -16,7 +16,7 @@ type Node = { x: number; y: number; vx: number; vy: number; r: number; g: boolea
 type Pulse = { a: number; b: number; t: number; speed: number };
 
 const LINK = 180; // px: max distance for a link
-const GREEN = "95,174,116";
+const GREEN = "181,255,188"; // brand mint #B5FFBC
 const SLATE = "150,180,200";
 
 /** variant sets the mask: "hero" softens the centre, "band" the left where page titles sit, "panel" is dimmer all over. */
@@ -88,11 +88,9 @@ export function NeuralField({ variant = "hero", className }: { variant?: "hero" 
       for (const p of pulses) {
         const a = nodes[p.a], b = nodes[p.b];
         const x = a.x + (b.x - a.x) * p.t, y = a.y + (b.y - a.y) * p.t;
-        const glow = ctx.createRadialGradient(x, y, 0, x, y, 7);
-        glow.addColorStop(0, `rgba(${GREEN},0.9)`);
-        glow.addColorStop(1, `rgba(${GREEN},0)`);
-        ctx.fillStyle = glow;
-        ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill();
+        // Solid dot (no gradient glow).
+        ctx.fillStyle = `rgba(${GREEN},0.9)`;
+        ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fill();
       }
     };
 

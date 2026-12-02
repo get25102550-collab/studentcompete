@@ -1,0 +1,77 @@
+/*
+ * Brand palette, 60 / 30 / 10:
+ *   60  Night navy  #16303F family (existing): page frames, headings, text, fills
+ *   30  Mint        #B5FFBC: accents on navy, chips, pills, highlights, subtle backgrounds
+ *   10  Yellow      #FFFF00: primary call-to-action buttons only
+ *
+ * Mint and yellow are too light to be text on white, so on light surfaces they are
+ * always backgrounds with navy text, and links/text accents there use navy.
+ * The "green" ramp keeps its name so existing components follow without edits:
+ * light steps are mint tints, darker steps (text, fills, borders) map to navy.
+ */
+:root {
+  --sc-mint: #B5FFBC;
+  --sc-yellow: #FFFF00;
+
+  --sc-green-50: #EEFFF0;
+  --sc-green-100: #B5FFBC;
+  --sc-green-200: #8CEB96;
+  --sc-green-300: #5FCF6C;
+  --sc-green-400: var(--sc-navy-400);
+  --sc-green-500: var(--sc-navy-500);
+  --sc-green-600: var(--sc-navy-600);
+  --sc-green-700: var(--sc-navy-700);
+  --sc-green-800: var(--sc-navy-800);
+  --sc-green-900: var(--sc-navy-900);
+
+  /* Selection states (checkboxes, selected cards, steps) stay navy: yellow is invisible as a border on white. */
+  --color-primary: var(--sc-navy-600);
+  --color-primary-hover: var(--sc-navy-700);
+  --color-primary-active: var(--sc-navy-800);
+  --color-on-primary: #FFFFFF;
+  /* The 10%: call-to-action buttons. Navy text on yellow: 14:1. */
+  --color-cta: #FFFF00;
+  --color-cta-hover: #EBEB00;
+  --color-cta-active: #D6D600;
+  --color-on-cta: var(--sc-navy-600);
+  --color-primary-subtle: #EEFFF0;
+  --color-primary-subtle-hover: #B5FFBC;
+  --color-primary-brand: var(--sc-navy-500);
+  --color-primary-text: var(--sc-navy-600);
+  --color-link: var(--sc-navy-600);
+  --color-link-hover: var(--sc-navy-800);
+  --color-border-focus: var(--sc-navy-600);
+  --focus-ring: var(--sc-navy-600);
+  --color-success-subtle: #EEFFF0;
+  --color-success-border: #8CEB96;
+  --rec-ready-bg: #EEFFF0;
+}
+
+html[data-theme="dark"] {
+  --color-primary: var(--sc-navy-400);
+  --color-primary-hover: var(--sc-navy-300);
+  --color-primary-active: var(--sc-navy-200);
+  --color-on-primary: #FFFFFF;
+  --color-on-cta: #0F171D;
+  --color-primary-brand: #B5FFBC;
+  --color-primary-text: #B5FFBC;
+  --color-link: #B5FFBC;
+  --color-link-hover: #DAFFDE;
+  --color-border-focus: #B5FFBC;
+  --focus-ring: #B5FFBC;
+}
+
+/* Yellow buttons everywhere, including on night surfaces. */
+.sc-night .sc-btn--primary,
+.sc-btn--primary { background: var(--color-cta); color: var(--color-on-cta); }
+.sc-night .sc-btn--primary:hover,
+.sc-btn--primary:hover { background: var(--color-cta-hover); color: var(--color-on-cta); }
+.sc-btn--primary:active { background: var(--color-cta-active); }
+.sc-btn--loading.sc-btn--primary .sc-spinner { border-color: var(--color-on-cta); border-right-color: transparent; }
+
+/* Mint pills and chips read as the 30%: solid mint with navy text on light surfaces. */
+.lp-pill { background: var(--sc-mint); border-color: var(--sc-mint); color: var(--sc-navy-600); }
+.lp-eyebrow { display: inline-block; align-self: flex-start; padding: 2px 10px; border-radius: 999px; background: var(--sc-mint); color: var(--sc-navy-600); }
+.lp-sechead--center .lp-eyebrow { align-self: center; }
+html[data-theme="dark"] .lp-eyebrow { background: rgba(181,255,188,.14); color: var(--sc-mint); }
+.lp-hero .lp-pill { background: rgba(181,255,188,.14); border-color: rgba(181,255,188,.4); color: var(--sc-mint); }
