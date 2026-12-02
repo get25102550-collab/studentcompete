@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Lock } from "@/components/ui/icons";
 import { campStatus, describeCamp, getCamp, type CampRow } from "@/lib/data/camps";
 import { PUBLIC_BASE_URL } from "@/lib/env";
+import { OG_SIZE, ogVersion } from "@/lib/og-card";
 import { DEFAULT_OG_IMAGE, SITE_NAME, absoluteUrl, excerpt, jsonLdHtml } from "@/lib/seo";
 import { Card, LinkButton } from "@/components/ui/core";
 import { Page } from "@/components/ui/page";
@@ -20,7 +21,9 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const facts = [`${c.title} จัดโดย ${c.organizer}`, `สำหรับ${d.eligibility}`, d.dates, d.fee, d.deadline ? `ปิดรับสมัคร ${d.deadline}` : null].filter(Boolean).join(" · ");
   const description = excerpt(c.description ? `${facts} — ${c.description}` : `${facts} ดูรายละเอียดและลิงก์สมัครที่เว็บไซต์ผู้จัด`, 160);
   const url = `/explore/camps/${c.id}`;
-  const images = c.poster_url ? [{ url: c.poster_url, alt: `โปสเตอร์ ${c.title}` }] : [DEFAULT_OG_IMAGE];
+  // Our own 1200x630 card (poster drawn in when reachable), never the organiser's poster URL directly:
+  // Facebook drops previews whose image is slow, huge, hotlink-protected or of unknown size.
+  const images = [{ url: `${url}/og?v=${ogVersion(c.updated_at)}`, width: OG_SIZE.width, height: OG_SIZE.height, type: "image/png", alt: c.title }];
   return {
     title, description,
     keywords: [c.title, c.organizer, c.category, "ค่ายวิชาการ", "ค่ายนักเรียน", "สมัครค่าย"],
