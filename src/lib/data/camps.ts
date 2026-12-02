@@ -3,6 +3,7 @@ import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { EDU_LABEL, FORMAT_LABEL } from "@/lib/options";
 import { thDate } from "@/lib/format";
+import { placeLabel } from "./competitions";
 import { competitionStatus } from "@/lib/domain/matching";
 import type { Tables } from "@/lib/database.types";
 
@@ -44,7 +45,7 @@ export function campDates(c: Pick<CampRow, "starts_on" | "ends_on">) {
 
 export function describeCamp(c: CampRow) {
   const elig = c.eligibility_levels.map((e) => EDU_LABEL[e]).join(", ");
-  const loc = FORMAT_LABEL[c.location_type] + (c.location ? ` · ${c.location}` : "");
+  const loc = placeLabel(FORMAT_LABEL[c.location_type], c.location);
   return {
     eligibility: elig, location: loc, deadline: c.deadline ? thDate(c.deadline) : undefined,
     dates: campDates(c), fee: feeLabel(c.fee), seats: c.seats ? `รับ ${c.seats.toLocaleString("th-TH")} คน` : undefined,

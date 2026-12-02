@@ -12,6 +12,9 @@ import {
 import { Wordmark } from "@/components/ui/core";
 import { ThemeToggle } from "@/components/shell/theme-toggle";
 import { COPY, pick, type Lang } from "./copy";
+import type { LandingCompetition, LandingData } from "@/lib/data/landing";
+
+const CONTACT_EMAIL = "studentcompete@gmail.com";
 
 const EASE = [0.2, 0, 0, 1] as const;
 const NAV_IDS = ["platform", "how", "competitions", "students"] as const;
@@ -102,7 +105,7 @@ function setLang(l: Lang) {
 
 /* ---------- page ---------- */
 
-export function Landing() {
+export function Landing({ data }: { data: LandingData }) {
   const lang = useSyncExternalStore(subscribeLang, readLang, () => "th" as Lang);
   const t = (p: readonly [string, string]) => pick(p, lang);
   const reduce = useReducedMotion();
@@ -151,7 +154,7 @@ export function Landing() {
             <div className="lp-nav__actions hide-mobile">
               <LangSwitch lang={lang} setLang={setLang} label={t(COPY.language)} />
               <Link href="/explore" className="sc-btn sc-btn--ghost sc-btn--sm">{t(COPY.viewComps)}</Link>
-              <Link href="/signup" className="sc-btn sc-btn--ghost sc-btn--sm">{t(COPY.signup)}</Link>
+              <Link href="/signup" className="sc-btn sc-btn--ghost sc-btn--sm">{t(COPY.signupFree)}</Link>
               <Link href="/login" className="sc-btn sc-btn--primary sc-btn--sm">{t(COPY.login)}</Link>
             </div>
             <ThemeToggle className="sc-btn--sm lp-nav__theme" />
@@ -167,8 +170,9 @@ export function Landing() {
                 <div className="lp-menu__row"><span className="sc-body-sm sc-secondary">{t(COPY.language)}</span><LangSwitch lang={lang} setLang={setLang} label={t(COPY.language)} /></div>
                 <div className="lp-menu__ctas">
                   <Link href="/login" className="sc-btn sc-btn--primary sc-btn--block">{t(COPY.login)}</Link>
-                  <Link href="/signup" className="sc-btn sc-btn--outline sc-btn--block">{t(COPY.signup)}</Link>
+                  <Link href="/signup" className="sc-btn sc-btn--outline sc-btn--block">{t(COPY.signupFree)}</Link>
                   <Link href="/explore" className="sc-btn sc-btn--ghost sc-btn--block">{t(COPY.viewComps)}</Link>
+                  <Link href="/about" className="sc-btn sc-btn--ghost sc-btn--block">{t(COPY.about)}</Link>
                 </div>
               </motion.div>
             )}
@@ -176,12 +180,13 @@ export function Landing() {
         </header>
 
         <main id="main">
-          <Hero lang={lang} primaryHref={primaryHref} primaryLabel={primaryLabel} reduce={!!reduce} />
+          <Hero lang={lang} primaryHref={primaryHref} primaryLabel={primaryLabel} reduce={!!reduce} data={data} />
+          <Proof lang={lang} data={data} />
           <Problem lang={lang} />
           <Platform lang={lang} reduce={!!reduce} />
           <Intelligence lang={lang} />
           <LearningPath lang={lang} />
-          <Competitions lang={lang} />
+          <Competitions lang={lang} data={data} />
           <TeamsSection lang={lang} />
           <PortfolioSection lang={lang} />
           <Audience lang={lang} />
@@ -213,7 +218,7 @@ function splitWords(text: string): string[] {
   return text.split(/\u200b|(?<= )/).filter(Boolean);
 }
 
-function Hero({ lang, primaryHref, primaryLabel, reduce }: { lang: Lang; primaryHref: string; primaryLabel: string; reduce: boolean }) {
+function Hero({ lang, primaryHref, primaryLabel, reduce, data }: { lang: Lang; primaryHref: string; primaryLabel: string; reduce: boolean; data: LandingData }) {
   const t = (p: readonly [string, string]) => pick(p, lang);
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -262,8 +267,16 @@ function Hero({ lang, primaryHref, primaryLabel, reduce }: { lang: Lang; primary
             <motion.span whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}><Link href="/explore" className="sc-btn sc-btn--outline sc-btn--lg"><Trophy size={18} aria-hidden />{t(COPY.viewComps)}</Link></motion.span>
           </div>
           <div className="lp-trust lp-in" style={{ ["--rise" as string]: "0px", ["--d" as string]: "0.6s" }}>
-            <span className="sc-avatar-stack">{["Arun P", "Beam K", "Chalisa M", "Dao S"].map((n) => <Avatar key={n} name={n} size={28} />)}</span>
-            <p>{t(COPY.trust)}</p>
+            {data.openCompetitions > 0 ? (
+              <>
+                <span className="lp-trust__icon" aria-hidden="true"><CircleCheckBig size={18} /></span>
+                <p>
+                  <strong>{lang === "th" ? `เปิดรับสมัครตอนนี้ ${data.openCompetitions} การแข่งขัน` : `${data.openCompetitions} competitions open now`}</strong>
+                  {data.openCamps > 0 && (lang === "th" ? ` และ ${data.openCamps} ค่ายวิชาการ` : ` and ${data.openCamps} academic camps`)}
+                  <br />{t(COPY.trustFree)}
+                </p>
+              </>
+            ) : <p>{t(COPY.trust)}</p>}
           </div>
         </motion.div>
 
@@ -497,55 +510,87 @@ function LearningPath({ lang }: { lang: Lang }) {
 
 /* ---------- COMPETITIONS (animated filter) ---------- */
 
-function Competitions({ lang }: { lang: Lang }) {
+/** Real, published competitions (next to close first), straight from the database. */
+function Competitions({ lang, data }: { lang: Lang; data: LandingData }) {
   const t = (p: readonly [string, string]) => pick(p, lang);
-  const [filter, setFilter] = useState<"all" | keyof typeof COPY.cats>("all");
-  const list = COPY.comps.filter((c) => filter === "all" || c.key === filter);
-  const recIcon = { ready: CircleCheckBig, growth: TrendingUp, future: Flag } as const;
-  const keys = ["all", "data", "innovation", "academic", "design"] as const;
+  const list = data.featured;
   return (
     <section id="competitions" className="lp-sec">
       <div className="lp-wrap">
-        <Reveal className="lp-sechead lp-sechead--center"><Eyebrow>{t(COPY.compEyebrow)}</Eyebrow><h2 className="lp-h2">{t(COPY.compH)}</h2></Reveal>
-        <Reveal className="lp-filters" style={{ justifyContent: "center" }}>
-          <div role="group" aria-label={t(COPY.compEyebrow)} className="lp-filters">
-            {keys.map((k) => (
-              <button key={k} type="button" aria-pressed={filter === k} onClick={() => setFilter(k)} className={`lp-filter${filter === k ? " on" : ""}`}>
-                {filter === k && <motion.span layoutId="filter-pill" className="lp-filter__pill" transition={{ type: "spring", stiffness: 450, damping: 34 }} />}
-                <span style={{ position: "relative" }}>{k === "all" ? t(COPY.all) : t(COPY.cats[k])}</span>
-              </button>
-            ))}
-          </div>
+        <Reveal className="lp-sechead lp-sechead--center">
+          <Eyebrow>{t(COPY.compEyebrow)}</Eyebrow><h2 className="lp-h2">{t(COPY.compRealH)}</h2>
+          <p className="lp-lead">{t(COPY.compRealP)}</p>
         </Reveal>
-        <motion.div layout className="lp-comps">
-          <AnimatePresence mode="popLayout">
-            {list.map((c) => {
-              const RI = recIcon[c.rec];
-              return (
-                <motion.article key={c.key} layout initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.94 }}
-                  transition={{ duration: 0.3, ease: EASE }} whileHover={{ y: -6 }} className="lp-comp">
-                  <div className={`lp-poster lp-poster--${c.key}`} aria-hidden="true"><Trophy size={28} /><span>{t(COPY.cats[c.key])}</span></div>
-                  <div className="lp-comp__body">
-                    <div className="lp-comp__badges"><span className={`lp-status lp-status--${c.status}`}>{t(COPY.status[c.status])}</span><span className="lp-sample">{lang === "th" ? "ตัวอย่าง" : "Sample"}</span></div>
-                    <h3>{c.title}</h3>
-                    <span className="lp-muted">{t(c.org)}</span>
-                    <ul className="lp-comp__meta">
-                      <li><CalendarClock size={14} aria-hidden />{t(c.deadline)}</li>
-                      <li><Users size={14} aria-hidden />{t(c.format)}</li>
-                      <li><GraduationCap size={14} aria-hidden />{t(c.elig)}</li>
-                    </ul>
-                    <span className={`sc-rec sc-rec--${c.rec}`}><RI size={13} aria-hidden />{t(COPY.rec[c.rec])}</span>
-                  </div>
-                </motion.article>
-              );
-            })}
-          </AnimatePresence>
-        </motion.div>
-        <Reveal className="lp-why">
-          <Sparkles size={18} aria-hidden />
-          <div><strong>{t(COPY.whyRec)}</strong><p>{t(COPY.whyBody)}</p></div>
+        {list.length > 0 ? (
+          <Stagger className="lp-comps">
+            {list.map((c) => <motion.div key={c.id} variants={item} style={{ display: "flex" }}><RealCompCard c={c} lang={lang} /></motion.div>)}
+          </Stagger>
+        ) : (
+          <p className="lp-note" style={{ textAlign: "center" }}>{t(COPY.compEmpty)}</p>
+        )}
+        <Reveal className="lp-ctas" style={{ justifyContent: "center", marginTop: 28 }}>
+          <Link href="/explore" className="sc-btn sc-btn--outline sc-btn--lg">
+            {data.openCompetitions > 0
+              ? (lang === "th" ? `ดูทั้งหมด ${data.openCompetitions} รายการ` : `See all ${data.openCompetitions} competitions`)
+              : t(COPY.viewComps)}
+            <ArrowRight size={18} aria-hidden />
+          </Link>
         </Reveal>
-        <p className="lp-note" style={{ textAlign: "center" }}>{t(COPY.compNote)}</p>
+      </div>
+    </section>
+  );
+}
+
+function fmtDate(iso: string, lang: Lang) {
+  return new Intl.DateTimeFormat(lang === "th" ? "th-TH" : "en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Bangkok" }).format(new Date(iso + "T12:00:00+07:00"));
+}
+
+function RealCompCard({ c, lang }: { c: LandingCompetition; lang: Lang }) {
+  const t = (p: readonly [string, string]) => pick(p, lang);
+  const levels = c.levels.map((l) => t(l === "high_school" ? COPY.hsBtn : COPY.uniBtn)).join(", ");
+  return (
+    <Link href={`/explore/${c.id}`} className="lp-comp lp-comp--real">
+      <div className="lp-comp__img">
+        {c.posterUrl
+          // eslint-disable-next-line @next/next/no-img-element -- organizer posters come from many hosts
+          ? <img src={c.posterUrl} alt="" loading="lazy" decoding="async" />
+          : <div className="lp-poster lp-poster--data" aria-hidden="true"><Trophy size={28} /><span>{lang === "th" ? c.categoryTh : c.category}</span></div>}
+        <span className={`lp-status lp-status--${c.status}`}>{t(COPY.status[c.status])}</span>
+      </div>
+      <div className="lp-comp__body">
+        <span className="lp-minicomp__cat">{lang === "th" ? c.categoryTh : c.category}</span>
+        <h3>{c.title}</h3>
+        <span className="lp-muted lp-small">{c.organizer}</span>
+        <ul className="lp-comp__meta">
+          {c.deadline && <li><CalendarClock size={14} aria-hidden />{lang === "th" ? "สมัครภายใน " : "Apply by "}{fmtDate(c.deadline, lang)}</li>}
+          {levels && <li><GraduationCap size={14} aria-hidden />{levels}</li>}
+        </ul>
+      </div>
+    </Link>
+  );
+}
+
+/* ---------- PROOF: real organizers and freshness ---------- */
+
+function Proof({ lang, data }: { lang: Lang; data: LandingData }) {
+  const t = (p: readonly [string, string]) => pick(p, lang);
+  if (!data.organizers.length) return null;
+  const shown = data.organizers.slice(0, 10);
+  const more = data.organizerCount - shown.length;
+  return (
+    <section className="lp-proof" aria-label={t(COPY.proofLbl)}>
+      <div className="lp-wrap">
+        <p className="lp-proof__lbl">{t(COPY.proofLbl)}</p>
+        <ul className="lp-proof__list">
+          {shown.map((o) => <li key={o}>{o}</li>)}
+          {more > 0 && <li className="lp-proof__more">{lang === "th" ? `และอีก ${more} ผู้จัด` : `and ${more} more`}</li>}
+        </ul>
+        <p className="lp-proof__note">
+          <CircleCheckBig size={14} aria-hidden />
+          {t(COPY.proofNote)}
+          {data.lastChecked && <> {lang === "th" ? "· ตรวจข้อมูลล่าสุด " : "· Last checked "}{fmtDate(data.lastChecked.slice(0, 10), lang)}</>}
+          {" · "}<Link href="/about#data">{t(COPY.proofHow)}</Link>
+        </p>
       </div>
     </section>
   );
@@ -573,7 +618,7 @@ function TeamsSection({ lang }: { lang: Lang }) {
           })}
         </Stagger>
         <Reveal className="lp-panel lp-ws">
-          <div className="lp-ws__head"><strong>{t(COPY.wsLbl)}</strong><span className="sc-avatar-stack">{COPY.members.map(([nm]) => <Avatar key={nm} name={nm} size={26} />)}</span></div>
+          <div className="lp-ws__head"><strong>{t(COPY.wsLbl)}</strong><span className="lp-avatars">{COPY.members.map(([nm]) => <Avatar key={nm} name={nm} size={26} />)}</span></div>
           <div className="lp-ws__grid">
             <div className="stack-sm">
               <span className="lp-label">{t(COPY.membersLbl)}</span>
@@ -605,6 +650,7 @@ function TeamsSection({ lang }: { lang: Lang }) {
             </div>
           </div>
         </Reveal>
+        <p className="lp-note" style={{ textAlign: "center" }}>{t(COPY.previewNote)}</p>
       </div>
     </section>
   );
@@ -641,6 +687,7 @@ function PortfolioSection({ lang }: { lang: Lang }) {
             </div>
           </div>
         </Reveal>
+        <p className="lp-note" style={{ textAlign: "center" }}>{t(COPY.previewNote)}</p>
       </div>
     </section>
   );
@@ -725,14 +772,23 @@ function Footer({ lang }: { lang: Lang }) {
   const t = (p: readonly [string, string]) => pick(p, lang);
   return (
     <footer className="lp-footer">
-      <div className="lp-wrap lp-footer__grid">
-        <div className="stack-sm"><Wordmark size={18} /><strong className="lp-small">{t(COPY.ftTag)}</strong><p className="lp-muted lp-small" style={{ margin: 0, maxWidth: 320 }}>{t(COPY.ftDesc)}</p></div>
-        <nav className="lp-footer__col" aria-label={t(COPY.nav.platform)}>
-          <strong>{t(COPY.nav.platform)}</strong>
-          <a href="#how">{lang === "th" ? "การประเมินทักษะ" : "Skill assessment"}</a>
-          <a href="#competitions">{t(COPY.nav.competitions)}</a>
-          <Link href="/signup">{t(COPY.start)}</Link>
-          <Link href="/login">{t(COPY.login)}</Link>
+      <div className="lp-wrap lp-footer__grid lp-footer__grid--4">
+        <div className="stack-sm">
+          <Wordmark size={18} />
+          <p className="lp-muted lp-small" style={{ margin: 0, maxWidth: 340 }}>{t(COPY.ftDesc)}</p>
+          <a className="lp-small" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        </div>
+        <nav className="lp-footer__col" aria-label={t(COPY.ftExplore)}>
+          <strong>{t(COPY.ftExplore)}</strong>
+          <Link href="/explore">{t(COPY.ftOpenComps)}</Link>
+          <Link href="/explore/camps">{t(COPY.ftCamps)}</Link>
+          <Link href="/signup">{t(COPY.signupFree)}</Link>
+        </nav>
+        <nav className="lp-footer__col" aria-label={t(COPY.ftAbout)}>
+          <strong>{t(COPY.ftAbout)}</strong>
+          <Link href="/about">{t(COPY.about)}</Link>
+          <Link href="/about#data">{t(COPY.proofHow)}</Link>
+          <a href={`mailto:${CONTACT_EMAIL}`}>{t(COPY.contact)}</a>
         </nav>
         <nav className="lp-footer__col" aria-label="Legal">
           <strong>{lang === "th" ? "กฎหมาย" : "Legal"}</strong>

@@ -12,6 +12,7 @@ import { Alert, EmptyState } from "@/components/ui/feedback";
 import { CompetitionCard } from "@/components/ui/skill";
 import { Grid, Page, PageHeader } from "@/components/ui/page";
 import { BookmarkButton } from "@/components/competitions/bookmark-button";
+import { categoryLabel } from "@/lib/options";
 
 export const metadata: Metadata = { title: "ค้นหาการแข่งขัน" };
 type SP = { q?: string; category?: string; status?: string; level?: string; mode?: string };
@@ -65,7 +66,7 @@ export default async function CompetitionsPage({ searchParams }: { searchParams:
         <button type="submit" className="sc-btn sc-btn--secondary">ค้นหา</button>
       </form>
       <div className="stack-sm">
-        <div className="row" aria-label="หมวด">{chip("category", undefined, "ทุกหมวด")}{(await getOptionLists()).compCategories.map((c) => chip("category", c, c))}</div>
+        <div className="row" aria-label="หมวด">{chip("category", undefined, "ทุกหมวด")}{(await getOptionLists()).compCategories.map((c) => chip("category", c, categoryLabel(c)))}</div>
         <div className="row" aria-label="สถานะ">{chip("status", undefined, "ยังเปิดรับ")}{chip("status", "closing-soon", "ใกล้ปิดรับ")}{chip("status", "closed", "ปิดรับแล้ว")}{chip("level", "mine", "ตรงกับระดับการศึกษาของฉัน")}</div>
       </div>
       {semanticNote && <Alert tone="warning">{semanticNote}</Alert>}

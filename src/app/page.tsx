@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { Landing } from "@/components/landing/landing";
 import { PUBLIC_BASE_URL } from "@/lib/env";
+import { getLandingData } from "@/lib/data/landing";
 import { DEFAULT_OG_IMAGE, SITE_NAME, absoluteUrl, jsonLdHtml } from "@/lib/seo";
+
+// Real listing counts and the next competitions to close: refreshed at most every 10 minutes.
+export const revalidate = 600;
 
 const TITLE = "StudentCompete · รวมงานแข่งขันและพัฒนาทักษะ สำหรับนักเรียน นักศึกษา";
 const DESCRIPTION = "รวมงานแข่งขันสำหรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัยไว้ในที่เดียว พร้อมประเมินทักษะ วางเส้นทางการเรียนรู้ หาทีม และสร้างพอร์ตโฟลิโอที่มีหลักฐานรองรับ ใช้งานฟรี";
@@ -22,6 +26,7 @@ const jsonLd = {
       name: SITE_NAME,
       url: PUBLIC_BASE_URL,
       logo: absoluteUrl("/icon.png"),
+      email: "studentcompete@gmail.com",
     },
     {
       "@type": "WebSite",
@@ -40,11 +45,12 @@ const jsonLd = {
   ],
 };
 
-export default function Home() {
+export default async function Home() {
+  const data = await getLandingData();
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(jsonLd)} />
-      <Landing />
+      <Landing data={data} />
     </>
   );
 }

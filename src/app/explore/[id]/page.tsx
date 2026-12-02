@@ -13,6 +13,7 @@ import { thDate } from "@/lib/format";
 import { Badge, Card, Ico, LinkButton, StatusBadge } from "@/components/ui/core";
 import { PosterPlaceholder } from "@/components/ui/skill";
 import { Page, PageHeader, TwoCol } from "@/components/ui/page";
+import { categoryLabel } from "@/lib/options";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 
@@ -103,7 +104,7 @@ export default async function PublicCompetition({ params }: { params: Promise<{ 
   return (
     <Page>
       {!c.is_sample && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(competitionJsonLd(c))} />}
-      <PageHeader eyebrow={c.category} title={c.title} description={c.organizer}
+      <PageHeader eyebrow={categoryLabel(c.category)} title={c.title} description={c.organizer}
         meta={<div className="row" style={{ marginTop: 4 }}><StatusBadge status={status} />{c.is_sample && <span className="sc-badge sc-badge--warning">ตัวอย่างสมมติ ไม่ใช่การแข่งขันจริง</span>}</div>}
         actions={<><LinkButton href="/explore" variant="ghost">กลับไปที่รายการ</LinkButton><LinkButton href={c.official_url} external iconRight={ExternalLink}>สมัครที่เว็บไซต์ทางการ</LinkButton></>} />
       <TwoCol side={320}>

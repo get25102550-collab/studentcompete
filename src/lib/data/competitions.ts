@@ -47,9 +47,26 @@ export function profileForMatch(p: Profile): MatchProfile {
   };
 }
 
+/** "4 คน" when the size is fixed, "2–5 คน" for a range. */
+export function teamSize(min: number | null, max: number) {
+  const lo = min ?? 1;
+  return lo >= max ? `${max} คน` : `${lo}–${max} คน`;
+}
+
+/** "ออนไซต์ · อาคาร FYI" but never "ออนไซต์ · ออนไซต์ (Onsite)": skips a location that only repeats the format. */
+export function placeLabel(format: string, location: string | null | undefined) {
+  const loc = location?.trim();
+  if (!loc) return format;
+  if (loc.startsWith(format) || /^(online|onsite|on-site|hybrid)\b/i.test(loc)) {
+    const rest = loc.replace(new RegExp(`^${format}`), "").replace(/^\s*\((online|onsite|on-site|hybrid)\)\s*/i, "").replace(/^(online|onsite|on-site|hybrid)\b\s*/i, "").replace(/^[\s·:,-]+/, "").trim();
+    return rest ? `${format} · ${rest}` : format;
+  }
+  return `${format} · ${loc}`;
+}
+
 export function describeCompetition(c: CompetitionRow) {
-  const fmt = COMP_FORMAT_LABEL[c.format] + (c.format !== "individual" && c.team_size_max ? ` · ${c.team_size_min ?? 1}–${c.team_size_max} คน` : "");
+  const fmt = COMP_FORMAT_LABEL[c.format] + (c.format !== "individual" && c.team_size_max ? ` · ${teamSize(c.team_size_min, c.team_size_max)}` : "");
   const elig = c.eligibility_levels.map((e) => EDU_LABEL[e]).join(", ");
-  const loc = FORMAT_LABEL[c.location_type] + (c.location ? ` · ${c.location}` : "");
+  const loc = placeLabel(FORMAT_LABEL[c.location_type], c.location);
   return { format: fmt, eligibility: elig, location: loc, deadline: c.deadline ? thDate(c.deadline) : undefined };
 }
