@@ -9,9 +9,9 @@ test.describe.configure({ mode: "serial" });
 
 test("landing page renders, toggles language and links to sign up", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("ศักยภาพของคุณมีค่ามากกว่าคะแนน");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("เปลี่ยนศักยภาพ ให้เป็นความสามารถที่พิสูจน์ได้");
   await page.getByRole("button", { name: "EN" }).first().click();
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Your Potential Deserves More Than a Score.");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Turn Your Potential into Proven Ability.");
   // interactive pieces
   await page.locator("#competitions").scrollIntoViewIfNeeded();
   await page.getByRole("button", { name: "Design" }).click();

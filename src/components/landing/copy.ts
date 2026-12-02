@@ -10,7 +10,7 @@ export const COPY = {
   login: P("Log in", "เข้าสู่ระบบ"), start: P("Get started", "เริ่มต้นใช้งาน"), signup: P("Sign up", "สมัครสมาชิก"),
   heroCta: P("Get Started — It's Free", "เริ่มต้นใช้งานฟรี"), heroCta2: P("Explore the Platform", "สำรวจแพลตฟอร์ม"),
   tagline: P("Learn · Assess · Compete · Grow", "เรียนรู้ · ประเมิน · แข่งขัน · เติบโต"),
-  heroH: P("Your Potential Deserves More Than a Score.", "ศักยภาพ\u200bของคุณ\u200bมีค่า\u200bมากกว่า\u200bคะแนน"),
+  heroH: P("Turn Your Potential into Proven Ability.", "เปลี่ยนศักยภาพ ให้เป็นความสามารถ\u200bที่พิสูจน์ได้"),
   heroP: P("Discover what you can do, understand what to improve, and find the opportunities that move you forward.", "ค้นพบสิ่งที่คุณทำได้ เข้าใจสิ่งที่ควรพัฒนา และค้นหาโอกาสที่พาคุณก้าวไปข้างหน้า"),
   trust: P("Built for students who want to learn, grow, and make things happen.", "สร้างมาเพื่อนักเรียนที่อยากเรียนรู้ เติบโต และลงมือทำให้เกิดขึ้นจริง"),
   morning: P("Good morning, ", "สวัสดีตอนเช้า คุณ"), growthTerm: P("Growth this term", "ความก้าวหน้าเทอมนี้"), skillLevels: P("Skill levels", "ระดับทักษะ"),
