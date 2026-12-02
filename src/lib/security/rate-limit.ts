@@ -16,6 +16,8 @@ export const LIMITS = {
   reset_ip: { window: 3600, max: 10 },
   reset_email: { window: 3600, max: 3 },
   admin_login_ip: { window: 900, max: 10 },
+  // Explore-page visit counter (/api/track/explore); browsers send at most one a day.
+  track_ip: { window: 3600, max: 30 },
 } as const;
 export type LimitName = keyof typeof LIMITS;
 

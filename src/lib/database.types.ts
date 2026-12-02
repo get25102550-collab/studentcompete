@@ -927,6 +927,12 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"explore_visits": {
+Row: { "created_at": string,"day": string,"signed_in": boolean,"visitor": string };
+ComputedFields: never;
+Insert: { "created_at"?: string,"day": string,"signed_in"?: boolean,"visitor": string };
+Update: { "created_at"?: string,"day"?: string,"signed_in"?: boolean,"visitor"?: string };
+Relationships: [];
                 },"rate_limits": {
                   Row: {
                     "hits": number,"key": string,"window_start": string

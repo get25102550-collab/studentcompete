@@ -23,6 +23,7 @@ const GEMINI_FREE = {
 const AI_PER_USER_HOUR = Number(process.env.AI_RATE_LIMIT_PER_HOUR || 30);
 
 type Day = { day: string; n: number; failed?: number };
+type Explore = { today: number; d7: number; d30: number; d30_signed_in: number; all_time: number; by_day: { day: string; n: number; signed_in: number }[] };
 type Stats = {
   generated_at: string;
   db_bytes: number;
@@ -35,6 +36,7 @@ type Stats = {
   ai_quota_day: { since: string; calls: number; failed: number; peak_per_minute: number };
   ai_by_feature_7d: { feature: string; n: number; failed: number }[];
   ai_max_per_user_24h: number;
+  explore?: Explore;
 };
 
 const FEATURE_TH: Record<string, string> = {
@@ -74,7 +76,7 @@ async function countRows(db: ReturnType<typeof createAdminClient>, table: string
 }
 
 /** Daily bars, server-rendered. Failed calls are stacked on top in a muted tone. */
-function DayBars({ data, label, unit }: { data: Day[]; label: string; unit: string }) {
+function DayBars({ data, label, unit, partLabel = "ล้มเหลว", partColor = "var(--color-warning)" }: { data: Day[]; label: string; unit: string; partLabel?: string; partColor?: string }) {
   const max = Math.max(1, ...data.map((d) => d.n));
   const total = data.reduce((s, d) => s + d.n, 0);
   return (
@@ -83,9 +85,9 @@ function DayBars({ data, label, unit }: { data: Day[]; label: string; unit: stri
         {data.map((d) => {
           const failed = d.failed ?? 0;
           return (
-            <div key={d.day} title={`${dayLabel(d.day)}: ${num(d.n)} ${unit}${failed ? ` (ล้มเหลว ${num(failed)})` : ""}`}
+            <div key={d.day} title={`${dayLabel(d.day)}: ${num(d.n)} ${unit}${failed ? ` (${partLabel} ${num(failed)})` : ""}`}
               style={{ flex: 1, height: "100%", display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
-              {failed > 0 && <div style={{ height: `${(failed / max) * 100}%`, background: "var(--color-warning)", borderRadius: "2px 2px 0 0" }} />}
+              {failed > 0 && <div style={{ height: `${(failed / max) * 100}%`, background: partColor, borderRadius: "2px 2px 0 0" }} />}
               <div style={{ height: `${((d.n - failed) / max) * 100}%`, minHeight: d.n ? 2 : 1, background: d.n ? "var(--color-primary-brand)" : "var(--color-border)", borderRadius: failed ? 0 : "2px 2px 0 0" }} />
             </div>
           );
@@ -158,6 +160,22 @@ export default async function AdminUsage() {
           <Card title="ผู้ใช้สมัครใหม่รายวัน" subtitle="30 วันล่าสุด (เวลาไทย)">
             <DayBars data={stats.signups_by_day} label="ผู้ใช้สมัครใหม่" unit="คน" />
           </Card>
+
+          {stats.explore ? (
+            <Card title="ผู้เข้าชมหน้า Explore" subtitle="นับคนไม่ซ้ำ (ทั้งที่ล็อกอินและไม่ล็อกอิน) · หนึ่งเบราว์เซอร์นับเป็นหนึ่งคน">
+              <Grid min={160} gap={12}>
+                <StatCard label="วันนี้" value={num(stats.explore.today)} />
+                <StatCard label="7 วัน" value={num(stats.explore.d7)} />
+                <StatCard label="30 วัน" value={num(stats.explore.d30)} caption={`ล็อกอินอยู่ ${num(stats.explore.d30_signed_in)} คน`} />
+                <StatCard label="ทั้งหมดตั้งแต่เริ่มนับ" value={num(stats.explore.all_time)} />
+              </Grid>
+              <DayBars data={stats.explore.by_day.map((d) => ({ day: d.day, n: d.n, failed: d.signed_in }))} label="ผู้เข้าชม Explore" unit="คน"
+                partLabel="ล็อกอินอยู่" partColor="var(--color-secondary)" />
+              <LimitNote>สีน้ำเงินคือผู้ใช้ที่ล็อกอินอยู่ ไม่นับบอตของเสิร์ชเอนจิน คนที่เปิดจากหลายเครื่องหรือล้างข้อมูลเบราว์เซอร์จะนับซ้ำ</LimitNote>
+            </Card>
+          ) : (
+            <Alert tone="info" title="ยังไม่ได้เริ่มนับผู้เข้าชมหน้า Explore">รันไฟล์ 20261202000020_explore_visits.sql ใน Supabase SQL Editor แล้วระบบจะเริ่มนับตั้งแต่ตอนนั้น</Alert>
+          )}
 
           <Grid min={320}>
             <Card title="Supabase" subtitle="แพ็กเกจ Free · ขีดจำกัดตามเอกสาร"

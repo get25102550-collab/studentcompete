@@ -5,6 +5,7 @@ import { Wordmark } from "@/components/ui/core";
 import { ThemeToggle } from "@/components/shell/theme-toggle";
 import { getCatalog } from "@/lib/data/skills";
 import { getOptionLists } from "@/lib/catalog/options";
+import { ExploreBeacon } from "@/components/analytics/explore-beacon";
 
 /** Public competition browsing: no account needed. Everything else stays behind login. */
 export default async function ExploreLayout({ children }: { children: React.ReactNode }) {
@@ -14,6 +15,7 @@ export default async function ExploreLayout({ children }: { children: React.Reac
   return (
     <div style={{ minHeight: "100vh", background: "var(--color-background)" }}>
       <ExtraTranslations pairs={names} />
+      <ExploreBeacon />
       <header className="sc-topnav">
         <Link href="/" prefetch={false} aria-label="StudentCompete หน้าแรก"><Wordmark size={18} /></Link>
         <span className="sc-topnav__actions">
