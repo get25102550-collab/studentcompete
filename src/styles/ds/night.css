@@ -94,6 +94,10 @@ html[data-theme="dark"] .site-nav__link:hover, html[data-theme="dark"] .site-nav
 .lp-hero__copy { margin: 0 auto; max-width: 880px; align-items: center; text-align: center; gap: 24px; flex: none; }
 .lp-hero .lp-h1, .lp[lang="th"] .lp-hero .lp-h1 { color: #fff; font-size: clamp(36px, 5.6vw, 72px); line-height: 1.22; }
 .lp[lang="en"] .lp-hero .lp-h1 { line-height: 1.06; }
+@media (min-width: 768px) {
+  .lp-hero__copy { max-width: 960px; }
+  .lp-hero .lp-keep { white-space: nowrap; }
+}
 .lp-hero .lp-lead { color: #C7D4DB; max-width: 640px; text-wrap: balance; font-size: clamp(17px, 1.6vw, 20px); }
 .lp-hero .lp-ctas { justify-content: center; }
 .lp-hero .lp-pill { align-self: center; background: rgba(95,174,116,.12); border-color: rgba(95,174,116,.35); color: #A9DDB5; }

@@ -239,11 +239,21 @@ function Hero({ lang, primaryHref, primaryLabel, data }: { lang: Lang; primaryHr
         <div className="lp-hero__copy">
           <span className="lp-pill lp-in" style={{ ["--rise" as string]: "8px", ["--dur" as string]: "0.5s" }}>{t(COPY.tagline)}</span>
           <h1 className="lp-h1" key={lang}>
-            {words.map((w, i) => (
+            {/* Thai: keep everything after the first word on one line on wider screens (.lp-keep) */}
+            {(lang === "th" ? words.slice(0, 1) : words).map((w, i) => (
               <span key={i} className="lp-word lp-in" style={{ ["--rise" as string]: "0.5em", ["--d" as string]: `${0.08 + i * 0.06}s` }}>
                 {w}
               </span>
             ))}
+            {lang === "th" && words.length > 1 && (
+              <span className="lp-keep">
+                {words.slice(1).map((w, j) => (
+                  <span key={j + 1} className="lp-word lp-in" style={{ ["--rise" as string]: "0.5em", ["--d" as string]: `${0.08 + (j + 1) * 0.06}s` }}>
+                    {w}
+                  </span>
+                ))}
+              </span>
+            )}
           </h1>
           <p className="lp-lead lp-in" style={{ ["--d" as string]: "0.35s" }}>{t(COPY.heroP)}</p>
           <div className="lp-ctas lp-in" style={{ ["--d" as string]: "0.45s" }}>
