@@ -61,7 +61,7 @@ export default async function LearningPathPage({ searchParams }: { searchParams:
                     </div>
                     <div style={{ padding: "4px 0 20px" }} className="stack-sm">
                       <div className="row"><span style={{ fontWeight: 600, color: "var(--color-text-heading)" }}>{s.title}</span><Badge size="sm" tone={s.completed_at ? "success" : "neutral"}>{s.completed_at ? "เสร็จแล้ว" : KIND[s.step_kind as keyof typeof KIND]}</Badge></div>
-                      {s.detail && <span className="sc-body-sm sc-secondary step-detail">{s.detail}</span>}
+                      {s.detail && <span className="sc-body-sm sc-secondary step-detail">{s.detail.split("\n").map((line, i) => <span key={i} style={{ display: "block" }}>{line}</span>)}</span>}
                       {url && <a href={url} target="_blank" rel="noopener noreferrer" className="row sc-body-sm">เปิดแหล่งเรียนรู้<Ico icon={ExternalLink} size={12} /></a>}
                       {s.step_kind === "reassess" && <LinkButton href="/assessments" size="sm" variant="outline">ไปทำแบบประเมิน</LinkButton>}
                       {s.step_kind === "learn" && !url && <LinkButton href={`/assessments/skill/${p.skill_id}`} size="sm" variant="outline">ดูเนื้อหาทักษะนี้</LinkButton>}

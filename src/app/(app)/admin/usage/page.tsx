@@ -52,6 +52,7 @@ const FEATURE_TH: Record<string, string> = {
   question_review: "ตรวจข้อสอบ",
   question_scope: "กำหนดขอบเขตข้อสอบ",
   workspace_tasks: "แตกงานในทีม",
+  translate_content: "แปลข้อสอบเป็นภาษาอังกฤษ",
 };
 
 const nf = new Intl.NumberFormat("th-TH");

@@ -35,13 +35,53 @@ function addTranslations(pairs: Record<string, string>) {
 }
 const toEnglish = (text: string) => (dict ? dict.toEnglish(text) : null);
 
+// JSX like `เวลา {n} นาที` renders as several adjacent text nodes ("เวลา ", "5", " นาที"),
+// and server rendering puts <!-- --> comments between them. Each piece alone has no
+// translation, so a run of adjacent text nodes is translated as one sentence: the
+// English goes in the first node and the others are emptied. The Thai each node
+// held is remembered so a later React update can be re-translated with its neighbours.
+const original = new WeakMap<Text, string>();
+const written = new WeakMap<Text, string>();
+const TH = /[฀-๿]/;
+
+function sourceOf(n: Text) {
+  const v = n.nodeValue ?? "";
+  if (written.get(n) !== v) { original.set(n, v); written.delete(n); }
+  return original.get(n) ?? v;
+}
+function write(n: Text, v: string) {
+  if (n.nodeValue === v) return;
+  written.set(n, v);
+  n.nodeValue = v;
+}
+function runOf(node: Text): Text[] {
+  let first: Node = node;
+  for (let s = first.previousSibling; s && (s.nodeType === Node.TEXT_NODE || s.nodeType === Node.COMMENT_NODE); s = s.previousSibling) first = s;
+  const run: Text[] = [];
+  for (let n: Node | null = first; n && (n.nodeType === Node.TEXT_NODE || n.nodeType === Node.COMMENT_NODE); n = n.nextSibling) {
+    if (n.nodeType === Node.TEXT_NODE) run.push(n as Text);
+  }
+  return run;
+}
+
 function translateText(node: Text) {
   const p = node.parentElement;
   if (!p || p.closest(SKIP)) return;
-  const v = node.nodeValue;
-  if (!v) return;
-  const t = toEnglish(v);
-  if (t != null && t !== v) node.nodeValue = t;
+  const run = runOf(node);
+  const src = run.map(sourceOf);
+  if (run.length > 1) {
+    const joined = src.join("");
+    if (!TH.test(joined)) return;
+    const t = toEnglish(joined);
+    if (t != null && t !== joined) { run.forEach((n, i) => write(n, i === 0 ? t : "")); return; }
+  }
+  // One node, or a run with no whole-sentence translation: translate piece by piece.
+  run.forEach((n, i) => {
+    const v = src[i];
+    if (!v) return;
+    const t = toEnglish(v);
+    write(n, t != null && t !== v ? t : v);
+  });
 }
 function translateAttrs(el: Element) {
   if (el.closest(SKIP_ATTR)) return;
