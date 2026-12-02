@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CalendarClock, ClipboardCheck, Bookmark, Paperclip, Sparkles, Users, ArrowRight, GraduationCap, School } from "@/components/ui/icons";
 import { requireOnboardedUser } from "@/lib/auth";
+import { getLocale } from "@/lib/i18n/server";
 import { createClient } from "@/lib/supabase/server";
 import { getCatalog, getMyEvidenceCounts, getMyLatestResults, getMyLevelMap } from "@/lib/data/skills";
 import { describeCompetition, listCompetitions, profileForMatch, toMatchInput } from "@/lib/data/competitions";
@@ -23,6 +24,7 @@ export const metadata: Metadata = { title: "แดชบอร์ด" };
 export default async function Dashboard({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;
   const { user, profile } = await requireOnboardedUser();
+  const locale = await getLocale();
   const supabase = await createClient();
   const [{ byId }, results, levels, evidence, comps, teams, bookmarks, paths, insight] = await Promise.all([
     getCatalog(), getMyLatestResults(user.id), getMyLevelMap(user.id), getMyEvidenceCounts(user.id), listCompetitions(),
@@ -59,7 +61,10 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   return (
     <Page>
       <PageHeader
-        title={`สวัสดี ${profile.full_name?.split(" ")[0] ?? ""}`}
+        title={locale === "en"
+          // English mode greets with the English name; a Thai-only name is still shown as written.
+          ? `Hello, ${(profile.full_name_en || profile.full_name)?.split(" ")[0] ?? ""}`
+          : `สวัสดี ${profile.full_name?.split(" ")[0] ?? ""}`}
         description="สรุปทักษะ การแข่งขัน และทีมของคุณในสัปดาห์นี้"
         meta={<div className="row" style={{ marginTop: 4 }}><Badge icon={profile.education_level === "university" ? GraduationCap : School}>{profile.education_level === "university" ? "นักศึกษามหาวิทยาลัย" : "นักเรียนมัธยม"} · {yearLabel(profile.education_level, profile.academic_year)}</Badge>{profile.institution && <span className="sc-body-sm sc-muted">{profile.institution}</span>}</div>}
         actions={<><LinkButton href="/assessments" variant="outline" icon={ClipboardCheck}>ทำแบบประเมินทักษะของคุณ</LinkButton><LinkButton href="/competitions/matches" icon={Sparkles}>ดูงานแข่งที่เหมาะสมกับคุณ</LinkButton></>}

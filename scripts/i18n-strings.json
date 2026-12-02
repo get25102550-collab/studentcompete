@@ -480,6 +480,13 @@
   ]
  },
  {
+  "th": "สร้างค่ายแล้ว{}",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/camps/[id]/page.tsx"
+  ]
+ },
+ {
   "th": "สร้างฉบับร่างจากข้อมูลที่ AI อ่านมาแล้ว",
   "kind": "str",
   "files": [
@@ -1714,6 +1721,13 @@
   ]
  },
  {
+  "th": "สร้างการแข่งขันแล้ว{}",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/competitions/[id]/page.tsx"
+  ]
+ },
+ {
   "th": "สร้างฉบับร่างจากข้อมูลที่ AI ดึงมาแล้ว",
   "kind": "str",
   "files": [
@@ -1737,6 +1751,13 @@
    "app/(app)/admin/questions/generate/page.tsx",
    "app/(app)/learn/page.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "{} · ระดับ {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/import/page.tsx"
   ]
  },
  {
@@ -2105,6 +2126,13 @@
   ]
  },
  {
+  "th": "ใหม่: {} · ระดับ {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/import/page.tsx"
+  ]
+ },
+ {
   "th": "อนุมัติเป็นฉบับร่าง",
   "kind": "jsx",
   "files": [
@@ -2134,6 +2162,13 @@
   "files": [
    "app/(app)/admin/import/page.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "อาจซ้ำกับ “{}”",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/import/page.tsx"
   ]
  },
  {
@@ -2194,6 +2229,13 @@
   ]
  },
  {
+  "th": "ค่ายวิชาการ{}",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/page.tsx"
+  ]
+ },
+ {
   "th": "จัดการข้อมูลการแข่งขันที่ตรวจสอบแล้ว และตรวจงานปฏิบัติจริงตามเกณฑ์",
   "kind": "str",
   "files": [
@@ -2207,6 +2249,13 @@
   "files": [
    "app/(app)/admin/page.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ตรวจงาน{}",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/page.tsx"
   ]
  },
  {
@@ -2234,6 +2283,13 @@
   ]
  },
  {
+  "th": "นำเข้าด้วย AI{}",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/page.tsx"
+  ]
+ },
+ {
   "th": "เพิ่มเฉพาะการแข่งขันที่ตรวจสอบกับเว็บไซต์ผู้จัดแล้ว รายการ “ตัวอย่าง” มีไว้ทดสอบในเครื่องเท่านั้น และไม่ควรมีใน production",
   "kind": "jsx",
   "files": [
@@ -2255,6 +2311,13 @@
   "files": [
    "app/(app)/admin/page.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "รายการตัวเลือก{}",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/page.tsx"
   ]
  },
  {
@@ -2993,6 +3056,19 @@
   ]
  },
  {
+  "th": "ระดับ {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/questions/bank/page.tsx",
+   "app/(app)/admin/questions/page.tsx",
+   "app/(app)/admin/questions/shared.tsx",
+   "lib/i18n/en-question-bank.ts",
+   "lib/question-bank/auto-service.ts",
+   "lib/question-bank/db.ts",
+   "lib/question-bank/scoring.ts"
+  ]
+ },
+ {
   "th": "ลองเปลี่ยนตัวกรอง หรือสร้างข้อสอบด้วย AI",
   "kind": "str",
   "files": [
@@ -3058,6 +3134,13 @@
   ]
  },
  {
+  "th": "· {} คน · ตอบถูก {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/questions/calibration/page.tsx"
+  ]
+ },
+ {
   "th": "· นักเรียน",
   "kind": "jsx",
   "files": [
@@ -3071,6 +3154,13 @@
   "files": [
    "app/(app)/admin/questions/calibration/page.tsx",
    "lib/i18n/en-question-bank.ts"
+  ]
+ },
+ {
+  "th": "{} เกณฑ์เหล่านี้เป็นค่าตั้งต้นเพื่อการทำงาน ไม่ใช่หลักฐานความเที่ยงตรงทางสถิติ ปรับได้ในแท็บตั้งค่าขอบเขต",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/questions/calibration/page.tsx"
   ]
  },
  {
@@ -3211,6 +3301,13 @@
   ]
  },
  {
+  "th": "ข้อเสนอที่รอคุณตัดสิน ({})",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/questions/calibration/page.tsx"
+  ]
+ },
+ {
   "th": "คน ·",
   "kind": "jsx",
   "files": [
@@ -3241,6 +3338,13 @@
   "files": [
    "app/(app)/admin/questions/calibration/page.tsx",
    "lib/i18n/en-question-bank.ts"
+  ]
+ },
+ {
+  "th": "ฉบับเสนอ v{}",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/questions/calibration/page.tsx"
   ]
  },
  {
@@ -3302,6 +3406,13 @@
   "files": [
    "app/(app)/admin/questions/calibration/page.tsx",
    "lib/i18n/en-question-bank.ts"
+  ]
+ },
+ {
+  "th": "เนื้อหาเดิม เปลี่ยนเฉพาะระดับความยากเป็น D{} (สร้างเป็นเวอร์ชันใหม่ เมื่ออนุมัติ)",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/questions/calibration/page.tsx"
   ]
  },
  {
@@ -3522,6 +3633,13 @@
   ]
  },
  {
+  "th": "หลักฐาน: ตอบถูก {} · point-biserial {} · นักเรียน {} คน · {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/questions/calibration/page.tsx"
+  ]
+ },
+ {
   "th": "อนุมัติและเผยแพร่เวอร์ชันใหม่",
   "kind": "str",
   "files": [
@@ -3567,6 +3685,13 @@
   "files": [
    "app/(app)/admin/questions/framework/page.tsx",
    "lib/i18n/en-question-bank.ts"
+  ]
+ },
+ {
+  "th": "{} · v{}{} · มีผลตั้งแต่ {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/questions/framework/page.tsx"
   ]
  },
  {
@@ -4083,8 +4208,22 @@
   ]
  },
  {
+  "th": "{} · {} D{}: สร้าง {}, ผ่าน {}, ให้คนตรวจ {}, ไม่ผ่าน {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/questions/generate/page.tsx"
+  ]
+ },
+ {
   "th": "{} · ระดับ {} · {} {}",
   "kind": "tpl",
+  "files": [
+   "app/(app)/admin/questions/generate/page.tsx"
+  ]
+ },
+ {
+  "th": "{} · ระดับ {} · D{} · ขาด {} ข้อ",
+  "kind": "run",
   "files": [
    "app/(app)/admin/questions/generate/page.tsx"
   ]
@@ -4095,6 +4234,7 @@
   "files": [
    "app/(app)/admin/questions/generate/page.tsx",
    "app/(app)/admin/questions/page.tsx",
+   "app/(app)/assessments/[id]/page.tsx",
    "lib/i18n/en-question-bank.ts"
   ]
  },
@@ -4173,6 +4313,13 @@
   "files": [
    "app/(app)/admin/questions/generate/page.tsx",
    "lib/i18n/en-question-bank.ts"
+  ]
+ },
+ {
+  "th": "คำที่ถ้าพบในข้อสอบจะถูกปฏิเสธทันที: {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/questions/generate/page.tsx"
   ]
  },
  {
@@ -4297,6 +4444,13 @@
   ]
  },
  {
+  "th": "{} หัวข้อ · ระดับ {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/questions/page.tsx"
+  ]
+ },
+ {
   "th": "AI กำหนดขอบเขตเนื้อหาของทุกทักษะ (ระดับ 1-3) แล้วออกข้อสอบจนทุกแบบประเมินมีข้อพอ คุณแค่กดอนุมัติ นักเรียนเห็นเฉพาะสิ่งที่คุณอนุมัติแล้ว",
   "kind": "str",
   "files": [
@@ -4350,6 +4504,13 @@
   "files": [
    "app/(app)/admin/questions/page.tsx",
    "lib/i18n/en-question-bank.ts"
+  ]
+ },
+ {
+  "th": "ข้อมูลยังน้อย {} ข้อ · ข้อมูลพอให้ปรับปรุง {} ข้อ",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/questions/page.tsx"
   ]
  },
  {
@@ -4580,6 +4741,13 @@
  {
   "th": "{} · ระดับ {} · {}",
   "kind": "tpl",
+  "files": [
+   "app/(app)/admin/questions/q/[id]/page.tsx"
+  ]
+ },
+ {
+  "th": "v{} (หน้านี้)",
+  "kind": "run",
   "files": [
    "app/(app)/admin/questions/q/[id]/page.tsx"
   ]
@@ -4883,6 +5051,13 @@
   ]
  },
  {
+  "th": "{} / {} (ข้าม {})",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/questions/shared.tsx"
+  ]
+ },
+ {
   "th": "{} วิ",
   "kind": "tpl",
   "files": [
@@ -5009,17 +5184,6 @@
   "files": [
    "app/(app)/admin/questions/shared.tsx",
    "lib/i18n/en-question-bank.ts"
-  ]
- },
- {
-  "th": "ระดับ {}",
-  "kind": "tpl",
-  "files": [
-   "app/(app)/admin/questions/shared.tsx",
-   "lib/i18n/en-question-bank.ts",
-   "lib/question-bank/auto-service.ts",
-   "lib/question-bank/db.ts",
-   "lib/question-bank/scoring.ts"
   ]
  },
  {
@@ -5186,6 +5350,13 @@
   ]
  },
  {
+  "th": "ตอนนี้กำหนดไว้ระดับ {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/skill-suggestions.tsx"
+  ]
+ },
+ {
   "th": "ทักษะที่ AI แนะนำ",
   "kind": "jsx",
   "files": [
@@ -5200,6 +5371,13 @@
   "files": [
    "app/(app)/admin/skill-suggestions.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ทักษะใหม่ · {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/skill-suggestions.tsx"
   ]
  },
  {
@@ -5248,6 +5426,13 @@
   "files": [
    "app/(app)/admin/skill-suggestions.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "อนุมัติทั้งหมด ({})",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/skill-suggestions.tsx"
   ]
  },
  {
@@ -5919,6 +6104,13 @@
   ]
  },
  {
+  "th": "สูงสุด {} {}/วัน",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/usage/page.tsx"
+  ]
+ },
+ {
   "th": "สูงสุดต่อนาทีวันนี้ (RPM)",
   "kind": "str",
   "files": [
@@ -5941,6 +6133,13 @@
    "app/(app)/admin/usage/page.tsx",
    "components/teams/auto-select.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "อัปเดต {} · รีเฟรชหน้าเพื่อดูค่าล่าสุด",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/usage/page.tsx"
   ]
  },
  {
@@ -5980,11 +6179,25 @@
   ]
  },
  {
+  "th": "เกณฑ์การประเมิน ฉบับ {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/assessments/[id]/page.tsx"
+  ]
+ },
+ {
   "th": "ข้อความรู้: เข้าใจแนวคิดและหลักการของ",
   "kind": "jsx",
   "files": [
    "app/(app)/assessments/[id]/page.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ข้อความรู้: เข้าใจแนวคิดและหลักการของ{}",
+  "kind": "run",
+  "files": [
+   "app/(app)/assessments/[id]/page.tsx"
   ]
  },
  {
@@ -6001,6 +6214,13 @@
   "files": [
    "app/(app)/assessments/[id]/page.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ความเห็นผู้ตรวจ: {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/assessments/[id]/page.tsx"
   ]
  },
  {
@@ -6092,6 +6312,13 @@
   "files": [
    "app/(app)/assessments/[id]/page.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เวลาแนะนำ {} นาที",
+  "kind": "run",
+  "files": [
+   "app/(app)/assessments/[id]/page.tsx"
   ]
  },
  {
@@ -6312,6 +6539,13 @@
   ]
  },
  {
+  "th": "{} · {} ข้อ{}",
+  "kind": "run",
+  "files": [
+   "app/(app)/assessments/bank-section.tsx"
+  ]
+ },
+ {
   "th": "กำลังเตรียม",
   "kind": "str",
   "files": [
@@ -6325,6 +6559,13 @@
   "files": [
    "app/(app)/assessments/bank-section.tsx",
    "lib/i18n/en-question-bank.ts"
+  ]
+ },
+ {
+  "th": "ครั้งล่าสุด {}: {}%{}",
+  "kind": "run",
+  "files": [
+   "app/(app)/assessments/bank-section.tsx"
   ]
  },
  {
@@ -6417,6 +6658,13 @@
   ]
  },
  {
+  "th": "{}: ตอบถูก {}% จาก {} ข้อ",
+  "kind": "run",
+  "files": [
+   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+  ]
+ },
+ {
   "th": "% จาก",
   "kind": "jsx",
   "files": [
@@ -6438,6 +6686,21 @@
   "files": [
    "app/(app)/assessments/bank/[attemptId]/page.tsx",
    "lib/i18n/en-question-bank.ts"
+  ]
+ },
+ {
+  "th": "ข้อ {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/assessments/bank/[attemptId]/page.tsx",
+   "components/assessment/question-list.tsx"
+  ]
+ },
+ {
+  "th": "ข้อ {} · {} · {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/assessments/bank/[attemptId]/page.tsx"
   ]
  },
  {
@@ -6606,6 +6869,13 @@
   ]
  },
  {
+  "th": "ระดับความยาก {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/assessments/bank/[attemptId]/page.tsx"
+  ]
+ },
+ {
   "th": "รีเฟรชหน้านี้อีกครั้ง",
   "kind": "jsx",
   "files": [
@@ -6627,6 +6897,13 @@
   "files": [
    "app/(app)/assessments/develop-choice.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "กำลังพัฒนาเพื่อทำแบบประเมินระดับ {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/assessments/develop-choice.tsx"
   ]
  },
  {
@@ -6654,6 +6931,13 @@
   ]
  },
  {
+  "th": "เมื่อเรียนจบ คุณจะ{}",
+  "kind": "run",
+  "files": [
+   "app/(app)/assessments/develop-choice.tsx"
+  ]
+ },
+ {
   "th": "เรียนเพื่อเตรียมทำแบบประเมินระดับ",
   "kind": "jsx",
   "files": [
@@ -6662,11 +6946,25 @@
   ]
  },
  {
+  "th": "เรียนเพื่อเตรียมทำแบบประเมินระดับ {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/assessments/develop-choice.tsx"
+  ]
+ },
+ {
   "th": "เรียนเพื่อไประดับ",
   "kind": "jsx",
   "files": [
    "app/(app)/assessments/develop-choice.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เรียนเพื่อไประดับ {}: {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/assessments/develop-choice.tsx"
   ]
  },
  {
@@ -6770,6 +7068,13 @@
   ]
  },
  {
+  "th": "แบบทดสอบความรู้และการประยุกต์ · {} นาที",
+  "kind": "run",
+  "files": [
+   "app/(app)/assessments/page.tsx"
+  ]
+ },
+ {
   "th": "ประเมินซ้ำ",
   "kind": "str",
   "files": [
@@ -6785,6 +7090,13 @@
   "files": [
    "app/(app)/assessments/page.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ประเมินล่าสุด {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/assessments/page.tsx"
   ]
  },
  {
@@ -6951,6 +7263,16 @@
   ]
  },
  {
+  "th": "ระดับ {} · {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/assessments/skill/[skillId]/page.tsx",
+   "app/(app)/skills/[skillId]/page.tsx",
+   "app/explore/[id]/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "กลับไปที่รายการ",
   "kind": "jsx",
   "files": [
@@ -7067,6 +7389,17 @@
   ]
  },
  {
+  "th": "{}/{} คน",
+  "kind": "run",
+  "files": [
+   "app/(app)/competitions/[id]/page.tsx",
+   "app/(app)/teams/[id]/manage/page.tsx",
+   "app/(app)/teams/[id]/page.tsx",
+   "app/(app)/teams/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "AI ยังไม่ได้ตั้งค่า เหตุผลด้านบนคำนวณจากข้อมูลของคุณโดยตรง",
   "kind": "jsx",
   "files": [
@@ -7101,6 +7434,15 @@
   ]
  },
  {
+  "th": "ข้อมูลจากผู้จัด{} รายละเอียดอาจเปลี่ยนแปลง ตรวจสอบที่เว็บไซต์ทางการก่อนสมัคร",
+  "kind": "run",
+  "files": [
+   "app/(app)/competitions/[id]/page.tsx",
+   "app/explore/[id]/page.tsx",
+   "components/camps/camp-views.tsx"
+  ]
+ },
+ {
   "th": "ขึ้นไป",
   "kind": "str",
   "files": [
@@ -7118,6 +7460,15 @@
    "app/explore/[id]/page.tsx",
    "components/camps/camp-views.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เงื่อนไขเพิ่มเติม: {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/competitions/[id]/page.tsx",
+   "app/explore/[id]/page.tsx",
+   "components/camps/camp-views.tsx"
   ]
  },
  {
@@ -7177,6 +7528,18 @@
   "files": [
    "app/(app)/competitions/[id]/page.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ปิดรับสมัคร {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/competitions/[id]/page.tsx",
+   "app/explore/[id]/og/route.tsx",
+   "app/explore/[id]/page.tsx",
+   "app/explore/camps/[id]/og/route.tsx",
+   "app/explore/camps/[id]/page.tsx",
+   "components/camps/camp-views.tsx"
   ]
  },
  {
@@ -7266,6 +7629,14 @@
    "app/(app)/competitions/[id]/page.tsx",
    "app/explore/[id]/page.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เริ่มแข่งขัน {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/competitions/[id]/page.tsx",
+   "app/explore/[id]/page.tsx"
   ]
  },
  {
@@ -7561,6 +7932,15 @@
   ]
  },
  {
+  "th": "พบ {} รายการ",
+  "kind": "run",
+  "files": [
+   "app/(app)/competitions/page.tsx",
+   "app/explore/page.tsx",
+   "components/camps/camp-views.tsx"
+  ]
+ },
+ {
   "th": "มีข้อมูลตัวอย่าง",
   "kind": "str",
   "files": [
@@ -7743,6 +8123,7 @@
   "kind": "tpl",
   "files": [
    "app/(app)/dashboard/page.tsx",
+   "app/(app)/skills/gaps/page.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -8031,6 +8412,13 @@
   ]
  },
  {
+  "th": "อัปเดตล่าสุด {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/dashboard/page.tsx"
+  ]
+ },
+ {
   "th": "เกิดข้อผิดพลาดชั่วคราว ข้อมูลของคุณไม่ได้หายไป ลองโหลดใหม่อีกครั้ง",
   "kind": "str",
   "files": [
@@ -8043,6 +8431,15 @@
   "kind": "jsx",
   "files": [
    "app/(app)/error.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "รหัสอ้างอิง: {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/error.tsx",
+   "app/global-error.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -8061,6 +8458,13 @@
   "files": [
    "app/(app)/error.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "{} · ระดับ {}–{}",
+  "kind": "run",
+  "files": [
+   "app/(app)/learn/page.tsx"
   ]
  },
  {
@@ -8194,6 +8598,13 @@
    "app/(app)/learning-path/loading.tsx",
    "app/(app)/learning-path/page.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "{} → ระดับ {} · {}/{} ขั้น · {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/learning-path/page.tsx"
   ]
  },
  {
@@ -9374,6 +9785,13 @@
   ]
  },
  {
+  "th": "เห็นเฉพาะรายการที่คุณตั้งเป็น “แสดงต่อสาธารณะ”{}",
+  "kind": "run",
+  "files": [
+   "app/(app)/portfolio/page.tsx"
+  ]
+ },
+ {
   "th": "ผลงานที่คุณทำ พร้อมบทบาท ลิงก์ และทักษะที่ใช้",
   "kind": "str",
   "files": [
@@ -9995,6 +10413,13 @@
   ]
  },
  {
+  "th": "{} ถ้าอยากให้ทีมอยู่ต่อ ให้ลบทีมหรือคุยกับสมาชิกก่อนลบบัญชี",
+  "kind": "run",
+  "files": [
+   "app/(app)/settings/page.tsx"
+  ]
+ },
+ {
   "th": "กำลังเปลี่ยน",
   "kind": "str",
   "files": [
@@ -10029,6 +10454,13 @@
   "files": [
    "app/(app)/settings/page.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เข้าสู่ระบบอยู่ในชื่อ {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/settings/page.tsx"
   ]
  },
  {
@@ -10485,15 +10917,6 @@
   ]
  },
  {
-  "th": "ระดับ {} · {}",
-  "kind": "tpl",
-  "files": [
-   "app/(app)/skills/[skillId]/page.tsx",
-   "app/explore/[id]/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "ระดับ 4 ต้องมีงานปฏิบัติที่ผ่านการตรวจตามเกณฑ์",
   "kind": "jsx",
   "files": [
@@ -10567,6 +10990,13 @@
   "files": [
    "app/(app)/skills/[skillId]/page.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "สิ่งที่ยังขาดเพื่อไประดับ {} ({})",
+  "kind": "run",
+  "files": [
+   "app/(app)/skills/[skillId]/page.tsx"
   ]
  },
  {
@@ -10740,11 +11170,25 @@
   ]
  },
  {
+  "th": "· ล่าสุด {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/skills/page.tsx"
+  ]
+ },
+ {
   "th": "ประเมินตนเอง:",
   "kind": "jsx",
   "files": [
    "app/(app)/skills/page.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ประเมินตนเอง: {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/skills/page.tsx"
   ]
  },
  {
@@ -10757,14 +11201,6 @@
  },
  {
   "th": "{} ระดับ {}+",
-  "kind": "tpl",
-  "files": [
-   "app/(app)/teams/[id]/manage/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "{}/{} คน",
   "kind": "tpl",
   "files": [
    "app/(app)/teams/[id]/manage/page.tsx",
@@ -11206,6 +11642,13 @@
   ]
  },
  {
+  "th": "เข้าร่วมเมื่อ {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/teams/[id]/page.tsx"
+  ]
+ },
+ {
   "th": "ความเหมาะสมกับคุณ",
   "kind": "str",
   "files": [
@@ -11251,6 +11694,13 @@
   "files": [
    "app/(app)/teams/[id]/page.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ต้องการ {} ระดับ{}ขึ้นไป · ของคุณ: {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/teams/[id]/page.tsx"
   ]
  },
  {
@@ -11383,6 +11833,13 @@
   "files": [
    "app/(app)/teams/[id]/page.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ส่งเมื่อ {} กำลังรอหัวหน้าทีมพิจารณา",
+  "kind": "run",
+  "files": [
+   "app/(app)/teams/[id]/page.tsx"
   ]
  },
  {
@@ -11800,6 +12257,13 @@
   "files": [
    "app/(app)/teams/[id]/workspace/page.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เห็นได้เฉพาะสมาชิก {} คน",
+  "kind": "run",
+  "files": [
+   "app/(app)/teams/[id]/workspace/page.tsx"
   ]
  },
  {
@@ -12296,6 +12760,13 @@
   ]
  },
  {
+  "th": "งานของคุณที่ยังไม่เสร็จ {} งาน",
+  "kind": "run",
+  "files": [
+   "app/(app)/teams/mine/page.tsx"
+  ]
+ },
+ {
   "th": "ทีมของฉัน",
   "kind": "str",
   "files": [
@@ -12335,6 +12806,13 @@
   "files": [
    "app/(app)/teams/mine/page.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "สมาชิก {}/{} คน · {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/teams/mine/page.tsx"
   ]
  },
  {
@@ -12527,6 +13005,13 @@
   "files": [
    "app/(app)/teams/teammates/page.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เฉพาะคนจาก{}",
+  "kind": "run",
+  "files": [
+   "app/(app)/teams/teammates/page.tsx"
   ]
  },
  {
@@ -12998,6 +13483,13 @@
   ]
  },
  {
+  "th": "สำหรับบัญชี {}",
+  "kind": "run",
+  "files": [
+   "app/(auth)/reset-password/page.tsx"
+  ]
+ },
+ {
   "th": "อย่างน้อย 8 ตัวอักษร มีทั้งตัวอักษรและตัวเลข",
   "kind": "str",
   "files": [
@@ -13345,16 +13837,6 @@
   "kind": "tpl",
   "files": [
    "app/explore/[id]/og/route.tsx"
-  ]
- },
- {
-  "th": "ปิดรับสมัคร {}",
-  "kind": "tpl",
-  "files": [
-   "app/explore/[id]/og/route.tsx",
-   "app/explore/[id]/page.tsx",
-   "app/explore/camps/[id]/og/route.tsx",
-   "app/explore/camps/[id]/page.tsx"
   ]
  },
  {
@@ -13739,14 +14221,6 @@
   ]
  },
  {
-  "th": "รหัสอ้างอิง: {}",
-  "kind": "tpl",
-  "files": [
-   "app/global-error.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "หน้านี้โหลดไม่สำเร็จ ลองโหลดใหม่อีกครั้ง หากยังไม่ได้ ให้แจ้งผู้ดูแลระบบพร้อมข้อความด้านล่าง",
   "kind": "jsx",
   "files": [
@@ -14117,7 +14591,6 @@
   "kind": "jsx",
   "files": [
    "app/legal/privacy/page.tsx",
-   "lib/i18n/en-extra.ts",
    "lib/i18n/en.ts"
   ]
  },
@@ -14590,7 +15063,6 @@
   "kind": "jsx",
   "files": [
    "app/legal/terms/page.tsx",
-   "lib/i18n/en-extra.ts",
    "lib/i18n/en.ts"
   ]
  },
@@ -15153,6 +15625,13 @@
   ]
  },
  {
+  "th": "ข้อ {} · {}",
+  "kind": "run",
+  "files": [
+   "components/assessment/question-list.tsx"
+  ]
+ },
+ {
   "th": "ความรู้",
   "kind": "str",
   "files": [
@@ -15231,6 +15710,13 @@
   ]
  },
  {
+  "th": "ใช้ชื่อ “{}” ที่คุณเพิ่มเอง เมื่อบันทึก นักเรียนคนอื่นจะค้นหาและเลือกชื่อนี้ได้ ตรวจตัวสะกดให้ตรงกับชื่อทางการ",
+  "kind": "run",
+  "files": [
+   "components/onboarding/institution-picker.tsx"
+  ]
+ },
+ {
   "th": "ปิดรายชื่อ",
   "kind": "str",
   "files": [
@@ -15281,6 +15767,14 @@
  {
   "th": "เพิ่ม “",
   "kind": "jsx",
+  "files": [
+   "components/onboarding/institution-picker.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "เพิ่ม “{}”",
+  "kind": "run",
   "files": [
    "components/onboarding/institution-picker.tsx",
    "lib/i18n/en.ts"
@@ -16128,6 +16622,13 @@
   ]
  },
  {
+  "th": "เลือกแล้ว {}{}",
+  "kind": "run",
+  "files": [
+   "components/ui/forms.tsx"
+  ]
+ },
+ {
   "th": ", เป้าหมาย {}",
   "kind": "tpl",
   "files": [
@@ -16213,6 +16714,13 @@
   "files": [
    "components/ui/skill.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "สมัครภายใน {}",
+  "kind": "run",
+  "files": [
+   "components/ui/skill.tsx"
   ]
  },
  {
@@ -17674,6 +18182,13 @@
   "files": [
    "lib/i18n/en-extra.ts",
    "lib/options.ts"
+  ]
+ },
+ {
+  "th": "มีผลบังคับใช้ตั้งแต่ {}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -20297,13 +20812,6 @@
  },
  {
   "th": "พื้นที่ทำงานของทีม",
-  "kind": "str",
-  "files": [
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "เพิ่ม “{}”",
   "kind": "str",
   "files": [
    "lib/i18n/en.ts"
