@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { requireOnboardedUser } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { bankReady } from "@/lib/question-bank/db";
-import { getAttemptView } from "@/lib/question-bank/assessment-service";
+import { getAttemptView, type AttemptView } from "@/lib/question-bank/assessment-service";
+import { getLocale } from "@/lib/i18n/server";
+import { en, translateContent } from "@/lib/i18n/content";
 import { getCatalog } from "@/lib/data/skills";
 import { DIFFICULTY_LABELS } from "@/lib/question-bank/types";
 import { Badge, Card, LinkButton } from "@/components/ui/core";
@@ -23,8 +25,10 @@ export default async function BankAttemptPage({ params, searchParams }: { params
   const { user } = await requireOnboardedUser();
   if (!UUID.test(attemptId) || !(await bankReady())) notFound();
   // Ownership is checked inside against the verified session user.
-  const view = await getAttemptView(createAdminClient(), user.id, attemptId, sp.fb ? Number(sp.fb) : undefined);
-  if (!view) notFound();
+  const found = await getAttemptView(createAdminClient(), user.id, attemptId, sp.fb ? Number(sp.fb) : undefined);
+  if (!found) notFound();
+  const locale = await getLocale();
+  const view = locale === "en" ? await inEnglish(found, user.id) : found;
   const { byId } = await getCatalog();
   const skill = byId.get(view.attempt.skill_id);
   const a = view.attempt;
@@ -112,4 +116,30 @@ export default async function BankAttemptPage({ params, searchParams }: { params
       )}
     </Page>
   );
+}
+
+/**
+ * Questions live in the database in Thai, so the page translator can't switch them.
+ * In English mode the question, choices, explanations, objective names and title are
+ * swapped for English versions (saved after the first translation, shared by everyone).
+ */
+async function inEnglish(view: AttemptView, userId: string): Promise<AttemptView> {
+  const texts = [
+    view.blueprint.title,
+    view.current?.prompt, ...(view.current?.choices ?? []).map((c) => c.text),
+    view.feedback?.explanation,
+    ...view.review.flatMap((r) => [r.prompt, r.explanation, r.objective, ...r.choices.map((c) => c.text)]),
+    ...view.weak.map((w) => w.objective),
+  ];
+  const m = await translateContent(texts, userId);
+  if (!m.size) return view;
+  const choices = (cs: { id: string; text: string }[]) => cs.map((c) => ({ ...c, text: en(m, c.text) }));
+  return {
+    ...view,
+    blueprint: { ...view.blueprint, title: en(m, view.blueprint.title) },
+    current: view.current && { ...view.current, prompt: en(m, view.current.prompt), choices: choices(view.current.choices) },
+    feedback: view.feedback && { ...view.feedback, explanation: en(m, view.feedback.explanation) },
+    review: view.review.map((r) => ({ ...r, prompt: en(m, r.prompt), explanation: en(m, r.explanation), objective: en(m, r.objective), choices: choices(r.choices) })),
+    weak: view.weak.map((w) => ({ ...w, objective: en(m, w.objective) })),
+  };
 }

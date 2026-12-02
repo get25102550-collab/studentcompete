@@ -6,6 +6,8 @@ import { Page, PageHeader } from "@/components/ui/page";
 import { ActionForm, FormMessage, SubmitButton } from "@/components/ui/forms";
 import { QuestionList } from "@/components/assessment/question-list";
 import { submitAttempt } from "../../../actions";
+import { getLocale } from "@/lib/i18n/server";
+import { en, translateContent } from "@/lib/i18n/content";
 
 export const metadata: Metadata = { title: "ทำแบบประเมิน" };
 
@@ -22,13 +24,18 @@ export default async function TakePage({ params }: { params: Promise<{ id: strin
     // correct answers are not selectable by students (column privileges)
     supabase.from("assessment_questions").select("id,kind,prompt,code,options,sort").eq("assessment_id", Number(id)).order("sort"),
   ]);
-  void user;
+  let questions = (qs ?? []).map((q) => ({ ...q, options: q.options as { id: string; text: string }[] }));
+  // Questions are database content in Thai; in English mode show their English versions.
+  if ((await getLocale()) === "en") {
+    const m = await translateContent(questions.flatMap((q) => [q.prompt, ...q.options.map((o) => o.text)]), user.id);
+    questions = questions.map((q) => ({ ...q, prompt: en(m, q.prompt), options: q.options.map((o) => ({ ...o, text: en(m, o.text) })) }));
+  }
   return (
     <Page narrow>
       <PageHeader title={a?.title ?? "แบบประเมิน"} description="เลือกคำตอบที่ดีที่สุดในแต่ละข้อ ตอบครบทุกข้อแล้วกดส่ง" />
       <ActionForm action={submitAttempt} className="stack" refreshOnSuccess={false}>
         <input type="hidden" name="attempt_id" value={attempt.id} />
-        <QuestionList questions={(qs ?? []).map((q) => ({ ...q, options: q.options as { id: string; text: string }[] }))} startedAt={attempt.started_at} minutes={a?.time_limit_minutes ?? null} />
+        <QuestionList questions={questions} startedAt={attempt.started_at} minutes={a?.time_limit_minutes ?? null} />
         <FormMessage />
         <div className="row" style={{ justifyContent: "flex-end" }}><SubmitButton size="lg" pendingText="กำลังให้คะแนน">ส่งคำตอบ</SubmitButton></div>
       </ActionForm>

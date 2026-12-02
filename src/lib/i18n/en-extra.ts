@@ -134,6 +134,7 @@ export const EXTRA_EXACT: Record<string, string> = {
 
   // Admin home
   "การใช้งานระบบ": "System usage",
+  "แปลข้อสอบเป็นภาษาอังกฤษ": "Translate tests to English",
   "คลังข้อสอบ AI": "AI question bank",
 
   // Admin: usage
