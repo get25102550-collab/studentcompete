@@ -52,7 +52,7 @@ export function Sidebar({ counts = {}, admin = false, onNavigate }: { counts?: R
   const current = activeHref(pathname, hrefs);
   return (
     <aside className="sc-sidebar" aria-label="เมนูหลัก">
-      <NeuralField variant="panel" shared />
+      <NeuralField variant="panel" />
       <div className="sc-sidebar__brand">
         <Link href="/dashboard" style={{ textDecoration: "none", color: "inherit" }} aria-label="StudentCompete แดชบอร์ด">
           <span className="wm-full"><Wordmark tone="dark" /></span><span className="wm-compact"><Wordmark tone="dark" compact /></span>

@@ -8,8 +8,8 @@ export function Page({ children, narrow }: { children: ReactNode; narrow?: boole
 export function PageHeader({ title, description, actions, meta, eyebrow }: { title: ReactNode; description?: ReactNode; actions?: ReactNode; meta?: ReactNode; eyebrow?: ReactNode }) {
   return (
     <header className="sc-pagehead" style={{ display: "flex", flexDirection: "column", gap: 12 }} data-reveal>
-      {/* Shown only where the first page header is a night band (public pages and the app). Shares one network with the app sidebar. */}
-      <NeuralField variant="band" shared className="neural-field--pagehead" />
+      {/* Only shown (and only animated) on public pages, where the first page header is a night band. */}
+      <NeuralField variant="band" className="neural-field--pagehead" />
       <div className="sc-pagehead-row">
         <div style={{ display: "flex", flexDirection: "column", gap: 6, minWidth: 0, maxWidth: 760 }}>
           {eyebrow && <span className="sc-overline">{eyebrow}</span>}
