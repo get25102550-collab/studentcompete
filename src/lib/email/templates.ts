@@ -1,0 +1,183 @@
+/**
+ * HTML for the four notification emails. Plain strings with inline styles and
+ * tables, so they render in Gmail, Outlook and phone mail apps. Every value
+ * that comes from a user or the database goes through esc().
+ *
+ * Colours follow the site: night navy header, pine buttons, yellow accent.
+ */
+import { categoryLabel } from "@/lib/options";
+import { thDate } from "@/lib/format";
+import type { Match, DigestCamp, DigestCompetition, DigestTeam } from "./matching";
+
+const C = {
+  night: "#0F212E", ink: "#0F171D", pine: "#3A7D46", yellow: "#FFEE00", page: "#EEF2F3",
+  text: "#1D2A30", body: "#3C4B52", muted: "#66757C", line: "#E2E8EA", soft: "#F6F8F9",
+};
+const FONT = "'IBM Plex Sans Thai','Noto Sans Thai','Segoe UI',Tahoma,Arial,sans-serif";
+
+export type EmailKind = "announcement" | "daily_digest" | "team_invitation" | "assessment_reminder";
+
+/** What each preference switch is called, for the footer and the preferences page. */
+export const KIND_LABEL: Record<EmailKind, string> = {
+  announcement: "ประกาศจากทีมงาน",
+  daily_digest: "สรุปงานแข่งและค่ายใหม่รายวัน",
+  team_invitation: "คำเชิญเข้าทีมและทีมที่หาสมาชิก",
+  assessment_reminder: "ชวนทำแบบประเมินรายสัปดาห์",
+};
+
+export type Rendered = { subject: string; html: string; text: string };
+
+export function esc(s: string | null | undefined) {
+  return (s ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]!);
+}
+
+/** Plain text with blank-line paragraphs → safe HTML paragraphs (links become clickable). */
+export function paragraphs(text: string) {
+  return text.trim().split(/\n{2,}/).map((para) => {
+    const html = esc(para).replace(/\n/g, "<br>").replace(/https:\/\/[^\s<]+/g, (u) => `<a href="${u}" style="color:${C.pine};">${u}</a>`);
+    return `<p style="margin:0 0 14px;font-size:15px;line-height:1.75;color:${C.body};">${html}</p>`;
+  }).join("");
+}
+
+function button(href: string, label: string) {
+  return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 4px;"><tr><td style="border-radius:8px;background:${C.pine};">
+<a href="${esc(href)}" style="display:inline-block;padding:12px 26px;font-size:15px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:8px;">${esc(label)}</a>
+</td></tr></table>`;
+}
+
+function layout(o: { title: string; preheader: string; content: string; reason: string; prefsUrl: string; unsubscribeUrl: string }) {
+  return `<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only"><title>${esc(o.title)}</title></head>
+<body style="margin:0;padding:0;background:${C.page};font-family:${FONT};color:${C.text};">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(o.preheader)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.page};padding:28px 12px;"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid ${C.line};">
+<tr><td style="background:${C.night};padding:20px 28px;border-bottom:3px solid ${C.yellow};">
+<span style="font-size:19px;font-weight:700;color:#ffffff;letter-spacing:.2px;">Student<span style="color:${C.yellow};">Compete</span></span>
+</td></tr>
+<tr><td style="padding:28px 28px 12px;">
+<h1 style="margin:0 0 14px;font-size:21px;line-height:1.45;color:${C.night};">${esc(o.title)}</h1>
+${o.content}
+</td></tr>
+<tr><td style="background:${C.soft};padding:18px 28px;border-top:1px solid ${C.line};">
+<p style="margin:0 0 6px;font-size:12px;line-height:1.7;color:${C.muted};">${esc(o.reason)}</p>
+<p style="margin:0;font-size:12px;line-height:1.7;color:${C.muted};"><a href="${esc(o.prefsUrl)}" style="color:${C.muted};">ตั้งค่าอีเมล</a> · <a href="${esc(o.unsubscribeUrl)}" style="color:${C.muted};">เลิกรับอีเมลประเภทนี้</a> · Manage email settings</p>
+</td></tr>
+</table>
+<p style="margin:14px 0 0;font-size:11px;color:${C.muted};">StudentCompete · studentcompete.online · อีเมลนี้ส่งอัตโนมัติ กรุณาอย่าตอบกลับ</p>
+</td></tr></table>
+</body></html>`;
+}
+
+type Common = { name: string | null; siteUrl: string; prefsUrl: string; unsubscribeUrl: string };
+const hello = (name: string | null) => `<p style="margin:0 0 14px;font-size:15px;line-height:1.75;color:${C.body};">สวัสดี${name ? ` ${esc(name)}` : "ครับ/ค่ะ"}</p>`;
+const textFooter = (c: Common) => `\n\n—\nตั้งค่าอีเมล: ${c.prefsUrl}\nเลิกรับอีเมลประเภทนี้: ${c.unsubscribeUrl}`;
+
+function itemRow(o: { href: string; title: string; meta: string; reason: string }) {
+  return `<tr><td style="padding:12px 0;border-top:1px solid ${C.line};">
+<a href="${esc(o.href)}" style="font-size:15px;font-weight:600;color:${C.night};text-decoration:none;">${esc(o.title)}</a>
+<div style="font-size:13px;line-height:1.6;color:${C.muted};margin-top:2px;">${esc(o.meta)}</div>
+<div style="font-size:12px;line-height:1.6;color:${C.pine};margin-top:2px;">ตรงกับความสนใจ: ${esc(o.reason)}</div>
+</td></tr>`;
+}
+function section(title: string, rows: string) {
+  return `<h2 style="margin:18px 0 4px;font-size:16px;color:${C.night};">${esc(title)}</h2>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}</table>`;
+}
+
+// ---------------------------------------------------------------------------
+// 1. Admin announcement
+// ---------------------------------------------------------------------------
+export function announcementEmail(c: Common & { subject: string; body: string; linkUrl?: string | null; linkLabel?: string | null }): Rendered {
+  const content = hello(c.name) + paragraphs(c.body) + (c.linkUrl ? button(c.linkUrl, c.linkLabel || "ดูรายละเอียด") : "");
+  return {
+    subject: c.subject,
+    html: layout({ title: c.subject, preheader: c.body.slice(0, 120), content, reason: `คุณได้รับอีเมลนี้เพราะเปิดรับ “${KIND_LABEL.announcement}” จาก StudentCompete`, prefsUrl: c.prefsUrl, unsubscribeUrl: c.unsubscribeUrl }),
+    text: `${c.subject}\n\n${c.body}${c.linkUrl ? `\n\n${c.linkLabel || "ดูรายละเอียด"}: ${c.linkUrl}` : ""}${textFooter(c)}`,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 2 + 3b. Daily digest: new competitions, camps, and teams looking for members
+// ---------------------------------------------------------------------------
+export function digestEmail(c: Common & { competitions: Match<DigestCompetition>[]; camps: Match<DigestCamp>[]; teams: Match<DigestTeam>[] }): Rendered {
+  const n = c.competitions.length + c.camps.length;
+  const parts: string[] = [];
+  if (c.competitions.length) parts.push(`งานแข่งใหม่ ${c.competitions.length} รายการ`);
+  if (c.camps.length) parts.push(`ค่ายใหม่ ${c.camps.length} ค่าย`);
+  if (c.teams.length) parts.push(`ทีมที่หาสมาชิก ${c.teams.length} ทีม`);
+  const subject = n ? `${parts.join(" · ")} ที่ตรงกับความสนใจของคุณ` : `มี ${c.teams.length} ทีมกำลังหาสมาชิกที่ตรงกับความสนใจของคุณ`;
+  const deadline = (d: string | null) => (d ? `ปิดรับ ${thDate(d)}` : "ไม่ระบุวันปิดรับ");
+
+  let content = hello(c.name) + `<p style="margin:0 0 6px;font-size:15px;line-height:1.75;color:${C.body};">วันนี้มีรายการใหม่ที่ตรงกับความสนใจในโปรไฟล์ของคุณ</p>`;
+  let text = `${subject}\n`;
+  if (c.competitions.length) {
+    content += section("งานแข่งขันใหม่", c.competitions.map(({ item, reason }) => itemRow({
+      href: `${c.siteUrl}/competitions/${item.id}`, title: item.title, reason,
+      meta: `${item.organizer} · ${categoryLabel(item.category)} · ${deadline(item.deadline)}`,
+    })).join(""));
+    text += `\nงานแข่งขันใหม่\n` + c.competitions.map(({ item }) => `- ${item.title} (${deadline(item.deadline)})\n  ${c.siteUrl}/competitions/${item.id}`).join("\n") + "\n";
+  }
+  if (c.camps.length) {
+    content += section("ค่ายวิชาการใหม่", c.camps.map(({ item, reason }) => itemRow({
+      href: `${c.siteUrl}/camps/${item.id}`, title: item.title, reason,
+      meta: [item.organizer, item.category, deadline(item.deadline), item.fee === 0 ? "ฟรี" : item.fee ? `ค่าสมัคร ${item.fee.toLocaleString("th-TH")} บาท` : ""].filter(Boolean).join(" · "),
+    })).join(""));
+    text += `\nค่ายวิชาการใหม่\n` + c.camps.map(({ item }) => `- ${item.title} (${deadline(item.deadline)})\n  ${c.siteUrl}/camps/${item.id}`).join("\n") + "\n";
+  }
+  if (c.teams.length) {
+    content += section("ทีมที่กำลังหาสมาชิก", c.teams.map(({ item, reason }) => itemRow({
+      href: `${c.siteUrl}/teams/${item.id}`, title: item.name, reason,
+      meta: [item.competition ? `แข่ง ${item.competition.title}` : "", item.open_positions.length ? `ต้องการ: ${item.open_positions.slice(0, 3).join(", ")}` : ""].filter(Boolean).join(" · ") || "เปิดรับสมาชิก",
+    })).join(""));
+    text += `\nทีมที่กำลังหาสมาชิก\n` + c.teams.map(({ item }) => `- ${item.name}\n  ${c.siteUrl}/teams/${item.id}`).join("\n") + "\n";
+  }
+  content += `<div style="height:10px"></div>` + button(`${c.siteUrl}/${n ? "competitions" : "teams"}`, n ? "ดูทั้งหมดในเว็บไซต์" : "ดูทีมทั้งหมด");
+  return {
+    subject,
+    html: layout({ title: subject, preheader: parts.join(" · "), content, reason: `คุณได้รับอีเมลนี้เพราะเปิดรับ “${KIND_LABEL.daily_digest}” หรือ “${KIND_LABEL.team_invitation}” (ส่งไม่เกินวันละ 1 ฉบับ และเฉพาะวันที่มีรายการใหม่)`, prefsUrl: c.prefsUrl, unsubscribeUrl: c.unsubscribeUrl }),
+    text: text + textFooter(c),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 3a. Team invitation (sent right away)
+// ---------------------------------------------------------------------------
+export function invitationEmail(c: Common & { inviter: string; team: string; competition: string | null; position: string | null; message: string | null }): Rendered {
+  const subject = `${c.inviter} ชวนคุณเข้าร่วมทีม ${c.team}`;
+  const facts = [
+    ["ทีม", c.team], c.competition ? ["งานแข่ง", c.competition] : null, c.position ? ["ตำแหน่ง", c.position] : null,
+  ].filter(Boolean) as [string, string][];
+  const content = hello(c.name)
+    + `<p style="margin:0 0 14px;font-size:15px;line-height:1.75;color:${C.body};"><strong>${esc(c.inviter)}</strong> ส่งคำเชิญให้คุณเข้าร่วมทีม</p>`
+    + `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 14px;">${facts.map(([k, v]) => `<tr><td style="padding:3px 14px 3px 0;font-size:14px;color:${C.muted};">${k}</td><td style="padding:3px 0;font-size:14px;font-weight:600;color:${C.text};">${esc(v)}</td></tr>`).join("")}</table>`
+    + (c.message ? `<div style="margin:0 0 16px;padding:12px 16px;background:${C.soft};border-left:3px solid ${C.pine};border-radius:6px;font-size:14px;line-height:1.7;color:${C.body};">${esc(c.message).replace(/\n/g, "<br>")}</div>` : "")
+    + button(`${c.siteUrl}/teams/invitations`, "ดูคำเชิญและตอบรับ")
+    + `<p style="margin:12px 0 0;font-size:13px;line-height:1.7;color:${C.muted};">คุณตอบรับหรือปฏิเสธได้ในหน้าคำเชิญ ถ้าไม่สนใจก็ไม่ต้องทำอะไร</p>`;
+  return {
+    subject,
+    html: layout({ title: subject, preheader: c.message?.slice(0, 120) || `คำเชิญเข้าร่วมทีม ${c.team}`, content, reason: `คุณได้รับอีเมลนี้เพราะเปิดรับ “${KIND_LABEL.team_invitation}”`, prefsUrl: c.prefsUrl, unsubscribeUrl: c.unsubscribeUrl }),
+    text: `${subject}\n\n${facts.map(([k, v]) => `${k}: ${v}`).join("\n")}${c.message ? `\n\n“${c.message}”` : ""}\n\nดูคำเชิญ: ${c.siteUrl}/teams/invitations${textFooter(c)}`,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 4. Weekly assessment reminder
+// ---------------------------------------------------------------------------
+export function reminderEmail(c: Common & { skills: { id: number; name: string; retake: boolean; because: string }[]; assessedCount: number }): Rendered {
+  const subject = c.skills.length ? `สัปดาห์นี้ลองวัดระดับ “${c.skills[0].name}” ไหม?` : "สัปดาห์นี้มาวัดระดับทักษะกันไหม?";
+  const intro = c.assessedCount
+    ? `คุณประเมินทักษะไปแล้ว ${c.assessedCount} ทักษะ ทำเพิ่มอีกนิดเพื่อให้ระบบแนะนำงานแข่งและเพื่อนร่วมทีมได้แม่นขึ้น`
+    : "แบบประเมินช่วยให้รู้ระดับทักษะจริงของคุณ และทำให้ระบบแนะนำงานแข่งที่พร้อมลงสนามได้ตรงขึ้น ใช้เวลาประมาณ 10–15 นาที";
+  const rows = c.skills.map((s) => `<tr><td style="padding:10px 0;border-top:1px solid ${C.line};">
+<a href="${esc(`${c.siteUrl}/assessments/skill/${s.id}`)}" style="font-size:15px;font-weight:600;color:${C.night};text-decoration:none;">${esc(s.name)}</a>
+<div style="font-size:12px;line-height:1.6;color:${C.pine};margin-top:2px;">${s.retake ? "ผลเดิมเกิน 3 เดือนแล้ว ลองวัดใหม่ดู · " : ""}เกี่ยวกับ: ${esc(s.because)}</div></td></tr>`).join("");
+  const content = hello(c.name) + `<p style="margin:0 0 6px;font-size:15px;line-height:1.75;color:${C.body};">${esc(intro)}</p>`
+    + (rows ? section("ทักษะที่แนะนำสำหรับคุณ", rows) : "")
+    + `<div style="height:12px"></div>` + button(`${c.siteUrl}/assessments`, "เริ่มทำแบบประเมิน");
+  return {
+    subject,
+    html: layout({ title: subject, preheader: intro, content, reason: `คุณได้รับอีเมลนี้เพราะเปิดรับ “${KIND_LABEL.assessment_reminder}” (สัปดาห์ละไม่เกิน 1 ฉบับ)`, prefsUrl: c.prefsUrl, unsubscribeUrl: c.unsubscribeUrl }),
+    text: `${subject}\n\n${intro}\n${c.skills.map((s) => `- ${s.name}: ${c.siteUrl}/assessments/skill/${s.id}`).join("\n")}\n\nเริ่มทำแบบประเมิน: ${c.siteUrl}/assessments${textFooter(c)}`,
+  };
+}

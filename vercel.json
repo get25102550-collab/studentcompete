@@ -3,6 +3,8 @@
   "git": { "deploymentEnabled": { "competition-leads": false } },
   "crons": [
     {"path": "/api/cron/calibration", "schedule": "0 19 * * *"},
-    {"path": "/api/cron/discover-competitions", "schedule": "0 1 * * *"}
+    {"path": "/api/cron/discover-competitions", "schedule": "0 1 * * *"},
+    {"path": "/api/cron/email-daily", "schedule": "0 2 * * *"},
+    {"path": "/api/cron/email-weekly", "schedule": "0 2 * * 0"}
   ]
 }

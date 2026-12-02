@@ -40,6 +40,9 @@ insert into public.app_admins (user_id) select id from auth.users where email = 
 | `GEMINI_MODEL` | server | Default `gemini-2.5-flash` |
 | `GEMINI_EMBEDDING_MODEL` | server | Default `gemini-embedding-001` (768 dims) |
 | `AI_RATE_LIMIT_PER_HOUR` | server | Per-user AI calls per hour (default 30) |
+| `RESEND_API_KEY` | **server only** | Optional. Resend key for notification emails. Without it nothing is sent |
+| `EMAIL_FROM` | server | Sender, on a domain verified in Resend, e.g. `StudentCompete <noreply@studentcompete.online>` |
+| `CRON_SECRET` | **server only** | Vercel Cron bearer token (calibration, discovery, email jobs) |
 | `AI_QUESTION_RATE_LIMIT_PER_HOUR` | server | AI calls per hour for question bank work by reviewers (default 120), so automatic mode can fill assessments |
 | `CRON_SECRET` | **server only** | Random string. Vercel Cron sends it to `/api/cron/calibration` (daily question statistics). Without it the daily job is refused; admins can still run the analysis by hand |
 
@@ -87,6 +90,17 @@ Admin area: `/admin/questions` (admins, plus users listed in `public.question_re
 - **Responses** (`question_responses`): append-only, with server-side response time, exposure number and attempt number. Only the service role can read them; analysis pages show aggregates.
 - **Statistics** (`stats.ts`, deterministic): valid = completed attempt, the student's first exposure, not skipped, plausible time. Tiers by unique students (30 / 50 / 100, configurable). Difficulty index, point-biserial (rest score), upper/lower 27%, response-time quartiles, distractor analysis, flags and stated limitations. Runs daily (`vercel.json` cron) or on demand.
 - **Calibration**: rule-based recommendations only from the "candidate" tier up; admins can ask Gemini to interpret the statistics and draft a revision. Every change is a new question version that must be validated and approved (major changes by an admin). Old versions, responses and results are never changed. Every decision is in `calibration_audit_logs` (append-only).
+
+## Email notifications
+
+Four types, each switchable per student (Settings → อีเมลแจ้งเตือน, or the no-login link at the bottom of every email, plus RFC 8058 one-click unsubscribe):
+
+1. **Announcements** — admins write and send them in `/admin/email` (test-send to yourself first). Also added to in-app notifications.
+2. **Daily digest** — `/api/cron/email-daily`, 09:00 Bangkok. New competitions and camps (by `published_at`) matching the student's interests and eligibility (`src/lib/email/matching.ts`). Sent only when there is something new; each item at most once per student.
+3. **Teams** — an invitation emails the invitee right away (`after()` in `inviteStudent`); new teams recruiting for a matching competition/skill go in the daily digest.
+4. **Assessment reminder** — `/api/cron/email-weekly`, Sundays 09:00 Bangkok, suggesting up to 3 related skills. Skipped for students who assessed something that week.
+
+Every send is logged in `email_log` (one "sent" row per user/kind/ref, so retried cron runs don't double-send).
 
 ## Known limitations
 
