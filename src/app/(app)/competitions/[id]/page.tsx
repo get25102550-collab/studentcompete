@@ -15,7 +15,7 @@ import { aiConfigured } from "@/lib/ai/gemini";
 import { thDate } from "@/lib/format";
 import { Card, Ico, LinkButton, StatusBadge } from "@/components/ui/core";
 import { Alert } from "@/components/ui/feedback";
-import { PosterPlaceholder, RecommendationLabel, SkillComparison } from "@/components/ui/skill";
+import { PosterFrame, RecommendationLabel, SkillComparison } from "@/components/ui/skill";
 import { Page, PageHeader, TwoCol } from "@/components/ui/page";
 import { BookmarkButton } from "@/components/competitions/bookmark-button";
 import { AiButton } from "@/components/ai/ai-button";
@@ -95,10 +95,7 @@ export default async function CompetitionDetail({ params }: { params: Promise<{ 
           </Card>
         </div>
         <div className="stack">
-          <div style={{ position: "relative", aspectRatio: "3/4", borderRadius: 8, overflow: "hidden", border: "1px solid var(--color-border)" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            {c.poster_url ? <img src={c.poster_url} alt={`โปสเตอร์ทางการ: ${c.title}`} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <PosterPlaceholder category={c.category} />}
-          </div>
+          <PosterFrame url={c.poster_url} title={c.title} category={c.category} downloadHref={`/explore/${c.id}/poster`} />
           {c.format !== "individual" && (
             <Card title="ทีมที่กำลังหาสมาชิก" padding="compact" action={<LinkButton href={`/teams/new?competition=${c.id}`} variant="ghost" size="sm">ตั้งทีม</LinkButton>}>
               {teams?.length ? (

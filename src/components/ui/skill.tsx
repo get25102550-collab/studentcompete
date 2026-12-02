@@ -1,9 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowUp, BadgeCheck, CalendarClock, CalendarDays, Check, CircleCheckBig, CircleHelp, ClipboardCheck, FileCheck, Flag, GraduationCap, ImageOff, MapPin, Wallet, TrendingUp, UserRound, Users } from "lucide-react";
+import { ArrowUp, BadgeCheck, CalendarClock, CalendarDays, Check, CircleCheckBig, CircleHelp, ClipboardCheck, Download, FileCheck, Flag, GraduationCap, ImageOff, MapPin, Wallet, TrendingUp, UserRound, Users } from "lucide-react";
 import { LEVELS, levelName, EVIDENCE_TYPES, type EvidenceType, type LevelState } from "@/lib/domain/levels";
 import type { RecommendationType } from "@/lib/domain/matching";
-import { Ico, StatusBadge, cx } from "./core";
+import { Ico, LinkButton, StatusBadge, cx } from "./core";
 import { categoryLabel } from "@/lib/options";
 
 export function Bars({ level }: { level: LevelState }) {
@@ -84,6 +84,19 @@ const REC = { ready: [CircleCheckBig, "พร้อมท้าทาย"], grow
 export function RecommendationLabel({ type }: { type: RecommendationType }) {
   const [I, label] = REC[type];
   return <span className={`sc-rec sc-rec--${type}`}><Ico icon={I} size={14} />{label}</span>;
+}
+
+/** The 3:4 poster on a detail page, with a button that saves it as a file. */
+export function PosterFrame({ url, title, category, downloadHref }: { url?: string | null; title: string; category?: string | null; downloadHref: string }) {
+  return (
+    <div className="stack-sm">
+      <div style={{ position: "relative", aspectRatio: "3/4", borderRadius: 8, overflow: "hidden", border: "1px solid var(--color-border)" }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {url ? <img src={url} alt={`โปสเตอร์ทางการ: ${title}`} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <PosterPlaceholder category={category} />}
+      </div>
+      {url && <LinkButton href={downloadHref} download variant="outline" size="sm" icon={Download} block>ดาวน์โหลดโปสเตอร์</LinkButton>}
+    </div>
+  );
 }
 
 export function PosterPlaceholder({ category }: { category?: string | null }) {

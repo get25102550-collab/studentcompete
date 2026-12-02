@@ -33,8 +33,8 @@ export function Button({
 }
 
 export function LinkButton({
-  href, variant = "primary", size = "md", icon, iconRight, block, className, children, external, ...rest
-}: Omit<ComponentProps<typeof Link>, "href"> & { href: string; variant?: Variant; size?: Size; icon?: LucideIcon; iconRight?: LucideIcon; block?: boolean; external?: boolean }) {
+  href, variant = "primary", size = "md", icon, iconRight, block, className, children, external, download, ...rest
+}: Omit<ComponentProps<typeof Link>, "href"> & { href: string; variant?: Variant; size?: Size; icon?: LucideIcon; iconRight?: LucideIcon; block?: boolean; external?: boolean; download?: boolean }) {
   const is = size === "lg" ? 18 : 16;
   const inner = (
     <>
@@ -43,6 +43,13 @@ export function LinkButton({
       {iconRight && <Ico icon={iconRight} size={is} />}
     </>
   );
+  // A plain link for file downloads: next/link would prefetch the file.
+  if (download)
+    return (
+      <a href={href} download className={btnClass(variant, size, block, false, className)} style={{ textDecoration: "none" }}>
+        {inner}
+      </a>
+    );
   if (external)
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={btnClass(variant, size, block, false, className)} style={{ textDecoration: "none" }}>

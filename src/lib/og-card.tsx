@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { SC_MARK_SVG } from "@/components/ui/sc-mark";
+import { fetchPosterFile } from "@/lib/poster-file";
 
 /**
  * Link-preview cards (Facebook, LINE, X…) for competition and camp pages.
@@ -39,27 +40,8 @@ const MAX_POSTER_BYTES = 6 * 1024 * 1024;
 
 /** Fetches an organiser's poster as a data URL, or null when it is slow, too big, not an image or not reachable. */
 export async function fetchPoster(url: string | null | undefined, timeoutMs = 3500): Promise<string | null> {
-  if (!url) return null;
-  let u: URL;
-  try {
-    u = new URL(url);
-  } catch {
-    return null;
-  }
-  // Only public https hosts: no IP literals or local names.
-  if (u.protocol !== "https:" || /^(\d+\.){3}\d+$|^\[|^localhost$|\.local$|\.internal$/i.test(u.hostname)) return null;
-  try {
-    const res = await fetch(u, { signal: AbortSignal.timeout(timeoutMs), headers: { accept: "image/png,image/jpeg,image/gif;q=0.9" }, cache: "no-store" });
-    const type = (res.headers.get("content-type") ?? "").split(";")[0].trim();
-    if (!res.ok || !POSTER_TYPES.test(type)) return null;
-    const len = Number(res.headers.get("content-length") ?? 0);
-    if (len > MAX_POSTER_BYTES) return null;
-    const buf = Buffer.from(await res.arrayBuffer());
-    if (buf.byteLength > MAX_POSTER_BYTES) return null;
-    return `data:${type};base64,${buf.toString("base64")}`;
-  } catch {
-    return null;
-  }
+  const file = await fetchPosterFile(url, { timeoutMs, maxBytes: MAX_POSTER_BYTES, types: POSTER_TYPES, accept: "image/png,image/jpeg,image/gif;q=0.9" });
+  return file ? `data:${file.type};base64,${file.data.toString("base64")}` : null;
 }
 
 function clip(s: string | null | undefined, max: number) {

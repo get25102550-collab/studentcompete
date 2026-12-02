@@ -20,6 +20,8 @@ export const EXTRA_EXACT: Record<string, string> = {
   "นี่เป็นการคาดการณ์ ยังไม่ใช่ระดับจริง ต้องทำแบบประเมินเพื่อยืนยันระดับ และไม่ใช้ในการจับคู่การแข่งขันหรือทีม": "This is an estimate, not a confirmed level. Take an assessment to confirm it. Estimates are not used to match competitions or teams.",
   "นี่เป็นการคาดการณ์ ยังไม่ใช่ระดับจริง ต้องทำแบบประเมินหรือส่งงานปฏิบัติเพื่อยืนยันระดับ และไม่ใช้ในการจับคู่การแข่งขันหรือทีม": "This is an estimate, not a confirmed level. Take an assessment or submit a practical task to confirm it. Estimates are not used to match competitions or teams.",
 
+  "ดาวน์โหลดโปสเตอร์": "Download poster",
+
   // Camp categories
   "คอมพิวเตอร์และ AI": "Computing & AI",
   "ธุรกิจและเศรษฐศาสตร์": "Business & economics",
