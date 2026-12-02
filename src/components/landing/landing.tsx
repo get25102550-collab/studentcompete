@@ -116,7 +116,7 @@ export function Landing({ data }: { data: LandingData }) {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string>("");
 
-  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  useEffect(() => { document.documentElement.lang = lang; document.title = pick(COPY.pageTitle, lang); }, [lang]);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
