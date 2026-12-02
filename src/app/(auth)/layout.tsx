@@ -6,7 +6,7 @@ import { AuthSideArt } from "@/components/landing/auth-art";
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="auth-wrap">
-      <aside className="auth-side" aria-hidden="true">
+      <aside className="auth-side sc-night" aria-hidden="true">
         <Wordmark tone="dark" size={22} />
         <AuthSideArt />
         <p style={{ margin: 0, color: "var(--color-text-inverse-muted)", fontSize: 14 }}>เรียนรู้ · ประเมิน · แข่งขัน · เติบโต</p>

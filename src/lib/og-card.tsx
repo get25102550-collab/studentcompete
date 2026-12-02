@@ -74,7 +74,7 @@ export type ShareCard = {
   poster?: string | null; // data URL from fetchPoster
 };
 
-const C = { bg: "#013B55", bgDeep: "#002536", text: "#FFFFFF", muted: "#B9D3DF", accent: "#FFC857" };
+const C = { bg: "#1A3A33", bgDeep: "#0F212E", text: "#FFFFFF", muted: "#B9C9D3", accent: "#8FD0A0" };
 
 export async function renderShareCard(card: ShareCard, headers: Record<string, string> = {}) {
   const fonts = await loadFonts();

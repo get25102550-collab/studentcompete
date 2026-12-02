@@ -6,11 +6,11 @@
  */
 html[data-theme="dark"] {
   color-scheme: dark;
-  --sc-neutral-0:#121E25;--sc-neutral-25:#0B141A;--sc-neutral-50:#17252D;--sc-neutral-100:#1F2F38;--sc-neutral-200:#2C3F49;
-  --sc-neutral-300:#3D525D;--sc-neutral-400:#62757F;--sc-neutral-500:#8C9DA7;--sc-neutral-600:#AAB8C1;--sc-neutral-700:#C8D3D9;
+  --sc-neutral-0:#151E24;--sc-neutral-25:#0F171D;--sc-neutral-50:#1A252C;--sc-neutral-100:#212E35;--sc-neutral-200:#2D3B43;
+  --sc-neutral-300:#3E4F58;--sc-neutral-400:#63747C;--sc-neutral-500:#8D9CA3;--sc-neutral-600:#ABB8BE;--sc-neutral-700:#C9D3D7;
   --sc-neutral-800:#DCE4E9;--sc-neutral-900:#E7EEF2;
-  --sc-navy-50:#132A37;--sc-navy-100:#193647;
-  --sc-green-50:#0F2A1D;--sc-green-100:#153B28;--sc-green-200:#1F5A39;
+  --sc-navy-50:#16293A;--sc-navy-100:#1C3344;
+  --sc-green-50:#132A1D;--sc-green-100:#1A3A27;--sc-green-200:#255436;
   --sc-blue-50:#10263A;--sc-blue-200:#24507A;
   --sc-amber-50:#2C2210;--sc-amber-200:#6B4A17;
   --sc-red-50:#321816;--sc-red-200:#6E2E28;
@@ -18,27 +18,27 @@ html[data-theme="dark"] {
   --color-primary:var(--sc-green-600);
   --color-primary-hover:var(--sc-green-500);
   --color-primary-active:var(--sc-green-400);
-  --color-primary-subtle:#10301F;
-  --color-primary-subtle-hover:#16402A;
+  --color-primary-subtle:#16301F;
+  --color-primary-subtle-hover:#1C3E28;
   --color-primary-brand:var(--sc-green-400);
-  --color-primary-text:#6FD097;
+  --color-primary-text:#8FD0A0;
 
-  --color-secondary:#2A6383;
-  --color-secondary-hover:#337394;
-  --color-secondary-active:#3B82A6;
-  --color-secondary-subtle:#14303F;
+  --color-secondary:#385264;
+  --color-secondary-hover:#425E72;
+  --color-secondary-active:#4C6A80;
+  --color-secondary-subtle:#16293A;
 
-  --color-background:#0B141A;
-  --color-surface:#121E25;
-  --color-surface-muted:#17252D;
-  --color-surface-elevated:#18272F;
-  --color-surface-inverse:#08222F;
+  --color-background:#0F171D;
+  --color-surface:#151E24;
+  --color-surface-muted:#1A252C;
+  --color-surface-elevated:#1B262D;
+  --color-surface-inverse:#0F212E;
   --color-overlay:rgba(0,0,0,.6);
 
-  --color-border:#22333D;
-  --color-border-strong:#2E424D;
-  --color-border-input:#405662;
-  --color-border-focus:#6FA7C6;
+  --color-border:#24323A;
+  --color-border-strong:#2F3F48;
+  --color-border-input:#41535C;
+  --color-border-focus:#74B385;
 
   --color-text-primary:#E7EEF2;
   --color-text-heading:#F1F6F9;
@@ -46,25 +46,25 @@ html[data-theme="dark"] {
   --color-text-muted:#93A4AE;
   --color-text-disabled:#62757F;
   --color-text-inverse-muted:#9FB9C8;
-  --color-link:#6FD097;
-  --color-link-hover:#95DEB3;
+  --color-link:#8FD0A0;
+  --color-link-hover:#ABDDB8;
 
-  --color-success:var(--sc-green-500);--color-success-text:#6FD097;--color-success-subtle:#10301F;--color-success-border:#1F5A39;
+  --color-success:var(--sc-green-500);--color-success-text:#8FD0A0;--color-success-subtle:#16301F;--color-success-border:#255436;
   --color-warning:#E0952B;--color-warning-text:#F5C67A;--color-warning-subtle:#2C2210;--color-warning-border:#6B4A17;
   --color-error:#E0594D;--color-error-text:#F4A89F;--color-error-subtle:#321816;--color-error-border:#6E2E28;
   --color-info:#5A9FDC;--color-info-text:#9CC6EE;--color-info-subtle:#10263A;--color-info-border:#24507A;
 
-  --focus-ring:#6FA7C6;
-  --focus-ring-offset:#0B141A;
+  --focus-ring:#74B385;
+  --focus-ring-offset:#0F171D;
 
-  --level-1:#2D5468;--level-2:#3F7898;--level-3:#6FA7C6;--level-4:#A9CDE2;
-  --level-track:#22333D;
+  --level-1:#2E4A5C;--level-2:#4C6F86;--level-3:#7896AA;--level-4:#B9C9D3;
+  --level-track:#24323A;
   --level-insufficient:#E0952B;
   --level-not-assessed:#4A5F6A;
 
-  --rec-ready:#6FD097;--rec-ready-bg:#10301F;
+  --rec-ready:#8FD0A0;--rec-ready-bg:#16301F;
   --rec-growth:#9CC6EE;--rec-growth-bg:#10263A;
-  --rec-future:#C8D3D9;--rec-future-bg:#17252D;
+  --rec-future:#C9D3D7;--rec-future-bg:#1A252C;
 
   --shadow-sm:0 1px 2px rgba(0,0,0,.4);
   --shadow-md:0 2px 4px rgba(0,0,0,.3),0 6px 16px rgba(0,0,0,.35);
@@ -72,7 +72,7 @@ html[data-theme="dark"] {
 }
 
 /* Things that are coloured outside the tokens. */
-html[data-theme="dark"] .sc-avatar { background: #1D3C4E; color: #CFE3EE; }
+html[data-theme="dark"] .sc-avatar { background: #213846; color: #D3DFE7; }
 html[data-theme="dark"] .sc-sidebar { border-right: 1px solid var(--color-border); }
 html[data-theme="dark"] .code-block,
 html[data-theme="dark"] .sc-code { background: #060D11; border: 1px solid var(--color-border); }
@@ -80,4 +80,4 @@ html[data-theme="dark"] .sc-toast,
 html[data-theme="dark"] .sc-tooltip { background: #24343E; }
 html[data-theme="dark"] .sc-tooltip::after { border-top-color: #24343E; }
 html[data-theme="dark"] img:not([src$=".svg"]) { filter: brightness(.92); }
-html[data-theme="dark"] ::selection { background: #1F5A39; color: #fff; }
+html[data-theme="dark"] ::selection { background: #255436; color: #fff; }

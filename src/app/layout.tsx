@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, IBM_Plex_Sans_Thai, JetBrains_Mono } from "next/font/google";
 import { Suspense } from "react";
 import "./globals.css";
+import "../styles/ds/night.css";
 import { NavProgress } from "@/components/shell/nav-progress";
 import { RevealOnScroll } from "@/components/motion/reveal";
 import { Translator } from "@/components/i18n/translator";
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: SITE_NAME, locale: "th_TH", images: [DEFAULT_OG_IMAGE] },
   twitter: { card: "summary_large_image", images: [DEFAULT_OG_IMAGE.url] },
 };
-export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#013B55" }, { media: "(prefers-color-scheme: dark)", color: "#0B141A" }], width: "device-width", initialScale: 1, colorScheme: "light dark" };
+export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#0F171D" }, { media: "(prefers-color-scheme: dark)", color: "#0F171D" }], width: "device-width", initialScale: 1, colorScheme: "light dark" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

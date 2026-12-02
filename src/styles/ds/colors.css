@@ -1,14 +1,14 @@
 :root{
-/* ---- Base: Green (brand #16954B = 500) ---- */
---sc-green-50:#E9F6EE;--sc-green-100:#CCEBD7;--sc-green-200:#9AD6AF;--sc-green-300:#5FBD82;--sc-green-400:#2FA662;
---sc-green-500:#16954B;--sc-green-600:#127F40;--sc-green-700:#0F6B36;--sc-green-800:#0B532A;--sc-green-900:#073A1D;
-/* ---- Base: Navy (brand #013B55 = 600) ---- */
---sc-navy-50:#EAF1F5;--sc-navy-100:#CFDFE8;--sc-navy-200:#9EBFD0;--sc-navy-300:#6596B0;--sc-navy-400:#2F6E8D;
---sc-navy-500:#0B5375;--sc-navy-600:#013B55;--sc-navy-700:#012F44;--sc-navy-800:#012334;--sc-navy-900:#001824;
-/* ---- Base: Neutral (cool, navy-tinted) ---- */
---sc-neutral-0:#FFFFFF;--sc-neutral-25:#F7F9FA;--sc-neutral-50:#F0F3F5;--sc-neutral-100:#E3E8EC;--sc-neutral-200:#CCD4DA;
---sc-neutral-300:#A8B4BD;--sc-neutral-400:#7C8A95;--sc-neutral-500:#5B6A75;--sc-neutral-600:#43515B;--sc-neutral-700:#2D3A43;
---sc-neutral-800:#1B2830;--sc-neutral-900:#0E1A21;
+/* ---- Base: Pine green (brand action #3A7D46 = 600) ---- */
+--sc-green-50:#EDF5EF;--sc-green-100:#D3E8D8;--sc-green-200:#A8D0B2;--sc-green-300:#74B385;--sc-green-400:#4E9A61;
+--sc-green-500:#3F8A51;--sc-green-600:#3A7D46;--sc-green-700:#2F6739;--sc-green-800:#24502D;--sc-green-900:#183820;
+/* ---- Base: Night navy (ink #16303F = 600, slate glow #385264 = 500) ---- */
+--sc-navy-50:#EDF2F5;--sc-navy-100:#D3DFE7;--sc-navy-200:#A9BFCD;--sc-navy-300:#7896AA;--sc-navy-400:#4C6F86;
+--sc-navy-500:#385264;--sc-navy-600:#16303F;--sc-navy-700:#10232F;--sc-navy-800:#0F1B24;--sc-navy-900:#0B141A;
+/* ---- Base: Neutral (cool, a touch of green so it sits with the pine) ---- */
+--sc-neutral-0:#FFFFFF;--sc-neutral-25:#F5F7F6;--sc-neutral-50:#EEF2F1;--sc-neutral-100:#E2E8E7;--sc-neutral-200:#CBD4D4;
+--sc-neutral-300:#A7B3B5;--sc-neutral-400:#7B8A8E;--sc-neutral-500:#5A696E;--sc-neutral-600:#425056;--sc-neutral-700:#2C393F;
+--sc-neutral-800:#1A262C;--sc-neutral-900:#0F171D;
 /* ---- Base: Status hues ---- */
 --sc-amber-50:#FFF5E6;--sc-amber-200:#F7CF8F;--sc-amber-500:#D9820F;--sc-amber-700:#9A5300;
 --sc-red-50:#FDEEEC;--sc-red-200:#F2B8B1;--sc-red-500:#D2453A;--sc-red-600:#B8362C;--sc-red-700:#962A22;
@@ -40,7 +40,7 @@
 --color-border:var(--sc-neutral-100);
 --color-border-strong:var(--sc-neutral-200);
 --color-border-input:var(--sc-neutral-300);
---color-border-focus:var(--sc-navy-500);
+--color-border-focus:var(--sc-green-600);
 
 --color-text-primary:var(--sc-neutral-900);
 --color-text-heading:var(--sc-navy-600);
@@ -48,7 +48,7 @@
 --color-text-muted:var(--sc-neutral-500);
 --color-text-disabled:var(--sc-neutral-400);
 --color-text-inverse:#FFFFFF;
---color-text-inverse-muted:#B9CEDA;
+--color-text-inverse-muted:#B9C9D3;
 --color-link:var(--sc-green-700);
 --color-link-hover:var(--sc-green-800);
 
@@ -57,8 +57,18 @@
 --color-error:var(--sc-red-600);--color-error-text:var(--sc-red-700);--color-error-subtle:var(--sc-red-50);--color-error-border:var(--sc-red-200);
 --color-info:var(--sc-blue-500);--color-info-text:var(--sc-blue-700);--color-info-subtle:var(--sc-blue-50);--color-info-border:var(--sc-blue-200);
 
---focus-ring:var(--sc-navy-500);
+--focus-ring:var(--sc-green-600);
 --focus-ring-offset:#FFFFFF;
+
+/* ======== Night band: the dark navy with a green and a slate glow (hero, CTA, footer, sidebar) ======== */
+--night-ink:#0F171D;
+--night-base:#0F212E;
+--night-mid:#16293A;
+--night-glow-green:rgba(54,120,80,.55);
+--night-glow-slate:rgba(72,104,126,.6);
+--night-text:#FFFFFF;
+--night-text-muted:#B9C9D3;
+--night-border:rgba(255,255,255,.1);
 
 /* ======== Skill level visual language (navy ramp — proficiency is not "good/bad") ======== */
 --level-1:var(--sc-navy-200);--level-2:var(--sc-navy-300);--level-3:var(--sc-navy-500);--level-4:var(--sc-navy-700);
