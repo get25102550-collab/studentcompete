@@ -17,8 +17,8 @@ import type { LandingCompetition, LandingData } from "@/lib/data/landing";
 
 const CONTACT_EMAIL = "studentcompete@gmail.com";
 
-/** Site motion rule: every transition is ease-in and lasts 0.2s. */
-const EASE = [0.42, 0, 1, 1] as const;
+/** Site motion rule: every transition is ease-in-out (eases in and out) and lasts 0.2s. */
+const EASE = [0.42, 0, 0.58, 1] as const;
 const DUR = 0.2;
 const NAV_IDS = ["platform", "how", "competitions", "students"] as const;
 
