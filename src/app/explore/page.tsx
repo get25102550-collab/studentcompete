@@ -8,6 +8,7 @@ import { Alert, EmptyState } from "@/components/ui/feedback";
 import { CompetitionCard } from "@/components/ui/skill";
 import { Grid, Page, PageHeader } from "@/components/ui/page";
 import { DEFAULT_OG_IMAGE, SITE_NAME, absoluteUrl, jsonLdHtml, thaiYear } from "@/lib/seo";
+import { categoryLabel } from "@/lib/options";
 
 type SP = { q?: string; category?: string; status?: string; level?: string };
 
@@ -58,7 +59,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
   return (
     <Page>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(jsonLd)} />
-      <PageHeader title={sp.category ? `รวมงานแข่ง ${sp.category}` : "รวมงานแข่งขันสำหรับนักเรียนและนักศึกษา"}
+      <PageHeader title={sp.category ? `รวมงานแข่ง ${categoryLabel(sp.category)}` : "รวมงานแข่งขันสำหรับนักเรียนและนักศึกษา"}
         description={`งานแข่งขันปี ${thaiYear()} ที่เปิดรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัย ข้อมูลมาจากผู้จัดอย่างเป็นทางการ ตรวจสอบรายละเอียดล่าสุดที่เว็บไซต์ผู้จัดก่อนสมัครเสมอ`}
         actions={<><LinkButton href="/explore/camps" icon={Tent} variant="ghost">ดูค่ายวิชาการ</LinkButton><LinkButton href="/signup" icon={Lock} variant="outline">สมัครฟรีเพื่อดูความพร้อมของคุณ</LinkButton></>} />
       <form className="row" role="search" action="/explore" style={{ gap: 8 }}>
@@ -70,7 +71,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
         <button type="submit" className="sc-btn sc-btn--secondary">ค้นหา</button>
       </form>
       <div className="stack-sm">
-        <div className="row" aria-label="หมวด">{chip("category", undefined, "ทุกหมวด")}{lists.compCategories.map((c) => chip("category", c, c))}</div>
+        <div className="row" aria-label="หมวด">{chip("category", undefined, "ทุกหมวด")}{lists.compCategories.map((c) => chip("category", c, categoryLabel(c)))}</div>
         <div className="row" aria-label="สถานะ">{chip("status", undefined, "ยังเปิดรับ")}{chip("status", "closing-soon", "ใกล้ปิดรับ")}{chip("status", "closed", "ปิดรับแล้ว")}
           {chip("level", "high_school", "สำหรับนักเรียนมัธยม")}{chip("level", "university", "สำหรับนักศึกษามหาวิทยาลัย")}</div>
       </div>

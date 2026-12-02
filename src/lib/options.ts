@@ -10,6 +10,12 @@ export const CAREERS = [
   "นักพัฒนาซอฟต์แวร์", "นักวิทยาศาสตร์ข้อมูล", "วิศวกร", "นักออกแบบ", "นักวิจัย", "ผู้ประกอบการ", "แพทย์และสาธารณสุข", "ครูและการศึกษา", "ยังไม่แน่ใจ",
 ];
 export const COMP_CATEGORIES = ["Data & AI", "Programming", "Innovation", "Academic", "Design", "Robotics", "Business", "Science", "Social Impact"];
+/** Thai display names for the built-in competition categories (stored values stay English, so URLs and filters keep working). */
+export const COMP_CATEGORY_TH: Record<string, string> = {
+  "Data & AI": "ข้อมูลและ AI", Programming: "เขียนโปรแกรม", Innovation: "นวัตกรรม", Academic: "วิชาการ", Design: "ออกแบบ",
+  Robotics: "หุ่นยนต์", Business: "ธุรกิจ", Science: "วิทยาศาสตร์", "Social Impact": "เพื่อสังคม",
+};
+export const categoryLabel = (c: string) => COMP_CATEGORY_TH[c] ?? c;
 export const CAMP_CATEGORIES = ["วิทยาศาสตร์", "คณิตศาสตร์", "คอมพิวเตอร์และ AI", "วิศวกรรมศาสตร์", "แพทย์และสุขภาพ", "สถาปัตย์และการออกแบบ", "ธุรกิจและเศรษฐศาสตร์", "ภาษาและมนุษยศาสตร์", "สังคมศาสตร์และกฎหมาย", "สิ่งแวดล้อม", "อื่น ๆ"];
 export const FORMAT_LABEL = { online: "ออนไลน์", onsite: "ออนไซต์", hybrid: "ไฮบริด" } as const;
 export const COMP_FORMAT_LABEL = { individual: "แข่งเดี่ยว", team: "แข่งเป็นทีม", either: "เดี่ยวหรือทีม" } as const;

@@ -9,9 +9,9 @@ export default function NotFound() {
       <div className="sc-card stack" style={{ maxWidth: 440, textAlign: "center", alignItems: "center" }} data-pop>
         <Wordmark size={18} />
         <h1 className="sc-h2" style={{ margin: 0 }}>ไม่พบหน้านี้</h1>
-        <p className="sc-secondary" style={{ margin: 0 }}>ลิงก์อาจไม่ถูกต้อง หรือข้อมูลนี้ไม่ได้เปิดให้คุณเห็น</p>
+        <p className="sc-secondary" style={{ margin: 0 }}>ลิงก์อาจพิมพ์ผิด หรือหน้านี้ถูกย้ายไปแล้ว ลองดูการแข่งขันที่เปิดรับอยู่ หรือกลับไปหน้าแรก</p>
         <div className="inline-form" style={{ justifyContent: "center" }}>
-          <Link href="/dashboard" className="sc-btn sc-btn--primary" style={{ textDecoration: "none" }}>ไปที่แดชบอร์ด</Link>
+          <Link href="/explore" className="sc-btn sc-btn--primary" style={{ textDecoration: "none" }}>ดูการแข่งขัน</Link>
           <Link href="/" className="sc-btn sc-btn--outline" style={{ textDecoration: "none" }}>หน้าแรก</Link>
         </div>
       </div>

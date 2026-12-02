@@ -21,6 +21,7 @@ import { BookmarkButton } from "@/components/competitions/bookmark-button";
 import { AiButton } from "@/components/ai/ai-button";
 import { AiBadge, AiDisclaimer } from "@/components/ai/ai-notice";
 import { explainCompetitionMatch } from "../actions";
+import { categoryLabel } from "@/lib/options";
 
 export const metadata: Metadata = { title: "รายละเอียดการแข่งขัน" };
 
@@ -43,7 +44,7 @@ export default async function CompetitionDetail({ params }: { params: Promise<{ 
 
   return (
     <Page>
-      <PageHeader eyebrow={c.category} title={c.title} description={c.organizer}
+      <PageHeader eyebrow={categoryLabel(c.category)} title={c.title} description={c.organizer}
         meta={<div className="row" style={{ marginTop: 4 }}><StatusBadge status={m.status} />{m.recommendation && <RecommendationLabel type={m.recommendation} />}{c.is_sample && <span className="sc-badge sc-badge--warning">ตัวอย่างสมมติ ไม่ใช่การแข่งขันจริง</span>}</div>}
         actions={<><BookmarkButton competitionId={c.id} saved={!!bm} size="md" /><LinkButton href={c.official_url} external iconRight={ExternalLink}>สมัครที่เว็บไซต์ทางการ</LinkButton></>} />
       <TwoCol side={320}>

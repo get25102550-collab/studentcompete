@@ -4,6 +4,7 @@ import { ArrowUp, BadgeCheck, CalendarClock, CalendarDays, Check, CircleCheckBig
 import { LEVELS, levelName, EVIDENCE_TYPES, type EvidenceType, type LevelState } from "@/lib/domain/levels";
 import type { RecommendationType } from "@/lib/domain/matching";
 import { Ico, StatusBadge, cx } from "./core";
+import { categoryLabel } from "@/lib/options";
 
 export function Bars({ level }: { level: LevelState }) {
   const n = typeof level === "number" ? level : 0;
@@ -90,7 +91,7 @@ export function PosterPlaceholder({ category }: { category?: string | null }) {
     <div className="sc-poster-ph" role="img" aria-label="ไม่มีโปสเตอร์ทางการ" style={{ justifyContent: "flex-end" }}>
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         <Ico icon={ImageOff} size={20} className="ph-icon" />
-        {category && <span className="sc-poster-ph__cat">{category}</span>}
+        {category && <span className="sc-poster-ph__cat">{categoryLabel(category)}</span>}
         <span className="sc-poster-ph__note">ไม่มีโปสเตอร์ทางการ</span>
         <span className="sc-poster-ph__mark" style={{ marginTop: 8, paddingTop: 12, borderTop: "1px solid rgba(255,255,255,.12)" }}>Student<span className="sc-wordmark__accent">Compete</span></span>
       </div>
@@ -114,7 +115,7 @@ export function CompetitionCard({ href, title, organizer, category, deadline, fo
       <div className="sc-comp__body">
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
           {recommendation && <RecommendationLabel type={recommendation} />}
-          {category && <span className="sc-badge sc-badge--outline">{category}</span>}
+          {category && <span className="sc-badge sc-badge--outline">{categoryLabel(category)}</span>}
           {sample && <span className="sc-badge sc-badge--warning sc-badge--sm">ตัวอย่างสมมติ</span>}
         </div>
         <div>

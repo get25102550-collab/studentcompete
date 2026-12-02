@@ -12,10 +12,10 @@ export default function SignUpPage() {
     <>
       <div className="stack-sm">
         <h1 className="sc-h1">สร้างบัญชี StudentCompete</h1>
-        <p className="sc-secondary" style={{ margin: 0 }}>มีบัญชีแล้ว? <Link href="/login">เข้าสู่ระบบ</Link></p>
+        <p className="sc-secondary" style={{ margin: 0 }}>ใช้งานฟรี และเราไม่ขายข้อมูลของคุณ · มีบัญชีแล้ว? <Link href="/login">เข้าสู่ระบบ</Link></p>
       </div>
       <ActionForm action={signUp} className="stack" refreshOnSuccess={false}>
-        <Field label="ชื่อ-นามสกุล (ภาษาไทย)" htmlFor="full_name" name="full_name" required>
+        <Field label="ชื่อ-นามสกุล (ภาษาไทย)" htmlFor="full_name" name="full_name" required hint="ใช้แสดงในโปรไฟล์และในทีม ให้เพื่อนร่วมทีมรู้ว่าคุณคือใคร">
           <TextInput id="full_name" name="full_name" autoComplete="name" icon={UserRound} maxLength={120} placeholder="สมชาย ใจดี" required />
         </Field>
         <Field label="ชื่อ-นามสกุล (ภาษาอังกฤษ)" htmlFor="full_name_en" name="full_name_en" required hint="ใช้สร้างลิงก์พอร์ตโฟลิโอของคุณ เช่น Somchai Jaidee จะได้ลิงก์ somchai-j">

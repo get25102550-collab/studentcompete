@@ -778,3 +778,50 @@ html:not([data-theme="dark"]) .sc-wordmark--light .sc-wordmark__accent { color: 
 @media (max-width: 767px) {
   .sc-topnav .sc-notif { position: fixed; top: calc(var(--layout-topnav-height) + 6px); left: 8px; right: 8px; width: auto; max-width: none; }
 }
+
+/* ---------- trust: real numbers, organizers, shared public header/footer ---------- */
+.lp-trust__icon { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--sc-green-50); color: var(--sc-green-700); }
+.lp-trust strong { color: var(--sc-navy-600); font-weight: 600; }
+.lp-avatars { display: flex; gap: 4px; }
+
+.lp-proof { background: #fff; border-bottom: 1px solid var(--color-border); padding: 28px 0; }
+.lp-proof__lbl { margin: 0 0 12px; text-align: center; font-size: 13px; font-weight: 600; color: var(--color-text-muted); }
+.lp-proof__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; }
+.lp-proof__list li { padding: 6px 14px; border: 1px solid var(--color-border); border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--sc-navy-600); background: var(--color-background); }
+.lp-proof__list .lp-proof__more { color: var(--color-text-muted); border-style: dashed; background: transparent; }
+.lp-proof__note { margin: 14px 0 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 6px; font-size: 13px; color: var(--color-text-secondary); text-align: center; }
+.lp-proof__note svg { color: var(--sc-green-700); }
+.lp-proof__note a { color: var(--sc-green-700); font-weight: 600; }
+
+.lp-comp--real { text-decoration: none; color: inherit; width: 100%; }
+.lp-comp--real:focus-visible { outline: 2px solid var(--sc-green-600); outline-offset: 2px; }
+.lp-comp__img { position: relative; aspect-ratio: 4/3; background: var(--color-surface-muted, #F0F3F5); overflow: hidden; }
+.lp-comp__img img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .3s; }
+.lp-comp--real:hover .lp-comp__img img { transform: scale(1.03); }
+.lp-comp__img .lp-poster { height: 100%; aspect-ratio: auto; }
+.lp-comp__img .lp-status { position: absolute; top: 10px; left: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.lp-comp--real h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.lp-footer__grid--4 { grid-template-columns: 2fr 1fr 1fr 1fr; }
+@media (max-width: 900px) { .lp-footer__grid--4 { grid-template-columns: 1fr 1fr; } .lp-footer__grid--4 > :first-child { grid-column: 1 / -1; } }
+.lp-footer a.lp-small { color: var(--sc-green-700); text-decoration: none; font-weight: 600; }
+.site-footer { margin-top: 48px; }
+
+.site-nav { display: flex; gap: 4px; margin-right: auto; margin-left: 24px; }
+.site-nav__link { padding: 8px 12px; border-radius: 6px; font-size: 14px; font-weight: 500; color: #43515B; text-decoration: none; }
+.site-nav__link:hover { color: var(--sc-navy-600); background: var(--sc-navy-50); }
+.site-nav__link.on { color: var(--sc-navy-600); font-weight: 600; background: var(--sc-navy-50); }
+
+.about-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.about-stats > div { padding: 16px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface, #fff); display: flex; flex-direction: column; gap: 2px; }
+.about-stats strong { font-size: 28px; line-height: 1.2; color: var(--sc-navy-600); }
+.about-stats .about-stats__date { font-size: 18px; line-height: 1.9; }
+.about-stats span { font-size: 13px; color: var(--color-text-secondary); }
+
+html[data-theme="dark"] .lp-proof { background: var(--color-surface); }
+html[data-theme="dark"] .lp-proof__list li { background: var(--color-surface-muted); color: var(--color-text-heading); }
+html[data-theme="dark"] .lp-trust strong,
+html[data-theme="dark"] .about-stats strong { color: var(--color-text-heading); }
+html[data-theme="dark"] .lp-trust__icon { background: var(--color-surface-muted); }
+html[data-theme="dark"] .site-nav__link { color: var(--color-text-secondary); }
+html[data-theme="dark"] .site-nav__link:hover, html[data-theme="dark"] .site-nav__link.on { color: var(--color-text-heading); background: var(--color-surface-muted); }
