@@ -23,9 +23,9 @@ const AUDIENCE = [
 const AUDIENCE_TH: Record<string, string> = Object.fromEntries(AUDIENCE.map((a) => [a.value, a.label]));
 const SCHEDULE: Record<EmailKind, string> = {
   announcement: "เมื่อแอดมินกดส่งจากหน้านี้",
-  daily_digest: "ทุกวัน 18:00 น. เฉพาะคนที่มีรายการใหม่ตรงความสนใจ",
+  daily_digest: "ทุกวัน 09:00 น. เฉพาะคนที่มีรายการใหม่ตรงความสนใจ",
   team_invitation: "ทันทีที่มีคนเชิญ · ทีมใหม่ที่หาสมาชิกรวมในสรุปรายวัน",
-  assessment_reminder: "ทุกวันอาทิตย์ 18:00 น.",
+  assessment_reminder: "ทุกวันอาทิตย์ 09:00 น.",
 };
 const PREF_COL: Record<EmailKind, "admin_news" | "daily_digest" | "team_updates" | "assessment_reminder"> = {
   announcement: "admin_news", daily_digest: "daily_digest", team_invitation: "team_updates", assessment_reminder: "assessment_reminder",

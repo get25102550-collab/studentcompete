@@ -15,7 +15,7 @@ function authorized(req: Request) {
 }
 
 /**
- * Daily email (Vercel Cron, 18:00 Asia/Bangkok): new competitions, camps and
+ * Daily email (Vercel Cron, 09:00 Asia/Bangkok): new competitions, camps and
  * recruiting teams that match each student's interests. Only students with
  * something new get an email; nothing is sent twice.
  */

@@ -9,7 +9,7 @@ export function EmailPrefFields({ prefs }: { prefs: EmailPrefValues }) {
       <Switch name="admin_news" defaultChecked={prefs.admin_news} label="ประกาศจากทีมงาน"
         description="ข่าวสำคัญ การเปลี่ยนแปลงของระบบ และกิจกรรมใหม่ ส่งเฉพาะเมื่อมีเรื่องแจ้ง" />
       <Switch name="daily_digest" defaultChecked={prefs.daily_digest} label="งานแข่งและค่ายใหม่ที่ตรงกับความสนใจ"
-        description="สรุปวันละไม่เกิน 1 ฉบับ ตอนเย็น เฉพาะวันที่มีรายการใหม่ที่ตรงกับความสนใจในโปรไฟล์" />
+        description="สรุปวันละไม่เกิน 1 ฉบับ ตอนเช้า เฉพาะวันที่มีรายการใหม่ที่ตรงกับความสนใจในโปรไฟล์" />
       <Switch name="team_updates" defaultChecked={prefs.team_updates} label="คำเชิญเข้าทีมและทีมที่หาสมาชิก"
         description="แจ้งทันทีเมื่อมีคนเชิญคุณเข้าทีม และรวมทีมใหม่ที่กำลังหาสมาชิกไว้ในสรุปรายวัน" />
       <Switch name="assessment_reminder" defaultChecked={prefs.assessment_reminder} label="ชวนทำแบบประเมินทักษะ"

@@ -96,9 +96,9 @@ Admin area: `/admin/questions` (admins, plus users listed in `public.question_re
 Four types, each switchable per student (Settings → อีเมลแจ้งเตือน, or the no-login link at the bottom of every email, plus RFC 8058 one-click unsubscribe):
 
 1. **Announcements** — admins write and send them in `/admin/email` (test-send to yourself first). Also added to in-app notifications.
-2. **Daily digest** — `/api/cron/email-daily`, 18:00 Bangkok. New competitions and camps (by `published_at`) matching the student's interests and eligibility (`src/lib/email/matching.ts`). Sent only when there is something new; each item at most once per student.
+2. **Daily digest** — `/api/cron/email-daily`, 09:00 Bangkok. New competitions and camps (by `published_at`) matching the student's interests and eligibility (`src/lib/email/matching.ts`). Sent only when there is something new; each item at most once per student.
 3. **Teams** — an invitation emails the invitee right away (`after()` in `inviteStudent`); new teams recruiting for a matching competition/skill go in the daily digest.
-4. **Assessment reminder** — `/api/cron/email-weekly`, Sundays 18:00 Bangkok, suggesting up to 3 related skills. Skipped for students who assessed something that week.
+4. **Assessment reminder** — `/api/cron/email-weekly`, Sundays 09:00 Bangkok, suggesting up to 3 related skills. Skipped for students who assessed something that week.
 
 Every send is logged in `email_log` (one "sent" row per user/kind/ref, so retried cron runs don't double-send).
 

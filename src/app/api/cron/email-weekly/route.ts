@@ -15,7 +15,7 @@ function authorized(req: Request) {
 }
 
 /**
- * Weekly email (Vercel Cron, Sunday 18:00 Asia/Bangkok) inviting students to
+ * Weekly email (Vercel Cron, Sunday 09:00 Asia/Bangkok) inviting students to
  * take an assessment, with up to three skills that fit their profile. Students
  * who assessed something in the past 7 days are skipped.
  */
