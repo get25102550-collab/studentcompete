@@ -174,7 +174,9 @@ async function LevelEstimateBox({ userId, skillId, skillName, educationLevel, ha
       ) : <p className="sc-body-sm" style={{ margin: 0, fontWeight: 600 }}>หลักฐานยังไม่พอให้ประมาณระดับ</p>}
       <p className="sc-body-sm" style={{ margin: 0 }}>{e.reasoning}</p>
       <p className="sc-body-sm" style={{ margin: 0 }}><strong>เพื่อยืนยันระดับ: </strong>{e.to_confirm}</p>
-      <p className="sc-body-sm" style={{ margin: 0, color: "var(--color-info-text)" }}>นี่เป็นการคาดการณ์ ยังไม่ใช่ระดับจริง ต้องทำแบบประเมิน{hasLevelTest ? " " : "หรือส่งงานปฏิบัติ "}เพื่อยืนยันระดับ และไม่ใช้ในการจับคู่การแข่งขันหรือทีม</p>
+      <p className="sc-body-sm" style={{ margin: 0, color: "var(--color-info-text)" }}>{hasLevelTest
+        ? "นี่เป็นการคาดการณ์ ยังไม่ใช่ระดับจริง ต้องทำแบบประเมินเพื่อยืนยันระดับ และไม่ใช้ในการจับคู่การแข่งขันหรือทีม"
+        : "นี่เป็นการคาดการณ์ ยังไม่ใช่ระดับจริง ต้องทำแบบประเมินหรือส่งงานปฏิบัติเพื่อยืนยันระดับ และไม่ใช้ในการจับคู่การแข่งขันหรือทีม"}</p>
       {hasLevelTest && <div><LinkButton href="/assessments" size="sm" icon={ClipboardCheck}>ทำแบบประเมินเพื่อยืนยัน</LinkButton></div>}
     </div>
   );

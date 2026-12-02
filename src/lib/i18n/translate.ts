@@ -8,10 +8,15 @@ import { EN_EXACT, EN_PATTERNS } from "./en";
 const TH = /[฀-๿]/;
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // A quoted hole (“{}” or "{}") holds a name — user or catalog content — that may stay as written.
+// So does {*}: a hole for data such as a competition title, organizer or venue.
+// {y} is a Buddhist-era year (2569), written in English as the common-era year (2026).
+const HOLE = /\{[*y]?\}/g;
 const COMPILED = EN_PATTERNS.map(([th, en]) => {
-  const seg = th.split("{}");
-  const quoted = seg.slice(0, -1).map((a, i) => /[“"]$/.test(a) && /^[”"]/.test(seg[i + 1]));
-  return { re: new RegExp("^" + seg.map(esc).join("(.+?)") + "$"), en, quoted };
+  const seg = th.split(HOLE);
+  const kind = [...th.matchAll(HOLE)].map((m) => m[0]);
+  const quoted = seg.slice(0, -1).map((a, i) => kind[i] === "{*}" || (/[“"]$/.test(a) && /^[”"]/.test(seg[i + 1])));
+  const re = new RegExp("^" + seg.map(esc).reduce((acc, part, i) => acc + (kind[i - 1] === "{y}" ? "(\\d{4})" : "(.+?)") + part) + "$");
+  return { re, en, quoted, year: kind.map((k) => k === "{y}") };
 });
 const extra = new Map<string, string>();
 
@@ -45,7 +50,7 @@ function one(s: string, depth = 0): string | null {
       const parts = m.slice(1).map((v, k) => (TH.test(v) ? (depth < 4 ? one(norm(v), depth + 1) : null) ?? (p.quoted[k] ? v : null) : v));
       if (parts.some((v) => v == null)) continue;
       let i = 0;
-      return p.en.replace(/\{\}/g, () => parts[i++] ?? "");
+      return p.en.replace(/\{\}/g, () => { const k = i++; const v = parts[k] ?? ""; return p.year[k] ? String(Number(v) - 543) : v; });
     }
   }
   if (depth < 4) {

@@ -17,6 +17,7 @@ export const COPY = {
   compEmpty: P("New competitions are being added. Check the full list in the meantime.", "กำลังเพิ่มการแข่งขันใหม่ ดูรายการทั้งหมดได้ที่หน้าการแข่งขัน"),
   ftExplore: P("Explore", "สำรวจ"), ftOpenComps: P("Open competitions", "การแข่งขันที่เปิดรับ"), ftCamps: P("Academic camps", "ค่ายวิชาการ"), ftAbout: P("About", "เกี่ยวกับ"),
   login: P("Log in", "เข้าสู่ระบบ"), start: P("Get started", "เริ่มต้นใช้งาน"), signup: P("Sign up", "สมัครสมาชิก"),
+  pageTitle: P("StudentCompete · Competitions and skill building for students", "StudentCompete · รวมงานแข่งขันและพัฒนาทักษะ สำหรับนักเรียน นักศึกษา"),
   heroCta: P("Get Started — It's Free", "เริ่มต้นใช้งานฟรี"), heroCta2: P("Explore the Platform", "สำรวจแพลตฟอร์ม"),
   tagline: P("Learn · Assess · Compete · Grow", "เรียนรู้ · ประเมิน · แข่งขัน · เติบโต"),
   heroH: P("Turn Your Potential into Proven Ability.", "เปลี่ยนศักยภาพ ให้เป็นความสามารถ\u200bที่พิสูจน์ได้"),
