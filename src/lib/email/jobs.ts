@@ -279,12 +279,14 @@ export async function notifySavedTeam(db: Db, teamId: string) {
 
   const ids = [...savers];
   const [{ data: leader }, { data: skills }, { data: levelRows }, { data: notified }] = await Promise.all([
-    db.from("profiles").select("full_name").eq("id", t.owner_id).maybeSingle(),
+    db.from("profiles").select("*").eq("id", t.owner_id).maybeSingle(),
     db.from("skills").select("id,name_th"),
     db.from("latest_skill_results").select("user_id,skill_id,level,status").in("user_id", ids),
     db.from("notifications").select("user_id").eq("kind", "saved_team").eq("link", `/teams/${t.id}`).in("user_id", ids),
   ]);
-  const leaderName = leader?.full_name?.trim() || "เพื่อนนักเรียน";
+  // Respect a nickname the leader chose to show instead of their real name (profiles.username, if present).
+  const nick = leader as { username?: string | null; show_username?: boolean | null } | null;
+  const leaderName = (nick?.show_username && nick.username?.trim()) || leader?.full_name?.trim() || "เพื่อนนักเรียน";
   const competition = t.competitions.title;
 
   // In-app notification for everyone who saved it (once per team).
