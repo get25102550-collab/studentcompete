@@ -3,6 +3,7 @@ import { FolderOpen, Search, Send, Sparkles, UserSearch } from "@/components/ui/
 import { requireOnboardedUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { getMyLevelMap } from "@/lib/data/skills";
+import { avatarUrls } from "@/lib/data/avatars";
 import { levelsFor, skillNameMap, TEAM_TABS, toPerson } from "@/lib/data/teams";
 import { matchTeammate } from "@/lib/domain/matching";
 import { EDU_LABEL, EXPERIENCE_LABEL, TEAM_PREF_LABEL, yearLabel } from "@/lib/options";
@@ -29,10 +30,11 @@ export default async function Teammates({ searchParams }: { searchParams: Promis
     supabase.from("teams").select("id,name,team_positions(id,title,is_open)").eq("owner_id", user.id),
   ]);
   const ids = (people ?? []).map((p) => p.id!).filter(Boolean);
-  const [levels, { data: portfolios }] = await Promise.all([
+  const [levels, { data: portfolios }, avatars] = await Promise.all([
     levelsFor(ids),
     // Only portfolios their owners made public appear in this view.
     ids.length ? supabase.from("public_portfolios").select("id,public_handle").in("id", ids) : Promise.resolve({ data: [] as { id: string | null; public_handle: string | null }[] }),
+    avatarUrls((people ?? []).map((p) => p.avatar_path)),
   ]);
   const handleOf = new Map((portfolios ?? []).filter((x) => x.id && x.public_handle).map((x) => [x.id!, x.public_handle!]));
   const me = toPerson(profile, myLevels);
@@ -66,7 +68,7 @@ export default async function Teammates({ searchParams }: { searchParams: Promis
             <Card key={p.id} as="article">
               <div className="stack-sm">
                 <div className="person-row">
-                  <Avatar name={p.full_name} size={44} />
+                  <Avatar name={p.full_name} src={p.avatar_path ? avatars.get(p.avatar_path) : null} size={44} />
                   <div style={{ minWidth: 0 }}>
                     <h3 className="sc-card__title" style={{ margin: 0 }}>{p.full_name}</h3>
                     <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>

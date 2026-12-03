@@ -4,6 +4,7 @@ import { Sidebar } from "@/components/shell/sidebar";
 import { TopBar } from "@/components/shell/topbar";
 import { signOut } from "@/app/(auth)/actions";
 import { getCatalog } from "@/lib/data/skills";
+import { avatarUrl } from "@/lib/data/avatars";
 import { getOptionLists } from "@/lib/catalog/options";
 import { ExtraTranslations } from "@/components/i18n/translator";
 import { markAllNotificationsRead, markTourSeen } from "./shared-actions";
@@ -11,12 +12,13 @@ import { markAllNotificationsRead, markTourSeen } from "./shared-actions";
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const { user, profile } = await requireOnboardedUser();
   const supabase = await createClient();
-  const [notifs, unread, invites, admin, catalog] = await Promise.all([
+  const [notifs, unread, invites, admin, catalog, avatar] = await Promise.all([
     supabase.from("notifications").select("id,title,body,link,read_at,created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(6),
     supabase.from("notifications").select("id", { count: "exact", head: true }).eq("user_id", user.id).is("read_at", null),
     supabase.from("team_invitations").select("id", { count: "exact", head: true }).eq("invitee_id", user.id).eq("status", "pending"),
     isAdmin(),
     getCatalog(),
+    avatarUrl(profile.avatar_path),
   ]);
   // Skill and domain names live in the database (admins can add skills): give the English translator their names.
   const names: Record<string, string> = {};
@@ -37,7 +39,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <div className="app-shell__side"><Sidebar counts={counts} admin={admin} /></div>
       <div className="app-shell__main">
         <div className="app-shell__top">
-          <TopBar name={profile.full_name ?? user.email ?? ""} email={user.email ?? ""} edu={profile.education_level}
+          <TopBar name={profile.full_name ?? user.email ?? ""} email={user.email ?? ""} edu={profile.education_level} avatar={avatar}
             notifications={notifs.data ?? []} unread={unread.count ?? 0} admin={admin} counts={counts}
             signOut={signOut} markAll={markAllNotificationsRead}
             userId={user.id} tourSeen={!!user.user_metadata?.onboarding_tour_seen_at} markTourSeen={markTourSeen} />
