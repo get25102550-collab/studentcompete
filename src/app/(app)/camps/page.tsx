@@ -7,6 +7,7 @@ import { LinkButton } from "@/components/ui/core";
 import { Page, PageHeader } from "@/components/ui/page";
 import { CampList, filterCamps, type CampSP } from "@/components/camps/camp-views";
 import { CampBookmarkButton } from "@/components/camps/camp-bookmark-button";
+import { ExploreBeacon } from "@/components/analytics/explore-beacon";
 
 export const metadata: Metadata = { title: "ค่ายวิชาการ" };
 
@@ -24,6 +25,7 @@ export default async function CampsPage({ searchParams }: { searchParams: Promis
   if (sp.saved === "1") items = items.filter((x) => saved.has(x.c.id));
   return (
     <Page>
+      <ExploreBeacon />
       <PageHeader title="ค่ายวิชาการ" description="ค่ายวิชาการสำหรับนักเรียนและนักศึกษา ข้อมูลมาจากผู้จัดอย่างเป็นทางการ ตรวจสอบรายละเอียดล่าสุดที่เว็บไซต์ผู้จัดก่อนสมัครเสมอ"
         actions={<><LinkButton href={sp.saved === "1" ? "/camps" : "/camps?saved=1"} icon={Bookmark} variant="outline">{sp.saved === "1" ? "ดูค่ายทั้งหมด" : `ค่ายที่บันทึกไว้${saved.size ? ` (${saved.size})` : ""}`}</LinkButton>
           <LinkButton href="/competitions" icon={Trophy} variant="ghost">ดูงานแข่งขัน</LinkButton></>} />

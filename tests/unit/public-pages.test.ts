@@ -33,3 +33,12 @@ describe("organizer strip", () => {
     expect(shortOrganizer("คณะรัฐศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย")).toBe("คณะรัฐศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย");
   });
 });
+
+describe("explore visit counter", () => {
+  it("lets anonymous visitors reach the tracking endpoint without a login redirect", async () => {
+    const { isPublic } = await import("@/lib/supabase/proxy");
+    expect(isPublic("/api/track/explore")).toBe(true);
+    expect(isPublic("/explore")).toBe(true);
+    expect(isPublic("/api/admin/anything")).toBe(false);
+  });
+});
