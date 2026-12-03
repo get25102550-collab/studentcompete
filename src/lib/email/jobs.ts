@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/env";
 import { todayISO } from "@/lib/format";
 import { isoWeek, matchCamps, matchCompetitions, matchTeams, suggestSkills, type DigestCamp, type DigestCompetition, type DigestProfile, type DigestTeam } from "./matching";
 import { announcementEmail, digestEmail, invitationEmail, reminderEmail, savedTeamEmail, teamReminderEmail, type EmailKind, type Rendered } from "./templates";
-import { planReminders, qualificationsFor, type SavedCompetition } from "./saved";
+import { planReminders, qualificationsFor, REMIND_EVERY_DAYS, type SavedCompetition } from "./saved";
 import { toLevelState, type LevelState } from "@/lib/domain/levels";
 import { sendEmail, sendMany, type Outgoing, type SendResult } from "./send";
 
@@ -222,7 +222,7 @@ export async function runWeeklyReminder(db: Db, now = new Date()) {
 }
 
 // ---------------------------------------------------------------------------
-// 5. "อย่าลืมตั้งทีม" for saved competitions (daily run)
+// 5. "ชวนตั้งทีม" for saved competitions (afternoon cron, every REMIND_EVERY_DAYS days)
 // ---------------------------------------------------------------------------
 export async function runSavedCompetitionReminders(db: Db, now = new Date()) {
   const today = todayISO();
@@ -230,10 +230,12 @@ export async function runSavedCompetitionReminders(db: Db, now = new Date()) {
   if (error) throw new Error(`competition_bookmarks: ${error.message}`);
   if (!bookmarks?.length) return { sent: 0, failed: 0, skipped: 0 };
   const compIds = [...new Set(bookmarks.map((b) => b.competition_id))];
+  // A little under the full interval, so a run that starts a few minutes early still counts.
+  const recentSince = new Date(now.getTime() - (REMIND_EVERY_DAYS * 24 - 3) * 3_600_000).toISOString();
   const [{ data: comps }, { data: teams }, { data: logRows }] = await Promise.all([
     db.from("competitions").select("id,title,deadline").in("id", compIds).eq("is_published", true),
     db.from("teams").select("competition_id,owner_id,is_recruiting,capacity,team_members(user_id)").in("competition_id", compIds),
-    db.from("email_log").select("user_id,ref").eq("kind", "team_reminder").eq("status", "sent"),
+    db.from("email_log").select("user_id").eq("kind", "team_reminder").eq("status", "sent").gte("created_at", recentSince),
   ]);
   const competitions = new Map<string, SavedCompetition>((comps ?? []).map((c) => [c.id, c]));
   const inTeam = new Set<string>(), openTeams = new Map<string, number>();
@@ -245,16 +247,16 @@ export async function runSavedCompetitionReminders(db: Db, now = new Date()) {
   }
   const plan = planReminders({
     bookmarks, competitions, inTeam, openTeams, today,
-    sent: new Set((logRows ?? []).map((r) => `${r.user_id}:${r.ref}`)),
+    recentlySent: new Set((logRows ?? []).map((r) => r.user_id).filter((u): u is string => !!u)),
     savedBefore: new Date(now.getTime() - 12 * 3_600_000).toISOString(),
   });
   if (!plan.size) return { sent: 0, failed: 0, skipped: 0 };
 
   const recipients = (await loadRecipients(db)).filter((r) => r.prefs.saved_competitions !== false && plan.has(r.id));
-  const msgs = recipients.map((r) => ({ r, items: plan.get(r.id)!, msg: outgoing(r, "team_reminder", teamReminderEmail({ ...common(r, "team_reminder"), items: plan.get(r.id)! })) }));
-  const results = await sendMany(msgs.map((m) => m.msg));
-  // One log row per competition, so each reminder goes out at most once.
-  await log(db, msgs.flatMap((m, i) => m.items.map((it) => ({ user_id: m.r.id, kind: "team_reminder", ref: it.ref, r: results[i] }))));
+  const msgs = recipients.map((r) => outgoing(r, "team_reminder", teamReminderEmail({ ...common(r, "team_reminder"), items: plan.get(r.id)! })));
+  const results = await sendMany(msgs);
+  // One row per email; ref = the day, so a retried run never sends twice.
+  await log(db, recipients.map((r, i) => ({ user_id: r.id, kind: "team_reminder", ref: today, r: results[i] })));
   const sent = results.filter((r) => r.ok).length, failed = results.filter((r) => !r.ok && !("skipped" in r && r.skipped)).length;
   return { sent, failed, skipped: results.length - sent - failed };
 }

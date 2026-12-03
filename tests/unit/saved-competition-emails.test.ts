@@ -14,7 +14,7 @@ const comps = new Map<string, SavedCompetition>([
 ]);
 const bm = (competition_id: string, user_id = "u1", created_at = "2026-12-01T00:00:00Z"): Bookmark => ({ user_id, competition_id, created_at });
 const plan = (o: Partial<Parameters<typeof planReminders>[0]> = {}) => planReminders({
-  bookmarks: [], competitions: comps, inTeam: new Set(), sent: new Set(), openTeams: new Map(), today, savedBefore, ...o,
+  bookmarks: [], competitions: comps, inTeam: new Set(), recentlySent: new Set(), openTeams: new Map(), today, savedBefore, ...o,
 });
 
 describe("saved competition reminders", () => {
@@ -23,33 +23,34 @@ describe("saved competition reminders", () => {
     expect(daysUntil(today, today)).toBe(0);
   });
 
-  it("reminds once about a saved competition with no team, closest deadline first", () => {
+  it("invites a student about every open saved competition with no team, closest deadline first", () => {
     const p = plan({ bookmarks: [bm("open"), bm("far"), bm("soon")], openTeams: new Map([["far", 2]]) });
     const items = p.get("u1")!;
     expect(items.map((i) => i.id)).toEqual(["soon", "far", "open"]);
-    expect(items[0]).toMatchObject({ final: true, ref: "soon:final" });
-    expect(items[1]).toMatchObject({ final: false, ref: "far", openTeams: 2 });
+    expect(items[0]).toMatchObject({ final: true });
+    expect(items[1]).toMatchObject({ final: false, openTeams: 2 });
   });
 
-  it("skips closed competitions, students already in a team, and reminders already sent", () => {
-    const p = plan({
-      bookmarks: [bm("past"), bm("far"), bm("soon"), bm("open", "u2")],
-      inTeam: new Set(["u1:far"]), sent: new Set(["u1:soon:final", "u2:open"]),
-    });
+  it("skips closed competitions and students already in a team", () => {
+    const p = plan({ bookmarks: [bm("past"), bm("far")], inTeam: new Set(["u1:far"]) });
     expect(p.size).toBe(0);
   });
 
-  it("waits a day after saving for the first nudge, but not for the last call", () => {
-    const fresh = "2026-12-03T01:00:00Z";
-    const p = plan({ bookmarks: [bm("far", "u1", fresh), bm("soon", "u1", fresh)] });
-    expect(p.get("u1")!.map((i) => i.id)).toEqual(["soon"]);
+  it("waits for the interval: nothing for a student emailed in the last 10 days", () => {
+    const p = plan({ bookmarks: [bm("far"), bm("open", "u2")], recentlySent: new Set(["u1"]) });
+    expect([...p.keys()]).toEqual(["u2"]);
   });
 
-  it("sends the last call even after the first reminder went out", () => {
-    const p = plan({ bookmarks: [bm("soon")], sent: new Set(["u1:soon"]) });
-    expect(p.get("u1")![0].ref).toBe("soon:final");
+  it("keeps inviting on later runs while the student still has no team", () => {
+    // no "already sent" memory per competition: the same competition comes back after the interval
+    expect(plan({ bookmarks: [bm("far")] }).get("u1")!.map((i) => i.id)).toEqual(["far"]);
+  });
+
+  it("leaves a just-saved competition for the next run", () => {
+    expect(plan({ bookmarks: [bm("far", "u1", "2026-12-03T01:00:00Z")] }).size).toBe(0);
   });
 });
+
 
 describe("team qualifications", () => {
   const names = new Map([[1, "Python"], [2, "การออกแบบ UX/UI"]]);
@@ -89,16 +90,16 @@ describe("saved competition emails", () => {
 
   it("reminder subject names the competition, and flags the last call", () => {
     const one = teamReminderEmail({ ...c, items: [{ id: "a", title: "Hack", deadline: "2026-12-08", final: true, openTeams: 0 }] });
-    expect(one.subject).toBe("ใกล้ปิดรับแล้ว · อย่าลืมตั้งทีมสำหรับ “Hack”");
+    expect(one.subject).toBe("ใกล้ปิดรับแล้ว · มาหาเพื่อนร่วมทีมสำหรับ “Hack” กัน");
     expect(one.html).toContain("/teams/new?competition=a");
     const two = teamReminderEmail({ ...c, items: [{ id: "a", title: "A", deadline: null, final: false, openTeams: 3 }, { id: "b", title: "B", deadline: null, final: false, openTeams: 0 }] });
     expect(two.subject).toContain("2 งานแข่ง");
-    expect(two.html).toContain("มี 3 ทีมกำลังหาสมาชิก");
+    expect(two.html).toContain("มี 3 ทีมกำลังรอสมาชิกอย่างคุณอยู่");
   });
 
   it("has previews for the admin page", () => {
     const s = sampleEmails("https://x.test");
-    expect(s.team_reminder.html).toContain("อย่าลืมตั้งทีม");
+    expect(s.team_reminder.html).toContain("มาหาเพื่อนร่วมทีม");
     expect(s.saved_team.html).toContain("คุณสมบัติที่หัวหน้าทีมต้องการ");
   });
 });
