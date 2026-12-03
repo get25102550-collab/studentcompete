@@ -934,10 +934,10 @@ Insert: { "created_at"?: string,"en": string,"hash": string,"model": string,"th"
 Update: { "created_at"?: string,"en"?: string,"hash"?: string,"model"?: string,"th"?: string };
 Relationships: [];
                 },"email_preferences": {
-Row: { "admin_news": boolean,"assessment_reminder": boolean,"daily_digest": boolean,"team_updates": boolean,"unsubscribe_token": string,"updated_at": string,"user_id": string };
+Row: { "admin_news": boolean,"assessment_reminder": boolean,"daily_digest": boolean,"saved_competitions": boolean,"team_updates": boolean,"unsubscribe_token": string,"updated_at": string,"user_id": string };
 ComputedFields: never;
-Insert: { "admin_news"?: boolean,"assessment_reminder"?: boolean,"daily_digest"?: boolean,"team_updates"?: boolean,"unsubscribe_token"?: string,"updated_at"?: string,"user_id": string };
-Update: { "admin_news"?: boolean,"assessment_reminder"?: boolean,"daily_digest"?: boolean,"team_updates"?: boolean,"unsubscribe_token"?: string,"updated_at"?: string,"user_id"?: string };
+Insert: { "admin_news"?: boolean,"assessment_reminder"?: boolean,"daily_digest"?: boolean,"saved_competitions"?: boolean,"team_updates"?: boolean,"unsubscribe_token"?: string,"updated_at"?: string,"user_id": string };
+Update: { "admin_news"?: boolean,"assessment_reminder"?: boolean,"daily_digest"?: boolean,"saved_competitions"?: boolean,"team_updates"?: boolean,"unsubscribe_token"?: string,"updated_at"?: string,"user_id"?: string };
 Relationships: [];
                 },"email_announcements": {
 Row: { "audience": string,"body": string,"created_at": string,"created_by": string | null,"failed_count": number,"finished_at": string | null,"id": string,"link_label": string | null,"link_url": string | null,"recipient_count": number,"sent_count": number,"status": string,"subject": string };
@@ -1255,14 +1255,14 @@ isOneToOne: true
                   ]
                 },"teams": {
                   Row: {
-                    "capacity": number,"competition_id": string | null,"created_at": string,"description": string | null,"id": string,"is_recruiting": boolean,"name": string,"owner_id": string,"updated_at": string
+                    "capacity": number,"competition_id": string | null,"created_at": string,"description": string | null,"id": string,"is_recruiting": boolean,"name": string,"owner_id": string,"requirements": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "capacity"?: number,"competition_id"?: string | null,"created_at"?: string,"description"?: string | null,"id"?: string,"is_recruiting"?: boolean,"name": string,"owner_id": string,"updated_at"?: string
+                    "capacity"?: number,"competition_id"?: string | null,"created_at"?: string,"description"?: string | null,"id"?: string,"is_recruiting"?: boolean,"name": string,"owner_id": string,"requirements"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "capacity"?: number,"competition_id"?: string | null,"created_at"?: string,"description"?: string | null,"id"?: string,"is_recruiting"?: boolean,"name"?: string,"owner_id"?: string,"updated_at"?: string
+                    "capacity"?: number,"competition_id"?: string | null,"created_at"?: string,"description"?: string | null,"id"?: string,"is_recruiting"?: boolean,"name"?: string,"owner_id"?: string,"requirements"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {

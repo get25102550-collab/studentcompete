@@ -352,7 +352,6 @@ export const EXTRA_EXACT: Record<string, string> = {
   "ส่งประกาศถึงนักเรียน ดูตัวอย่างอีเมลอัตโนมัติ และสถิติการส่ง": "Send announcements to students, preview the automatic emails and see sending stats",
   "ส่งแล้ว": "Sent",
   "หัวข้ออีเมล": "Email subject",
-  "อีเมล 4 ประเภท": "4 email types",
   "อีเมลแจ้งเตือน": "Email notifications",
   "บันทึกการตั้งค่าอีเมลแล้ว": "Email settings saved",
   "ยังบันทึกการตั้งค่าอีเมลไม่ได้ กรุณาลองใหม่ภายหลัง": "Could not save email settings yet. Please try again later",
@@ -408,6 +407,16 @@ export const EXTRA_EXACT: Record<string, string> = {
   "สัปดาห์ละไม่เกิน 1 ฉบับ ไม่ส่งถ้าสัปดาห์นั้นคุณทำแบบประเมินไปแล้ว": "At most once a week, skipped if you already took an assessment that week",
   "สรุปงานแข่งและค่ายใหม่รายวัน": "Daily summary of new competitions and camps",
   "ชวนทำแบบประเมินรายสัปดาห์": "Weekly assessment reminder",
+  "คุณสมบัติสมาชิกที่ต้องการ": "Member requirements",
+  "เช่น ชั้นปี ทักษะ เวลาที่ว่าง หรือประสบการณ์ ถ้าเลือกการแข่งขัน ระบบจะส่งคุณสมบัตินี้ไปพร้อมอีเมลแจ้งนักเรียนที่บันทึกงานนั้นไว้": "e.g. year, skills, availability or experience. If you pick a competition, these requirements are emailed to students who saved it",
+  "คุณสมบัติที่หัวหน้าทีมต้องการ": "What the team lead is looking for",
+  "อ่านก่อนส่งคำขอเข้าร่วม": "Read before asking to join",
+  "งานแข่งที่บันทึกไว้": "Saved competitions",
+  "เตือนให้ตั้งทีมถ้ายังไม่มีทีม (ไม่เกิน 2 ครั้งต่องาน) และแจ้งทันทีเมื่อมีคนตั้งทีมสำหรับงานนั้น พร้อมคุณสมบัติที่หัวหน้าทีมต้องการ": "A reminder to form a team if you have none (at most twice per competition), and an alert as soon as someone creates a team for it, with the team lead's requirements",
+  "เตือนตั้งทีมสำหรับงานแข่งที่บันทึกไว้": "Team reminders for saved competitions",
+  "ทีมใหม่ในงานแข่งที่บันทึกไว้": "New teams for saved competitions",
+  "ทุกวัน 09:00 น. เฉพาะคนที่บันทึกงานแข่งแต่ยังไม่มีทีม (ไม่เกิน 2 ครั้งต่องาน)": "Daily at 9 AM, only for students who saved a competition but have no team (at most twice per competition)",
+  "ทันทีที่มีคนตั้งทีมสำหรับงานที่บันทึกไว้ · ส่งซ้ำที่พลาดตอน 09:00 น.": "As soon as someone creates a team for a saved competition · missed ones retried at 9 AM",
 };
 
 export const EXTRA_PATTERNS: [string, string][] = [
@@ -554,4 +563,5 @@ export const EXTRA_PATTERNS: [string, string][] = [
   ["ส่ง 7 วัน {}", "Sent in 7 days: {}"],
   ["ส่งไปที่ {*} · อีเมลยืนยันการสมัครและรีเซ็ตรหัสผ่านจะส่งเสมอ", "Sent to {} · sign-up confirmation and password reset emails are always sent"],
   ["เลิกรับ “{}”?", "Unsubscribe from “{}”?"],
+  ["อีเมล {*} ประเภท", "{} email types"],
 ];

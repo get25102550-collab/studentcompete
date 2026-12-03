@@ -1,8 +1,8 @@
 import { Switch } from "@/components/ui/forms";
 
-export type EmailPrefValues = { admin_news: boolean; daily_digest: boolean; team_updates: boolean; assessment_reminder: boolean };
+export type EmailPrefValues = { admin_news: boolean; daily_digest: boolean; team_updates: boolean; assessment_reminder: boolean; saved_competitions?: boolean };
 
-/** The four email switches, shared by Settings and the no-login preferences page. */
+/** The email switches, shared by Settings and the no-login preferences page. */
 export function EmailPrefFields({ prefs }: { prefs: EmailPrefValues }) {
   return (
     <>
@@ -12,6 +12,8 @@ export function EmailPrefFields({ prefs }: { prefs: EmailPrefValues }) {
         description="สรุปวันละไม่เกิน 1 ฉบับ ตอนเช้า เฉพาะวันที่มีรายการใหม่ที่ตรงกับความสนใจในโปรไฟล์" />
       <Switch name="team_updates" defaultChecked={prefs.team_updates} label="คำเชิญเข้าทีมและทีมที่หาสมาชิก"
         description="แจ้งทันทีเมื่อมีคนเชิญคุณเข้าทีม และรวมทีมใหม่ที่กำลังหาสมาชิกไว้ในสรุปรายวัน" />
+      <Switch name="saved_competitions" defaultChecked={prefs.saved_competitions ?? true} label="งานแข่งที่บันทึกไว้"
+        description="เตือนให้ตั้งทีมถ้ายังไม่มีทีม (ไม่เกิน 2 ครั้งต่องาน) และแจ้งทันทีเมื่อมีคนตั้งทีมสำหรับงานนั้น พร้อมคุณสมบัติที่หัวหน้าทีมต้องการ" />
       <Switch name="assessment_reminder" defaultChecked={prefs.assessment_reminder} label="ชวนทำแบบประเมินทักษะ"
         description="สัปดาห์ละไม่เกิน 1 ฉบับ ไม่ส่งถ้าสัปดาห์นั้นคุณทำแบบประเมินไปแล้ว" />
     </>

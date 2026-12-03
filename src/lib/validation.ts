@@ -173,6 +173,7 @@ export const campSchema = z
 export const teamSchema = z.object({
   name: z.string().trim().min(2, "ชื่อทีมอย่างน้อย 2 ตัวอักษร").max(80),
   description: optionalText(1000),
+  requirements: optionalText(1000),
   competition_id: z
     .string()
     .transform((v) => (v === "" ? null : v))

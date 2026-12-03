@@ -2,7 +2,7 @@
 import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { sendInvitationEmail } from "@/lib/email/jobs";
+import { notifySavedTeam, sendInvitationEmail } from "@/lib/email/jobs";
 import { emailConfigured } from "@/lib/email/send";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
@@ -18,26 +18,37 @@ const nil = (v: string) => (v === "" ? null : v);
 const ok = (message: string, ...paths: string[]): ActionState => { paths.forEach((p) => revalidatePath(p)); return { ok: true, message }; };
 
 // ---------------- Teams ----------------
+/** After the response: tell students who saved the team's competition (email + in-app). */
+function notifySaversLater(teamId: string) {
+  after(async () => {
+    try { await notifySavedTeam(createAdminClient(), teamId); }
+    catch (e) { console.error("[saved team email]", (e as Error).message); }
+  });
+}
+
 export async function createTeam(_: ActionState, fd: FormData): Promise<ActionState> {
   const { user } = await requireOnboardedUser();
-  const parsed = teamSchema.safeParse({ name: str(fd, "name"), description: str(fd, "description"), competition_id: str(fd, "competition_id"), capacity: str(fd, "capacity"), is_recruiting: bool(fd, "is_recruiting") });
+  const parsed = teamSchema.safeParse({ name: str(fd, "name"), description: str(fd, "description"), requirements: str(fd, "requirements"), competition_id: str(fd, "competition_id"), capacity: str(fd, "capacity"), is_recruiting: bool(fd, "is_recruiting") });
   if (!parsed.success) return { fieldErrors: fieldErrorsFrom(parsed.error) };
   const supabase = await createClient();
   const { data, error } = await supabase.from("teams").insert({ ...parsed.data, competition_id: parsed.data.competition_id ?? null, owner_id: user.id }).select("id").single();
   if (error || !data) return { error: friendlyDbError(error) };
+  if (parsed.data.competition_id && parsed.data.is_recruiting) notifySaversLater(data.id);
   redirect(`/teams/${data.id}/manage?created=1`);
 }
 
 export async function updateTeam(_: ActionState, fd: FormData): Promise<ActionState> {
   await requireOnboardedUser();
   const id = str(fd, "team_id");
-  const parsed = teamSchema.safeParse({ name: str(fd, "name"), description: str(fd, "description"), competition_id: str(fd, "competition_id"), capacity: str(fd, "capacity"), is_recruiting: bool(fd, "is_recruiting") });
+  const parsed = teamSchema.safeParse({ name: str(fd, "name"), description: str(fd, "description"), requirements: str(fd, "requirements"), competition_id: str(fd, "competition_id"), capacity: str(fd, "capacity"), is_recruiting: bool(fd, "is_recruiting") });
   if (!parsed.success) return { fieldErrors: fieldErrorsFrom(parsed.error) };
   const supabase = await createClient();
   // RLS: only the owner can update. Check that a row was actually changed.
   const { data, error } = await supabase.from("teams").update({ ...parsed.data, competition_id: parsed.data.competition_id ?? null }).eq("id", id).select("id");
   if (error) return { error: friendlyDbError(error) };
   if (!data?.length) return { error: "คุณไม่มีสิทธิ์แก้ไขทีมนี้" };
+  // Picking a competition later (or reopening) also tells students who saved it; each student hears about a team once.
+  if (parsed.data.competition_id && parsed.data.is_recruiting) notifySaversLater(id);
   return ok("บันทึกข้อมูลทีมแล้ว", `/teams/${id}`, `/teams/${id}/manage`);
 }
 
