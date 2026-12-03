@@ -5,6 +5,7 @@
  */
 import {
   ArrowRight as ArrowRightIcon,
+  AtSign as AtSignIcon,
   RefreshCw as RefreshCwIcon,
   Link2 as Link2Icon,
   Languages as LanguagesIcon,
@@ -74,6 +75,7 @@ import {
 } from "lucide-react";
 
 export const ArrowRight = ArrowRightIcon;
+export const AtSign = AtSignIcon;
 export const Award = AwardIcon;
 export const Bell = BellIcon;
 export const BellOff = BellOffIcon;

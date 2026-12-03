@@ -30,6 +30,18 @@ export function isNameConflict(err: { message?: string; code?: string } | null |
   return err?.code === "23505" && /profiles_full_name_unique/.test(err.message ?? "");
 }
 
+export const USERNAME_IN_USE = "ชื่อผู้ใช้นี้มีคนใช้แล้ว ลองชื่ออื่น";
+
+export function isUsernameConflict(err: { message?: string; code?: string } | null | undefined) {
+  return err?.code === "23505" && /profiles_username_unique/.test(err.message ?? "");
+}
+
+/** The name other students see: the username when the person chose to show it. */
+export function displayName(p: { full_name?: string | null; username?: string | null; show_username?: boolean | null } | null | undefined) {
+  if (!p) return null;
+  return p.show_username && p.username ? p.username : p.full_name ?? null;
+}
+
 /** Map Postgres/PostgREST errors to safe, user-facing Thai messages. */
 export function friendlyDbError(err: { message?: string; code?: string } | null | undefined): string {
   if (!err) return "เกิดข้อผิดพลาด กรุณาลองอีกครั้ง";

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { GraduationCap, School, Shuffle, Trash2, Upload, UserRound, Users } from "@/components/ui/icons";
+import { AtSign, GraduationCap, School, Shuffle, Trash2, Upload, UserRound, Users } from "@/components/ui/icons";
 import { requireOnboardedUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { INTERESTS } from "@/lib/options";
 import { getOptionLists } from "@/lib/catalog/options";
 import { Avatar, Card } from "@/components/ui/core";
-import { ActionForm, FileInput, CardChoice, ChipGroup, ConfirmSubmit, Field, FormMessage, SubmitButton, TextInput, Textarea } from "@/components/ui/forms";
+import { ActionForm, FileInput, CardChoice, ChipGroup, ConfirmSubmit, Field, FormMessage, SubmitButton, Switch, TextInput, Textarea } from "@/components/ui/forms";
 import { Page, PageHeader, TwoCol } from "@/components/ui/page";
 import { InstitutionPicker } from "@/components/onboarding/institution-picker";
 import { YearSelect } from "@/components/onboarding/year-select";
@@ -28,6 +28,11 @@ export default async function ProfilePage() {
             <Field label="ชื่อ-นามสกุล (ภาษาอังกฤษ)" name="full_name_en" required hint={p.public_handle ? `ลิงก์พอร์ตโฟลิโอของคุณคือ /p/${p.public_handle} และจะไม่เปลี่ยนตามชื่อ` : "ใช้สร้างลิงก์พอร์ตโฟลิโอของคุณ เช่น Somchai Jaidee จะได้ลิงก์ somchai-j"}>
               <TextInput name="full_name_en" defaultValue={p.full_name_en ?? ""} lang="en" maxLength={120} placeholder="Somchai Jaidee" />
             </Field>
+            <Field label="ชื่อผู้ใช้ (ชื่อเล่น)" name="username" optional hint="3–30 ตัวอักษร ใช้ภาษาไทย อังกฤษ ตัวเลข และ _ . - ได้ ห้ามซ้ำกับคนอื่น">
+              <TextInput name="username" defaultValue={p.username ?? ""} icon={AtSign} maxLength={30} placeholder="เช่น mintkung" autoComplete="off" />
+            </Field>
+            <Switch name="show_username" defaultChecked={!!p.show_username} label="แสดงชื่อผู้ใช้แทนชื่อจริง"
+              description="เพื่อนร่วมทีม หน้าหาเพื่อนร่วมทีม การแจ้งเตือน และพอร์ตโฟลิโอสาธารณะจะเห็นชื่อผู้ใช้ของคุณ ไม่เห็นชื่อ-นามสกุลจริง" />
             <Field label="ระดับการศึกษา" name="education_level" required>
               <CardChoice name="education_level" defaultValue={p.education_level ?? undefined} options={[
                 { value: "high_school", title: "นักเรียนมัธยม", icon: School }, { value: "university", title: "นักศึกษามหาวิทยาลัย", icon: GraduationCap },
