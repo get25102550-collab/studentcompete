@@ -23,7 +23,7 @@ export const KIND_LABEL: Record<EmailKind, string> = {
   daily_digest: "สรุปงานแข่งและค่ายใหม่รายวัน",
   team_invitation: "คำเชิญเข้าทีมและทีมที่หาสมาชิก",
   assessment_reminder: "ชวนทำแบบประเมินรายสัปดาห์",
-  team_reminder: "เตือนตั้งทีมสำหรับงานแข่งที่บันทึกไว้",
+  team_reminder: "ชวนตั้งทีมสำหรับงานแข่งที่บันทึกไว้",
   saved_team: "ทีมใหม่ในงานแข่งที่บันทึกไว้",
 };
 
@@ -185,7 +185,7 @@ export function reminderEmail(c: Common & { skills: { id: number; name: string; 
 }
 
 // ---------------------------------------------------------------------------
-// 5. Saved competition, no team yet: "อย่าลืมตั้งทีม" (daily run, grouped)
+// 5. Saved competition, no team yet: an invitation to form or join a team (afternoon, every ~10 days)
 // ---------------------------------------------------------------------------
 export type ReminderItem = {
   id: string; title: string; deadline: string | null;
@@ -199,24 +199,24 @@ export function teamReminderEmail(c: Common & { items: ReminderItem[] }): Render
   const first = c.items[0];
   const urgent = c.items.some((i) => i.final);
   const subject = c.items.length === 1
-    ? `${urgent ? "ใกล้ปิดรับแล้ว · " : ""}อย่าลืมตั้งทีมสำหรับ “${first.title}”`
-    : `${urgent ? "ใกล้ปิดรับแล้ว · " : ""}อย่าลืมตั้งทีมสำหรับ ${c.items.length} งานแข่งที่คุณบันทึกไว้`;
+    ? `${urgent ? "ใกล้ปิดรับแล้ว · " : ""}มาหาเพื่อนร่วมทีมสำหรับ “${first.title}” กัน`
+    : `${urgent ? "ใกล้ปิดรับแล้ว · " : ""}มาหาเพื่อนร่วมทีมสำหรับ ${c.items.length} งานแข่งที่คุณสนใจกัน`;
   const deadline = (d: string | null) => (d ? `ปิดรับ ${thDate(d)}` : "ไม่ระบุวันปิดรับ");
-  const teamsLine = (n: number) => (n ? `มี ${n} ทีมกำลังหาสมาชิก` : "ยังไม่มีใครตั้งทีม เป็นคนแรกได้เลย");
+  const teamsLine = (n: number) => (n ? `มี ${n} ทีมกำลังรอสมาชิกอย่างคุณอยู่` : "ยังไม่มีใครตั้งทีม มาเป็นคนแรกที่ชวนเพื่อนกันเถอะ");
   const rows = c.items.map((i) => `<tr><td style="padding:12px 0;border-top:1px solid ${C.line};">
 <a href="${esc(`${c.siteUrl}/competitions/${i.id}`)}" style="font-size:15px;font-weight:600;color:${C.night};text-decoration:none;">${esc(i.title)}</a>
-<div style="font-size:13px;line-height:1.6;color:${i.final ? "#B4441C" : C.muted};margin-top:2px;">${esc(deadline(i.deadline))}${i.final ? " · เหลือไม่ถึง 7 วัน" : ""}</div>
+<div style="font-size:13px;line-height:1.6;color:${i.final ? "#B4441C" : C.muted};margin-top:2px;">${esc(deadline(i.deadline))}${i.final ? " · เหลือไม่ถึง 7 วันแล้ว" : ""}</div>
 <div style="font-size:13px;line-height:1.6;margin-top:6px;"><a href="${esc(`${c.siteUrl}/teams?competition=${i.id}`)}" style="color:${C.pine};font-weight:600;">${esc(teamsLine(i.openTeams))} →</a></div>
 </td></tr>`).join("");
-  const intro = "คุณบันทึกงานแข่งเหล่านี้ไว้ แต่ยังไม่มีทีม งานแข่งส่วนใหญ่ต้องสมัครเป็นทีม ลองตั้งทีมของคุณเอง หรือขอเข้าร่วมทีมที่กำลังหาสมาชิกอยู่";
+  const intro = "งานแข่งที่คุณบันทึกไว้ยังเปิดรับอยู่นะ การมีเพื่อนร่วมทีมที่เก่งกันคนละด้านช่วยให้ไปได้ไกลขึ้นเยอะ ลองตั้งทีมของคุณเองแล้วชวนเพื่อน ๆ มาแข่งด้วยกัน หรือแวะดูทีมที่กำลังหาสมาชิกอยู่ก็ได้";
   const content = hello(c.name) + `<p style="margin:0 0 6px;font-size:15px;line-height:1.75;color:${C.body};">${esc(intro)}</p>`
-    + section(c.items.length === 1 ? "งานแข่งที่คุณบันทึกไว้" : `งานแข่งที่คุณบันทึกไว้ (${c.items.length})`, rows)
-    + `<div style="height:12px"></div>` + button(`${c.siteUrl}/teams/new${c.items.length === 1 ? `?competition=${first.id}` : ""}`, "ตั้งทีมใหม่")
-    + `<p style="margin:12px 0 0;font-size:13px;line-height:1.7;color:${C.muted};">เมื่อมีคนตั้งทีมสำหรับงานที่คุณบันทึกไว้ เราจะแจ้งให้ทราบทางอีเมล</p>`;
+    + section(c.items.length === 1 ? "งานแข่งที่คุณสนใจ" : `งานแข่งที่คุณสนใจ (${c.items.length})`, rows)
+    + `<div style="height:12px"></div>` + button(`${c.siteUrl}/teams/new${c.items.length === 1 ? `?competition=${first.id}` : ""}`, "ตั้งทีมและชวนเพื่อน")
+    + `<p style="margin:12px 0 0;font-size:13px;line-height:1.7;color:${C.muted};">ถ้ามีคนตั้งทีมสำหรับงานที่คุณบันทึกไว้ เราจะรีบบอกคุณทันที ขอให้สนุกกับการแข่งขันนะ!</p>`;
   return {
     subject,
-    html: layout({ title: subject, preheader: intro, content, reason: `คุณได้รับอีเมลนี้เพราะบันทึกงานแข่งไว้และเปิดรับ “${KIND_LABEL.team_reminder}” (เตือนไม่เกิน 2 ครั้งต่องาน)`, prefsUrl: c.prefsUrl, unsubscribeUrl: c.unsubscribeUrl }),
-    text: `${subject}\n\n${intro}\n\n${c.items.map((i) => `- ${i.title} (${deadline(i.deadline)}) · ${teamsLine(i.openTeams)}\n  ${c.siteUrl}/teams?competition=${i.id}`).join("\n")}\n\nตั้งทีมใหม่: ${c.siteUrl}/teams/new${textFooter(c)}`,
+    html: layout({ title: subject, preheader: intro, content, reason: `คุณได้รับอีเมลนี้เพราะบันทึกงานแข่งไว้และเปิดรับ “${KIND_LABEL.team_reminder}” (ส่งไม่เกิน 1 ฉบับทุก 10 วัน)`, prefsUrl: c.prefsUrl, unsubscribeUrl: c.unsubscribeUrl }),
+    text: `${subject}\n\n${intro}\n\n${c.items.map((i) => `- ${i.title} (${deadline(i.deadline)}) · ${teamsLine(i.openTeams)}\n  ${c.siteUrl}/teams?competition=${i.id}`).join("\n")}\n\nตั้งทีมและชวนเพื่อน: ${c.siteUrl}/teams/new${textFooter(c)}`,
   };
 }
 

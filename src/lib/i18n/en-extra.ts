@@ -425,10 +425,10 @@ export const EXTRA_EXACT: Record<string, string> = {
   "คุณสมบัติที่หัวหน้าทีมต้องการ": "What the team lead is looking for",
   "อ่านก่อนส่งคำขอเข้าร่วม": "Read before asking to join",
   "งานแข่งที่บันทึกไว้": "Saved competitions",
-  "เตือนให้ตั้งทีมถ้ายังไม่มีทีม (ไม่เกิน 2 ครั้งต่องาน) และแจ้งทันทีเมื่อมีคนตั้งทีมสำหรับงานนั้น พร้อมคุณสมบัติที่หัวหน้าทีมต้องการ": "A reminder to form a team if you have none (at most twice per competition), and an alert as soon as someone creates a team for it, with the team lead's requirements",
-  "เตือนตั้งทีมสำหรับงานแข่งที่บันทึกไว้": "Team reminders for saved competitions",
+  "ชวนตั้งทีมตอนบ่ายถ้ายังไม่มีทีม (ไม่เกิน 1 ฉบับทุก 10 วัน) และแจ้งทันทีเมื่อมีคนตั้งทีมสำหรับงานนั้น พร้อมคุณสมบัติที่หัวหน้าทีมต้องการ": "An afternoon invitation to form a team if you have none (at most once every 10 days), and an alert as soon as someone creates a team for it, with the team lead's requirements",
+  "ชวนตั้งทีมสำหรับงานแข่งที่บันทึกไว้": "Team invitations for saved competitions",
   "ทีมใหม่ในงานแข่งที่บันทึกไว้": "New teams for saved competitions",
-  "ทุกวัน 09:00 น. เฉพาะคนที่บันทึกงานแข่งแต่ยังไม่มีทีม (ไม่เกิน 2 ครั้งต่องาน)": "Daily at 9 AM, only for students who saved a competition but have no team (at most twice per competition)",
+  "ทุกวัน 14:00 น. เฉพาะคนที่บันทึกงานแข่งแต่ยังไม่มีทีม (คนละไม่เกิน 1 ฉบับทุก 10 วัน)": "Daily at 2 PM, only for students who saved a competition but have no team (at most once every 10 days each)",
   "ทันทีที่มีคนตั้งทีมสำหรับงานที่บันทึกไว้ · ส่งซ้ำที่พลาดตอน 09:00 น.": "As soon as someone creates a team for a saved competition · missed ones retried at 9 AM",
 };
 
