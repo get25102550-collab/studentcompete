@@ -13,6 +13,7 @@ import { CompetitionCard } from "@/components/ui/skill";
 import { Grid, Page, PageHeader } from "@/components/ui/page";
 import { BookmarkButton } from "@/components/competitions/bookmark-button";
 import { categoryLabel } from "@/lib/options";
+import { ExploreBeacon } from "@/components/analytics/explore-beacon";
 
 export const metadata: Metadata = { title: "ค้นหาการแข่งขัน" };
 type SP = { q?: string; category?: string; status?: string; level?: string; mode?: string };
@@ -55,6 +56,7 @@ export default async function CompetitionsPage({ searchParams }: { searchParams:
 
   return (
     <Page>
+      <ExploreBeacon />
       <PageHeader title="ค้นหาการแข่งขัน" description="ข้อมูลการแข่งขันมาจากผู้จัดอย่างเป็นทางการ ตรวจสอบรายละเอียดล่าสุดที่เว็บไซต์ผู้จัดก่อนสมัครเสมอ"
         actions={<><LinkButton href="/camps" icon={Tent} variant="ghost">ดูค่ายวิชาการ</LinkButton><LinkButton href="/competitions/matches" icon={Sparkles}>ดูงานแข่งที่เหมาะสมกับคุณ</LinkButton></>} />
       <form className="row" role="search" action="/competitions" style={{ gap: 8 }}>
