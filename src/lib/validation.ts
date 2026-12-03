@@ -77,8 +77,20 @@ export const onboardingStep3 = z.object({
   experience_level: z.enum(["none", "some", "experienced"], { error: "เลือกประสบการณ์" }),
 });
 
+/** Optional nickname shown instead of the real name (matches profiles_username_check). */
+export const usernameSchema = z
+  .string()
+  .trim()
+  .transform((v) => (v === "" ? null : v))
+  .pipe(
+    z.string().min(3, "ชื่อผู้ใช้ต้องมีอย่างน้อย 3 ตัวอักษร").max(30, "ไม่เกิน 30 ตัวอักษร")
+      .regex(/^[A-Za-z0-9\u0E01-\u0E59_.-]+$/, "ใช้ตัวอักษรไทยหรืออังกฤษ ตัวเลข และ _ . - ได้ ห้ามเว้นวรรค").nullable(),
+  );
+
 export const profileSchema = onboardingStep1.and(
   z.object({
+    username: usernameSchema,
+    show_username: z.boolean(),
     bio: optionalText(600),
     learning_goals: optionalText(600),
     interests: tagList(12),
@@ -88,7 +100,7 @@ export const profileSchema = onboardingStep1.and(
     team_preference: z.enum(["individual", "team", "either"]),
     experience_level: z.enum(["none", "some", "experienced"]),
   }),
-);
+).refine((v) => !v.show_username || !!v.username, { message: "ตั้งชื่อผู้ใช้ก่อนจึงจะเลือกแสดงแทนชื่อจริงได้", path: ["username"] });
 
 export const privacySchema = z.object({
   is_discoverable: z.boolean(),

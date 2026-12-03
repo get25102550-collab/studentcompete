@@ -58,19 +58,19 @@ function Notifications({ items, unread, markAll }: { items: Notif[]; unread: num
   );
 }
 
-function UserMenu({ name, email, edu, signOut }: { name: string; email: string; edu: string | null; signOut: () => Promise<void> }) {
+function UserMenu({ name, email, edu, avatar, signOut }: { name: string; email: string; edu: string | null; avatar: string | null; signOut: () => Promise<void> }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useOutside(ref, () => setOpen(false));
   return (
     <div className="sc-menu-wrap" ref={ref}>
       <button type="button" onClick={() => setOpen(!open)} aria-haspopup="menu" aria-expanded={open} aria-label="เมนูบัญชี" className="sc-btn sc-btn--ghost" style={{ padding: "0 6px", gap: 8 }}>
-        <Avatar name={name} size={32} /><span className="hide-mobile" style={{ display: "inline-flex" }}><Ico icon={ChevronDown} size={14} /></span>
+        <Avatar name={name} src={avatar} size={32} /><span className="hide-mobile" style={{ display: "inline-flex" }}><Ico icon={ChevronDown} size={14} /></span>
       </button>
       {open && (
         <div className="sc-menu" role="menu" data-pop>
           <div style={{ padding: "10px 10px 8px", display: "flex", gap: 10, alignItems: "center" }}>
-            <Avatar name={name} size={36} />
+            <Avatar name={name} src={avatar} size={36} />
             <div style={{ minWidth: 0 }}>
               <div style={{ fontWeight: 600, fontSize: 14, color: "var(--color-text-heading)" }}>{name}</div>
               <div style={{ fontSize: 12, color: "var(--color-text-muted)", overflow: "hidden", textOverflow: "ellipsis" }} data-testid="menu-email">{email}</div>
@@ -99,7 +99,7 @@ function UserMenu({ name, email, edu, signOut }: { name: string; email: string; 
   );
 }
 
-export function TopBar(props: { name: string; email: string; edu: string | null; notifications: Notif[]; unread: number; admin: boolean;
+export function TopBar(props: { name: string; email: string; edu: string | null; avatar?: string | null; notifications: Notif[]; unread: number; admin: boolean;
   signOut: () => Promise<void>; markAll: () => Promise<void>; counts: Record<string, number>;
   userId: string; tourSeen: boolean; markTourSeen: () => Promise<void> }) {
   // The drawer remembers the path it was opened on, so it closes itself after navigation.
@@ -125,7 +125,7 @@ export function TopBar(props: { name: string; email: string; edu: string | null;
           <ThemeToggle className="hide-mobile" />
           <LanguageSwitch compact className="hide-mobile" />
           <Notifications items={props.notifications} unread={props.unread} markAll={props.markAll} />
-          <UserMenu name={props.name} email={props.email} edu={props.edu} signOut={props.signOut} />
+          <UserMenu name={props.name} email={props.email} edu={props.edu} avatar={props.avatar ?? null} signOut={props.signOut} />
         </div>
       </header>
       {drawer && (

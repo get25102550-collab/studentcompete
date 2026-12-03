@@ -1,6 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/database.types";
+import { displayName } from "@/lib/action";
 import { SITE_URL } from "@/lib/env";
 import { todayISO } from "@/lib/format";
 import { isoWeek, matchCamps, matchCompetitions, matchTeams, suggestSkills, type DigestCamp, type DigestCompetition, type DigestProfile, type DigestTeam } from "./matching";
@@ -169,14 +170,15 @@ export async function sendInvitationEmail(db: Db, invitationId: string) {
   const [{ data: prefs }, { data: invitee }, { data: inviter }, { data: user }] = await Promise.all([
     db.from("email_preferences").select("*").eq("user_id", inv.invitee_id).maybeSingle(),
     db.from("profiles").select("full_name").eq("id", inv.invitee_id).maybeSingle(),
-    db.from("profiles").select("full_name").eq("id", inv.inviter_id).maybeSingle(),
+    // "*" so this still works before the username columns exist (migration 24).
+    db.from("profiles").select("*").eq("id", inv.inviter_id).maybeSingle(),
     db.auth.admin.getUserById(inv.invitee_id),
   ]);
   const email = user?.user?.email;
   if (!prefs?.team_updates || !email || !user?.user?.email_confirmed_at) return { skipped: "opted out or no email" };
   const r = { name: firstName(invitee?.full_name ?? null), prefs };
   const rendered = invitationEmail({
-    ...common(r, "team_invitation"), inviter: inviter?.full_name ?? "เพื่อนนักเรียน", team: inv.teams?.name ?? "ทีม",
+    ...common(r, "team_invitation"), inviter: displayName(inviter) ?? "เพื่อนนักเรียน", team: inv.teams?.name ?? "ทีม",
     competition: inv.teams?.competitions?.title ?? null, position: inv.team_positions?.title ?? null, message: inv.message,
   });
   const res = await sendEmail({ ...rendered, to: email, tag: "team_invitation", oneClickUrl: oneClickUrl(prefs.unsubscribe_token, "team_invitation") });
