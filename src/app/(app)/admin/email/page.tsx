@@ -11,6 +11,7 @@ import { Page, PageHeader } from "@/components/ui/page";
 import { KIND_LABEL, type EmailKind } from "@/lib/email/templates";
 import { sampleEmails } from "@/lib/email/samples";
 import { emailConfigured } from "@/lib/email/send";
+import { PREF_FOR } from "@/lib/email/jobs";
 import { publishAnnouncement, sendSamplesToMe } from "./actions";
 
 export const metadata: Metadata = { title: "อีเมลแจ้งเตือน" };
@@ -26,10 +27,10 @@ const SCHEDULE: Record<EmailKind, string> = {
   daily_digest: "ทุกวัน 09:00 น. เฉพาะคนที่มีรายการใหม่ตรงความสนใจ",
   team_invitation: "ทันทีที่มีคนเชิญ · ทีมใหม่ที่หาสมาชิกรวมในสรุปรายวัน",
   assessment_reminder: "ทุกวันอาทิตย์ 09:00 น.",
+  team_reminder: "ทุกวัน 09:00 น. เฉพาะคนที่บันทึกงานแข่งแต่ยังไม่มีทีม (ไม่เกิน 2 ครั้งต่องาน)",
+  saved_team: "ทันทีที่มีคนตั้งทีมสำหรับงานที่บันทึกไว้ · ส่งซ้ำที่พลาดตอน 09:00 น.",
 };
-const PREF_COL: Record<EmailKind, "admin_news" | "daily_digest" | "team_updates" | "assessment_reminder"> = {
-  announcement: "admin_news", daily_digest: "daily_digest", team_invitation: "team_updates", assessment_reminder: "assessment_reminder",
-};
+const PREF_COL = PREF_FOR;
 
 const daysAgoISO = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString();
 
@@ -38,7 +39,7 @@ export default async function AdminEmailPage() {
   const db = createAdminClient();
   const weekAgo = daysAgoISO(7);
   const [{ data: prefs, error: missing }, { data: history }, { data: recent }] = await Promise.all([
-    db.from("email_preferences").select("admin_news,daily_digest,team_updates,assessment_reminder"),
+    db.from("email_preferences").select("admin_news,daily_digest,team_updates,assessment_reminder,saved_competitions"),
     db.from("email_announcements").select("*").order("created_at", { ascending: false }).limit(20),
     db.from("email_log").select("kind,status").gte("created_at", weekAgo).limit(20000),
   ]);
@@ -55,7 +56,7 @@ export default async function AdminEmailPage() {
       {!emailConfigured() && <Alert tone="info" title="ยังไม่ได้เชื่อมบริการส่งอีเมล">ตั้งค่า RESEND_API_KEY และ EMAIL_FROM ใน Vercel แล้ว deploy ใหม่ ระหว่างนี้ระบบจะไม่ส่งอีเมลใด ๆ (ดูตัวอย่างได้ด้านล่าง)</Alert>}
       {failedWeek > 0 && <Alert tone="warning">{`7 วันที่ผ่านมามีอีเมลส่งไม่สำเร็จ ${failedWeek} ฉบับ ตรวจสอบโดเมนและโควตาใน Resend`}</Alert>}
 
-      <Card title="อีเมล 4 ประเภท" subtitle={`ผู้ใช้ที่มีการตั้งค่าอีเมล ${total} คน`}>
+      <Card title={`อีเมล ${Object.keys(KIND_LABEL).length} ประเภท`} subtitle={`ผู้ใช้ที่มีการตั้งค่าอีเมล ${total} คน`}>
         <div className="list-reset divided">
           {(Object.keys(KIND_LABEL) as EmailKind[]).map((k) => (
             <div key={k} className="list-row">

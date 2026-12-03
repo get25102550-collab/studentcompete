@@ -5,15 +5,19 @@ import { displayName } from "@/lib/action";
 import { SITE_URL } from "@/lib/env";
 import { todayISO } from "@/lib/format";
 import { isoWeek, matchCamps, matchCompetitions, matchTeams, suggestSkills, type DigestCamp, type DigestCompetition, type DigestProfile, type DigestTeam } from "./matching";
-import { announcementEmail, digestEmail, invitationEmail, reminderEmail, type EmailKind, type Rendered } from "./templates";
+import { announcementEmail, digestEmail, invitationEmail, reminderEmail, savedTeamEmail, teamReminderEmail, type EmailKind, type Rendered } from "./templates";
+import { planReminders, qualificationsFor, type SavedCompetition } from "./saved";
+import { toLevelState, type LevelState } from "@/lib/domain/levels";
 import { sendEmail, sendMany, type Outgoing, type SendResult } from "./send";
 
 type Db = SupabaseClient<Database>;
 type Prefs = Database["public"]["Tables"]["email_preferences"]["Row"];
 
 /** Which preference switch controls each email type. */
-export const PREF_FOR: Record<EmailKind, "admin_news" | "daily_digest" | "team_updates" | "assessment_reminder"> = {
+export type PrefKey = "admin_news" | "daily_digest" | "team_updates" | "assessment_reminder" | "saved_competitions";
+export const PREF_FOR: Record<EmailKind, PrefKey> = {
   announcement: "admin_news", daily_digest: "daily_digest", team_invitation: "team_updates", assessment_reminder: "assessment_reminder",
+  team_reminder: "saved_competitions", saved_team: "saved_competitions",
 };
 
 export const prefsUrl = (token: string) => `${SITE_URL}/email/preferences?t=${token}`;
@@ -215,4 +219,119 @@ export async function runWeeklyReminder(db: Db, now = new Date()) {
   await log(db, plans.map((p, i) => ({ user_id: p.r.id, kind: "assessment_reminder", ref, r: sentRes[i] })));
   const sent = sentRes.filter((r) => r.ok).length, failed = sentRes.filter((r) => !r.ok && !("skipped" in r && r.skipped)).length;
   return { week: ref, sent, failed, skipped: sentRes.length - sent - failed };
+}
+
+// ---------------------------------------------------------------------------
+// 5. "อย่าลืมตั้งทีม" for saved competitions (daily run)
+// ---------------------------------------------------------------------------
+export async function runSavedCompetitionReminders(db: Db, now = new Date()) {
+  const today = todayISO();
+  const { data: bookmarks, error } = await db.from("competition_bookmarks").select("user_id,competition_id,created_at");
+  if (error) throw new Error(`competition_bookmarks: ${error.message}`);
+  if (!bookmarks?.length) return { sent: 0, failed: 0, skipped: 0 };
+  const compIds = [...new Set(bookmarks.map((b) => b.competition_id))];
+  const [{ data: comps }, { data: teams }, { data: logRows }] = await Promise.all([
+    db.from("competitions").select("id,title,deadline").in("id", compIds).eq("is_published", true),
+    db.from("teams").select("competition_id,owner_id,is_recruiting,capacity,team_members(user_id)").in("competition_id", compIds),
+    db.from("email_log").select("user_id,ref").eq("kind", "team_reminder").eq("status", "sent"),
+  ]);
+  const competitions = new Map<string, SavedCompetition>((comps ?? []).map((c) => [c.id, c]));
+  const inTeam = new Set<string>(), openTeams = new Map<string, number>();
+  for (const t of teams ?? []) {
+    if (!t.competition_id) continue;
+    const members = (t.team_members ?? []).map((m) => m.user_id);
+    for (const uid of new Set([t.owner_id, ...members])) inTeam.add(`${uid}:${t.competition_id}`);
+    if (t.is_recruiting && members.length < t.capacity) openTeams.set(t.competition_id, (openTeams.get(t.competition_id) ?? 0) + 1);
+  }
+  const plan = planReminders({
+    bookmarks, competitions, inTeam, openTeams, today,
+    sent: new Set((logRows ?? []).map((r) => `${r.user_id}:${r.ref}`)),
+    savedBefore: new Date(now.getTime() - 12 * 3_600_000).toISOString(),
+  });
+  if (!plan.size) return { sent: 0, failed: 0, skipped: 0 };
+
+  const recipients = (await loadRecipients(db)).filter((r) => r.prefs.saved_competitions !== false && plan.has(r.id));
+  const msgs = recipients.map((r) => ({ r, items: plan.get(r.id)!, msg: outgoing(r, "team_reminder", teamReminderEmail({ ...common(r, "team_reminder"), items: plan.get(r.id)! })) }));
+  const results = await sendMany(msgs.map((m) => m.msg));
+  // One log row per competition, so each reminder goes out at most once.
+  await log(db, msgs.flatMap((m, i) => m.items.map((it) => ({ user_id: m.r.id, kind: "team_reminder", ref: it.ref, r: results[i] }))));
+  const sent = results.filter((r) => r.ok).length, failed = results.filter((r) => !r.ok && !("skipped" in r && r.skipped)).length;
+  return { sent, failed, skipped: results.length - sent - failed };
+}
+
+// ---------------------------------------------------------------------------
+// 6. New team for a saved competition (right after the team is created, plus
+//    a catch-up in the daily run for anything that did not go out)
+// ---------------------------------------------------------------------------
+export async function notifySavedTeam(db: Db, teamId: string) {
+  const { data: t } = await db.from("teams")
+    .select("id,name,description,requirements,capacity,is_recruiting,owner_id,competition_id,competitions(title,is_published),team_members(user_id),team_positions(title,skill_id,min_level,description,is_open)")
+    .eq("id", teamId).maybeSingle();
+  if (!t || !t.competition_id || !t.is_recruiting || !t.competitions?.is_published) return { skipped: "not a recruiting team for a published competition" };
+  const members = new Set([t.owner_id, ...(t.team_members ?? []).map((m) => m.user_id)]);
+  if (members.size >= t.capacity) return { skipped: "team full" };
+
+  const { data: saved } = await db.from("competition_bookmarks").select("user_id").eq("competition_id", t.competition_id);
+  const savers = new Set((saved ?? []).map((b) => b.user_id).filter((u) => !members.has(u)));
+  if (!savers.size) return { recipients: 0 };
+  // Skip students who already have a team for this competition.
+  const { data: others } = await db.from("teams").select("owner_id,team_members(user_id)").eq("competition_id", t.competition_id).neq("id", t.id);
+  for (const o of others ?? []) { savers.delete(o.owner_id); for (const m of o.team_members ?? []) savers.delete(m.user_id); }
+  if (!savers.size) return { recipients: 0 };
+
+  const ids = [...savers];
+  const [{ data: leader }, { data: skills }, { data: levelRows }, { data: notified }] = await Promise.all([
+    db.from("profiles").select("*").eq("id", t.owner_id).maybeSingle(),
+    db.from("skills").select("id,name_th"),
+    db.from("latest_skill_results").select("user_id,skill_id,level,status").in("user_id", ids),
+    db.from("notifications").select("user_id").eq("kind", "saved_team").eq("link", `/teams/${t.id}`).in("user_id", ids),
+  ]);
+  // Respect a nickname the leader chose to show instead of their real name (profiles.username, if present).
+  const nick = leader as { username?: string | null; show_username?: boolean | null } | null;
+  const leaderName = (nick?.show_username && nick.username?.trim()) || leader?.full_name?.trim() || "เพื่อนนักเรียน";
+  const competition = t.competitions.title;
+
+  // In-app notification for everyone who saved it (once per team).
+  const hasNote = new Set((notified ?? []).map((n) => n.user_id));
+  const notes = ids.filter((u) => !hasNote.has(u)).map((u) => ({
+    user_id: u, kind: "saved_team", link: `/teams/${t.id}`,
+    title: `มีคนตั้งทีมสำหรับ ${competition} แล้ว`.slice(0, 200),
+    body: `${leaderName} ตั้งทีม “${t.name}” สำหรับงานแข่งที่คุณบันทึกไว้ ดูคุณสมบัติที่หัวหน้าทีมต้องการแล้วขอเข้าร่วมได้`,
+  }));
+  if (notes.length) { const { error } = await db.from("notifications").insert(notes); if (error) console.error("[saved team note]", error.message); }
+
+  const done = await alreadySent(db, "saved_team", t.id);
+  const recipients = (await loadRecipients(db)).filter((r) => savers.has(r.id) && !done.has(r.id) && r.prefs.saved_competitions !== false);
+  if (!recipients.length) return { recipients: 0, notified: notes.length };
+
+  const names = new Map((skills ?? []).map((s) => [s.id, s.name_th]));
+  const levels = new Map<string, Map<number, LevelState>>();
+  for (const l of levelRows ?? []) {
+    if (!l.user_id || l.skill_id == null || !l.status) continue;
+    const m = levels.get(l.user_id) ?? new Map<number, LevelState>();
+    m.set(l.skill_id, toLevelState({ status: l.status, level: l.level }));
+    levels.set(l.user_id, m);
+  }
+  const open = (t.team_positions ?? []).filter((p) => p.is_open);
+  const msgs = recipients.map((r) => outgoing(r, "saved_team", savedTeamEmail({
+    ...common(r, "saved_team"), teamId: t.id, team: t.name, leader: leaderName, competition, description: t.description,
+    requirements: t.requirements, positions: qualificationsFor(open, names, levels.get(r.id) ?? new Map()),
+    members: members.size, capacity: t.capacity,
+  })));
+  const results = await sendMany(msgs);
+  await log(db, recipients.map((r, i) => ({ user_id: r.id, kind: "saved_team", ref: t.id, r: results[i] })));
+  const sent = results.filter((r) => r.ok).length, failed = results.filter((r) => !r.ok && !("skipped" in r && r.skipped)).length;
+  return { recipients: recipients.length, notified: notes.length, sent, failed };
+}
+
+/** Daily catch-up: recruiting teams from the last 3 days whose saved-competition email did not go out. */
+export async function runSavedTeamCatchUp(db: Db, now = new Date()) {
+  const since = new Date(now.getTime() - 3 * 86_400_000).toISOString();
+  const { data: teams } = await db.from("teams").select("id").eq("is_recruiting", true).not("competition_id", "is", null).gte("created_at", since);
+  let sent = 0, failed = 0;
+  for (const t of teams ?? []) {
+    const r = await notifySavedTeam(db, t.id);
+    sent += "sent" in r ? r.sent ?? 0 : 0; failed += "failed" in r ? r.failed ?? 0 : 0;
+  }
+  return { teams: teams?.length ?? 0, sent, failed };
 }

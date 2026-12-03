@@ -1,5 +1,5 @@
 /**
- * HTML for the four notification emails. Plain strings with inline styles and
+ * HTML for the notification emails. Plain strings with inline styles and
  * tables, so they render in Gmail, Outlook and phone mail apps. Every value
  * that comes from a user or the database goes through esc().
  *
@@ -15,7 +15,7 @@ const C = {
 };
 const FONT = "'IBM Plex Sans Thai','Noto Sans Thai','Segoe UI',Tahoma,Arial,sans-serif";
 
-export type EmailKind = "announcement" | "daily_digest" | "team_invitation" | "assessment_reminder";
+export type EmailKind = "announcement" | "daily_digest" | "team_invitation" | "assessment_reminder" | "team_reminder" | "saved_team";
 
 /** What each preference switch is called, for the footer and the preferences page. */
 export const KIND_LABEL: Record<EmailKind, string> = {
@@ -23,6 +23,8 @@ export const KIND_LABEL: Record<EmailKind, string> = {
   daily_digest: "สรุปงานแข่งและค่ายใหม่รายวัน",
   team_invitation: "คำเชิญเข้าทีมและทีมที่หาสมาชิก",
   assessment_reminder: "ชวนทำแบบประเมินรายสัปดาห์",
+  team_reminder: "เตือนตั้งทีมสำหรับงานแข่งที่บันทึกไว้",
+  saved_team: "ทีมใหม่ในงานแข่งที่บันทึกไว้",
 };
 
 export type Rendered = { subject: string; html: string; text: string };
@@ -179,5 +181,99 @@ export function reminderEmail(c: Common & { skills: { id: number; name: string; 
     subject,
     html: layout({ title: subject, preheader: intro, content, reason: `คุณได้รับอีเมลนี้เพราะเปิดรับ “${KIND_LABEL.assessment_reminder}” (สัปดาห์ละไม่เกิน 1 ฉบับ)`, prefsUrl: c.prefsUrl, unsubscribeUrl: c.unsubscribeUrl }),
     text: `${subject}\n\n${intro}\n${c.skills.map((s) => `- ${s.name}: ${c.siteUrl}/assessments/skill/${s.id}`).join("\n")}\n\nเริ่มทำแบบประเมิน: ${c.siteUrl}/assessments${textFooter(c)}`,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 5. Saved competition, no team yet: "อย่าลืมตั้งทีม" (daily run, grouped)
+// ---------------------------------------------------------------------------
+export type ReminderItem = {
+  id: string; title: string; deadline: string | null;
+  /** last call: the deadline is within a week */
+  final: boolean;
+  /** teams for this competition that are still recruiting */
+  openTeams: number;
+};
+
+export function teamReminderEmail(c: Common & { items: ReminderItem[] }): Rendered {
+  const first = c.items[0];
+  const urgent = c.items.some((i) => i.final);
+  const subject = c.items.length === 1
+    ? `${urgent ? "ใกล้ปิดรับแล้ว · " : ""}อย่าลืมตั้งทีมสำหรับ “${first.title}”`
+    : `${urgent ? "ใกล้ปิดรับแล้ว · " : ""}อย่าลืมตั้งทีมสำหรับ ${c.items.length} งานแข่งที่คุณบันทึกไว้`;
+  const deadline = (d: string | null) => (d ? `ปิดรับ ${thDate(d)}` : "ไม่ระบุวันปิดรับ");
+  const teamsLine = (n: number) => (n ? `มี ${n} ทีมกำลังหาสมาชิก` : "ยังไม่มีใครตั้งทีม เป็นคนแรกได้เลย");
+  const rows = c.items.map((i) => `<tr><td style="padding:12px 0;border-top:1px solid ${C.line};">
+<a href="${esc(`${c.siteUrl}/competitions/${i.id}`)}" style="font-size:15px;font-weight:600;color:${C.night};text-decoration:none;">${esc(i.title)}</a>
+<div style="font-size:13px;line-height:1.6;color:${i.final ? "#B4441C" : C.muted};margin-top:2px;">${esc(deadline(i.deadline))}${i.final ? " · เหลือไม่ถึง 7 วัน" : ""}</div>
+<div style="font-size:13px;line-height:1.6;margin-top:6px;"><a href="${esc(`${c.siteUrl}/teams?competition=${i.id}`)}" style="color:${C.pine};font-weight:600;">${esc(teamsLine(i.openTeams))} →</a></div>
+</td></tr>`).join("");
+  const intro = "คุณบันทึกงานแข่งเหล่านี้ไว้ แต่ยังไม่มีทีม งานแข่งส่วนใหญ่ต้องสมัครเป็นทีม ลองตั้งทีมของคุณเอง หรือขอเข้าร่วมทีมที่กำลังหาสมาชิกอยู่";
+  const content = hello(c.name) + `<p style="margin:0 0 6px;font-size:15px;line-height:1.75;color:${C.body};">${esc(intro)}</p>`
+    + section(c.items.length === 1 ? "งานแข่งที่คุณบันทึกไว้" : `งานแข่งที่คุณบันทึกไว้ (${c.items.length})`, rows)
+    + `<div style="height:12px"></div>` + button(`${c.siteUrl}/teams/new${c.items.length === 1 ? `?competition=${first.id}` : ""}`, "ตั้งทีมใหม่")
+    + `<p style="margin:12px 0 0;font-size:13px;line-height:1.7;color:${C.muted};">เมื่อมีคนตั้งทีมสำหรับงานที่คุณบันทึกไว้ เราจะแจ้งให้ทราบทางอีเมล</p>`;
+  return {
+    subject,
+    html: layout({ title: subject, preheader: intro, content, reason: `คุณได้รับอีเมลนี้เพราะบันทึกงานแข่งไว้และเปิดรับ “${KIND_LABEL.team_reminder}” (เตือนไม่เกิน 2 ครั้งต่องาน)`, prefsUrl: c.prefsUrl, unsubscribeUrl: c.unsubscribeUrl }),
+    text: `${subject}\n\n${intro}\n\n${c.items.map((i) => `- ${i.title} (${deadline(i.deadline)}) · ${teamsLine(i.openTeams)}\n  ${c.siteUrl}/teams?competition=${i.id}`).join("\n")}\n\nตั้งทีมใหม่: ${c.siteUrl}/teams/new${textFooter(c)}`,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 6. Someone created a team for a competition the student saved (sent right away)
+// ---------------------------------------------------------------------------
+export type TeamQualification = {
+  title: string;
+  /** e.g. "Python ระดับปานกลางขึ้นไป" */
+  skill: string | null;
+  description: string | null;
+  /** true / false when the student has an assessed level to compare, null when unknown */
+  fits: boolean | null;
+  /** the student's own level, e.g. "พื้นฐาน" or "ยังไม่ได้ประเมิน" */
+  yours: string | null;
+};
+
+export function savedTeamEmail(c: Common & {
+  teamId: string; team: string; leader: string; competition: string; description: string | null;
+  requirements: string | null; positions: TeamQualification[]; members: number; capacity: number;
+}): Rendered {
+  const hasQual = !!c.requirements?.trim() || c.positions.length > 0;
+  const subject = `มีคนตั้งทีมสำหรับ “${c.competition}” แล้ว สนใจเข้าร่วมไหม?`;
+  const facts: [string, string][] = [["ทีม", c.team], ["หัวหน้าทีม", c.leader], ["งานแข่ง", c.competition], ["สมาชิก", `${c.members}/${c.capacity} คน`]];
+  const box = (inner: string) => `<div style="margin:0 0 16px;padding:14px 16px;background:${C.soft};border-left:3px solid ${C.pine};border-radius:6px;">${inner}</div>`;
+  const p = (t: string, extra = "") => `<p style="margin:0 0 14px;font-size:15px;line-height:1.75;color:${C.body};${extra}">${t}</p>`;
+
+  let content = hello(c.name)
+    + p(`<strong>${esc(c.leader)}</strong> เพิ่งตั้งทีมสำหรับงานแข่งที่คุณบันทึกไว้ คุณสนใจเข้าร่วมทีมนี้ไหม?`)
+    + `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 14px;">${facts.map(([k, v]) => `<tr><td style="padding:3px 14px 3px 0;font-size:14px;color:${C.muted};">${k}</td><td style="padding:3px 0;font-size:14px;font-weight:600;color:${C.text};">${esc(v)}</td></tr>`).join("")}</table>`
+    + (c.description ? box(`<div style="font-size:14px;line-height:1.7;color:${C.body};">${esc(c.description).replace(/\n/g, "<br>")}</div>`) : "");
+  let text = `${subject}\n\n${facts.map(([k, v]) => `${k}: ${v}`).join("\n")}${c.description ? `\n\n${c.description}` : ""}\n`;
+
+  if (hasQual) {
+    content += `<h2 style="margin:18px 0 6px;font-size:16px;color:${C.night};">คุณสมบัติที่หัวหน้าทีมต้องการ</h2>`
+      + p("อ่านคุณสมบัติด้านล่างก่อน แล้วค่อยส่งคำขอเข้าร่วม ถ้าตรงกับคุณ", `font-size:14px;color:${C.muted};margin-bottom:10px;`);
+    if (c.requirements?.trim()) content += box(`<div style="font-size:14px;line-height:1.7;color:${C.body};">${esc(c.requirements.trim()).replace(/\n/g, "<br>")}</div>`);
+    if (c.positions.length) {
+      content += `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${c.positions.map((q) => {
+        const fit = q.fits === true ? `<span style="color:${C.pine};font-weight:600;">✓ ระดับของคุณถึงเกณฑ์</span>`
+          : q.fits === false ? `<span style="color:#B4441C;">ระดับของคุณ: ${esc(q.yours)}</span>` : "";
+        return `<tr><td style="padding:10px 0;border-top:1px solid ${C.line};">
+<div style="font-size:15px;font-weight:600;color:${C.night};">${esc(q.title)}</div>
+${q.skill ? `<div style="font-size:13px;line-height:1.6;color:${C.body};margin-top:2px;">ต้องการ ${esc(q.skill)}</div>` : ""}
+${q.description ? `<div style="font-size:13px;line-height:1.6;color:${C.muted};margin-top:2px;">${esc(q.description)}</div>` : ""}
+${fit ? `<div style="font-size:12px;line-height:1.6;margin-top:4px;">${fit}</div>` : ""}
+</td></tr>`;
+      }).join("")}</table><div style="height:6px"></div>`;
+    }
+    text += `\nคุณสมบัติที่หัวหน้าทีมต้องการ\n${c.requirements?.trim() ? `${c.requirements.trim()}\n` : ""}${c.positions.map((q) => `- ${q.title}${q.skill ? ` (ต้องการ ${q.skill})` : ""}${q.description ? `: ${q.description}` : ""}`).join("\n")}\n`;
+  }
+
+  content += button(`${c.siteUrl}/teams/${c.teamId}`, hasQual ? "ดูคุณสมบัติและขอเข้าร่วม" : "ดูทีมและขอเข้าร่วม")
+    + `<p style="margin:12px 0 0;font-size:13px;line-height:1.7;color:${C.muted};">ถ้าไม่สนใจก็ไม่ต้องทำอะไร หรือจะตั้งทีมของคุณเองก็ได้</p>`;
+  return {
+    subject,
+    html: layout({ title: subject, preheader: `${c.leader} ตั้งทีม ${c.team}${hasQual ? " · ดูคุณสมบัติที่ต้องการ" : ""}`, content, reason: `คุณได้รับอีเมลนี้เพราะบันทึก “${c.competition}” ไว้และเปิดรับ “${KIND_LABEL.saved_team}”`, prefsUrl: c.prefsUrl, unsubscribeUrl: c.unsubscribeUrl }),
+    text: `${text}\nดูทีมและขอเข้าร่วม: ${c.siteUrl}/teams/${c.teamId}${textFooter(c)}`,
   };
 }

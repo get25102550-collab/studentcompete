@@ -24,7 +24,7 @@ export default async function TeamDetail({ params, searchParams }: { params: Pro
   const { user, profile } = await requireOnboardedUser();
   const supabase = await createClient();
   const { data: t } = await supabase.from("teams")
-    .select("id,name,description,capacity,is_recruiting,owner_id,created_at,competitions(id,title,category,deadline),team_members(user_id,role,position_title,joined_at),team_positions(id,title,skill_id,min_level,description,is_open)")
+    .select("id,name,description,requirements,capacity,is_recruiting,owner_id,created_at,competitions(id,title,category,deadline),team_members(user_id,role,position_title,joined_at),team_positions(id,title,skill_id,min_level,description,is_open)")
     .eq("id", id).maybeSingle();
   if (!t) notFound();
   const [levels, names, { data: myApp }, { data: cards }] = await Promise.all([
@@ -54,6 +54,11 @@ export default async function TeamDetail({ params, searchParams }: { params: Pro
           <Card title="เกี่ยวกับทีม">
             <p className="sc-body" style={{ margin: 0, whiteSpace: "pre-wrap" }}>{t.description || "หัวหน้าทีมยังไม่ได้เขียนคำอธิบาย"}</p>
           </Card>
+          {t.requirements && (
+            <Card title="คุณสมบัติที่หัวหน้าทีมต้องการ" subtitle="อ่านก่อนส่งคำขอเข้าร่วม">
+              <p className="sc-body" style={{ margin: 0, whiteSpace: "pre-wrap" }}>{t.requirements}</p>
+            </Card>
+          )}
           <Card title="ตำแหน่งที่เปิดรับ" subtitle={open.length ? `${open.length} ตำแหน่ง` : undefined}>
             {open.length === 0 ? <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>ตอนนี้ไม่มีตำแหน่งเฉพาะที่เปิดรับ</p> : open.map((p) => {
               const mine = p.skill_id ? levels.get(p.skill_id) ?? "none" : null;

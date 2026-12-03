@@ -1,8 +1,8 @@
 /**
- * Example content for previewing the four emails (admin page and screenshots).
+ * Example content for previewing the emails (admin page and screenshots).
  * Clearly fictional; never sent to students.
  */
-import { announcementEmail, digestEmail, invitationEmail, reminderEmail, type EmailKind, type Rendered } from "./templates";
+import { announcementEmail, digestEmail, invitationEmail, reminderEmail, savedTeamEmail, teamReminderEmail, type EmailKind, type Rendered } from "./templates";
 
 export function sampleEmails(siteUrl: string, name = "มายด์"): Record<EmailKind, Rendered> {
   const c = { name, siteUrl, prefsUrl: `${siteUrl}/email/preferences?t=example`, unsubscribeUrl: `${siteUrl}/email/preferences?t=example&off=x` };
@@ -37,6 +37,23 @@ export function sampleEmails(siteUrl: string, name = "มายด์"): Record<
         { id: 2, name: "Python", retake: true, because: "เขียนโปรแกรม" },
         { id: 3, name: "การออกแบบ UX/UI", retake: false, because: "ออกแบบ UX/UI" },
       ],
+    }),
+    team_reminder: teamReminderEmail({
+      ...c,
+      items: [
+        { id: "00000000-0000-0000-0000-000000000001", title: "(ตัวอย่าง) Data Science Challenge 2027", deadline: "2027-01-31", final: false, openTeams: 2 },
+        { id: "00000000-0000-0000-0000-000000000002", title: "(ตัวอย่าง) Young Coder Hackathon", deadline: "2027-01-08", final: true, openTeams: 0 },
+      ],
+    }),
+    saved_team: savedTeamEmail({
+      ...c, teamId: "00000000-0000-0000-0000-000000000004", team: "(ตัวอย่าง) Pine Data", leader: "ภูมิ", competition: "Data Science Challenge 2027",
+      description: "อยากทำโปรเจกต์วิเคราะห์ข้อมูลมลพิษทางอากาศ เป้าหมายคือเข้ารอบชิงชนะเลิศ",
+      requirements: "ม.5–ม.6 หรือปี 1\nว่างประชุมออนไลน์ทุกวันเสาร์ช่วงบ่าย",
+      positions: [
+        { title: "นักวิเคราะห์ข้อมูล", skill: "การวิเคราะห์ข้อมูล ระดับพื้นฐานขึ้นไป", description: "ใช้ Excel หรือ Python ทำกราฟได้", fits: true, yours: "ปานกลาง" },
+        { title: "นักออกแบบสไลด์", skill: "การออกแบบ UX/UI ระดับปานกลางขึ้นไป", description: null, fits: false, yours: "ยังไม่ได้ประเมิน" },
+      ],
+      members: 2, capacity: 4,
     }),
   };
 }

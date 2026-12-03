@@ -23,7 +23,7 @@ export default async function ManageTeam({ params, searchParams }: { params: Pro
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const { user } = await requireOnboardedUser();
   const supabase = await createClient();
-  const { data: t } = await supabase.from("teams").select("id,name,description,competition_id,capacity,is_recruiting,owner_id,team_members(user_id,role,position_title),team_positions(id,title,skill_id,min_level,description,is_open)").eq("id", id).maybeSingle();
+  const { data: t } = await supabase.from("teams").select("id,name,description,requirements,competition_id,capacity,is_recruiting,owner_id,team_members(user_id,role,position_title),team_positions(id,title,skill_id,min_level,description,is_open)").eq("id", id).maybeSingle();
   if (!t) notFound();
   if (t.owner_id !== user.id) redirect(`/teams/${id}`);
   const [{ data: apps }, { data: invs }, { data: comps }, names] = await Promise.all([

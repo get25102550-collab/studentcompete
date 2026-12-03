@@ -27,6 +27,7 @@ export async function updateEmailPrefs(_: ActionState, fd: FormData): Promise<Ac
   const { data, error } = await supabase.from("email_preferences").update({
     admin_news: bool(fd, "admin_news"), daily_digest: bool(fd, "daily_digest"),
     team_updates: bool(fd, "team_updates"), assessment_reminder: bool(fd, "assessment_reminder"),
+    saved_competitions: bool(fd, "saved_competitions"),
   }).eq("user_id", user.id).select("user_id");
   if (error) return { error: friendlyDbError(error) };
   if (!data?.length) return { error: "ยังบันทึกการตั้งค่าอีเมลไม่ได้ กรุณาลองใหม่ภายหลัง" };

@@ -20,7 +20,7 @@ export default async function SettingsPage() {
   const [{ data: ownedTeams }, { data: emailPrefs }] = await Promise.all([
     supabase.from("teams").select("id,name").eq("owner_id", user.id),
     // Missing until the email migration is applied; the card is hidden then.
-    supabase.from("email_preferences").select("admin_news,daily_digest,team_updates,assessment_reminder").eq("user_id", user.id).maybeSingle(),
+    supabase.from("email_preferences").select("admin_news,daily_digest,team_updates,assessment_reminder,saved_competitions").eq("user_id", user.id).maybeSingle(),
   ]);
   return (
     <Page narrow>
