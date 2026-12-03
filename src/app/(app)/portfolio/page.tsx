@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Award, ExternalLink, FileBadge, FolderOpen, Globe, Lock, Medal, Settings, Sparkles, Trophy } from "@/components/ui/icons";
 import { requireOnboardedUser } from "@/lib/auth";
+import { displayName } from "@/lib/action";
 import { createClient } from "@/lib/supabase/server";
 import { getCatalog, getMyLatestResults } from "@/lib/data/skills";
 import { PORTFOLIO_TABS } from "@/lib/data/portfolio";
@@ -67,9 +68,9 @@ export default async function PortfolioOverview() {
         </Card>
         <Card title="โปรไฟล์ที่แสดง">
           <div className="person-row">
-            <Avatar name={profile.full_name} size={48} />
+            <Avatar name={displayName(profile)} size={48} />
             <div>
-              <strong>{profile.full_name}</strong>
+              <strong>{displayName(profile)}</strong>
               <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>{[profile.education_level && EDU_LABEL[profile.education_level], yearLabel(profile.education_level, profile.academic_year), profile.institution].filter(Boolean).join(" · ")}</p>
             </div>
           </div>

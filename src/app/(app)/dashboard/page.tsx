@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CalendarClock, ClipboardCheck, Bookmark, Paperclip, Sparkles, Users, ArrowRight, GraduationCap, School } from "@/components/ui/icons";
 import { requireOnboardedUser } from "@/lib/auth";
+import { displayName } from "@/lib/action";
 import { getLocale } from "@/lib/i18n/server";
 import { createClient } from "@/lib/supabase/server";
 import { getCatalog, getMyEvidenceCounts, getMyLatestResults, getMyLevelMap } from "@/lib/data/skills";
@@ -63,8 +64,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       <PageHeader
         title={locale === "en"
           // English mode greets with the English name; a Thai-only name is still shown as written.
-          ? `Hello, ${(profile.full_name_en || profile.full_name)?.split(" ")[0] ?? ""}`
-          : `สวัสดี ${profile.full_name?.split(" ")[0] ?? ""}`}
+          ? `Hello, ${profile.show_username && profile.username ? profile.username : (profile.full_name_en || profile.full_name)?.split(" ")[0] ?? ""}`
+          : `สวัสดี ${displayName(profile)?.split(" ")[0] ?? ""}`}
         description="สรุปทักษะ การแข่งขัน และทีมของคุณในสัปดาห์นี้"
         meta={<div className="row" style={{ marginTop: 4 }}><Badge icon={profile.education_level === "university" ? GraduationCap : School}>{profile.education_level === "university" ? "นักศึกษามหาวิทยาลัย" : "นักเรียนมัธยม"} · {yearLabel(profile.education_level, profile.academic_year)}</Badge>{profile.institution && <span className="sc-body-sm sc-muted">{profile.institution}</span>}</div>}
         actions={<><LinkButton href="/assessments" variant="outline" icon={ClipboardCheck}>ทำแบบประเมินทักษะของคุณ</LinkButton><LinkButton href="/competitions/matches" icon={Sparkles}>ดูงานแข่งที่เหมาะสมกับคุณ</LinkButton></>}

@@ -20,6 +20,19 @@ export const EXTRA_EXACT: Record<string, string> = {
   "นี่เป็นการคาดการณ์ ยังไม่ใช่ระดับจริง ต้องทำแบบประเมินเพื่อยืนยันระดับ และไม่ใช้ในการจับคู่การแข่งขันหรือทีม": "This is an estimate, not a confirmed level. Take an assessment to confirm it. Estimates are not used to match competitions or teams.",
   "นี่เป็นการคาดการณ์ ยังไม่ใช่ระดับจริง ต้องทำแบบประเมินหรือส่งงานปฏิบัติเพื่อยืนยันระดับ และไม่ใช้ในการจับคู่การแข่งขันหรือทีม": "This is an estimate, not a confirmed level. Take an assessment or submit a practical task to confirm it. Estimates are not used to match competitions or teams.",
 
+  // Username (nickname)
+  "ชื่อผู้ใช้ (ชื่อเล่น)": "Username (nickname)",
+  "3–30 ตัวอักษร ใช้ภาษาไทย อังกฤษ ตัวเลข และ _ . - ได้ ห้ามซ้ำกับคนอื่น": "3–30 characters: Thai or English letters, numbers and _ . -. Must be unique.",
+  "เช่น mintkung": "e.g. mintkung",
+  "แสดงชื่อผู้ใช้แทนชื่อจริง": "Show my username instead of my real name",
+  "เพื่อนร่วมทีม หน้าหาเพื่อนร่วมทีม การแจ้งเตือน และพอร์ตโฟลิโอสาธารณะจะเห็นชื่อผู้ใช้ของคุณ ไม่เห็นชื่อ-นามสกุลจริง": "Teammates, the find-teammates page, notifications and your public portfolio will see your username, not your real name.",
+  "ชื่อผู้ใช้ต้องมีอย่างน้อย 3 ตัวอักษร": "Username must be at least 3 characters",
+  "ไม่เกิน 30 ตัวอักษร": "Up to 30 characters",
+  "ใช้ตัวอักษรไทยหรืออังกฤษ ตัวเลข และ _ . - ได้ ห้ามเว้นวรรค": "Use Thai or English letters, numbers and _ . - only, no spaces",
+  "ตั้งชื่อผู้ใช้ก่อนจึงจะเลือกแสดงแทนชื่อจริงได้": "Set a username first to show it instead of your real name",
+  "ชื่อผู้ใช้นี้มีคนใช้แล้ว ลองชื่ออื่น": "This username is taken. Try another one",
+  "บันทึกโปรไฟล์แล้ว แต่ระบบยังตั้งชื่อผู้ใช้ไม่ได้ในตอนนี้ ลองใหม่ภายหลัง": "Profile saved, but usernames can't be set yet. Please try again later.",
+
   // Poster upload (admin)
   "โปสเตอร์": "Poster",
   "อัปโหลดรูปจากเครื่อง (JPG, PNG, WebP ไม่เกิน 10 MB) หรือวางลิงก์ https:// ถ้าไม่มีระบบจะแสดงภาพแทน": "Upload an image from your computer (JPG, PNG or WebP, up to 10 MB) or paste an https:// link. Without one, a placeholder is shown.",
