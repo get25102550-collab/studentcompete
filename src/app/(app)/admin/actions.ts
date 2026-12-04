@@ -11,12 +11,17 @@ import { levelName } from "@/lib/domain/levels";
 import { getCatalog } from "@/lib/data/skills";
 import { analyzeCompetitionSkills } from "@/lib/ai/competitions";
 import { storeSkillSuggestions } from "./ai-store";
+import { extraLinksFromForm, extraLinksSchema } from "@/lib/competitions/extra-links";
+import { saveCompetitionLinks } from "@/lib/data/competition-links";
 
 const nOrNull = (v: string) => (v === "" ? null : v);
 
 export async function saveCompetition(_: ActionState, fd: FormData): Promise<ActionState> {
   const { user } = await requireAdmin();
   const id = str(fd, "id");
+  // Extra links (Google Form, Facebook, LINE…): checked first, saved after the competition row.
+  const links = extraLinksSchema.safeParse(extraLinksFromForm(fd));
+  if (!links.success) return { fieldErrors: { extra_links: links.error.issues[0]?.message ?? "ตรวจสอบลิงก์เพิ่มเติมอีกครั้ง" } };
   const requirements = [...fd.entries()]
     .filter(([k, v]) => k.startsWith("req_") && String(v) !== "" && String(v) !== "0")
     .map(([k, v]) => ({ skill_id: Number(k.slice(4)), required_level: Number(v) }));
@@ -62,6 +67,7 @@ export async function saveCompetition(_: ActionState, fd: FormData): Promise<Act
     await q;
   }
   let note = "";
+  note += await saveCompetitionLinks(supabase, cid, links.data);
   if (aiConfigured()) {
     const v = await embed(`${row.title}\n${row.category}\n${row.organizer}\n${row.description ?? ""}`);
     if (v) await supabase.from("competitions").update({ embedding: toPgVector(v) }).eq("id", cid);

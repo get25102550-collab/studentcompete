@@ -1,3 +1,5 @@
+import { LinksField } from "@/components/admin/links-field";
+import { cleanExtraLinks } from "@/lib/competitions/extra-links";
 import { LEVELS } from "@/lib/domain/levels";
 import type { Tables } from "@/lib/database.types";
 import type { Domain } from "@/lib/data/skills";
@@ -43,6 +45,8 @@ export function CompetitionForm({ c, reqs = [], catalog, categories }: { c?: Tab
         <Field label="สถานที่" name="location" optional><TextInput name="location" defaultValue={c?.location ?? ""} maxLength={200} /></Field>
       </div>
       <Field label="เว็บไซต์ทางการ" name="official_url" required hint="ต้องเป็นแหล่งข้อมูลจริงของผู้จัด"><TextInput name="official_url" type="url" defaultValue={c?.official_url ?? ""} placeholder="https://" /></Field>
+      {/* select("*") on the edit page brings extra_links once the migration has run. */}
+      <LinksField defaultValue={cleanExtraLinks((c as { extra_links?: unknown } | undefined)?.extra_links)} />
       <PosterField defaultValue={c?.poster_url} />
       <fieldset className="skill-fieldset stack-sm">
         <legend className="sc-field__label">ทักษะที่แนะนำ (ใช้คำนวณความพร้อม)</legend>
