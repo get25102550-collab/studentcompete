@@ -1636,6 +1636,7 @@ export const EN_EXACT: Record<string, string> = {
 
 /** Templates: {} is a value (number, name, date). Longest literal text first. */
 export const EN_PATTERNS: [string, string][] = [
+  ["ภาษาไทยควรปรับ: {*}", "Thai wording needs work: {}"],
   // Checked first: shorter patterns below would otherwise match these sentences in part.
   ["ค่ายวิชาการ · {*}", "Academic camp · {}"],
   ["{*} · ระดับ {} · D{} · ขาด {} ข้อ", "{} · Level {} · D{} · {} questions short"],

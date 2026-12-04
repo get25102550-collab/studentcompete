@@ -125,6 +125,9 @@ export type AiReview = {
   solved_choice: string;
   ambiguous: boolean;
   issues: string[];
+  /** false when the Thai reads unnaturally (sent to a person, never rejected) */
+  language_ok?: boolean;
+  language_issues?: string[];
 };
 
 /** Merge deterministic results with the AI reviewer's judgement into all 8 stages. */
@@ -153,8 +156,11 @@ export function combineValidation(det: StageResult[], q: DraftQuestion, ai: AiRe
     const keyOk = ai.solved_choice === q.correct_choice;
     set("answer_correctness", keyOk, keyOk ? "AI แก้โจทย์เองได้คำตอบตรงกับเฉลย" : `AI แก้โจทย์เองได้ ${ai.solved_choice} แต่เฉลยคือ ${q.correct_choice}`, "reject");
     set("ambiguity", !ai.ambiguous, ai.ambiguous ? `กำกวม: ${ai.issues.join(", ") || "ไม่ระบุ"}` : "ไม่กำกวม", "review");
+    if (ai.language_ok !== undefined) {
+      set("language", ai.language_ok, ai.language_ok ? "ภาษาไทยอ่านลื่น" : `ภาษาไทยควรปรับ: ${ai.language_issues?.join(", ") || "ไม่ระบุ"}`, "review");
+    }
   }
-  const order: ValidationStage[] = ["structure", "skill_alignment", "objective_alignment", "content_scope", "proficiency_level", "difficulty", "answer_correctness", "ambiguity", "duplicate"];
+  const order: ValidationStage[] = ["structure", "skill_alignment", "objective_alignment", "content_scope", "proficiency_level", "difficulty", "answer_correctness", "ambiguity", "language", "duplicate"];
   stages.sort((a, b) => order.indexOf(a.stage) - order.indexOf(b.stage));
   const status = stages.some((s) => s.severity === "reject") ? "rejected" : stages.some((s) => s.severity === "review") ? "needs_review" : "validated";
   return { stages, status };

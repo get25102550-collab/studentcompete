@@ -71,6 +71,7 @@ export type ValidationStage =
   | "difficulty"
   | "answer_correctness"
   | "ambiguity"
+  | "language"
   | "duplicate";
 
 export const STAGE_LABELS: Record<ValidationStage, string> = {
@@ -82,5 +83,6 @@ export const STAGE_LABELS: Record<ValidationStage, string> = {
   difficulty: "ระดับความยาก",
   answer_correctness: "เฉลยถูกต้อง",
   ambiguity: "ไม่กำกวม",
+  language: "ภาษาไทยเป็นธรรมชาติ",
   duplicate: "ไม่ซ้ำกับข้อเดิม",
 };
