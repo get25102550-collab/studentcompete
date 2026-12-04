@@ -68,6 +68,9 @@
 .sc-control--invalid:focus-within{box-shadow:0 0 0 3px var(--sc-red-50);border-color:var(--color-error)}
 .sc-control--disabled{background:var(--color-surface-muted);border-color:var(--color-border);color:var(--color-text-disabled);cursor:not-allowed}
 .sc-control input,.sc-control select,.sc-control textarea{all:unset;flex:1;min-width:0;font:inherit;font-size:15px;line-height:22px;color:inherit}
+/* iOS Safari: "all:unset" strips the native date look, and an EMPTY date/time input then has no text inside, so it collapses to 0 height and can't be tapped. Stretch it to the full control height, keep a min height, and left-align the value. */
+.sc-control input[type="date"],.sc-control input[type="time"],.sc-control input[type="datetime-local"],.sc-control input[type="month"]{-webkit-appearance:none;appearance:none;display:block;align-self:stretch;min-height:22px;line-height:38px;width:100%;cursor:text}
+.sc-control input::-webkit-date-and-time-value{text-align:left;min-height:22px}
 .sc-control input::placeholder,.sc-control textarea::placeholder{color:var(--color-text-muted)}
 .sc-control .sc-icon{color:var(--color-text-muted)}
 .sc-control--textarea{height:auto;padding:10px var(--space-3);align-items:flex-start}
