@@ -176,7 +176,7 @@ export async function retireQuestion(admin: Admin, actorId: string, questionId: 
  * A human edit creates a NEW version (never overwrites). It is re-validated
  * (deterministic + AI review when available) and waits for approval.
  */
-export async function createEditedVersion(admin: Admin, actorId: string, versionId: string, draft: DraftQuestion, source: "human" | "calibration" = "human", model: string | null = null): Promise<{ ok: true; versionId: string; status: string } | { ok: false; error: string }> {
+export async function createEditedVersion(admin: Admin, actorId: string, versionId: string, draft: DraftQuestion, source: "ai" | "human" | "calibration" = "human", model: string | null = null): Promise<{ ok: true; versionId: string; status: string } | { ok: false; error: string }> {
   const { data: base } = await admin.from("question_versions").select("id,question_id").eq("id", versionId).maybeSingle();
   if (!base) return { ok: false, error: "ไม่พบข้อสอบ" };
   const { data: bank } = await admin.from("question_bank").select("objective_id,skill_id,proficiency_level").eq("id", base.question_id).single();

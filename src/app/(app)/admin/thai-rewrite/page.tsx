@@ -1,0 +1,111 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { requireAdmin } from "@/lib/auth";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { aiConfigured } from "@/lib/ai/gemini";
+import { Badge, Button, Card } from "@/components/ui/core";
+import { Alert, EmptyState } from "@/components/ui/feedback";
+import { Page, PageHeader } from "@/components/ui/page";
+import { AiButton } from "@/components/ai/ai-button";
+import { listRewrites, remaining, rewritesReady, statusCounts } from "@/lib/thai-rewrite/service";
+import { applyAllAction, applyOneAction, rejectOneAction, runRewriteAction, undoOneAction } from "./actions";
+
+export const metadata: Metadata = { title: "ปรับภาษาไทยด้วย AI" };
+// One run looks at as many items as fit in about 80 seconds.
+export const maxDuration = 120;
+
+const TABS = [
+  { key: "pending", label: "รออนุมัติ" },
+  { key: "applied", label: "ใช้แล้ว" },
+  { key: "failed", label: "ไม่ผ่านการตรวจ" },
+  { key: "rejected", label: "ไม่ได้ใช้" },
+  { key: "undone", label: "ย้อนกลับแล้ว" },
+  { key: "unchanged", label: "ไม่ต้องแก้" },
+] as const;
+
+const FIELD: Record<string, string> = { question: "ข้อสอบ", description: "รายละเอียด", eligibility_note: "เงื่อนไขผู้สมัคร" };
+const TABLE: Record<string, string> = { question_versions: "ข้อสอบ", competitions: "การแข่งขัน", camps: "ค่าย" };
+
+type V = { prompt: string; code: string | null; choices: unknown; correct_choice: string; explanation: string } | null;
+function QuestionText({ v }: { v: V }) {
+  if (!v) return <span className="sc-muted">-</span>;
+  const choices = (v.choices as { id: string; text: string }[]) ?? [];
+  return (
+    <div className="stack-sm" data-no-translate>
+      <p style={{ margin: 0, whiteSpace: "pre-wrap" }}>{v.prompt}</p>
+      {v.code && <pre className="sc-body-sm" style={{ margin: 0, whiteSpace: "pre-wrap" }}>{v.code}</pre>}
+      <ul style={{ margin: 0, paddingLeft: 18 }}>{choices.map((c) => <li key={c.id}><strong>{c.id}{c.id === v.correct_choice ? " ✓" : ""}</strong> {c.text}</li>)}</ul>
+      <p className="sc-body-sm sc-secondary" style={{ margin: 0, whiteSpace: "pre-wrap" }}>เฉลย: {v.explanation}</p>
+    </div>
+  );
+}
+
+export default async function ThaiRewritePage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
+  await requireAdmin();
+  const admin = createAdminClient();
+  if (!(await rewritesReady(admin))) {
+    return (
+      <Page>
+        <PageHeader title="ปรับภาษาไทยด้วย AI" />
+        <Alert tone="warning" title="ยังไม่ได้ติดตั้ง">รัน SQL migration <code>20261205000031_thai_rewrites.sql</code> ในฐานข้อมูลก่อน หน้านี้จึงจะใช้งานได้</Alert>
+      </Page>
+    );
+  }
+  const sp = await searchParams;
+  const status = TABS.some((t) => t.key === sp.status) ? sp.status! : "pending";
+  const [counts, left, list] = await Promise.all([statusCounts(admin), remaining(admin), listRewrites(admin, status)]);
+  const leftTotal = left.questions + left.competitions + left.camps;
+
+  return (
+    <Page>
+      <PageHeader title="ปรับภาษาไทยด้วย AI" description="ให้ AI อ่านข้อสอบและรายละเอียดการแข่งขัน/ค่ายที่มีอยู่ แล้วเสนอสำนวนที่อ่านเป็นธรรมชาติขึ้น โดยไม่เปลี่ยนความหมาย ตัวเลข โค้ด หรือคำตอบ" />
+      <Card title="สั่ง AI ตรวจ" subtitle={`ยังไม่ได้ตรวจ: ข้อสอบ ${left.questions} ข้อ · การแข่งขัน ${left.competitions} · ค่าย ${left.camps}`}>
+        <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>แต่ละครั้งจะตรวจเท่าที่ทำได้ในประมาณ 1 นาที กดซ้ำจนครบ ฉบับที่ AI แก้จะรออนุมัติด้านล่าง ยังไม่ขึ้นเว็บจนกว่าจะกดใช้ ข้อสอบจะเป็นเวอร์ชันใหม่ ส่วนเวอร์ชันเดิมยังเก็บไว้ และย้อนกลับได้ทุกรายการ</p>
+        {aiConfigured()
+          ? leftTotal > 0 && <AiButton action={runRewriteAction} variant="primary">{`ให้ AI ตรวจต่อ (เหลือ ${leftTotal} รายการ)`}</AiButton>
+          : <Alert tone="warning">ยังไม่ได้ตั้งค่า AI บนเซิร์ฟเวอร์</Alert>}
+        {leftTotal === 0 && <Badge tone="success">ตรวจครบทุกรายการแล้ว</Badge>}
+      </Card>
+
+      <div className="inline-form" role="tablist">
+        {TABS.map((t) => (
+          <Link key={t.key} href={`/admin/thai-rewrite?status=${t.key}`} aria-current={t.key === status ? "page" : undefined}>
+            <Badge tone={t.key === status ? "info" : "neutral"}>{`${t.label} (${counts[t.key] ?? 0})`}</Badge>
+          </Link>
+        ))}
+      </div>
+
+      {status === "pending" && list.count > 0 && (
+        <Card title={`รออนุมัติ ${list.count} รายการ`} subtitle="อ่านผ่าน ๆ แล้วกดใช้ทั้งหมด หรือเลือกเป็นรายการด้านล่าง">
+          <AiButton action={applyAllAction} variant="primary">{`ใช้ฉบับแก้ทั้งหมด (${list.count})`}</AiButton>
+        </Card>
+      )}
+
+      {!list.rows.length ? <EmptyState title="ไม่มีรายการ" /> : list.rows.map((r) => (
+        <Card key={r.id} title={<span className="inline-form"><Badge size="sm">{TABLE[r.target_table]}</Badge>{r.title ?? FIELD[r.field]}{r.title ? ` · ${FIELD[r.field]}` : ""}</span>}
+          subtitle={r.note ?? undefined}
+          action={
+            status === "pending" ? (
+              <div className="inline-form">
+                <form action={applyOneAction}><input type="hidden" name="id" value={r.id} /><Button type="submit" size="sm">ใช้</Button></form>
+                <form action={rejectOneAction}><input type="hidden" name="id" value={r.id} /><Button type="submit" size="sm" variant="ghost">ไม่ใช้</Button></form>
+              </div>
+            ) : status === "applied" ? (
+              <form action={undoOneAction}><input type="hidden" name="id" value={r.id} /><Button type="submit" size="sm" variant="outline">ย้อนกลับ</Button></form>
+            ) : null
+          }>
+          <div className="grid-2" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
+            <div className="stack-sm"><span className="sc-overline">เดิม</span>
+              {r.target_table === "question_versions" ? <QuestionText v={r.before} /> : <p data-no-translate style={{ margin: 0, whiteSpace: "pre-wrap" }}>{r.old_text}</p>}
+            </div>
+            {status !== "unchanged" && (
+              <div className="stack-sm"><span className="sc-overline">ฉบับแก้</span>
+                {r.target_table === "question_versions" ? <QuestionText v={r.after} /> : <p data-no-translate style={{ margin: 0, whiteSpace: "pre-wrap" }}>{r.new_text ?? "-"}</p>}
+              </div>
+            )}
+          </div>
+        </Card>
+      ))}
+    </Page>
+  );
+}
