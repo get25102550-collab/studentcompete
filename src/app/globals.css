@@ -89,6 +89,12 @@ a.sc-btn { text-decoration: none; }
 .auth-main { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 24px; gap: 24px; }
 .auth-card { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 24px; }
 .auth-mobile-brand { display: none; text-decoration: none; }
+/* Auth side illustration: skill bars grow in once (was a motion/react animation). */
+.auth-art__bar { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .auth-art__bar { animation: auth-art-bar 200ms cubic-bezier(.42, 0, 1, 1) both; }
+  @keyframes auth-art-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
 @media (max-width: 899px) { .auth-wrap { grid-template-columns: 1fr; } .auth-side { display: none; } .auth-mobile-brand { display: inline-flex; } }
 .show-mobile { display: none !important; }
 @media (max-width: 767px) { .show-mobile { display: inline-flex !important; } }

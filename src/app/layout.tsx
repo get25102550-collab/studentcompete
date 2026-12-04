@@ -15,7 +15,9 @@ import { DEFAULT_OG_IMAGE, SITE_NAME } from "@/lib/seo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const plexThai = IBM_Plex_Sans_Thai({ subsets: ["thai", "latin"], weight: ["400", "500", "600", "700"], variable: "--font-plex-thai", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap", weight: ["400", "500", "600"] });
+// Mono is only used for small numbers and code blocks, mostly below the fold, so it is
+// not preloaded: every page used to fetch it at high priority next to the main fonts.
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap", weight: ["400", "500", "600"], preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(PUBLIC_BASE_URL),

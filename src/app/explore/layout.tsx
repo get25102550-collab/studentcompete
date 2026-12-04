@@ -2,17 +2,16 @@ import { ExtraTranslations } from "@/components/i18n/translator";
 import { SiteFooter, SiteHeader } from "@/components/shell/site-chrome";
 import { getCatalog } from "@/lib/data/skills";
 import { getOptionLists } from "@/lib/catalog/options";
-import { getLocale } from "@/lib/i18n/server";
-import { getEnglishTitlePairs } from "@/lib/data/english-content";
+import { englishTitlePairsForLocale } from "@/lib/data/english-content";
 import { ExploreBeacon } from "@/components/analytics/explore-beacon";
 
 /** Public competition browsing: no account needed. Everything else stays behind login. */
 export default async function ExploreLayout({ children }: { children: React.ReactNode }) {
-  const [catalog, lists] = await Promise.all([getCatalog(), getOptionLists()]);
+  const [catalog, lists, titlePairs] = await Promise.all([getCatalog(), getOptionLists(), englishTitlePairsForLocale()]);
   const names: Record<string, string> = { ...lists.en };
   for (const d of catalog.domains) { names[d.name_th] = d.name_en; for (const s of d.skills) names[s.name_th] = s.name_en; }
   // English titles admins wrote for competitions and camps (English mode only).
-  if ((await getLocale()) === "en") Object.assign(names, await getEnglishTitlePairs());
+  Object.assign(names, titlePairs);
   return (
     <div className="pub-shell" style={{ minHeight: "100vh", background: "var(--color-background)" }}>
       <ExtraTranslations pairs={names} />

@@ -3,6 +3,7 @@ import { cache } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 import { isMissingColumn } from "@/lib/action";
+import { getLocale } from "@/lib/i18n/server";
 
 /**
  * Optional English title and description that an admin wrote for a competition or
@@ -43,6 +44,11 @@ export const getEnglishTitlePairs = cache(async (): Promise<Record<string, strin
   }
   return pairs;
 });
+
+/** Title pairs in English mode, nothing in Thai mode (so Thai visitors make no extra query). */
+export async function englishTitlePairsForLocale(): Promise<Record<string, string>> {
+  return (await getLocale()) === "en" ? getEnglishTitlePairs() : {};
+}
 
 export function englishFromForm(fd: FormData): EnglishContent {
   const v = (k: string) => clean(fd.get(k));

@@ -4,7 +4,7 @@ import Link from "next/link";
 
 // Last-resort boundary for errors thrown in the root layout or shell (outside
 // the per-route error boundaries). Renders its own <html>, as Next requires.
-export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+export default function GlobalError({ error, retry }: { error: Error & { digest?: string }; retry: () => void }) {
   useEffect(() => { console.error(error); }, [error]);
   return (
     <html lang="th">
@@ -15,7 +15,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
           <pre style={{ whiteSpace: "pre-wrap", fontSize: 12, background: "#f1f4f5", padding: 12, borderRadius: 8, margin: "0 0 16px" }}>
             {error.message || "Unknown error"}{error.digest ? `\nรหัสอ้างอิง: ${error.digest}` : ""}
           </pre>
-          <button type="button" onClick={reset} style={{ padding: "8px 16px", borderRadius: 8, border: 0, background: "#FFEE00", color: "#16303F", cursor: "pointer" }}>ลองอีกครั้ง</button>{" "}
+          <button type="button" onClick={() => retry()} style={{ padding: "8px 16px", borderRadius: 8, border: 0, background: "#FFEE00", color: "#16303F", cursor: "pointer" }}>ลองอีกครั้ง</button>{" "}
           <Link href="/" style={{ marginLeft: 8 }}>กลับหน้าแรก</Link>
         </main>
       </body>
