@@ -296,8 +296,10 @@ export async function applyAllPending(admin: Admin, actorId: string) {
 }
 
 /** Rows for the admin page, with the before/after text of questions filled in. */
-export async function listRewrites(admin: Admin, status: string, limit = 50) {
-  const { data, count } = await db(admin).from("thai_rewrites").select("*", { count: "exact" }).eq("status", status).order("created_at", { ascending: false }).limit(limit);
+export async function listRewrites(admin: Admin, status: string, table: string | null, page = 0, limit = 50) {
+  let q = db(admin).from("thai_rewrites").select("*", { count: "exact" }).eq("status", status);
+  if (table) q = q.eq("target_table", table);
+  const { data, count } = await q.order("created_at", { ascending: false }).range(page * limit, page * limit + limit - 1);
   const rows = (data ?? []) as Rewrite[];
   const vids = rows.flatMap((r) => r.target_table === "question_versions" ? [r.target_id, ...(r.new_version_id ? [r.new_version_id] : [])] : []);
   const { data: versions } = vids.length ? await admin.from("question_versions").select("id,prompt,code,choices,correct_choice,explanation").in("id", vids) : { data: [] };
@@ -326,6 +328,16 @@ export async function listRewrites(admin: Admin, status: string, limit = 50) {
     count: count ?? rows.length,
     rows: rows.map((r) => ({ ...r, title: names.get(`${r.target_table}:${r.target_id}`) ?? null, before: vmap.get(r.target_id) ?? null, after: r.new_version_id ? vmap.get(r.new_version_id) ?? null : null })),
   };
+}
+
+/** Rows of one status per kind of content, so every kind can be found (not only the newest 50). */
+export async function tableCounts(admin: Admin, status: string) {
+  const out: Record<string, number> = {};
+  await Promise.all(["competitions", "camps", "skills", "rubric_versions", "learning_objectives", "question_versions"].map(async (t) => {
+    const { count } = await db(admin).from("thai_rewrites").select("id", { head: true, count: "exact" }).eq("status", status).eq("target_table", t);
+    out[t] = count ?? 0;
+  }));
+  return out;
 }
 
 export async function statusCounts(admin: Admin) {

@@ -7,7 +7,7 @@ import { Badge, Button, Card } from "@/components/ui/core";
 import { Alert, EmptyState } from "@/components/ui/feedback";
 import { Page, PageHeader } from "@/components/ui/page";
 import { AiButton } from "@/components/ai/ai-button";
-import { listRewrites, remaining, rewritesReady, statusCounts } from "@/lib/thai-rewrite/service";
+import { listRewrites, remaining, rewritesReady, statusCounts, tableCounts } from "@/lib/thai-rewrite/service";
 import { applyAllAction, applyOneAction, rejectOneAction, runRewriteAction, undoOneAction } from "./actions";
 
 export const metadata: Metadata = { title: "ปรับภาษาไทยด้วย AI" };
@@ -41,7 +41,7 @@ function QuestionText({ v }: { v: V }) {
   );
 }
 
-export default async function ThaiRewritePage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
+export default async function ThaiRewritePage({ searchParams }: { searchParams: Promise<{ status?: string; type?: string; page?: string }> }) {
   await requireAdmin();
   const admin = createAdminClient();
   if (!(await rewritesReady(admin))) {
@@ -54,7 +54,17 @@ export default async function ThaiRewritePage({ searchParams }: { searchParams: 
   }
   const sp = await searchParams;
   const status = TABS.some((t) => t.key === sp.status) ? sp.status! : "pending";
-  const [counts, left, list] = await Promise.all([statusCounts(admin), remaining(admin), listRewrites(admin, status)]);
+  const type = sp.type && sp.type in TABLE ? sp.type : null;
+  const page = Math.max(0, Number(sp.page) || 0);
+  const [counts, perTable, left, list] = await Promise.all([statusCounts(admin), tableCounts(admin, status), remaining(admin), listRewrites(admin, status, type, page)]);
+  const href = (o: { status?: string; type?: string | null; page?: number }) => {
+    const q = new URLSearchParams({ status: o.status ?? status });
+    const t = o.type === undefined ? type : o.type;
+    if (t) q.set("type", t);
+    if (o.page) q.set("page", String(o.page));
+    return `/admin/thai-rewrite?${q}`;
+  };
+  const pages = Math.ceil(list.count / 50);
   const leftTotal = left.questions + left.listings + left.skills;
 
   return (
@@ -70,15 +80,22 @@ export default async function ThaiRewritePage({ searchParams }: { searchParams: 
 
       <div className="inline-form" role="tablist">
         {TABS.map((t) => (
-          <Link key={t.key} href={`/admin/thai-rewrite?status=${t.key}`} aria-current={t.key === status ? "page" : undefined}>
+          <Link key={t.key} href={href({ status: t.key, type: null })} aria-current={t.key === status ? "page" : undefined}>
             <Badge tone={t.key === status ? "info" : "neutral"}>{`${t.label} (${counts[t.key] ?? 0})`}</Badge>
           </Link>
         ))}
       </div>
 
-      {status === "pending" && list.count > 0 && (
-        <Card title={`รออนุมัติ ${list.count} รายการ`} subtitle="อ่านผ่าน ๆ แล้วกดใช้ทั้งหมด หรือเลือกเป็นรายการด้านล่าง">
-          <AiButton action={applyAllAction} variant="primary">{`ใช้ฉบับแก้ทั้งหมด (${list.count})`}</AiButton>
+      <div className="inline-form" aria-label="ประเภทข้อมูล">
+        <Link href={href({ type: null })} aria-current={!type ? "page" : undefined}><Badge size="sm" tone={!type ? "info" : "neutral"}>{`ทุกประเภท (${counts[status] ?? 0})`}</Badge></Link>
+        {Object.entries(TABLE).filter(([t]) => perTable[t]).map(([t, label]) => (
+          <Link key={t} href={href({ type: t })} aria-current={type === t ? "page" : undefined}><Badge size="sm" tone={type === t ? "info" : "neutral"}>{`${label} (${perTable[t]})`}</Badge></Link>
+        ))}
+      </div>
+
+      {status === "pending" && (counts.pending ?? 0) > 0 && (
+        <Card title={`รออนุมัติ ${counts.pending} รายการ`} subtitle="อ่านผ่าน ๆ แล้วกดใช้ทั้งหมด หรือเลือกเป็นรายการด้านล่าง (ใช้ทุกประเภท ไม่ใช่เฉพาะที่กรองอยู่)">
+          <AiButton action={applyAllAction} variant="primary">{`ใช้ฉบับแก้ทั้งหมด (${counts.pending})`}</AiButton>
         </Card>
       )}
 
@@ -107,6 +124,13 @@ export default async function ThaiRewritePage({ searchParams }: { searchParams: 
           </div>
         </Card>
       ))}
+      {pages > 1 && (
+        <div className="inline-form">
+          {page > 0 && <Link href={href({ page: page - 1 })}>ก่อนหน้า</Link>}
+          <span className="sc-body-sm sc-muted">{`หน้า ${page + 1} จาก ${pages}`}</span>
+          {page + 1 < pages && <Link href={href({ page: page + 1 })}>ถัดไป</Link>}
+        </div>
+      )}
     </Page>
   );
 }
