@@ -17,7 +17,7 @@ import { Badge, Card, Ico, LinkButton, StatusBadge } from "@/components/ui/core"
 import { PosterPlaceholder } from "@/components/ui/skill";
 import { Page, PageHeader, TwoCol } from "@/components/ui/page";
 import { categoryLabel } from "@/lib/options";
-import { CompetitionGallery } from "@/components/competitions/competition-gallery";
+import { CompetitionGallery, PosterZoom } from "@/components/competitions/competition-gallery";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 
@@ -160,10 +160,9 @@ export default async function PublicCompetition({ params }: { params: Promise<{ 
           </Card>
         </div>
         <div className="stack">
-          <div style={{ position: "relative", aspectRatio: "3/4", borderRadius: 8, overflow: "hidden", border: "1px solid var(--color-border)" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            {c.poster_url ? <img src={c.poster_url} alt={`โปสเตอร์ทางการ: ${c.title}`} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <PosterPlaceholder category={c.category} />}
-          </div>
+          {c.poster_url ? <PosterZoom src={c.poster_url} title={c.title} /> : (
+            <div style={{ position: "relative", aspectRatio: "3/4", borderRadius: 8, overflow: "hidden", border: "1px solid var(--color-border)" }}><PosterPlaceholder category={c.category} /></div>
+          )}
         </div>
       </TwoCol>
     </Page>
