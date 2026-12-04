@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { POSTER_CACHE_TTL, POSTER_DEVICE_SIZES, POSTER_IMAGE_SIZES, POSTER_STORAGE_HOSTS, POSTER_STORAGE_PATH } from "./src/lib/poster-image";
 
 const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
@@ -23,6 +24,13 @@ const nextConfig: NextConfig = {
   // The share-card image routes read these fonts from disk at runtime.
   outputFileTracingIncludes: {
     "/explore/**": ["./src/assets/fonts/**/*"],
+  },
+  images: {
+    // Posters in the site's public Supabase Storage may be resized by /_next/image (see src/lib/poster-image.ts).
+    remotePatterns: POSTER_STORAGE_HOSTS.map((hostname) => ({ protocol: "https" as const, hostname, pathname: `${POSTER_STORAGE_PATH}**`, search: "" })),
+    imageSizes: [...POSTER_IMAGE_SIZES],
+    deviceSizes: [...POSTER_DEVICE_SIZES],
+    minimumCacheTTL: POSTER_CACHE_TTL,
   },
   experimental: {
     serverActions: { bodySizeLimit: "11mb" },
