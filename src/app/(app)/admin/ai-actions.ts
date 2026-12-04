@@ -170,7 +170,7 @@ export async function importCompetitionFromDoc(input: DocImportInput): Promise<A
     return { error: /check|null value/i.test(error.message) ? "ฐานข้อมูลยังไม่รองรับการนำเข้าจากไฟล์ (รัน migration 20261201000020_import_from_document.sql ก่อน)" : friendlyDbError(error) };
   }
   revalidatePath("/admin/import");
-  return { ok: true, message: `AI อ่าน${doc.source === "file" ? "ไฟล์" : "ข้อความ"}และกรอกข้อมูลแล้ว ตรวจสอบและอนุมัติด้านล่าง${f.official_url ? "" : " (ไม่พบลิงก์ทางการ ใส่ลิงก์ก่อนอนุมัติ)"}` };
+  return { ok: true, message: `AI อ่าน${doc.source === "file" ? "ไฟล์" : "ข้อความ"}และกรอกข้อมูลแล้ว ตรวจสอบและอนุมัติด้านล่าง${f.official_url ? "" : " (ไม่พบลิงก์ทางการ ใส่ได้ตอนอนุมัติ หรือเพิ่มลิงก์ฟอร์มสมัครทีหลังในหน้าแก้ไข)"}` };
 }
 
 export async function searchAndImport(_: ActionState, fd: FormData): Promise<ActionState> {
@@ -199,10 +199,11 @@ export async function approveImport(fd: FormData) {
   const f = imp.data as unknown as ExtractedCompetition["fields"];
   const title = (f.title ?? "").slice(0, 200);
   if (title.length < 3 || !(f.organizer ?? "").trim()) redirect(`/admin/import?error=incomplete`);
-  // Imports from a file or pasted text may have no web address; the admin types it on the approve form.
+  // Imports from a file or pasted text may have no web address; the admin may type it on the approve form,
+  // or leave it empty and add a form link on the edit page (the official website is optional).
   const typed = str(fd, "official_url").trim();
-  const officialUrl = /^https?:\/\/\S+$/i.test(typed) ? typed.slice(0, 500) : f.official_url;
-  if (!/^https?:\/\/\S+$/i.test(officialUrl ?? "")) redirect(`/admin/import?error=nourl`);
+  const candidate = /^https?:\/\/\S+$/i.test(typed) ? typed.slice(0, 500) : f.official_url;
+  const officialUrl = /^https?:\/\/\S+$/i.test(candidate ?? "") ? candidate : null;
   const { data: c, error } = await supabase.from("competitions").insert({
     title, organizer: f.organizer.slice(0, 200), category: f.category, description: f.description, deadline: f.deadline, starts_on: f.starts_on,
     eligibility_levels: f.eligibility_levels, min_year: f.min_year, max_year: f.min_year && f.max_year && f.max_year < f.min_year ? null : f.max_year,

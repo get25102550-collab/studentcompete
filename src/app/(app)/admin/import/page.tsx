@@ -41,7 +41,7 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
   const pending = (imports ?? []).filter((i) => i.status === "pending");
   const failed = (imports ?? []).filter((i) => i.status === "failed");
   const ready = aiConfigured();
-  const dupOf = (f: ExtractedCompetition["fields"]) => (comps ?? []).find((c) => c.official_url.replace(/\/$/, "") === f.official_url.replace(/\/$/, "") || c.title.trim().toLowerCase() === f.title.trim().toLowerCase());
+  const dupOf = (f: ExtractedCompetition["fields"]) => (comps ?? []).find((c) => (!!c.official_url && c.official_url.replace(/\/$/, "") === f.official_url.replace(/\/$/, "")) || c.title.trim().toLowerCase() === f.title.trim().toLowerCase());
 
   return (
     <Page>
@@ -108,11 +108,11 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
                 <span className="sc-body-sm">
                   {i.source_url && <a href={i.source_url} target="_blank" rel="noopener noreferrer nofollow" className="inline-form" style={{ display: "inline-flex" }}>ต้นทาง <ExternalLink size={14} aria-hidden /></a>}
                   {f.official_url && f.official_url !== i.source_url && <>{i.source_url ? " · " : ""}<a href={f.official_url} target="_blank" rel="noopener noreferrer nofollow">เว็บไซต์ทางการ</a></>}
-                  {!f.official_url && <span className="sc-muted">ไม่พบลิงก์ทางการในเอกสาร ใส่ลิงก์ก่อนอนุมัติ</span>}
+                  {!f.official_url && <span className="sc-muted">ไม่พบลิงก์ทางการในเอกสาร ใส่ได้เลย หรือเว้นว่างแล้วเพิ่มลิงก์ฟอร์มสมัครในหน้าแก้ไข</span>}
                 </span>
               </div>
               <div className="inline-form">
-                <form action={approveImport} className="inline-form"><input type="hidden" name="import_id" value={i.id} />{!f.official_url && <input name="official_url" type="url" required placeholder="https:// ลิงก์ทางการ" aria-label="ลิงก์ทางการ" className="sc-control" style={{ minWidth: 200 }} />}<SubmitButton size="sm" icon={Check} pendingText="กำลังสร้าง">อนุมัติเป็นฉบับร่าง</SubmitButton></form>
+                <form action={approveImport} className="inline-form"><input type="hidden" name="import_id" value={i.id} />{!f.official_url && <input name="official_url" type="url" placeholder="https:// ลิงก์ทางการ (ไม่บังคับ)" aria-label="ลิงก์ทางการ" className="sc-control" style={{ minWidth: 200 }} />}<SubmitButton size="sm" icon={Check} pendingText="กำลังสร้าง">อนุมัติเป็นฉบับร่าง</SubmitButton></form>
                 <form action={rejectImport}><input type="hidden" name="import_id" value={i.id} /><SubmitButton size="sm" variant="ghost" icon={X}>ไม่อนุมัติ</SubmitButton></form>
               </div>
             </article>

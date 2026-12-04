@@ -30,6 +30,14 @@ export const LINKS_EXACT: Record<string, string> = {
   "เอกสารเพิ่มเติม": "More documents",
   "ลิงก์เพิ่มเติม": "More info",
 
+  // Official website optional
+  "แหล่งข้อมูลจริงของผู้จัด ถ้างานนี้มีแค่ฟอร์มสมัคร เว้นว่างไว้แล้วใส่ลิงก์ฟอร์มในช่องลิงก์อื่นด้านล่าง": "The organizer's real source. If this competition only has an application form, leave this empty and add the form under other links below",
+  "ใส่เว็บไซต์ทางการ หรือเพิ่มลิงก์อื่นอย่างน้อย 1 ลิงก์ เช่น Google Form สมัครแข่งขัน": "Add the official website, or at least one other link such as the Google Form to apply",
+  "สมัครผ่านแบบฟอร์ม": "Apply via form",
+  "(ไม่พบลิงก์ทางการ ใส่ได้ตอนอนุมัติ หรือเพิ่มลิงก์ฟอร์มสมัครทีหลังในหน้าแก้ไข)": "(no official link found; add one when approving, or add an application form link later on the edit page)",
+  "ไม่พบลิงก์ทางการในเอกสาร ใส่ได้เลย หรือเว้นว่างแล้วเพิ่มลิงก์ฟอร์มสมัครในหน้าแก้ไข": "No official link in the document. Add one now, or leave it empty and add an application form link on the edit page",
+  "https:// ลิงก์ทางการ (ไม่บังคับ)": "https:// official link (optional)",
+
   // Competition pages
   "ลิงก์ที่เกี่ยวข้อง": "Related links",
   "(เปิดในแท็บใหม่)": "(opens in a new tab)",

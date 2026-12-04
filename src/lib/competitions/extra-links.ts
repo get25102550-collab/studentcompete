@@ -81,3 +81,16 @@ export function cleanExtraLinks(value: unknown): ExtraLink[] {
     .filter((x) => /^https?:\/\/\S+$/i.test(x.url))
     .slice(0, MAX_EXTRA_LINKS);
 }
+
+/**
+ * Where the main "apply" button goes: the official website when there is one,
+ * otherwise the first form link (a competition may only have a Google Form),
+ * otherwise the first extra link. Null when there is no link at all.
+ */
+export function applyTarget(officialUrl: string | null | undefined, links: ExtraLink[]): { url: string; label: string } | null {
+  if (officialUrl) return { url: officialUrl, label: "สมัครที่เว็บไซต์ทางการ" };
+  const form = links.find((l) => linkKind(l.url) === "form");
+  if (form) return { url: form.url, label: "สมัครผ่านแบบฟอร์ม" };
+  const first = links[0];
+  return first ? { url: first.url, label: linkLabel(first) } : null;
+}
