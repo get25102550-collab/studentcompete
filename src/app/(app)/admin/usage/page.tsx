@@ -6,6 +6,7 @@ import { aiConfigured } from "@/lib/ai/gemini";
 import { Badge, Card, LinkButton, StatCard } from "@/components/ui/core";
 import { Alert, ProgressBar } from "@/components/ui/feedback";
 import { Grid, Page, PageHeader } from "@/components/ui/page";
+import { POSTER_WIDTHS_PER_IMAGE, VERCEL_HOBBY_TRANSFORMS, isOptimizablePoster } from "@/lib/poster-image";
 
 export const metadata: Metadata = { title: "การใช้งานระบบ" };
 export const dynamic = "force-dynamic";
@@ -76,6 +77,17 @@ async function countRows(db: ReturnType<typeof createAdminClient>, table: string
   return error ? null : count ?? 0;
 }
 
+/** Distinct posters that cards and detail pages resize through Vercel image optimization. */
+async function optimizedPosterCount(db: ReturnType<typeof createAdminClient>) {
+  const [comps, camps] = await Promise.all([
+    db.from("competitions").select("poster_url").not("poster_url", "is", null),
+    db.from("camps").select("poster_url").not("poster_url", "is", null),
+  ]);
+  if (comps.error || camps.error) return null;
+  const urls = new Set([...(comps.data ?? []), ...(camps.data ?? [])].map((r) => r.poster_url).filter(isOptimizablePoster));
+  return urls.size;
+}
+
 /** Daily bars, server-rendered. Failed calls are stacked on top in a muted tone. */
 function DayBars({ data, label, unit, partLabel = "ล้มเหลว", partColor = "var(--color-warning)" }: { data: Day[]; label: string; unit: string; partLabel?: string; partColor?: string }) {
   const max = Math.max(1, ...data.map((d) => d.n));
@@ -127,9 +139,10 @@ export default async function AdminUsage() {
       countRows(db, "practical_submissions", ["status", "submitted"]),
       countRows(db, "competition_imports", ["status", "pending"]),
       countRows(db, "option_entries", ["status", "pending"]),
+      optimizedPosterCount(db),
     ]);
     if (rpc.error) { problem = "no_function"; console.error("[admin-usage]", rpc.error.message); } else stats = rpc.data as unknown as Stats;
-    const keys = ["competitions", "competitionsPublished", "camps", "campsPublished", "teams", "projects", "questions", "reviewsPending", "importsPending", "entriesPending"];
+    const keys = ["competitions", "competitionsPublished", "camps", "campsPublished", "teams", "projects", "questions", "reviewsPending", "importsPending", "entriesPending", "posters"];
     counts = Object.fromEntries(keys.map((k, i) => [k, c[i]]));
   } catch {
     problem = "no_key";
@@ -256,6 +269,24 @@ export default async function AdminUsage() {
           </Grid>
         </Card>
       )}
+
+      {problem !== "no_key" && counts.posters != null && (() => {
+        // Upper estimate: each poster at every width it can be requested at, once per month.
+        const used = Math.min(counts.posters * POSTER_WIDTHS_PER_IMAGE, VERCEL_HOBBY_TRANSFORMS);
+        const left = VERCEL_HOBBY_TRANSFORMS - used;
+        return (
+          <Card title="Vercel · ย่อรูปโปสเตอร์" subtitle="แพ็กเกจ Hobby · ย่อรูปได้ 5,000 ครั้งต่อเดือน · ตัวเลขเป็นค่าประมาณสูงสุด"
+            action={<a className="sc-btn sc-btn--sm sc-btn--ghost" href="https://vercel.com/dashboard/usage" target="_blank" rel="noreferrer"><ExternalLink size={14} aria-hidden />ดูค่าจริงใน Vercel</a>}>
+            <Grid min={160} gap={12}>
+              <StatCard label="ย่อรูปได้อีกประมาณ" value={`${num(left)} ครั้ง`} caption={`จาก ${num(VERCEL_HOBBY_TRANSFORMS)} ครั้งต่อเดือน`} />
+              <StatCard label="โปสเตอร์ที่ย่อให้" value={`${num(counts.posters)} รูป`} caption={`สูงสุด ${num(POSTER_WIDTHS_PER_IMAGE)} ขนาดต่อรูป`} />
+            </Grid>
+            <ProgressBar label="ใช้ไปแล้วประมาณ" value={used} max={VERCEL_HOBBY_TRANSFORMS} tone={tone(used, VERCEL_HOBBY_TRANSFORMS)}
+              valueText={`${num(used)} / ${num(VERCEL_HOBBY_TRANSFORMS)} (${pct(used, VERCEL_HOBBY_TRANSFORMS)}%)`} />
+            <LimitNote>คิดจากจำนวนโปสเตอร์ที่เก็บใน Supabase Storage คูณจำนวนขนาดที่เว็บขอได้ รูปที่ย่อแล้วจะถูกเก็บไว้ 31 วันจึงไม่นับซ้ำ ค่าจริงมักน้อยกว่านี้ ถ้าโควตาหมด รูปที่ยังไม่เคยย่อจะแสดงไฟล์ต้นฉบับแทนโดยอัตโนมัติ (โหลดช้ากว่าแต่ไม่หาย) และโควตาจะรีเซ็ตเองในรอบเดือนถัดไป</LimitNote>
+          </Card>
+        );
+      })()}
 
       <Card title="บริการอื่น" variant="muted">
         <LimitNote>Vercel (Hobby): ดูจำนวนคำขอ เวลาประมวลผลฟังก์ชัน และ cron ได้ในหน้า Usage ของ Vercel แอปมี cron 2 งาน (ค้นหาการแข่งขันทุกวัน 08:00 น. และปรับเทียบข้อสอบทุกวัน 02:00 น. เวลาไทย)</LimitNote>

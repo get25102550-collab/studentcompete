@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { PosterImg } from "@/components/ui/poster-img";
 
 /**
  * Full-screen image viewer in a native <dialog>: previous/next buttons, arrow keys,
@@ -65,8 +66,7 @@ export function PosterZoom({ src, title }: { src: string; title: string }) {
   return (
     <>
       <button type="button" className="comp-poster" onClick={() => setOpen(0)} aria-label="ดูโปสเตอร์เต็มจอ">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={alt} decoding="async" />
+        <PosterImg src={src} alt={alt} decoding="async" sizes="(max-width: 899px) 100vw, 480px" />
       </button>
       <Lightbox images={[src]} index={open} label={alt} onIndex={setOpen} />
     </>

@@ -12,6 +12,7 @@ import {
 import { Wordmark } from "@/components/ui/core";
 import { ThemeToggle } from "@/components/shell/theme-toggle";
 import { NeuralField } from "@/components/motion/neural-field";
+import { PosterImg } from "@/components/ui/poster-img";
 import { COPY, pick, type Lang } from "./copy";
 import type { LandingCompetition, LandingData } from "@/lib/data/landing";
 
@@ -552,8 +553,7 @@ function RealCompCard({ c, lang }: { c: LandingCompetition; lang: Lang }) {
     <Link href={`/explore/${c.id}`} className="lp-comp lp-comp--real">
       <div className="lp-comp__img">
         {c.posterUrl
-          // eslint-disable-next-line @next/next/no-img-element -- organizer posters come from many hosts
-          ? <img src={c.posterUrl} alt="" loading="lazy" decoding="async" />
+          ? <PosterImg src={c.posterUrl} alt="" loading="lazy" decoding="async" sizes="(max-width: 599px) 100vw, 400px" />
           : <div className="lp-poster lp-poster--data" aria-hidden="true"><Trophy size={28} /><span>{lang === "th" ? c.categoryTh : c.category}</span></div>}
         <span className={`lp-status lp-status--${c.status}`}>{t(COPY.status[c.status])}</span>
       </div>

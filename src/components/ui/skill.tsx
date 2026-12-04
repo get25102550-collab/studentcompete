@@ -5,6 +5,7 @@ import { LEVELS, levelName, EVIDENCE_TYPES, type EvidenceType, type LevelState }
 import type { RecommendationType } from "@/lib/domain/matching";
 import { Ico, StatusBadge, cx } from "./core";
 import { categoryLabel } from "@/lib/options";
+import { PosterImg } from "./poster-img";
 
 export function Bars({ level }: { level: LevelState }) {
   const n = typeof level === "number" ? level : 0;
@@ -108,8 +109,7 @@ export function CompetitionCard({ href, title, organizer, category, deadline, fo
   return (
     <article className="sc-comp" data-tilt>
       <div className="sc-comp__poster">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        {poster ? <img src={poster} alt={`โปสเตอร์ทางการ: ${title}`} loading="lazy" /> : <PosterPlaceholder category={category} />}
+        {poster ? <PosterImg src={poster} alt={`โปสเตอร์ทางการ: ${title}`} loading="lazy" sizes="(max-width: 599px) 100vw, 400px" /> : <PosterPlaceholder category={category} />}
         <span className="sc-comp__status"><StatusBadge status={status} /></span>
       </div>
       <div className="sc-comp__body">
