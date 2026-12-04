@@ -20,11 +20,11 @@ export const POSTER_CACHE_TTL = 31 * 24 * 60 * 60;
 
 /**
  * Supabase projects whose public Storage holds posters: the one the app is configured
- * with, plus the project where the existing competition covers were uploaded
- * (their poster_url values point there). Only these hosts are allowed, so the
- * optimizer cannot be used to resize other people's images on this quota.
+ * with, plus the projects that existing poster_url values point at (found on the live
+ * /explore page: competition covers and the "posters" bucket). Only these hosts are
+ * allowed, so the optimizer cannot be used to resize other people's images on this quota.
  */
-const LEGACY_POSTER_HOSTS = ["vntqcayqieokwclmfjut.supabase.co"];
+const LEGACY_POSTER_HOSTS = ["vntqcayqieokwclmfjut.supabase.co", "avaubciwutoaywkcqcbm.supabase.co"];
 function hostOf(url: string | undefined) {
   try { return url ? new URL(url.trim()).hostname : null; } catch { return null; }
 }
