@@ -148,6 +148,7 @@ export const competitionSchema = z
     location: optionalText(200),
     official_url: z.string().trim().url("ใส่ลิงก์เว็บไซต์ทางการ").refine((v) => /^https?:\/\//i.test(v)),
     poster_url: optionalUrl.refine((v) => v == null || v.startsWith("https://"), "ลิงก์โปสเตอร์ต้องเป็น https://"),
+    gallery_urls: z.array(z.string().trim().max(500).regex(/^https:\/\/[^\s]+$/i, "ลิงก์รูปต้องเป็น https://")).max(12, "เพิ่มรูปได้ไม่เกิน 12 รูป"),
     is_published: z.boolean(),
     source_checked_at: optionalDate,
     requirements: z.array(z.object({ skill_id: z.number().int(), required_level: z.number().int().min(1).max(4) })).max(10),

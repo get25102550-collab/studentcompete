@@ -8,7 +8,7 @@ import { notFound } from "next/navigation";
 import { CalendarClock, CircleAlert, ExternalLink, GraduationCap, MapPin, Users, Info } from "@/components/ui/icons";
 import { requireOnboardedUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { describeCompetition, getCompetition, profileForMatch, toMatchInput } from "@/lib/data/competitions";
+import { describeCompetition, getCompetition, getCompetitionGallery, profileForMatch, toMatchInput } from "@/lib/data/competitions";
 import { getMyLevelMap } from "@/lib/data/skills";
 import { matchCompetition } from "@/lib/domain/matching";
 import { matchExplanationSchema } from "@/lib/ai/schemas";
@@ -24,6 +24,7 @@ import { AiBadge, AiDisclaimer } from "@/components/ai/ai-notice";
 import { explainCompetitionMatch } from "../actions";
 import { categoryLabel } from "@/lib/options";
 import { ExploreBeacon } from "@/components/analytics/explore-beacon";
+import { CompetitionGallery } from "@/components/competitions/competition-gallery";
 
 export const metadata: Metadata = { title: "รายละเอียดการแข่งขัน" };
 
@@ -34,11 +35,12 @@ export default async function CompetitionDetail({ params }: { params: Promise<{ 
   const c = await getCompetition(id);
   if (!c) notFound();
   const supabase = await createClient();
-  const [[input], levels, { data: bm }, { data: ai }, { data: teams }] = await Promise.all([
+  const [[input], levels, { data: bm }, { data: ai }, { data: teams }, gallery] = await Promise.all([
     toMatchInput([c]), getMyLevelMap(user.id),
     supabase.from("competition_bookmarks").select("competition_id").eq("user_id", user.id).eq("competition_id", id).maybeSingle(),
     supabase.from("ai_insights").select("output").eq("user_id", user.id).eq("kind", "competition_match").eq("subject_id", id).maybeSingle(),
     supabase.from("teams").select("id,name,capacity,is_recruiting,team_members(user_id)").eq("competition_id", id).eq("is_recruiting", true).limit(6),
+    getCompetitionGallery(id),
   ]);
   const m = matchCompetition(profileForMatch(profile), input, levels);
   const d = describeCompetition(c);
@@ -65,6 +67,12 @@ export default async function CompetitionDetail({ params }: { params: Promise<{ 
             <CompetitionLinksFor competitionId={c.id} />
             <p className="sc-body-sm sc-muted" style={{ margin: 0 }}><Ico icon={Info} size={12} /> ข้อมูลจากผู้จัด{c.source_checked_at ? ` ตรวจสอบล่าสุด ${thDate(c.source_checked_at)}` : ""} รายละเอียดอาจเปลี่ยนแปลง ตรวจสอบที่เว็บไซต์ทางการก่อนสมัคร</p>
           </Card>
+
+          {gallery.length > 0 && (
+            <Card title="ภาพเพิ่มเติม" subtitle="ภาพบรรยากาศ รางวัล และรายละเอียดอื่นจากผู้จัด แตะที่ภาพเพื่อดูขนาดเต็ม">
+              <CompetitionGallery images={gallery} title={c.title} />
+            </Card>
+          )}
 
           <Card title="คุณมีสิทธิ์สมัครหรือไม่">
             {m.eligible ? <Alert tone="success" title="ตรงตามเงื่อนไขพื้นฐาน">ระดับการศึกษาและชั้นปีในโปรไฟล์ตรงกับเงื่อนไขที่ผู้จัดระบุ</Alert>

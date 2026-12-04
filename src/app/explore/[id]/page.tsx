@@ -2,7 +2,7 @@ import { CompetitionLinksFor } from "@/components/competitions/competition-links
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CalendarClock, ExternalLink, GraduationCap, Info, Lock, MapPin, Users } from "@/components/ui/icons";
-import { describeCompetition, getCompetition, type CompetitionRow } from "@/lib/data/competitions";
+import { describeCompetition, getCompetition, getCompetitionGallery, type CompetitionRow } from "@/lib/data/competitions";
 import { PUBLIC_BASE_URL } from "@/lib/env";
 import { OG_SIZE, ogVersion } from "@/lib/og-card";
 import { DEFAULT_OG_IMAGE, SITE_NAME, absoluteUrl, excerpt, jsonLdHtml } from "@/lib/seo";
@@ -15,6 +15,7 @@ import { Badge, Card, Ico, LinkButton, StatusBadge } from "@/components/ui/core"
 import { PosterPlaceholder } from "@/components/ui/skill";
 import { Page, PageHeader, TwoCol } from "@/components/ui/page";
 import { categoryLabel } from "@/lib/options";
+import { CompetitionGallery } from "@/components/competitions/competition-gallery";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 
@@ -49,7 +50,7 @@ const ATTENDANCE = {
 } as const;
 
 /** schema.org Event + breadcrumbs, so Google can show the competition's dates and organizer. */
-function competitionJsonLd(c: CompetitionRow) {
+function competitionJsonLd(c: CompetitionRow, gallery: string[] = []) {
   const url = absoluteUrl(`/explore/${c.id}`);
   const place = { "@type": "Place", name: c.location || c.organizer, address: { "@type": "PostalAddress", addressLocality: c.location || "ประเทศไทย", addressCountry: "TH" } };
   const virtual = { "@type": "VirtualLocation", url: c.official_url };
@@ -76,7 +77,7 @@ function competitionJsonLd(c: CompetitionRow) {
       eventStatus: "https://schema.org/EventScheduled",
       eventAttendanceMode: ATTENDANCE[c.location_type],
       location,
-      image: c.poster_url ? [c.poster_url] : [absoluteUrl(DEFAULT_OG_IMAGE.url)],
+      image: c.poster_url || gallery.length ? [...(c.poster_url ? [c.poster_url] : []), ...gallery] : [absoluteUrl(DEFAULT_OG_IMAGE.url)],
       organizer: { "@type": "Organization", name: c.organizer, url: c.official_url },
       audience: { "@type": "EducationalAudience", educationalRole: "student" },
       inLanguage: "th-TH",
@@ -90,7 +91,7 @@ export default async function PublicCompetition({ params }: { params: Promise<{ 
   const { id } = await params;
   if (!UUID.test(id)) notFound();
   // Visitors only see published competitions (row-level security).
-  const [c, catalog] = await Promise.all([getCompetition(id), getCatalog()]);
+  const [c, catalog, gallery] = await Promise.all([getCompetition(id), getCatalog(), getCompetitionGallery(id)]);
   if (!c || !c.is_published) notFound();
   const d = describeCompetition(c);
   const status = competitionStatus(c.deadline);
@@ -104,7 +105,7 @@ export default async function PublicCompetition({ params }: { params: Promise<{ 
 
   return (
     <Page>
-      {!c.is_sample && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(competitionJsonLd(c))} />}
+      {!c.is_sample && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(competitionJsonLd(c, gallery))} />}
       <PageHeader eyebrow={categoryLabel(c.category)} title={c.title} description={c.organizer}
         meta={<div className="row" style={{ marginTop: 4 }}><StatusBadge status={status} />{c.is_sample && <span className="sc-badge sc-badge--warning">ตัวอย่างสมมติ ไม่ใช่การแข่งขันจริง</span>}</div>}
         actions={<><LinkButton href="/explore" variant="ghost">กลับไปที่รายการ</LinkButton><LinkButton href={c.official_url} external iconRight={ExternalLink}>สมัครที่เว็บไซต์ทางการ</LinkButton></>} />
@@ -123,6 +124,12 @@ export default async function PublicCompetition({ params }: { params: Promise<{ 
             <CompetitionLinksFor competitionId={c.id} />
             <p className="sc-body-sm sc-muted" style={{ margin: 0 }}><Ico icon={Info} size={12} /> ข้อมูลจากผู้จัด{c.source_checked_at ? ` ตรวจสอบล่าสุด ${thDate(c.source_checked_at)}` : ""} รายละเอียดอาจเปลี่ยนแปลง ตรวจสอบที่เว็บไซต์ทางการก่อนสมัคร</p>
           </Card>
+
+          {gallery.length > 0 && (
+            <Card title="ภาพเพิ่มเติม" subtitle="ภาพบรรยากาศ รางวัล และรายละเอียดอื่นจากผู้จัด แตะที่ภาพเพื่อดูขนาดเต็ม">
+              <CompetitionGallery images={gallery} title={c.title} />
+            </Card>
+          )}
 
           <Card title="ทักษะที่ควรมี">
             {reqs.length ? (

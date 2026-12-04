@@ -47,6 +47,22 @@ export const EXTRA_EXACT: Record<string, string> = {
   "สร้างที่เก็บโปสเตอร์ไม่สำเร็จ กรุณาลองใหม่": "Couldn't set up poster storage. Please try again.",
   "เตรียมอัปโหลดไม่สำเร็จ กรุณาลองใหม่": "Couldn't start the upload. Please try again.",
 
+  // Competition gallery (extra images)
+  "ภาพเพิ่มเติม": "More images",
+  "ภาพบรรยากาศ รางวัล และรายละเอียดอื่นจากผู้จัด แตะที่ภาพเพื่อดูขนาดเต็ม": "Photos, prizes and other details from the organizer. Tap an image to see it full size.",
+  "เพิ่มรูปจากเครื่อง": "Add images",
+  "เพิ่มลิงก์": "Add link",
+  "ลิงก์รูป": "Image link",
+  "หรือวางลิงก์รูป https://": "Or paste an image link https://",
+  "ลิงก์รูปต้องเป็น https://": "The image link must be https://",
+  "เลื่อนไปก่อนหน้า": "Move earlier",
+  "เลื่อนไปถัดไป": "Move later",
+  "ลบรูปนี้": "Remove this image",
+  "กดบันทึกเพื่อใช้ภาพเพิ่มเติมชุดนี้": "Save to use these images.",
+  "บันทึกแล้ว (ยังบันทึกภาพเพิ่มเติมไม่ได้ ต้องรัน migration ภาพเพิ่มเติมในฐานข้อมูลก่อน)": "Saved (more images weren't saved yet: the gallery database migration needs to be run first)",
+  "ภาพก่อนหน้า": "Previous image",
+  "ภาพถัดไป": "Next image",
+
   // Camp categories
   "คอมพิวเตอร์และ AI": "Computing & AI",
   "ธุรกิจและเศรษฐศาสตร์": "Business & economics",
@@ -454,6 +470,14 @@ export const EXTRA_PATTERNS: [string, string][] = [
   ["{*} ดูรายละเอียด ทักษะที่ควรมี และลิงก์สมัครที่เว็บไซต์ผู้จัด", "{}. See details, recommended skills and the organizer's application link."],
   ["{*} ดูรายละเอียดและลิงก์สมัครที่เว็บไซต์ผู้จัด", "{}. See details and the organizer's application link."],
   ["โปสเตอร์ทางการ: {*}", "Official poster: {}"],
+  ["ภาพเพิ่มเติม: {*}", "More images: {}"],
+  ["ภาพเพิ่มเติม {*}", "Extra image {}"],
+  ["ดูภาพที่ {*} จาก {*}", "View image {} of {}"],
+  ["เพิ่มรูปได้ไม่เกิน {*} รูป", "Up to {} images"],
+  ["กำลังอัปโหลด เหลือ {*} รูป", "Uploading, {} left"],
+  ["{*}/{*} รูป", "{}/{} images"],
+  ["รูปอื่นที่เกี่ยวกับงานแข่ง เช่น บรรยากาศปีก่อน รางวัล กำหนดการ เลือกได้หลายรูปพร้อมกัน ไม่เกิน {*} รูป (JPG, PNG, WebP รูปละไม่เกิน 10 MB)", "Other images about the competition, like past events, prizes or the schedule. Pick several at once, up to {} images (JPG, PNG or WebP, max 10 MB each)."],
+  ["บันทึกแล้ว{} (ยังบันทึกภาพเพิ่มเติมไม่ได้ ต้องรัน migration ภาพเพิ่มเติมในฐานข้อมูลก่อน)", "Saved{} (more images weren't saved yet: the gallery database migration needs to be run first)"],
   ["มีผลบังคับใช้ตั้งแต่ {}", "Effective from {}"],
 
   // Camp facts

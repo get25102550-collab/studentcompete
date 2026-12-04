@@ -10,3 +10,6 @@ export function checkPosterFile(file: { type: string; size: number }): string | 
   if (file.size > POSTER_MAX_BYTES) return `ไฟล์ต้องมีขนาดไม่เกิน ${POSTER_MAX_BYTES / 1024 / 1024} MB`;
   return null;
 }
+
+/** Extra images an admin can attach to one competition (besides the poster). */
+export const GALLERY_MAX = 12;

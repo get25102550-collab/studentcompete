@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireAdmin } from "@/lib/auth";
-import { fieldErrorsFrom, friendlyDbError, type ActionState } from "@/lib/action";
+import { fieldErrorsFrom, friendlyDbError, isMissingColumn, type ActionState } from "@/lib/action";
 import { bool, competitionSchema, list, reviewSchema, str } from "@/lib/validation";
 import { aiConfigured, embed, toPgVector } from "@/lib/ai/gemini";
 import { levelName } from "@/lib/domain/levels";
@@ -31,9 +31,15 @@ export async function saveCompetition(_: ActionState, fd: FormData): Promise<Act
     min_year: nOrNull(str(fd, "min_year")), max_year: nOrNull(str(fd, "max_year")), eligibility_note: str(fd, "eligibility_note"),
     format: str(fd, "format"), team_size_min: nOrNull(str(fd, "team_size_min")), team_size_max: nOrNull(str(fd, "team_size_max")),
     location_type: str(fd, "location_type"), location: str(fd, "location"), official_url: str(fd, "official_url"), poster_url: str(fd, "poster_url"),
+    gallery_urls: [...new Set(list(fd, "gallery_urls").map((u) => u.trim()).filter(Boolean))],
     is_published: bool(fd, "is_published"), source_checked_at: str(fd, "source_checked_at"), requirements,
   });
-  if (!parsed.success) return { fieldErrors: fieldErrorsFrom(parsed.error) };
+  if (!parsed.success) {
+    // A bad link in the gallery list shows under the gallery field, not on a numbered sub-key.
+    const fe = fieldErrorsFrom(parsed.error);
+    for (const k of Object.keys(fe)) if (k.startsWith("gallery_urls.")) { fe.gallery_urls ??= fe[k]; delete fe[k]; }
+    return { fieldErrors: fe };
+  }
   const { requirements: reqs, ...row } = parsed.data;
   if (row.is_published && !row.source_checked_at) return { fieldErrors: { source_checked_at: "ระบุวันที่ตรวจสอบข้อมูลกับแหล่งทางการก่อนเผยแพร่" } };
   const supabase = await createClient();
@@ -42,13 +48,23 @@ export async function saveCompetition(_: ActionState, fd: FormData): Promise<Act
     location: row.location ?? null, poster_url: row.poster_url ?? null, source_checked_at: row.source_checked_at ?? null };
   let cid = id;
   let contentChanged = !id;
+  // Before migration 20261204000026 the gallery column doesn't exist: save everything else.
+  const { gallery_urls, ...noGallery } = values;
+  let galleryNote = "";
   if (id) {
     const { data: before } = await supabase.from("competitions").select("title,organizer,category,description").eq("id", id).maybeSingle();
     contentChanged = !before || before.title !== values.title || before.organizer !== values.organizer || before.category !== values.category || (before.description ?? null) !== values.description;
-    const { error } = await supabase.from("competitions").update(values).eq("id", id);
+    let { error } = await supabase.from("competitions").update(values).eq("id", id);
+    if (isMissingColumn(error, "gallery_urls")) {
+      ({ error } = await supabase.from("competitions").update(noGallery).eq("id", id));
+      if (gallery_urls.length) galleryNote = " (ยังบันทึกภาพเพิ่มเติมไม่ได้ ต้องรัน migration ภาพเพิ่มเติมในฐานข้อมูลก่อน)";
+    }
     if (error) return { error: friendlyDbError(error) };
   } else {
-    const { data, error } = await supabase.from("competitions").insert({ ...values, created_by: user.id }).select("id").single();
+    let { data, error } = await supabase.from("competitions").insert({ ...values, created_by: user.id }).select("id").single();
+    if (isMissingColumn(error, "gallery_urls")) {
+      ({ data, error } = await supabase.from("competitions").insert({ ...noGallery, created_by: user.id }).select("id").single());
+    }
     if (error || !data) return { error: friendlyDbError(error) };
     cid = data.id;
   }
@@ -85,7 +101,7 @@ export async function saveCompetition(_: ActionState, fd: FormData): Promise<Act
   revalidatePath("/competitions", "layout");
   revalidatePath("/admin", "layout");
   if (!id) redirect(`/admin/competitions/${cid}?saved=1`);
-  return { ok: true, message: `บันทึกแล้ว${note}` };
+  return { ok: true, message: `บันทึกแล้ว${note}${galleryNote}` };
 }
 
 export async function deleteCompetition(fd: FormData) {
