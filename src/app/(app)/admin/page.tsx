@@ -38,6 +38,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
           <LinkButton href="/admin/import" variant="outline" icon={Sparkles}>นำเข้าด้วย AI{imports ? ` (${imports})` : ""}</LinkButton>
           <LinkButton href="/admin/catalog" variant="outline" icon={ListChecks}>รายการตัวเลือก{entries ? ` (${entries})` : ""}</LinkButton>
           <LinkButton href="/admin/questions" variant="outline" icon={ListChecks}>คลังข้อสอบ AI</LinkButton>
+          <LinkButton href="/admin/thai-rewrite" variant="outline" icon={Sparkles}>ปรับภาษาไทยด้วย AI</LinkButton>
           <LinkButton href="/admin/usage" variant="outline" icon={TrendingUp}>การใช้งานระบบ</LinkButton>
           <LinkButton href="/admin/email" variant="outline" icon={Mail}>อีเมลแจ้งเตือน</LinkButton>
           <LinkButton href="/admin/reviews" variant="outline" icon={ClipboardCheck}>ตรวจงาน{count ? ` (${count})` : ""}</LinkButton></div>} />
