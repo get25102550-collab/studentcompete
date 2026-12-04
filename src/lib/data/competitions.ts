@@ -31,6 +31,17 @@ export const getCompetition = cache(async (id: string) => {
   return data as unknown as CompetitionRow | null;
 });
 
+/**
+ * Extra images for a competition, in the admin's order. Read on its own (not in COLS)
+ * so lists and pages keep working before the gallery migration has been run.
+ */
+export const getCompetitionGallery = cache(async (id: string): Promise<string[]> => {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("competitions").select("gallery_urls").eq("id", id).maybeSingle();
+  if (error || !data) return [];
+  return (data.gallery_urls ?? []).filter((u: string) => /^https:\/\//i.test(u));
+});
+
 export async function toMatchInput(rows: CompetitionRow[]): Promise<MatchCompetition[]> {
   const { byId } = await getCatalog();
   return rows.map((c) => ({

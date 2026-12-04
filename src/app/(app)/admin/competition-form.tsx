@@ -3,6 +3,7 @@ import type { Tables } from "@/lib/database.types";
 import type { Domain } from "@/lib/data/skills";
 import { ActionForm, Checkbox, Field, FormMessage, Select, SubmitButton, TextInput, Textarea } from "@/components/ui/forms";
 import { PosterField } from "@/components/admin/poster-field";
+import { GalleryField } from "@/components/admin/gallery-field";
 import { saveCompetition } from "./actions";
 
 export function CompetitionForm({ c, reqs = [], catalog, categories }: { c?: Tables<"competitions">; reqs?: { skill_id: number; required_level: number }[]; catalog: Domain[]; categories: string[] }) {
@@ -44,6 +45,7 @@ export function CompetitionForm({ c, reqs = [], catalog, categories }: { c?: Tab
       </div>
       <Field label="เว็บไซต์ทางการ" name="official_url" required hint="ต้องเป็นแหล่งข้อมูลจริงของผู้จัด"><TextInput name="official_url" type="url" defaultValue={c?.official_url ?? ""} placeholder="https://" /></Field>
       <PosterField defaultValue={c?.poster_url} />
+      <GalleryField defaultValue={c?.gallery_urls} />
       <fieldset className="skill-fieldset stack-sm">
         <legend className="sc-field__label">ทักษะที่แนะนำ (ใช้คำนวณความพร้อม)</legend>
         <div className="grid-2">
