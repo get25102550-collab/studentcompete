@@ -18,9 +18,21 @@ export const VERCEL_HOBBY_TRANSFORMS = 5000;
 /** How long an optimized poster stays cached (seconds): poster URLs never change, a new upload gets a new path. */
 export const POSTER_CACHE_TTL = 31 * 24 * 60 * 60;
 
-const PUBLIC_STORAGE = `${(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/+$/, "")}/storage/v1/object/public/`;
+/**
+ * Supabase projects whose public Storage holds posters: the one the app is configured
+ * with, plus the project where the existing competition covers were uploaded
+ * (their poster_url values point there). Only these hosts are allowed, so the
+ * optimizer cannot be used to resize other people's images on this quota.
+ */
+const LEGACY_POSTER_HOSTS = ["vntqcayqieokwclmfjut.supabase.co"];
+function hostOf(url: string | undefined) {
+  try { return url ? new URL(url.trim()).hostname : null; } catch { return null; }
+}
+export const POSTER_STORAGE_HOSTS = [...new Set([hostOf(process.env.NEXT_PUBLIC_SUPABASE_URL), ...LEGACY_POSTER_HOSTS].filter((h): h is string => !!h))];
+export const POSTER_STORAGE_PATH = "/storage/v1/object/public/";
 
-/** True for a poster stored in this project's public Supabase Storage (no query string). */
+/** True for a poster in one of those projects' public Storage (https, no query string). */
 export function isOptimizablePoster(url: string | null | undefined): url is string {
-  return !!url && PUBLIC_STORAGE.startsWith("https://") && url.startsWith(PUBLIC_STORAGE) && !url.includes("?");
+  if (!url || url.includes("?")) return false;
+  return POSTER_STORAGE_HOSTS.some((h) => url.startsWith(`https://${h}${POSTER_STORAGE_PATH}`));
 }

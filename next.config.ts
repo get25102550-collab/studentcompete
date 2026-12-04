@@ -1,8 +1,5 @@
 import type { NextConfig } from "next";
-import { POSTER_CACHE_TTL, POSTER_DEVICE_SIZES, POSTER_IMAGE_SIZES } from "./src/lib/poster-image";
-
-// Posters in this project's public Supabase Storage may be resized by /_next/image (see src/lib/poster-image.ts).
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL) : null;
+import { POSTER_CACHE_TTL, POSTER_DEVICE_SIZES, POSTER_IMAGE_SIZES, POSTER_STORAGE_HOSTS, POSTER_STORAGE_PATH } from "./src/lib/poster-image";
 
 const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
@@ -29,7 +26,8 @@ const nextConfig: NextConfig = {
     "/explore/**": ["./src/assets/fonts/**/*"],
   },
   images: {
-    remotePatterns: supabaseUrl ? [{ protocol: "https", hostname: supabaseUrl.hostname, pathname: "/storage/v1/object/public/**", search: "" }] : [],
+    // Posters in the site's public Supabase Storage may be resized by /_next/image (see src/lib/poster-image.ts).
+    remotePatterns: POSTER_STORAGE_HOSTS.map((hostname) => ({ protocol: "https" as const, hostname, pathname: `${POSTER_STORAGE_PATH}**`, search: "" })),
     imageSizes: [...POSTER_IMAGE_SIZES],
     deviceSizes: [...POSTER_DEVICE_SIZES],
     minimumCacheTTL: POSTER_CACHE_TTL,

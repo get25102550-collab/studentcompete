@@ -11,6 +11,8 @@ beforeAll(async () => {
 describe("isOptimizablePoster", () => {
   it("accepts posters in this project's public storage", () => {
     expect(isOptimizablePoster("https://abc123.supabase.co/storage/v1/object/public/competition-covers/a/b.jpg")).toBe(true);
+    // the project that holds the existing competition covers
+    expect(isOptimizablePoster("https://vntqcayqieokwclmfjut.supabase.co/storage/v1/object/public/competition-covers/c.png")).toBe(true);
   });
   it("leaves other hosts, private objects and query strings alone", () => {
     expect(isOptimizablePoster("https://example.org/poster.jpg")).toBe(false);
