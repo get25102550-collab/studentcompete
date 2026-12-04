@@ -5,6 +5,7 @@ import { z } from "zod";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/lib/database.types";
+import { THAI_STYLE } from "./thai-style";
 
 /**
  * Database used for rate limiting and usage logs. Defaults to the signed-in
@@ -62,6 +63,15 @@ export const SYSTEM_RULES = `คุณเป็นที่ปรึกษาก
 - น้ำเสียงแบบพี่เลี้ยง ตรงไปตรงมา ให้กำลังใจโดยไม่เกินจริง ไม่ใช้อีโมจิ
 - ตอบเป็นภาษาไทย กระชับ`;
 
+/** The system instruction: the persona (or a caller's own rules) plus the Thai writing guide when the answer is Thai. */
+export function systemFor(opts: { system?: string; language?: "th" | "en"; thaiStyle?: boolean }) {
+  const en = opts.language === "en";
+  const base = opts.system ?? (en
+    ? SYSTEM_RULES.replace("- ตอบเป็นภาษาไทย กระชับ", "- Answer in clear, concise English. Level names: Beginner, Basic, Intermediate, Advanced")
+    : SYSTEM_RULES);
+  return (opts.thaiStyle ?? !en) ? `${base}\n\n${THAI_STYLE}` : base;
+}
+
 async function underRateLimit(userId: string, limit = LIMIT, feature?: string, db?: AiDb) {
   const supabase = db ?? await createClient();
   const since = new Date(Date.now() - 3600_000).toISOString();
@@ -98,6 +108,8 @@ export async function generateStructured<T extends z.ZodType>(opts: {
   language?: "th" | "en";
   /** Replace the default mentor persona (used by question generation and review). */
   system?: string;
+  /** Add the Thai writing guide (default: yes, unless the answer is in English). Off for calls that write no Thai. */
+  thaiStyle?: boolean;
   temperature?: number;
   maxOutputTokens?: number;
   timeoutMs?: number;
@@ -129,9 +141,7 @@ export async function generateStructured<T extends z.ZodType>(opts: {
         { text: `${opts.instruction}\n\nINPUT (JSON):\n${JSON.stringify(opts.input)}` },
       ] }],
       config: {
-        systemInstruction: opts.system ?? (opts.language === "en"
-          ? SYSTEM_RULES.replace("- ตอบเป็นภาษาไทย กระชับ", "- Answer in clear, concise English. Level names: Beginner, Basic, Intermediate, Advanced")
-          : SYSTEM_RULES),
+        systemInstruction: systemFor(opts),
         responseMimeType: "application/json",
         responseJsonSchema: opts.looseSchema ? stripLimits(z.toJSONSchema(opts.schema)) : z.toJSONSchema(opts.schema),
         temperature: opts.temperature ?? 0.3,

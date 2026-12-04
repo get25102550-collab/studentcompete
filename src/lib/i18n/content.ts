@@ -51,6 +51,7 @@ export async function translateContent(texts: (string | null | undefined)[], use
     input: { items: missing },
     schema: z.object({ items: z.array(z.string().min(1).max(8000)) }),
     system: SYSTEM,
+    thaiStyle: false,
     temperature: 0,
     maxOutputTokens: 8192,
     timeoutMs: 40_000,

@@ -5,6 +5,8 @@
  * (a title, organizer or category) that may stay as written, {y} is a Buddhist-era year.
  */
 export const EXTRA_EXACT: Record<string, string> = {
+  "ภาษาไทยอ่านลื่น": "Thai reads naturally",
+  "ภาษาไทยเป็นธรรมชาติ": "Natural Thai wording",
   "รายละเอียด (ภาษาอังกฤษ)": "Description (English)",
   "ชื่อ (ภาษาอังกฤษ)": "Title (English)",
   "ไม่เกิน 200 ตัวอักษร": "Up to 200 characters",
