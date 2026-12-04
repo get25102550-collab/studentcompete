@@ -21,6 +21,7 @@ import { AiBadge, AiDisclaimer } from "@/components/ai/ai-notice";
 import { hasLevelTest } from "@/lib/question-bank/assessment-service";
 import { explainLatest, setSelfLevel } from "../actions";
 import { DevelopChoice } from "@/app/(app)/assessments/develop-choice";
+import { THAI_STYLE_SINCE } from "@/lib/ai/thai-style";
 
 export const metadata: Metadata = { title: "รายงานทักษะ" };
 
@@ -48,7 +49,7 @@ export default async function SkillReport({ params, searchParams }: { params: Pr
   const desc = usedRubric?.descriptors ?? {};
   const type = evidenceTypeFor({ assessed: !!latest, evidenceCount: evidence?.length ?? 0, selfReported: self.has(skill.id) });
   const domain = domains.find((d) => d.id === skill.domain_id);
-  const { data: ai } = latest ? await supabase.from("ai_insights").select("output").eq("user_id", user.id).eq("kind", "result_explanation").eq("subject_id", latest.id).maybeSingle() : { data: null };
+  const { data: ai } = latest ? await supabase.from("ai_insights").select("output").eq("user_id", user.id).eq("kind", "result_explanation").eq("subject_id", latest.id).gte("created_at", THAI_STYLE_SINCE).maybeSingle() : { data: null };
   const aiParsed = ai ? resultExplanationSchema.safeParse(ai.output) : null;
   // A level test from the question bank replaces the old fixed knowledge test.
   const levelTest = await hasLevelTest(skill.id);

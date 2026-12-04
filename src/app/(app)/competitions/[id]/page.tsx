@@ -28,6 +28,7 @@ import { categoryLabel } from "@/lib/options";
 import { ExploreBeacon } from "@/components/analytics/explore-beacon";
 import { CompetitionGallery, PosterZoom } from "@/components/competitions/competition-gallery";
 import { ListingDescription } from "@/components/i18n/listing-description";
+import { THAI_STYLE_SINCE } from "@/lib/ai/thai-style";
 
 export const metadata: Metadata = { title: "รายละเอียดการแข่งขัน" };
 
@@ -41,7 +42,7 @@ export default async function CompetitionDetail({ params }: { params: Promise<{ 
   const [[input], levels, { data: bm }, { data: ai }, { data: teams }, gallery] = await Promise.all([
     toMatchInput([c]), getMyLevelMap(user.id),
     supabase.from("competition_bookmarks").select("competition_id").eq("user_id", user.id).eq("competition_id", id).maybeSingle(),
-    supabase.from("ai_insights").select("output").eq("user_id", user.id).eq("kind", "competition_match").eq("subject_id", id).maybeSingle(),
+    supabase.from("ai_insights").select("output").eq("user_id", user.id).eq("kind", "competition_match").eq("subject_id", id).gte("created_at", THAI_STYLE_SINCE).maybeSingle(),
     supabase.from("teams").select("id,name,capacity,is_recruiting,team_members(user_id)").eq("competition_id", id).eq("is_recruiting", true).limit(6),
     getCompetitionGallery(id),
   ]);

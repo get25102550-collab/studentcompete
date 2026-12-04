@@ -8,15 +8,26 @@ import type { LevelEstimate } from "./schemas";
 
 type Saved<T> = { ok: true; data: T; cached: boolean } | { ok: false; reason: AiFailure };
 
-async function insightHash(input: unknown) {
-  const language = await getLocale();
-  return hashInput(language === "en" ? { input, language } : input);
+/**
+ * Bump when the Thai writing guide changes enough that saved Thai analyses should be
+ * written again. Each one is regenerated once, the next time its owner opens it.
+ * Level estimates are left out so that a wording change never moves anyone's level.
+ */
+export const THAI_STYLE_VERSION = 1;
+
+export function insightKey(input: unknown, language: "th" | "en", kind: string) {
+  if (language === "en") return { input, language };
+  return kind === "level_estimate" ? input : { input, thaiStyle: THAI_STYLE_VERSION };
+}
+
+async function insightHash(input: unknown, kind: string) {
+  return hashInput(insightKey(input, await getLocale(), kind));
 }
 
 /** A cached insight that still matches `input`, or null. Never calls the AI. */
 async function readCachedInsight<S extends z.ZodType>(userId: string, kind: string, subject: string, input: unknown, schema: S): Promise<z.infer<S> | null> {
   const supabase = await createClient();
-  const h = await insightHash(input);
+  const h = await insightHash(input, kind);
   const { data } = await supabase.from("ai_insights").select("output,input_hash").eq("user_id", userId).eq("kind", kind).eq("subject_id", subject).maybeSingle();
   if (!data || data.input_hash !== h) return null;
   const ok = schema.safeParse(data.output);
@@ -28,7 +39,7 @@ async function cachedInsight<S extends z.ZodType>(userId: string, kind: string, 
   const supabase = await createClient();
   const language = await getLocale();
   // Include the language so switching languages produces a fresh answer.
-  const h = hashInput(language === "en" ? { input, language } : input);
+  const h = hashInput(insightKey(input, language, kind));
   if (!force) {
     const { data } = await supabase.from("ai_insights").select("output,input_hash").eq("user_id", userId).eq("kind", kind).eq("subject_id", subject).maybeSingle();
     if (data && data.input_hash === h) {
@@ -108,7 +119,7 @@ export async function estimateLevels(userId: string, entries: { skillId: number;
   if (!entries.length) return out;
   const supabase = await createClient();
   const language = await getLocale();
-  const hashes = new Map(await Promise.all(entries.map(async (e) => [e.skillId, await insightHash(e.input)] as const)));
+  const hashes = new Map(await Promise.all(entries.map(async (e) => [e.skillId, await insightHash(e.input, "level_estimate")] as const)));
   const { data: rows } = await supabase.from("ai_insights").select("subject_id,output,input_hash").eq("user_id", userId).eq("kind", "level_estimate")
     .in("subject_id", entries.map((e) => String(e.skillId)));
   for (const r of rows ?? []) {
