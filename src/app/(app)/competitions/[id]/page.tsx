@@ -1,3 +1,4 @@
+import { CompetitionLinksFor } from "@/components/competitions/competition-links";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getAiSuggestedSkills } from "@/lib/data/ai-competition-skills";
@@ -61,6 +62,7 @@ export default async function CompetitionDetail({ params }: { params: Promise<{ 
               <span><Ico icon={GraduationCap} size={14} />{d.eligibility}{c.min_year || c.max_year ? ` · ชั้นปี ${c.min_year ?? 1}–${c.max_year ?? "ขึ้นไป"}` : ""}</span>
             </div>
             {c.eligibility_note && <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>เงื่อนไขเพิ่มเติม: {c.eligibility_note}</p>}
+            <CompetitionLinksFor competitionId={c.id} />
             <p className="sc-body-sm sc-muted" style={{ margin: 0 }}><Ico icon={Info} size={12} /> ข้อมูลจากผู้จัด{c.source_checked_at ? ` ตรวจสอบล่าสุด ${thDate(c.source_checked_at)}` : ""} รายละเอียดอาจเปลี่ยนแปลง ตรวจสอบที่เว็บไซต์ทางการก่อนสมัคร</p>
           </Card>
 
