@@ -15,8 +15,14 @@ export function readClientLocale(): Locale {
 export function writeClientLocale(l: Locale) {
   document.cookie = `${LOCALE_COOKIE}=${l}; path=/; max-age=31536000; samesite=lax`;
   try { window.localStorage.setItem(LOCALE_STORAGE, l); } catch { /* private mode */ }
+  // Keep <html> in step for pages that switch without a reload. Mark English as ready
+  // first so the "hide until translated" rule doesn't blank a page that is already showing.
+  const h = document.documentElement;
+  h.setAttribute("data-i18n-ready", "");
+  h.lang = l;
+  h.setAttribute("data-locale", l);
   window.dispatchEvent(new Event(LOCALE_EVENT));
 }
 
 /** Runs in <head> before first paint: sets <html lang> and hides the page until English text is in place. */
-export const LOCALE_BOOT_SCRIPT = `(function(){try{var m=document.cookie.match(/(?:^|;\\s*)sc_lang=(th|en)/);var l=m?m[1]:(localStorage.getItem("sc-lang")==="en"?"en":"th");var h=document.documentElement;h.lang=l;h.setAttribute("data-locale",l);if(l==="en"){setTimeout(function(){h.setAttribute("data-i18n-ready","")},1500)}}catch(e){}})();`;
+export const LOCALE_BOOT_SCRIPT = `(function(){try{var m=document.cookie.match(/(?:^|;\\s*)sc_lang=(th|en)/);var l=m?m[1]:(localStorage.getItem("sc-lang")==="en"?"en":"th");if(!m&&l==="en"){document.cookie="sc_lang=en; path=/; max-age=31536000; samesite=lax"}var h=document.documentElement;h.lang=l;h.setAttribute("data-locale",l);if(l==="en"){setTimeout(function(){h.setAttribute("data-i18n-ready","")},1500)}}catch(e){}})();`;

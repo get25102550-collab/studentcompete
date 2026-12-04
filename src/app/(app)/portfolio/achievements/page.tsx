@@ -28,7 +28,7 @@ export default async function Achievements() {
               <div className="stack-sm" style={{ gap: 4, flex: "1 1 240px" }}>
                 <strong>{r.title}</strong>
                 <span className="sc-body-sm sc-secondary">{[r.issuer, r.awarded_on && thDate(r.awarded_on)].filter(Boolean).join(" · ")}</span>
-                {r.description && <span className="sc-body-sm" style={{ whiteSpace: "pre-wrap" }}>{r.description}</span>}
+                {r.description && <span data-no-translate className="sc-body-sm" style={{ whiteSpace: "pre-wrap" }}>{r.description}</span>}
               </div>
               <ItemControls table="achievements" id={r.id} isPublic={r.is_public} label={r.title} />
             </div>

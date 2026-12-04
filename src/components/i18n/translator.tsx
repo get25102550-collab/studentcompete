@@ -1,6 +1,6 @@
 "use client";
 import { useEffect } from "react";
-import { readClientLocale } from "@/lib/i18n/locale";
+import { LOCALE_EVENT, readClientLocale } from "@/lib/i18n/locale";
 
 /**
  * English mode for every page. The app renders in Thai; when the visitor picks
@@ -83,13 +83,20 @@ function translateText(node: Text) {
     write(n, t != null && t !== v ? t : v);
   });
 }
+// Attribute values replaced with English: [Thai, English], so switching back can restore them.
+const attrOriginal = new WeakMap<Element, Partial<Record<(typeof ATTRS)[number], [string, string]>>>();
 function translateAttrs(el: Element) {
   if (el.closest(SKIP_ATTR)) return;
   for (const a of ATTRS) {
     const v = el.getAttribute(a);
     if (!v) continue;
     const t = toEnglish(v);
-    if (t != null && t !== v) el.setAttribute(a, t);
+    if (t != null && t !== v) {
+      const saved = attrOriginal.get(el) ?? {};
+      saved[a] = [v, t];
+      attrOriginal.set(el, saved);
+      el.setAttribute(a, t);
+    }
   }
 }
 function translateTree(root: Node) {
@@ -124,32 +131,69 @@ export function ExtraTranslations({ pairs }: { pairs: Record<string, string> }) 
   return null;
 }
 
+/** Put back the Thai text and attributes this translator replaced (switching to Thai without a reload). */
+function restoreThai() {
+  const roots: Node[] = [document.body];
+  const title = document.querySelector("title");
+  if (title) roots.push(title);
+  for (const root of roots) {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode() as Text | null; n; n = w.nextNode() as Text | null) {
+      const o = original.get(n);
+      if (o != null && written.get(n) === n.nodeValue) write(n, o);
+    }
+  }
+  document.querySelectorAll(ATTRS.map((a) => `[${a}]`).join(",")).forEach((el) => {
+    const saved = attrOriginal.get(el);
+    if (!saved) return;
+    for (const a of ATTRS) {
+      const pair = saved[a];
+      if (pair && el.getAttribute(a) === pair[1]) el.setAttribute(a, pair[0]);
+    }
+    attrOriginal.delete(el);
+  });
+}
+
+/** Translate the page now and keep translating as it changes. Returns a function that stops it. */
+function startEnglish(): () => void {
+  const html = document.documentElement;
+  // Wait until React has finished hydrating (streamed sections hydrate after
+  // the layout): changing text React has not hydrated yet causes a mismatch.
+  let mo: MutationObserver | null = null;
+  let cancelled = false;
+  const start = () => {
+    if (cancelled) return;
+    started = true;
+    translateTree(document.body);
+    const title = document.querySelector("title");
+    if (title) translateTree(title);
+    html.setAttribute("data-i18n-ready", "");
+    mo = new MutationObserver(onMutations);
+    mo.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: [...ATTRS] });
+    if (title?.parentNode) mo.observe(title.parentNode, { subtree: true, childList: true, characterData: true });
+  };
+  const ready = loadDict();
+  const begin = () => { void ready.then(start); };
+  const idle = () => ("requestIdleCallback" in window ? window.requestIdleCallback(begin, { timeout: 400 }) : setTimeout(begin, 50));
+  if (document.readyState === "complete") idle(); else window.addEventListener("load", idle, { once: true });
+  return () => { cancelled = true; started = false; window.removeEventListener("load", idle); mo?.disconnect(); };
+}
+
 export function Translator({ extra }: { extra?: Record<string, string> }) {
+  useEffect(() => { if (extra) addTranslations(extra); }, [extra]);
   useEffect(() => {
-    if (extra) addTranslations(extra);
-    if (readClientLocale() !== "en") return;
-    const html = document.documentElement;
-    // Wait until React has finished hydrating (streamed sections hydrate after
-    // the layout): changing text React has not hydrated yet causes a mismatch.
-    let mo: MutationObserver | null = null;
-    let cancelled = false;
-    const start = () => {
-      if (cancelled) return;
-      started = true;
-      translateTree(document.body);
-      const title = document.querySelector("title");
-      if (title) translateTree(title);
-      html.setAttribute("data-i18n-ready", "");
-      mo = new MutationObserver(onMutations);
-      mo.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: [...ATTRS] });
-      if (title?.parentNode) mo.observe(title.parentNode, { subtree: true, childList: true, characterData: true });
+    // The language can change without a reload (the landing page switches in place,
+    // then the visitor follows a link), so follow every change, not only the first value.
+    let stop: (() => void) | null = null;
+    const sync = () => {
+      const en = readClientLocale() === "en";
+      if (en && !stop) stop = startEnglish();
+      else if (!en && stop) { stop(); stop = null; restoreThai(); }
     };
-    const ready = loadDict();
-    const begin = () => { void ready.then(start); };
-    const idle = () => ("requestIdleCallback" in window ? window.requestIdleCallback(begin, { timeout: 400 }) : setTimeout(begin, 50));
-    if (document.readyState === "complete") idle(); else window.addEventListener("load", idle, { once: true });
-    return () => { cancelled = true; started = false; window.removeEventListener("load", idle); mo?.disconnect(); };
-  }, [extra]);
+    sync();
+    window.addEventListener(LOCALE_EVENT, sync);
+    return () => { window.removeEventListener(LOCALE_EVENT, sync); stop?.(); };
+  }, []);
   return null;
 }
 

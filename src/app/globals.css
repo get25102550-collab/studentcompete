@@ -481,6 +481,8 @@ a, button, [role="button"], input[type="submit"] { touch-action: manipulation; }
 
 /* English mode: hide the Thai first paint until the translator has run (max 1.5 s, see LOCALE_BOOT_SCRIPT). */
 html[data-locale="en"]:not([data-i18n-ready]) body { visibility: hidden; }
+/* Notes meant only for English visitors (e.g. "shown in Thai as the organizer posted it"). */
+html:not([data-locale="en"]) .en-only { display: none; }
 .lang-switch { gap: 6px; font-weight: 600; }
 .auth-main { position: relative; }
 .auth-lang { position: absolute; top: 16px; right: 16px; z-index: 2; }

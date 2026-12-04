@@ -161,7 +161,7 @@ export default async function Workspace({ params, searchParams }: { params: Prom
                   <Avatar name={nameOf(p.author_id)} size={28} />
                   <div className="stack-sm" style={{ gap: 2, minWidth: 0 }}>
                     <span className="sc-body-sm"><strong>{nameOf(p.author_id)}</strong> <span className="sc-muted">· {relative(p.created_at)}</span></span>
-                    <p className="sc-body-sm" style={{ margin: 0, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{p.body}</p>
+                    <p data-no-translate className="sc-body-sm" style={{ margin: 0, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{p.body}</p>
                   </div>
                 </div>
               ))}

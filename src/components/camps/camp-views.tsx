@@ -9,6 +9,7 @@ import { EmptyState } from "@/components/ui/feedback";
 import { CompetitionCard, PosterPlaceholder } from "@/components/ui/skill";
 import { Grid, PageHeader, TwoCol } from "@/components/ui/page";
 import { PosterZoom } from "@/components/competitions/competition-gallery";
+import { OriginalLanguageNote } from "@/components/i18n/original-language-note";
 
 export type CampSP = { q?: string; category?: string; status?: string; level?: string };
 
@@ -77,7 +78,7 @@ export function CampDetail({ c, back, actions, extra }: { c: CampRow; back: stri
       <TwoCol side={320}>
         <div className="stack" style={{ gap: 24, minWidth: 0 }}>
           <Card title="รายละเอียด">
-            {c.description ? <p style={{ margin: 0, whiteSpace: "pre-line" }}>{c.description}</p> : <p className="sc-muted" style={{ margin: 0 }}>ผู้จัดไม่ได้ให้รายละเอียดเพิ่มเติม</p>}
+            {c.description ? <><p lang="th" data-no-translate style={{ margin: 0, whiteSpace: "pre-line" }}>{c.description}</p><OriginalLanguageNote /></> : <p className="sc-muted" style={{ margin: 0 }}>ผู้จัดไม่ได้ให้รายละเอียดเพิ่มเติม</p>}
             <div className="sc-meta" style={{ flexDirection: "column", gap: 8 }}>
               {d.deadline && <span><Ico icon={CalendarClock} size={14} />ปิดรับสมัคร {d.deadline}</span>}
               {d.dates && <span><Ico icon={CalendarDays} size={14} />{d.dates}</span>}
@@ -86,7 +87,7 @@ export function CampDetail({ c, back, actions, extra }: { c: CampRow; back: stri
               {d.seats && <span><Ico icon={Users} size={14} />{d.seats}</span>}
               <span><Ico icon={GraduationCap} size={14} />{d.eligibility}{c.min_year || c.max_year ? ` · ชั้นปี ${c.min_year ?? 1}–${c.max_year ?? "ขึ้นไป"}` : ""}</span>
             </div>
-            {c.eligibility_note && <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>เงื่อนไขเพิ่มเติม: {c.eligibility_note}</p>}
+            {c.eligibility_note && <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>เงื่อนไขเพิ่มเติม: <span lang="th" data-no-translate>{c.eligibility_note}</span></p>}
             <p className="sc-body-sm sc-muted" style={{ margin: 0 }}><Ico icon={Info} size={12} /> ข้อมูลจากผู้จัด{c.source_checked_at ? ` ตรวจสอบล่าสุด ${thDate(c.source_checked_at)}` : ""} รายละเอียดอาจเปลี่ยนแปลง ตรวจสอบที่เว็บไซต์ทางการก่อนสมัคร</p>
           </Card>
           {extra}
