@@ -10,6 +10,7 @@ import { fetchPage } from "@/lib/fetch-page";
 import { extractCamp } from "@/lib/ai/camps";
 import { docFailureText, readDocInput } from "@/lib/admin-doc-import";
 import type { DocImportInput } from "../ai-actions";
+import { checkEnglish, englishFromForm, saveEnglishContent } from "@/lib/data/english-content";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 const nOrNull = (v: string) => (v === "" ? null : v);
@@ -34,6 +35,9 @@ export async function saveCamp(_: ActionState, fd: FormData): Promise<ActionStat
   });
   if (!parsed.success) return { fieldErrors: fieldErrorsFrom(parsed.error) };
   const row = parsed.data;
+  const english = englishFromForm(fd);
+  const englishErrors = checkEnglish(english);
+  if (englishErrors) return { fieldErrors: englishErrors };
   if (row.is_published && !row.source_checked_at) return { fieldErrors: { source_checked_at: "ระบุวันที่ตรวจสอบข้อมูลกับแหล่งทางการก่อนเผยแพร่" } };
   const values = {
     ...row, min_year: row.min_year ?? null, max_year: row.max_year ?? null, fee: row.fee ?? null, seats: row.seats ?? null,
@@ -50,9 +54,10 @@ export async function saveCamp(_: ActionState, fd: FormData): Promise<ActionStat
     if (error || !data) return { error: friendlyDbError(error) };
     cid = data.id;
   }
+  const note = await saveEnglishContent(supabase, "camps", cid, english);
   revalidateCamps();
   if (!id) redirect(`/admin/camps/${cid}?saved=1`);
-  return { ok: true, message: "บันทึกแล้ว" };
+  return { ok: true, message: `บันทึกแล้ว${note}` };
 }
 
 /** Quick publish / unpublish from the list. Publishing needs a "source checked" date. */

@@ -9,7 +9,7 @@ import { EmptyState } from "@/components/ui/feedback";
 import { CompetitionCard, PosterPlaceholder } from "@/components/ui/skill";
 import { Grid, PageHeader, TwoCol } from "@/components/ui/page";
 import { PosterZoom } from "@/components/competitions/competition-gallery";
-import { OriginalLanguageNote } from "@/components/i18n/original-language-note";
+import { ListingDescription } from "@/components/i18n/listing-description";
 
 export type CampSP = { q?: string; category?: string; status?: string; level?: string };
 
@@ -78,7 +78,7 @@ export function CampDetail({ c, back, actions, extra }: { c: CampRow; back: stri
       <TwoCol side={320}>
         <div className="stack" style={{ gap: 24, minWidth: 0 }}>
           <Card title="รายละเอียด">
-            {c.description ? <><p lang="th" data-no-translate style={{ margin: 0, whiteSpace: "pre-line" }}>{c.description}</p><OriginalLanguageNote /></> : <p className="sc-muted" style={{ margin: 0 }}>ผู้จัดไม่ได้ให้รายละเอียดเพิ่มเติม</p>}
+            <ListingDescription table="camps" id={c.id} text={c.description} />
             <div className="sc-meta" style={{ flexDirection: "column", gap: 8 }}>
               {d.deadline && <span><Ico icon={CalendarClock} size={14} />ปิดรับสมัคร {d.deadline}</span>}
               {d.dates && <span><Ico icon={CalendarDays} size={14} />{d.dates}</span>}
