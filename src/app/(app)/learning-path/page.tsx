@@ -14,6 +14,7 @@ import { Page, PageHeader } from "@/components/ui/page";
 import { AiButton } from "@/components/ai/ai-button";
 import { AiBadge } from "@/components/ai/ai-notice";
 import { archivePath, generatePathTips, toggleStep } from "./actions";
+import { THAI_STYLE_SINCE } from "@/lib/ai/thai-style";
 
 export const metadata: Metadata = { title: "เส้นทางการเรียนรู้" };
 const KIND = { learn: "เรียนรู้", practice: "ฝึกปฏิบัติ", evidence: "เก็บหลักฐาน", reassess: "ประเมินซ้ำ" } as const;
@@ -28,7 +29,7 @@ export default async function LearningPathPage({ searchParams }: { searchParams:
     .eq("user_id", user.id).order("created_at", { ascending: false });
   const active = (paths ?? []).filter((p) => !p.archived_at);
   const archived = (paths ?? []).filter((p) => p.archived_at);
-  const { data: tips } = await supabase.from("ai_insights").select("subject_id,output").eq("user_id", user.id).eq("kind", "path_tips");
+  const { data: tips } = await supabase.from("ai_insights").select("subject_id,output").eq("user_id", user.id).eq("kind", "path_tips").gte("created_at", THAI_STYLE_SINCE);
 
   return (
     <Page>

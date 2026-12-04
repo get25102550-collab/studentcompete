@@ -12,3 +12,10 @@ export const THAI_STYLE = `แนวการเขียนภาษาไท�
 - เรียกผู้อ่านว่า "คุณ" ไม่ใช้คำลงท้าย ครับ ค่ะ นะ จ้า และไม่ใช้อีโมจิ
 - เว้นวรรคระหว่างประโยคตามแบบไทย ใช้เลขอารบิก
 - ก่อนตอบ อ่านทวนทุกประโยคว่าฟังเหมือนคนไทยเขียนเองหรือไม่ ถ้าฟังเหมือนแปลมา ให้เรียบเรียงใหม่โดยความหมายเท่าเดิม`;
+
+/**
+ * Saved AI analyses older than this were written before the guide above and are
+ * hidden, so the page offers to create a new one. The rows themselves are kept.
+ * Move it forward (and bump THAI_STYLE_VERSION in features.ts) after a big change.
+ */
+export const THAI_STYLE_SINCE = "2026-12-04T18:22:00Z";

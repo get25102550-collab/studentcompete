@@ -19,6 +19,7 @@ import { Grid, Page, PageHeader, SectionTitle, TwoCol } from "@/components/ui/pa
 import { AiButton } from "@/components/ai/ai-button";
 import { AiBadge, AiDisclaimer } from "@/components/ai/ai-notice";
 import { generateProfileInsight } from "./actions";
+import { THAI_STYLE_SINCE } from "@/lib/ai/thai-style";
 
 export const metadata: Metadata = { title: "แดชบอร์ด" };
 
@@ -32,7 +33,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     supabase.from("team_members").select("team_id, teams(name)").eq("user_id", user.id),
     supabase.from("competition_bookmarks").select("competition_id, competitions(title,deadline)").eq("user_id", user.id),
     supabase.from("learning_paths").select("id,skill_id,target_level,learning_path_steps(id,completed_at)").eq("user_id", user.id).is("archived_at", null),
-    supabase.from("ai_insights").select("output,created_at").eq("user_id", user.id).eq("kind", "profile_analysis").maybeSingle(),
+    supabase.from("ai_insights").select("output,created_at").eq("user_id", user.id).eq("kind", "profile_analysis").gte("created_at", THAI_STYLE_SINCE).maybeSingle(),
   ]);
 
   const evidenceTotal = [...evidence.values()].reduce((a, b) => a + b, 0);
