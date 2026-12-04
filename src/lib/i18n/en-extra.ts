@@ -20,6 +20,13 @@ export const EXTRA_EXACT: Record<string, string> = {
   "นี่เป็นการคาดการณ์ ยังไม่ใช่ระดับจริง ต้องทำแบบประเมินเพื่อยืนยันระดับ และไม่ใช้ในการจับคู่การแข่งขันหรือทีม": "This is an estimate, not a confirmed level. Take an assessment to confirm it. Estimates are not used to match competitions or teams.",
   "นี่เป็นการคาดการณ์ ยังไม่ใช่ระดับจริง ต้องทำแบบประเมินหรือส่งงานปฏิบัติเพื่อยืนยันระดับ และไม่ใช้ในการจับคู่การแข่งขันหรือทีม": "This is an estimate, not a confirmed level. Take an assessment or submit a practical task to confirm it. Estimates are not used to match competitions or teams.",
 
+  // Public portfolio: estimated levels and can-do descriptions
+  "ระดับคาดการณ์จากหลักฐาน": "Estimated level from evidence",
+  "AI ประมาณจากผลงานและหลักฐานในพอร์ตโฟลิโอ ยังไม่ได้ยืนยันด้วยการประเมิน": "Estimated by AI from the work and evidence in this portfolio, not yet confirmed by an assessment",
+  "หลักฐานยังไม่พอให้ระบุระดับของทักษะนี้": "Not enough evidence yet to set a level for this skill",
+  "แสดงระดับทักษะ (ที่ประเมินแล้ว และระดับคาดการณ์จากหลักฐาน) ในพอร์ตโฟลิโอสาธารณะ": "Show skill levels (assessed, and estimated from evidence) in public portfolio",
+  "พร้อมระดับทักษะที่ประเมินแล้วและระดับคาดการณ์จากหลักฐาน": "along with assessed skill levels and levels estimated from evidence",
+
   // Username (nickname)
   "ชื่อผู้ใช้ (ชื่อเล่น)": "Username (nickname)",
   "3–30 ตัวอักษร ใช้ภาษาไทย อังกฤษ ตัวเลข และ _ . - ได้ ห้ามซ้ำกับคนอื่น": "3–30 characters: Thai or English letters, numbers and _ . -. Must be unique.",

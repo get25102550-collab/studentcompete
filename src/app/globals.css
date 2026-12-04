@@ -534,9 +534,11 @@ html[data-locale="en"]:not([data-i18n-ready]) body { visibility: hidden; }
 .pub-head { flex-direction: row !important; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
 .pub-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: start; }
 .pub-grid--skills { gap: 4px 24px; }
-.pub-skill { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; min-width: 0; }
-.pub-skill > span:first-child { min-width: 0; }
-.pub-skill > :last-child { flex: none; }
+.pub-skill { display: flex; flex-direction: column; gap: 4px; padding: 8px 0; min-width: 0; }
+.pub-skill__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+.pub-skill__head > span:first-child { min-width: 0; font-weight: 600; }
+.pub-skill__head > :last-child { flex: none; }
+.pub-skill__can { margin: 0; color: var(--color-text-secondary); }
 .pub-row-text { flex: 1 1 200px; min-width: 0; }
 .pub-title { display: inline-flex; gap: 8px; align-items: center; }
 .pub-link { display: inline-flex; gap: 4px; align-items: center; width: fit-content; }

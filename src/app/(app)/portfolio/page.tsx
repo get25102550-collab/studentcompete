@@ -6,6 +6,7 @@ import { displayName } from "@/lib/action";
 import { createClient } from "@/lib/supabase/server";
 import { getCatalog, getMyLatestResults } from "@/lib/data/skills";
 import { PORTFOLIO_TABS } from "@/lib/data/portfolio";
+import { avatarUrl } from "@/lib/data/avatars";
 import { toLevelState } from "@/lib/domain/levels";
 import { thDate } from "@/lib/format";
 import { EDU_LABEL, yearLabel } from "@/lib/options";
@@ -22,10 +23,11 @@ export default async function PortfolioOverview() {
   const supabase = await createClient();
   const count = (t: "projects" | "competition_entries" | "achievements" | "certificates" | "skill_evidence") =>
     supabase.from(t).select("id", { count: "exact", head: true }).eq("user_id", user.id);
-  const [p, e, a, c, ev, results, catalog, { data: history }] = await Promise.all([
+  const [p, e, a, c, ev, results, catalog, { data: history }, avatar] = await Promise.all([
     count("projects"), count("competition_entries"), count("achievements"), count("certificates"), count("skill_evidence"),
     getMyLatestResults(user.id), getCatalog(),
     supabase.from("assessment_results").select("id,skill_id,level,status,method,created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(12),
+    avatarUrl(profile.avatar_path),
   ]);
   const skillName = new Map(catalog.skills.map((s) => [s.id, s.name_th]));
   const isPublic = profile.portfolio_public && !!profile.public_handle;
@@ -41,7 +43,7 @@ export default async function PortfolioOverview() {
         </>} />
       <LinkTabs tabs={PORTFOLIO_TABS} active="overview" />
       {isPublic ? (
-        <Alert tone="success" title="พอร์ตโฟลิโอสาธารณะเปิดอยู่">ทุกคนที่มีลิงก์ <Link href={`/p/${profile.public_handle}`}>/p/{profile.public_handle}</Link> เห็นเฉพาะรายการที่คุณตั้งเป็น “แสดงต่อสาธารณะ”{profile.show_skills_public ? " และระดับทักษะที่ประเมินแล้ว" : ""}</Alert>
+        <Alert tone="success" title="พอร์ตโฟลิโอสาธารณะเปิดอยู่">ทุกคนที่มีลิงก์ <Link href={`/p/${profile.public_handle}`}>/p/{profile.public_handle}</Link> เห็นเฉพาะรายการที่คุณตั้งเป็น “แสดงต่อสาธารณะ”{profile.show_skills_public ? " พร้อมระดับทักษะที่ประเมินแล้วและระดับคาดการณ์จากหลักฐาน" : ""}</Alert>
       ) : (
         <Alert tone="info" title="พอร์ตโฟลิโอเป็นส่วนตัว" action={<LinkButton href="/settings#privacy" size="sm" variant="outline">เปิดหน้าสาธารณะ</LinkButton>}>ตอนนี้มีเพียงคุณที่เห็นข้อมูลนี้</Alert>
       )}
@@ -68,7 +70,7 @@ export default async function PortfolioOverview() {
         </Card>
         <Card title="โปรไฟล์ที่แสดง">
           <div className="person-row">
-            <Avatar name={displayName(profile)} size={48} />
+            <Avatar name={displayName(profile)} src={avatar} size={48} />
             <div>
               <strong>{displayName(profile)}</strong>
               <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>{[profile.education_level && EDU_LABEL[profile.education_level], yearLabel(profile.education_level, profile.academic_year), profile.institution].filter(Boolean).join(" · ")}</p>

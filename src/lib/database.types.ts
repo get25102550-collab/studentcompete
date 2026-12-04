@@ -1372,7 +1372,7 @@ isOneToOne: false
                   ]
                 },"public_portfolios": {
                   Row: {
-                    "academic_year": number | null,"bio": string | null,"education_level": Database["public"]['Enums']["education_level"] | null,"faculty": string | null,"full_name_en": string | null,"full_name": string | null,"id": string,"institution": string | null,"public_handle": string | null,"show_skills_public": boolean
+                    "academic_year": number | null,"avatar_path": string | null,"bio": string | null,"education_level": Database["public"]['Enums']["education_level"] | null,"faculty": string | null,"full_name_en": string | null,"full_name": string | null,"id": string,"institution": string | null,"public_handle": string | null,"show_skills_public": boolean
                   }
                   ComputedFields: never
                   Insert: {
@@ -1382,6 +1382,14 @@ isOneToOne: false
                            "academic_year"?: number | null,"bio"?: string | null,"education_level"?: Database["public"]['Enums']["education_level"] | null,"faculty"?: string | null,"full_name_en"?: string | null,"full_name"?: string | null,"id"?: string | null,"institution"?: string | null,"public_handle"?: string | null,"show_skills_public"?: boolean | null
                          }
                         Relationships: [
+                    
+                  ]
+                },"public_skill_estimates": {
+                  Row: {
+                    "confidence": string | null,"created_at": string | null,"level": number | null,"skill_id": number | null,"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
                     
                   ]
                 },"public_skill_levels": {

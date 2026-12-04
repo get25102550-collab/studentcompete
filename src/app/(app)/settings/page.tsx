@@ -31,7 +31,7 @@ export default async function SettingsPage() {
             description="แสดงชื่อ สถาบัน ความสนใจ และระดับทักษะที่ประเมินแล้วในหน้า “หาเพื่อนร่วมทีม” และรับคำเชิญเข้าทีมได้" />
           <Switch name="portfolio_public" defaultChecked={p.portfolio_public} label="เปิดพอร์ตโฟลิโอสาธารณะ"
             description="ทุกคนที่มีลิงก์เห็นเฉพาะรายการที่คุณตั้งเป็น “แสดงต่อสาธารณะ” ไม่แสดงอีเมล" />
-          <Switch name="show_skills_public" defaultChecked={p.show_skills_public} label="แสดงระดับทักษะที่ประเมินแล้วในพอร์ตโฟลิโอสาธารณะ" />
+          <Switch name="show_skills_public" defaultChecked={p.show_skills_public} label="แสดงระดับทักษะ (ที่ประเมินแล้ว และระดับคาดการณ์จากหลักฐาน) ในพอร์ตโฟลิโอสาธารณะ" />
           <Field label="ลิงก์พอร์ตโฟลิโอ" name="public_handle">
             {p.public_handle
               ? <p className="sc-body-sm" style={{ margin: 0, overflowWrap: "anywhere" }}>studentcompete.online/p/<strong data-no-translate data-testid="public-handle">{p.public_handle}</strong> <span className="sc-muted">(สร้างจากชื่อภาษาอังกฤษโดยอัตโนมัติ)</span></p>
