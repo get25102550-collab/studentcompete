@@ -5,6 +5,13 @@
  * (a title, organizer or category) that may stay as written, {y} is a Buddhist-era year.
  */
 export const EXTRA_EXACT: Record<string, string> = {
+  "รายละเอียด (ภาษาอังกฤษ)": "Description (English)",
+  "ชื่อ (ภาษาอังกฤษ)": "Title (English)",
+  "ไม่เกิน 200 ตัวอักษร": "Up to 200 characters",
+  "· บันทึกฉบับภาษาอังกฤษไม่สำเร็จ กรุณาลองบันทึกอีกครั้ง": "· Could not save the English version. Please save again",
+  "(ยังบันทึกชื่อและคำอธิบายภาษาอังกฤษไม่ได้ ต้องรัน migration ภาษาอังกฤษในฐานข้อมูลก่อน)": "(The English title and description can't be saved yet. Run the English fields database migration first)",
+  "ถ้าเว้นว่าง หน้าภาษาอังกฤษจะแสดงรายละเอียดภาษาไทยพร้อมหมายเหตุ": "If left empty, English pages show the Thai description with a note",
+  "แสดงเมื่อผู้ใช้เลือก English ถ้าเว้นว่างจะแสดงชื่อภาษาไทย": "Shown to visitors who choose English. If left empty, the Thai title is shown",
   "ใช้ทำอะไร เช่น กรอกภายใน 20 Dec ทีมละ 1 ฟอร์ม (ไม่บังคับ)": "What it's for, e.g. fill in by 20 Dec, one form per team (optional)",
   "(ยังบันทึกภาพเพิ่มเติมไม่ได้ ต้องรัน migration ภาพเพิ่มเติมในฐานข้อมูลก่อน)": "(Extra images can't be saved yet. Run the extra images database migration first)",
   "(ยังบันทึกลิงก์เพิ่มเติมไม่ได้ ต้องรัน migration ลิงก์เพิ่มเติมในฐานข้อมูลก่อน)": "(Extra links can't be saved yet. Run the extra links database migration first)",

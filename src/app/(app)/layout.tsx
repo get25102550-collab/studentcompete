@@ -6,6 +6,8 @@ import { signOut } from "@/app/(auth)/actions";
 import { getCatalog } from "@/lib/data/skills";
 import { avatarUrl } from "@/lib/data/avatars";
 import { getOptionLists } from "@/lib/catalog/options";
+import { getLocale } from "@/lib/i18n/server";
+import { getEnglishTitlePairs } from "@/lib/data/english-content";
 import { ExtraTranslations } from "@/components/i18n/translator";
 import { markAllNotificationsRead, markTourSeen } from "./shared-actions";
 
@@ -24,6 +26,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const names: Record<string, string> = {};
   for (const d of catalog.domains) { names[d.name_th] = d.name_en; for (const s of d.skills) names[s.name_th] = s.name_en; }
   Object.assign(names, (await getOptionLists()).en);
+  // English titles admins wrote for competitions and camps (English mode only).
+  if ((await getLocale()) === "en") Object.assign(names, await getEnglishTitlePairs());
   // pending applications to teams I own
   const { data: owned } = await supabase.from("teams").select("id").eq("owner_id", user.id);
   let apps = 0;

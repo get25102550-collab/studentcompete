@@ -550,12 +550,10 @@
   ]
  },
  {
-  "th": "บันทึกแล้ว",
-  "kind": "str",
+  "th": "บันทึกแล้ว{}",
+  "kind": "tpl",
   "files": [
    "app/(app)/admin/camps/actions.ts",
-   "components/camps/camp-bookmark-button.tsx",
-   "components/competitions/bookmark-button.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -653,6 +651,15 @@
   ]
  },
  {
+  "th": "ชื่อ (ภาษาอังกฤษ)",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/camps/camp-form.tsx",
+   "app/(app)/admin/competition-form.tsx",
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
   "th": "ชื่อค่าย",
   "kind": "str",
   "files": [
@@ -691,6 +698,15 @@
   "files": [
    "app/(app)/admin/camps/camp-form.tsx",
    "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ถ้าเว้นว่าง หน้าภาษาอังกฤษจะแสดงรายละเอียดภาษาไทยพร้อมหมายเหตุ",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/camps/camp-form.tsx",
+   "app/(app)/admin/competition-form.tsx",
+   "lib/i18n/en-extra.ts"
   ]
  },
  {
@@ -802,6 +818,15 @@
   ]
  },
  {
+  "th": "รายละเอียด (ภาษาอังกฤษ)",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/camps/camp-form.tsx",
+   "app/(app)/admin/competition-form.tsx",
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
   "th": "เลือกหมวด",
   "kind": "str",
   "files": [
@@ -848,6 +873,15 @@
   "kind": "str",
   "files": [
    "app/(app)/admin/camps/camp-form.tsx",
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "แสดงเมื่อผู้ใช้เลือก English ถ้าเว้นว่างจะแสดงชื่อภาษาไทย",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/camps/camp-form.tsx",
+   "app/(app)/admin/competition-form.tsx",
    "lib/i18n/en-extra.ts"
   ]
  },
@@ -946,7 +980,7 @@
   "kind": "tpl",
   "files": [
    "app/(app)/admin/camps/page.tsx",
-   "lib/i18n/en-extra.ts"
+   "lib/i18n/en.ts"
   ]
  },
  {
@@ -8114,16 +8148,6 @@
   ]
  },
  {
-  "th": "ผู้จัดไม่ได้ให้รายละเอียดเพิ่มเติม",
-  "kind": "jsx",
-  "files": [
-   "app/(app)/competitions/[id]/page.tsx",
-   "app/explore/[id]/page.tsx",
-   "components/camps/camp-views.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "ภาพบรรยากาศ รางวัล และรายละเอียดอื่นจากผู้จัด แตะที่ภาพเพื่อดูขนาดเต็ม",
   "kind": "str",
   "files": [
@@ -13056,6 +13080,7 @@
   "kind": "str",
   "files": [
    "app/(app)/teams/actions.ts",
+   "lib/data/english-content.ts",
    "lib/i18n/en.ts"
   ]
  },
@@ -16626,7 +16651,7 @@
   "kind": "tpl",
   "files": [
    "components/admin/links-field.tsx",
-   "lib/i18n/en-extra.ts"
+   "lib/i18n/en.ts"
   ]
  },
  {
@@ -16838,6 +16863,15 @@
   ]
  },
  {
+  "th": "บันทึกแล้ว",
+  "kind": "str",
+  "files": [
+   "components/camps/camp-bookmark-button.tsx",
+   "components/competitions/bookmark-button.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "ชื่อค่าย ผู้จัด หัวข้อ หรือจังหวัด",
   "kind": "str",
   "files": [
@@ -17019,6 +17053,14 @@
   "kind": "str",
   "files": [
    "components/i18n/language-switch.tsx"
+  ]
+ },
+ {
+  "th": "ผู้จัดไม่ได้ให้รายละเอียดเพิ่มเติม",
+  "kind": "jsx",
+  "files": [
+   "components/i18n/listing-description.tsx",
+   "lib/i18n/en.ts"
   ]
  },
  {
@@ -18585,7 +18627,7 @@
   "kind": "tpl",
   "files": [
    "lib/competitions/extra-links.ts",
-   "lib/i18n/en-extra.ts"
+   "lib/i18n/en.ts"
   ]
  },
  {
@@ -18681,6 +18723,30 @@
   "kind": "tpl",
   "files": [
    "lib/data/competitions.ts",
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "· บันทึกฉบับภาษาอังกฤษไม่สำเร็จ กรุณาลองบันทึกอีกครั้ง",
+  "kind": "str",
+  "files": [
+   "lib/data/english-content.ts",
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "(ยังบันทึกชื่อและคำอธิบายภาษาอังกฤษไม่ได้ ต้องรัน migration ภาษาอังกฤษในฐานข้อมูลก่อน)",
+  "kind": "str",
+  "files": [
+   "lib/data/english-content.ts",
+   "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ไม่เกิน 200 ตัวอักษร",
+  "kind": "str",
+  "files": [
+   "lib/data/english-content.ts",
    "lib/i18n/en-extra.ts"
   ]
  },
@@ -20384,13 +20450,6 @@
   ]
  },
  {
-  "th": "{*} · ระดับ {} · D{} · ขาด {} ข้อ",
-  "kind": "str",
-  "files": [
-   "lib/i18n/en-extra.ts"
-  ]
- },
- {
   "th": "{*} → ระดับ {} · {}/{} ขั้น · {}",
   "kind": "str",
   "files": [
@@ -20756,13 +20815,6 @@
   ]
  },
  {
-  "th": "ค่ายวิชาการ · {*}",
-  "kind": "str",
-  "files": [
-   "lib/i18n/en-extra.ts"
-  ]
- },
- {
   "th": "ค่ายวิชาการ ({})",
   "kind": "str",
   "files": [
@@ -20771,13 +20823,6 @@
  },
  {
   "th": "ค่ายวิชาการ {y}",
-  "kind": "str",
-  "files": [
-   "lib/i18n/en-extra.ts"
-  ]
- },
- {
-  "th": "ค่ายวิชาการปี {y} ที่เปิดรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัย ข้อมูลมาจากผู้จัดอย่างเป็นทางการ ตรวจสอบรายละเอียดล่าสุดที่เว็บไซต์ผู้จัดก่อนสมัครเสมอ",
   "kind": "str",
   "files": [
    "lib/i18n/en-extra.ts"
@@ -21223,20 +21268,6 @@
   ]
  },
  {
-  "th": "รวมค่าย{} {y} สำหรับนักเรียน นักศึกษา",
-  "kind": "str",
-  "files": [
-   "lib/i18n/en-extra.ts"
-  ]
- },
- {
-  "th": "รวมค่ายวิชาการ {y} สำหรับนักเรียน นักศึกษา เปิดรับสมัคร",
-  "kind": "str",
-  "files": [
-   "lib/i18n/en-extra.ts"
-  ]
- },
- {
   "th": "รวมค่ายวิชาการปี {y} สำหรับนักเรียนมัธยมและนักศึกษา ทั้งค่ายวิทยาศาสตร์ คณิตศาสตร์ คอมพิวเตอร์ แพทย์ วิศวะ ดูวันปิดรับสมัคร วันจัดค่าย ค่าใช้จ่าย และสมัครที่เว็บไซต์ผู้จัด",
   "kind": "str",
   "files": [
@@ -21245,20 +21276,6 @@
  },
  {
   "th": "รวมค่ายวิชาการหมวด {*} ปี {y} สำหรับนักเรียนมัธยมและนักศึกษา ดูวันปิดรับสมัคร วันจัดค่าย ค่าใช้จ่าย คุณสมบัติ และลิงก์สมัครที่เว็บไซต์ผู้จัด",
-  "kind": "str",
-  "files": [
-   "lib/i18n/en-extra.ts"
-  ]
- },
- {
-  "th": "รวมงานแข่ง {} {y} สำหรับนักเรียน นักศึกษา",
-  "kind": "str",
-  "files": [
-   "lib/i18n/en-extra.ts"
-  ]
- },
- {
-  "th": "รวมงานแข่งขัน {y} สำหรับนักเรียน นักศึกษา เปิดรับสมัคร",
   "kind": "str",
   "files": [
    "lib/i18n/en-extra.ts"
@@ -22649,6 +22666,13 @@
   ]
  },
  {
+  "th": "{*} · ระดับ {} · D{} · ขาด {} ข้อ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "1. บริการ",
   "kind": "str",
   "files": [
@@ -23286,6 +23310,20 @@
   ]
  },
  {
+  "th": "ค่ายวิชาการ · {*}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ค่ายวิชาการปี {y} ที่เปิดรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัย ข้อมูลมาจากผู้จัดอย่างเป็นทางการ ตรวจสอบรายละเอียดล่าสุดที่เว็บไซต์ผู้จัดก่อนสมัครเสมอ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
   "th": "ค่าเริ่มต้นเป็นส่วนตัว",
   "kind": "str",
   "files": [
@@ -23766,13 +23804,6 @@
  },
  {
   "th": "บันทึกประวัติการแข่งขันแล้ว",
-  "kind": "str",
-  "files": [
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "บันทึกแล้ว{}",
   "kind": "str",
   "files": [
    "lib/i18n/en.ts"
@@ -24368,6 +24399,34 @@
  },
  {
   "th": "รวบรวมและแนะนำการแข่งขันที่เหมาะกับคุณ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "รวมค่าย{} {y} สำหรับนักเรียน นักศึกษา",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "รวมค่ายวิชาการ {y} สำหรับนักเรียน นักศึกษา เปิดรับสมัคร",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "รวมงานแข่ง {} {y} สำหรับนักเรียน นักศึกษา",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "รวมงานแข่งขัน {y} สำหรับนักเรียน นักศึกษา เปิดรับสมัคร",
   "kind": "str",
   "files": [
    "lib/i18n/en.ts"

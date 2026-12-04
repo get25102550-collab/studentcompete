@@ -18,7 +18,7 @@ import { PosterPlaceholder } from "@/components/ui/skill";
 import { Page, PageHeader, TwoCol } from "@/components/ui/page";
 import { categoryLabel } from "@/lib/options";
 import { CompetitionGallery, PosterZoom } from "@/components/competitions/competition-gallery";
-import { OriginalLanguageNote } from "@/components/i18n/original-language-note";
+import { ListingDescription } from "@/components/i18n/listing-description";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 
@@ -118,7 +118,7 @@ export default async function PublicCompetition({ params }: { params: Promise<{ 
       <TwoCol side={320}>
         <div className="stack" style={{ gap: 24, minWidth: 0 }}>
           <Card title="รายละเอียด">
-            {c.description ? <><p lang="th" data-no-translate style={{ margin: 0, whiteSpace: "pre-line" }}>{c.description}</p><OriginalLanguageNote /></> : <p className="sc-muted" style={{ margin: 0 }}>ผู้จัดไม่ได้ให้รายละเอียดเพิ่มเติม</p>}
+            <ListingDescription table="competitions" id={c.id} text={c.description} />
             <div className="sc-meta" style={{ flexDirection: "column", gap: 8 }}>
               {d.deadline && <span><Ico icon={CalendarClock} size={14} />ปิดรับสมัคร {d.deadline}</span>}
               {c.starts_on && <span><Ico icon={CalendarClock} size={14} />เริ่มแข่งขัน {thDate(c.starts_on)}</span>}

@@ -21,6 +21,9 @@ export function CompetitionForm({ c, reqs = [], catalog, categories }: { c?: Tab
         <Field label="หมวด" name="category" required><Select name="category" defaultValue={c?.category ?? ""} placeholder="เลือกหมวด" options={[...categories, ...(c?.category && !categories.includes(c.category) ? [c.category] : [])].map((x) => ({ value: x, label: x }))} /></Field>
       </div>
       <Field label="รายละเอียด" name="description" optional><Textarea name="description" defaultValue={c?.description ?? ""} rows={5} maxLength={4000} /></Field>
+      {/* Optional English versions (migration 20261204000030), shown to visitors who choose English. */}
+      <Field label="ชื่อ (ภาษาอังกฤษ)" name="title_en" optional hint="แสดงเมื่อผู้ใช้เลือก English ถ้าเว้นว่างจะแสดงชื่อภาษาไทย"><TextInput name="title_en" defaultValue={(c as { title_en?: string | null } | undefined)?.title_en ?? ""} maxLength={200} lang="en" /></Field>
+      <Field label="รายละเอียด (ภาษาอังกฤษ)" name="description_en" optional hint="ถ้าเว้นว่าง หน้าภาษาอังกฤษจะแสดงรายละเอียดภาษาไทยพร้อมหมายเหตุ"><Textarea name="description_en" defaultValue={(c as { description_en?: string | null } | undefined)?.description_en ?? ""} rows={5} maxLength={4000} lang="en" /></Field>
       <div className="form-grid">
         <Field label="ปิดรับสมัคร" name="deadline" optional><TextInput name="deadline" type="date" defaultValue={c?.deadline ?? ""} /></Field>
         <Field label="วันเริ่มแข่ง" name="starts_on" optional><TextInput name="starts_on" type="date" defaultValue={c?.starts_on ?? ""} /></Field>
