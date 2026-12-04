@@ -63,7 +63,7 @@ export default async function ManageTeam({ params, searchParams }: { params: Pro
                     <div className="stack-sm" style={{ gap: 4 }}>
                       <strong>{c?.full_name ?? "นักเรียน"}</strong>
                       <span className="sc-body-sm sc-muted">{[c?.institution, a.team_positions?.title && `สมัครตำแหน่ง ${a.team_positions.title}`, relative(a.created_at)].filter(Boolean).join(" · ")}</span>
-                      {a.message && <p className="sc-body-sm sc-secondary" style={{ margin: 0, whiteSpace: "pre-wrap" }}>“{a.message}”</p>}
+                      {a.message && <p data-no-translate className="sc-body-sm sc-secondary" style={{ margin: 0, whiteSpace: "pre-wrap" }}>“{a.message}”</p>}
                       {l && l.size > 0 && <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>{[...l.entries()].slice(0, 4).map(([s, v]) => <span key={s} className="sc-body-sm" style={{ display: "inline-flex", gap: 4 }}>{names.get(s)} <SkillLevelBadge level={v} size="sm" /></span>)}</div>}
                     </div>
                   </div>

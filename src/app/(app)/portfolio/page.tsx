@@ -76,7 +76,7 @@ export default async function PortfolioOverview() {
               <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>{[profile.education_level && EDU_LABEL[profile.education_level], yearLabel(profile.education_level, profile.academic_year), profile.institution].filter(Boolean).join(" · ")}</p>
             </div>
           </div>
-          {profile.bio && <p className="sc-body-sm" style={{ whiteSpace: "pre-wrap" }}>{profile.bio}</p>}
+          {profile.bio && <p data-no-translate className="sc-body-sm" style={{ whiteSpace: "pre-wrap" }}>{profile.bio}</p>}
           <LinkButton href="/profile" size="sm" variant="outline" style={{ marginTop: 12 }}>แก้ไขโปรไฟล์</LinkButton>
         </Card>
       </TwoCol>

@@ -89,7 +89,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
             <div><LinkButton href={next.href} size="sm">{next.cta}</LinkButton></div>
           </section>
 
-          <Card title={<span className="row">วิเคราะห์ตัวตนของคุณ <AiBadge /></span>} subtitle="สรุปจากข้อมูลในบัญชีของคุณเท่านั้น">
+          <Card title={<span className="row">วิเคราะห์โปรไฟล์ของคุณ <AiBadge /></span>} subtitle="สรุปจากข้อมูลในบัญชีของคุณเท่านั้น">
             {parsedInsight?.success ? (
               <div className="stack">
                 <p style={{ margin: 0 }}>{parsedInsight.data.summary}</p>

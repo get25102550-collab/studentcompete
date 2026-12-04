@@ -52,11 +52,11 @@ export default async function TeamDetail({ params, searchParams }: { params: Pro
       <TwoCol>
         <div className="stack">
           <Card title="เกี่ยวกับทีม">
-            <p className="sc-body" style={{ margin: 0, whiteSpace: "pre-wrap" }}>{t.description || "หัวหน้าทีมยังไม่ได้เขียนคำอธิบาย"}</p>
+            <p data-no-translate={t.description ? true : undefined} className="sc-body" style={{ margin: 0, whiteSpace: "pre-wrap" }}>{t.description || "หัวหน้าทีมยังไม่ได้เขียนคำอธิบาย"}</p>
           </Card>
           {t.requirements && (
             <Card title="คุณสมบัติที่หัวหน้าทีมต้องการ" subtitle="อ่านก่อนส่งคำขอเข้าร่วม">
-              <p className="sc-body" style={{ margin: 0, whiteSpace: "pre-wrap" }}>{t.requirements}</p>
+              <p data-no-translate className="sc-body" style={{ margin: 0, whiteSpace: "pre-wrap" }}>{t.requirements}</p>
             </Card>
           )}
           <Card title="ตำแหน่งที่เปิดรับ" subtitle={open.length ? `${open.length} ตำแหน่ง` : undefined}>

@@ -49,7 +49,7 @@ export function PublicPortfolioView({ p, projects, entries, achievements, certs,
             <h1 className="sc-h2" style={{ margin: 0 }}>{p.full_name}</h1>
             {p.full_name_en && <p className="sc-body sc-secondary" style={{ margin: 0 }} data-no-translate>{p.full_name_en}</p>}
             <p className="sc-secondary" style={{ margin: 0 }}>{[p.education_level && EDU_LABEL[p.education_level], yearLabel(p.education_level, p.academic_year), p.faculty, p.institution].filter(Boolean).join(" · ")}</p>
-            {p.bio && <p className="sc-body" style={{ margin: "8px 0 0", whiteSpace: "pre-wrap" }}>{p.bio}</p>}
+            {p.bio && <p data-no-translate className="sc-body" style={{ margin: "8px 0 0", whiteSpace: "pre-wrap" }}>{p.bio}</p>}
           </div>
         </section>
         {empty && <Card><p className="sc-secondary" style={{ margin: 0 }}>ยังไม่มีรายการที่เปิดเผยต่อสาธารณะ</p></Card>}
@@ -88,7 +88,7 @@ export function PublicPortfolioView({ p, projects, entries, achievements, certs,
                 <Card key={x.id} as="article" title={x.title} subtitle={[x.role, x.started_on && thDate(x.started_on)].filter(Boolean).join(" · ") || undefined}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   {x.image_path && urls.get(x.image_path) && <img src={urls.get(x.image_path)} alt={`ภาพประกอบโครงงาน ${x.title}`} className="thumb" loading="lazy" />}
-                  {x.description && <p className="sc-body-sm" style={{ whiteSpace: "pre-wrap" }}>{x.description}</p>}
+                  {x.description && <p data-no-translate className="sc-body-sm" style={{ whiteSpace: "pre-wrap" }}>{x.description}</p>}
                   <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>{(evidence ?? []).filter((e) => e.project_id === x.id).map((e) => <Tag key={e.id}>{name.get(e.skill_id)}</Tag>)}</div>
                   {x.url && <a href={x.url} target="_blank" rel="noopener noreferrer nofollow" className="sc-body-sm pub-link"><ExternalLink size={14} aria-hidden />ดูผลงาน</a>}
                 </Card>

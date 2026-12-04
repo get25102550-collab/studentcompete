@@ -38,7 +38,7 @@ export default async function Projects() {
               <div className="stack-sm">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {r.image_path && urls.get(r.image_path) && <img src={urls.get(r.image_path)} alt={`ภาพประกอบโครงงาน ${r.title}`} className="thumb" loading="lazy" />}
-                {r.description && <p className="sc-body-sm" style={{ margin: 0, whiteSpace: "pre-wrap" }}>{r.description}</p>}
+                {r.description && <p data-no-translate className="sc-body-sm" style={{ margin: 0, whiteSpace: "pre-wrap" }}>{r.description}</p>}
                 {r.url && <a href={r.url} target="_blank" rel="noopener noreferrer" className="sc-body-sm" style={{ display: "inline-flex", gap: 4, alignItems: "center" }}><ExternalLink size={14} aria-hidden />ดูผลงาน</a>}
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>{(ev ?? []).filter((e) => e.project_id === r.id).map((e) => <Tag key={e.skill_id}>{skillName.get(e.skill_id)}</Tag>)}</div>
               </div>

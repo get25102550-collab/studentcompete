@@ -50,7 +50,7 @@ export default async function Invitations() {
                       <Avatar name={nameOf(i.inviter_id)} size={36} />
                       <div className="stack-sm" style={{ gap: 4 }}>
                         <span><strong>{nameOf(i.inviter_id)}</strong> เชิญคุณเข้าทีม <Link href={`/teams/${i.team_id}`}>{i.teams?.name}</Link>{i.team_positions?.title ? ` ตำแหน่ง ${i.team_positions.title}` : ""}</span>
-                        {i.message && <p className="sc-body-sm sc-secondary" style={{ margin: 0, whiteSpace: "pre-wrap" }}>“{i.message}”</p>}
+                        {i.message && <p data-no-translate className="sc-body-sm sc-secondary" style={{ margin: 0, whiteSpace: "pre-wrap" }}>“{i.message}”</p>}
                         <span className="sc-body-sm sc-muted">{relative(i.created_at)}</span>
                       </div>
                     </div>

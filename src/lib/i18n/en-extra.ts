@@ -5,6 +5,14 @@
  * (a title, organizer or category) that may stay as written, {y} is a Buddhist-era year.
  */
 export const EXTRA_EXACT: Record<string, string> = {
+  "ใช้ทำอะไร เช่น กรอกภายใน 20 Dec ทีมละ 1 ฟอร์ม (ไม่บังคับ)": "What it's for, e.g. fill in by 20 Dec, one form per team (optional)",
+  "(ยังบันทึกภาพเพิ่มเติมไม่ได้ ต้องรัน migration ภาพเพิ่มเติมในฐานข้อมูลก่อน)": "(Extra images can't be saved yet. Run the extra images database migration first)",
+  "(ยังบันทึกลิงก์เพิ่มเติมไม่ได้ ต้องรัน migration ลิงก์เพิ่มเติมในฐานข้อมูลก่อน)": "(Extra links can't be saved yet. Run the extra links database migration first)",
+  "· บันทึกลิงก์เพิ่มเติมไม่สำเร็จ กรุณาลองบันทึกอีกครั้ง": "· Could not save the extra links. Please save again",
+  "สร้างค่ายแล้ว ยังเป็นฉบับร่าง ติ๊ก “เผยแพร่” เมื่อพร้อม": "Camp created. It is still a draft. Tick “Publish” when it's ready.",
+  "มีในระบบแล้ว": "Already listed",
+  "ซ้ำกับรายการที่มีอยู่แล้ว": "Duplicate of an existing listing",
+  "รายละเอียดนี้แสดงเป็นภาษาไทยตามประกาศของผู้จัด": "These details are shown in Thai, as the organizer announced them.",
   // Shared chrome
   "กฎหมาย": "Legal",
   "รายการการแข่งขัน": "Competition list",
@@ -284,7 +292,7 @@ export const EXTRA_EXACT: Record<string, string> = {
   "len([]) เป็น 0 การหารด้วย 0 ทำให้เกิด ZeroDivisionError ควรตรวจกรณี list ว่างก่อน": "len([]) is 0, and dividing by 0 raises ZeroDivisionError. Check for an empty list first",
   "ค่ามัธยฐาน (median) ของ 2, 9, 4, 7, 3 คือเท่าไร": "What is the median of 2, 9, 4, 7, 3?",
   "เรียงเป็น 2, 3, 4, 7, 9 ค่ากลางคือ 4": "Sorted: 2, 3, 4, 7, 9. The middle value is 4",
-  "ถ้าข้อมูลมีค่าผิดปกติ (outlier) สูงมากบางค่า ค่ากลางใดได้รับผลกระทบน้อยที่สุด": "If the data has a few very high outliers, which measure of centre is affected least?",
+  "ถ้าข้อมูลมีค่าผิดปกติ (outlier) สูงมากบางค่า ค่ากลางใดได้รับผลกระทบน้อยที่สุด": "If the data has a few very high outliers, which measure of center is affected least?",
   "มัธยฐานขึ้นกับลำดับ ไม่ใช่ขนาดของค่าสุดโต่ง": "The median depends on order, not on the size of extreme values",
   "โค้ด pandas นี้ทำอะไร": "What does this pandas code do?",
   "groupby แบ่งกลุ่มตาม class แล้ว mean คำนวณค่าเฉลี่ยของ score ในแต่ละกลุ่ม": "groupby splits the rows by class, then mean computes the average score of each group",
@@ -302,18 +310,18 @@ export const EXTRA_EXACT: Record<string, string> = {
   "ค้นหาแบบ binary search ในรายการที่เรียงแล้ว 1,024 รายการ กรณีแย่ที่สุดต้องเปรียบเทียบประมาณกี่ครั้ง": "Binary search on a sorted list of 1,024 items: in the worst case, about how many comparisons are needed?",
   "แบ่งครึ่งทุกครั้ง log2(1024) = 10": "It halves each time: log2(1024) = 10",
   "\"Abstraction\" หมายถึงข้อใด": "What does \"abstraction\" mean?",
-  "มีกล่อง 3 ใบติดป้าย \"แอปเปิล\" \"ส้ม\" และ \"ผสม\" ทุกป้ายติดผิด ต้องหยิบผลไม้อย่างน้อยกี่ผลจึงติดป้ายใหม่ได้ถูกทั้งหมด": "There are 3 boxes labelled \"Apples\", \"Oranges\" and \"Mixed\", and every label is wrong. What is the fewest fruits you must take out to relabel them all correctly?",
+  "มีกล่อง 3 ใบติดป้าย \"แอปเปิล\" \"ส้ม\" และ \"ผสม\" ทุกป้ายติดผิด ต้องหยิบผลไม้อย่างน้อยกี่ผลจึงติดป้ายใหม่ได้ถูกทั้งหมด": "There are 3 boxes labeled \"Apples\", \"Oranges\" and \"Mixed\", and every label is wrong. What is the fewest fruits you must take out to relabel them all correctly?",
   "หยิบจากกล่อง \"ผสม\" ซึ่งต้องมีผลไม้ชนิดเดียว แล้วอนุมานกล่องที่เหลือได้": "Take one from the \"Mixed\" box, which must hold only one kind, then deduce the other boxes",
   "ตัวเลขถัดไปของลำดับ 2, 6, 12, 20, 30, ... คืออะไร": "What is the next number in the sequence 2, 6, 12, 20, 30, ...?",
   "ผลต่างเพิ่มทีละ 2 (4, 6, 8, 10, 12) หรือ n(n+1)": "The difference grows by 2 each time (4, 6, 8, 10, 12), or n(n+1)",
-  "ทีมต้องจัดงานของโรงเรียนที่มีงานย่อยจำนวนมากและบางงานต้องรองานอื่น ควรเริ่มอย่างไร": "A team must organise a school event with many sub-tasks, some of which depend on others. How should they start?",
+  "ทีมต้องจัดงานของโรงเรียนที่มีงานย่อยจำนวนมากและบางงานต้องรองานอื่น ควรเริ่มอย่างไร": "A team must organize a school event with many sub-tasks, some of which depend on others. How should they start?",
   "จุดประสงค์หลักของ usability testing คืออะไร": "What is the main purpose of usability testing?",
   "ตามแนวทาง WCAG ระดับ AA ข้อความขนาดปกติต้องมีอัตราส่วนคอนทราสต์อย่างน้อยเท่าไร": "Under WCAG level AA, what is the minimum contrast ratio for normal-size text?",
   "Wireframe คืออะไร": "What is a wireframe?",
   "ผู้ใช้จำนวนมากเลิกกรอกฟอร์มสมัครที่ช่อง \"เบอร์โทรศัพท์\" ควรทำอะไรต่อ": "Many users abandon a sign-up form at the \"phone number\" field. What should you do next?",
   "ปุ่มบนมือถือควรมีพื้นที่แตะอย่างน้อยประมาณเท่าไร": "About how large should the tap area of a button on a phone be, at minimum?",
   "ข้อความแจ้งข้อผิดพลาดใดดีที่สุดเมื่อกรอกอีเมลผิดรูปแบบ": "Which error message is best when an email is typed in the wrong format?",
-  "บอกว่าเกิดอะไรขึ้นและแก้อย่างไร และไม่ใช้สีเป็นสัญญาณเดียว": "Say what happened and how to fix it, and don't rely on colour alone",
+  "บอกว่าเกิดอะไรขึ้นและแก้อย่างไร และไม่ใช้สีเป็นสัญญาณเดียว": "Say what happened and how to fix it, and don't rely on color alone",
   "\"Hallucination\" ของโมเดลภาษาขนาดใหญ่หมายถึงอะไร": "What is a \"hallucination\" in a large language model?",
   "ถ้าข้อมูลที่ใช้ฝึกโมเดลมีอคติ จะเกิดอะไรขึ้นได้": "If a model's training data is biased, what can happen?",
   "Supervised learning ต้องใช้อะไร": "What does supervised learning need?",
@@ -458,15 +466,10 @@ export const EXTRA_EXACT: Record<string, string> = {
 
 export const EXTRA_PATTERNS: [string, string][] = [
   // Explore titles and descriptions
-  ["รวมงานแข่งขัน {y} สำหรับนักเรียน นักศึกษา เปิดรับสมัคร", "{} competitions for students, open for applications"],
-  ["รวมงานแข่ง {} {y} สำหรับนักเรียน นักศึกษา", "{} competitions {} for students"],
   ["รวมงานแข่งขันปี {y} สำหรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัย ทั้ง AI เขียนโปรแกรม นวัตกรรม วิทยาศาสตร์ ออกแบบ ธุรกิจ ดูวันปิดรับสมัครและสมัครที่เว็บไซต์ผู้จัดได้ทันที", "{} competitions for high school and university students in AI, programming, innovation, science, design and business. See deadlines and apply on the organizer's site."],
   ["รวมงานแข่งขันหมวด {*} ปี {y} สำหรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัย ดูวันปิดรับสมัคร คุณสมบัติ รูปแบบการแข่ง และลิงก์สมัครที่เว็บไซต์ผู้จัด", "{} competitions in {} for high school and university students. See deadlines, eligibility, format and the organizer's application link."],
-  ["รวมค่ายวิชาการ {y} สำหรับนักเรียน นักศึกษา เปิดรับสมัคร", "{} academic camps for students, open for applications"],
-  ["รวมค่าย{} {y} สำหรับนักเรียน นักศึกษา", "{} camps {} for students"],
   ["รวมค่ายวิชาการปี {y} สำหรับนักเรียนมัธยมและนักศึกษา ทั้งค่ายวิทยาศาสตร์ คณิตศาสตร์ คอมพิวเตอร์ แพทย์ วิศวะ ดูวันปิดรับสมัคร วันจัดค่าย ค่าใช้จ่าย และสมัครที่เว็บไซต์ผู้จัด", "{} academic camps for high school and university students in science, math, computing, medicine and engineering. See deadlines, camp dates and fees, and apply on the organizer's site."],
   ["รวมค่ายวิชาการหมวด {*} ปี {y} สำหรับนักเรียนมัธยมและนักศึกษา ดูวันปิดรับสมัคร วันจัดค่าย ค่าใช้จ่าย คุณสมบัติ และลิงก์สมัครที่เว็บไซต์ผู้จัด", "{} academic camps in {} for students. See deadlines, camp dates, fees, eligibility and the organizer's application link."],
-  ["ค่ายวิชาการปี {y} ที่เปิดรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัย ข้อมูลมาจากผู้จัดอย่างเป็นทางการ ตรวจสอบรายละเอียดล่าสุดที่เว็บไซต์ผู้จัดก่อนสมัครเสมอ", "Academic camps open to high school and university students in {}. Details come from the official organizers. Always check the latest details on the organizer's site before applying."],
   ["ค่ายวิชาการ {y}", "Academic camps {}"],
   ["รวมค่าย{}", "{} camps"],
   ["ค่าย{}", "{} camps"],
@@ -499,7 +502,6 @@ export const EXTRA_PATTERNS: [string, string][] = [
 
   // Admin
   ["· ค่าย {}", "· camp {}"],
-  ["{} รายการ · ฉบับร่างรอตรวจ {} รายการ", "{} items · {} drafts waiting for review"],
   ["ฉบับร่าง ({})", "Drafts ({})"],
   ["· เหลืออีก {} รายการ กดอีกครั้งเพื่อทำต่อ", "· {} left, press again to continue"],
   ["AI อ่าน{}และกรอกข้อมูลแล้ว ตรวจสอบและอนุมัติด้านล่าง{}", "The AI read {} and filled in the details. Check and approve below{}"],

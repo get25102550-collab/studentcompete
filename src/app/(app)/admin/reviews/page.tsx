@@ -32,7 +32,7 @@ export default async function Reviews() {
         return (
           <Card key={s.id} title={s.assessments?.title} subtitle={`${people?.find((p) => p.id === s.user_id)?.full_name ?? "นักเรียน"} · ส่ง ${relative(s.created_at)} · เกณฑ์ v${s.rubric_versions?.version ?? "?"}`}>
             <div className="stack">
-              <p className="sc-body-sm" style={{ margin: 0, whiteSpace: "pre-wrap" }}>{s.reflection}</p>
+              <p data-no-translate className="sc-body-sm" style={{ margin: 0, whiteSpace: "pre-wrap" }}>{s.reflection}</p>
               <div className="inline-form sc-body-sm">
                 {s.link_url && <a href={s.link_url} target="_blank" rel="noopener noreferrer nofollow"><ExternalLink size={14} aria-hidden /> ลิงก์ผลงาน</a>}
                 {url && <a href={url} target="_blank" rel="noopener noreferrer"><ExternalLink size={14} aria-hidden /> ไฟล์แนบ</a>}
