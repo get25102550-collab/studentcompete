@@ -62,6 +62,7 @@ export const EXTRA_EXACT: Record<string, string> = {
   "บันทึกแล้ว (ยังบันทึกภาพเพิ่มเติมไม่ได้ ต้องรัน migration ภาพเพิ่มเติมในฐานข้อมูลก่อน)": "Saved (more images weren't saved yet: the gallery database migration needs to be run first)",
   "ภาพก่อนหน้า": "Previous image",
   "ภาพถัดไป": "Next image",
+  "ดูโปสเตอร์เต็มจอ": "View poster full screen",
 
   // Camp categories
   "คอมพิวเตอร์และ AI": "Computing & AI",

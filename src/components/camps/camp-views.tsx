@@ -8,6 +8,7 @@ import { Card, Ico, LinkButton, StatusBadge } from "@/components/ui/core";
 import { EmptyState } from "@/components/ui/feedback";
 import { CompetitionCard, PosterPlaceholder } from "@/components/ui/skill";
 import { Grid, PageHeader, TwoCol } from "@/components/ui/page";
+import { PosterZoom } from "@/components/competitions/competition-gallery";
 
 export type CampSP = { q?: string; category?: string; status?: string; level?: string };
 
@@ -91,10 +92,9 @@ export function CampDetail({ c, back, actions, extra }: { c: CampRow; back: stri
           {extra}
         </div>
         <div className="stack">
-          <div style={{ position: "relative", aspectRatio: "3/4", borderRadius: 8, overflow: "hidden", border: "1px solid var(--color-border)" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            {c.poster_url ? <img src={c.poster_url} alt={`โปสเตอร์ทางการ: ${c.title}`} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <PosterPlaceholder category={c.category} />}
-          </div>
+          {c.poster_url ? <PosterZoom src={c.poster_url} title={c.title} /> : (
+            <div style={{ position: "relative", aspectRatio: "3/4", borderRadius: 8, overflow: "hidden", border: "1px solid var(--color-border)" }}><PosterPlaceholder category={c.category} /></div>
+          )}
         </div>
       </TwoCol>
     </>
