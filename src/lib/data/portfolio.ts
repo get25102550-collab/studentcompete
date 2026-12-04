@@ -26,6 +26,13 @@ export async function signOwn(paths: (string | null | undefined)[]) {
  * as public items of a public portfolio; the admin client is needed because anonymous
  * visitors have no storage access.
  */
+/** Signed URL for the profile photo on a public portfolio (the avatars bucket is private, so the admin client signs it). */
+export async function signPublicAvatar(path: string | null | undefined) {
+  if (!path) return null;
+  const { data } = await createAdminClient().storage.from("avatars").createSignedUrl(path, 3600);
+  return data?.signedUrl ?? null;
+}
+
 export async function signPublic(paths: (string | null | undefined)[]) {
   const list = paths.filter((p): p is string => !!p);
   if (!list.length) return new Map<string, string>();

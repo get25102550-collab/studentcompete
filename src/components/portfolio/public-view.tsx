@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { LanguageSwitch } from "@/components/i18n/language-switch";
 import { Award, Download, ExternalLink, FileBadge, FolderOpen, Medal, Trophy } from "@/components/ui/icons";
-import { toLevelState } from "@/lib/domain/levels";
+import { LEVELS, toLevelState, type LevelState } from "@/lib/domain/levels";
 import { thDate } from "@/lib/format";
 import { EDU_LABEL, yearLabel } from "@/lib/options";
 import { Avatar, Card, Ico, Tag, Wordmark } from "@/components/ui/core";
-import { SkillLevelBadge } from "@/components/ui/skill";
+import { EstimatedLevelBadge, SkillLevelBadge } from "@/components/ui/skill";
 import type { Database } from "@/lib/database.types";
 
 type Edu = Database["public"]["Enums"]["education_level"];
@@ -17,22 +17,34 @@ export type PublicPortfolioData = {
   certs: { id: string; title: string; issuer: string; issued_on: string | null; credential_url: string | null; file_path: string | null }[];
   evidence: { id: string; skill_id: number; title: string; url: string | null; project_id: string | null }[];
   levels: { skill_id: number | null; level: number | null; status: string | null; method: string | null }[];
+  /** Levels the AI estimated from portfolio evidence, for skills without an assessment. */
+  estimates?: { skill_id: number | null; level: number | null; confidence: string | null }[];
+  /** Current rubric can-do descriptors per skill, keyed by level ("1".."4"). */
+  canDo?: Record<number, Record<string, { can_do?: string }>>;
+  avatarUrl?: string | null;
   skillNames: Record<number, string>;
   urls: Record<string, string>;
 };
 
 /** The public portfolio page body (shared by /p/[handle]). Data must already be filtered to public items. */
-export function PublicPortfolioView({ p, projects, entries, achievements, certs, evidence, levels, skillNames, urls: urlRec }: PublicPortfolioData) {
+export function PublicPortfolioView({ p, projects, entries, achievements, certs, evidence, levels, estimates = [], canDo = {}, avatarUrl, skillNames, urls: urlRec }: PublicPortfolioData) {
   const urls = new Map(Object.entries(urlRec));
   const name = new Map(Object.entries(skillNames).map(([k, v]) => [Number(k), v]));
-  const empty = !projects.length && !entries.length && !achievements.length && !certs.length && !levels.length;
+  const assessed = levels.filter((l) => l.skill_id != null);
+  const assessedIds = new Set(assessed.map((l) => l.skill_id));
+  const estimated = estimates.filter((e): e is { skill_id: number; level: 1 | 2 | 3 | 4; confidence: string | null } =>
+    e.skill_id != null && !assessedIds.has(e.skill_id) && typeof e.level === "number" && e.level >= 1 && e.level <= 4);
+  /** What a student at this level of this skill can do: the skill's rubric, else the general level description. */
+  const canDoFor = (skillId: number, level: LevelState) =>
+    typeof level === "number" ? canDo[skillId]?.[String(level)]?.can_do ?? LEVELS[level - 1].short : "หลักฐานยังไม่พอให้ระบุระดับของทักษะนี้";
+  const empty = !projects.length && !entries.length && !achievements.length && !certs.length && !assessed.length && !estimated.length;
   return (
     <div style={{ minHeight: "100vh", background: "var(--color-background)" }}>
       <header className="sc-topnav"><Link href="/" aria-label="StudentCompete หน้าแรก"><Wordmark size={18} /></Link>
         <span className="sc-topnav__actions"><LanguageSwitch compact /><Link href="/signup" className="sc-btn sc-btn--outline sc-btn--sm" style={{ textDecoration: "none" }}>สร้างพอร์ตโฟลิโอของคุณ</Link></span></header>
       <main style={{ maxWidth: 960, margin: "0 auto", padding: "32px 16px 64px" }} className="stack pub-portfolio">
         <section className="sc-card pub-head" data-reveal>
-          <Avatar name={p.full_name} size={72} />
+          <Avatar name={p.full_name} src={avatarUrl} size={72} />
           <div className="stack-sm" style={{ gap: 4, minWidth: 0, flex: "1 1 220px" }}>
             <h1 className="sc-h2" style={{ margin: 0 }}>{p.full_name}</h1>
             {p.full_name_en && <p className="sc-body sc-secondary" style={{ margin: 0 }} data-no-translate>{p.full_name_en}</p>}
@@ -41,12 +53,28 @@ export function PublicPortfolioView({ p, projects, entries, achievements, certs,
           </div>
         </section>
         {empty && <Card><p className="sc-secondary" style={{ margin: 0 }}>ยังไม่มีรายการที่เปิดเผยต่อสาธารณะ</p></Card>}
-        {!!levels?.length && (
+        {!!assessed.length && (
           <Card title="ทักษะที่ประเมินแล้ว" subtitle="ประเมินผ่านแบบทดสอบหรืองานปฏิบัติจริงบน StudentCompete">
             <div className="pub-grid pub-grid--skills" data-stagger>
-              {levels.filter((l) => l.skill_id != null).map((l) => (
-                <div key={l.skill_id} className="pub-skill">
-                  <span>{name.get(l.skill_id!)}</span><SkillLevelBadge level={toLevelState({ status: l.status ?? "", level: l.level })} size="sm" />
+              {assessed.map((l) => {
+                const level = toLevelState({ status: l.status ?? "", level: l.level });
+                return (
+                  <div key={l.skill_id} className="pub-skill">
+                    <div className="pub-skill__head"><span>{name.get(l.skill_id!)}</span><SkillLevelBadge level={level} size="sm" /></div>
+                    <p className="pub-skill__can sc-body-sm">{canDoFor(l.skill_id!, level)}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </Card>
+        )}
+        {!!estimated.length && (
+          <Card title="ระดับคาดการณ์จากหลักฐาน" subtitle="AI ประมาณจากผลงานและหลักฐานในพอร์ตโฟลิโอ ยังไม่ได้ยืนยันด้วยการประเมิน">
+            <div className="pub-grid pub-grid--skills" data-stagger>
+              {estimated.map((e) => (
+                <div key={e.skill_id} className="pub-skill">
+                  <div className="pub-skill__head"><span>{name.get(e.skill_id)}</span><EstimatedLevelBadge level={e.level} size="sm" /></div>
+                  <p className="pub-skill__can sc-body-sm">{canDoFor(e.skill_id, e.level)}</p>
                 </div>
               ))}
             </div>

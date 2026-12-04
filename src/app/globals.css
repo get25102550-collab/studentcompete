@@ -534,9 +534,11 @@ html[data-locale="en"]:not([data-i18n-ready]) body { visibility: hidden; }
 .pub-head { flex-direction: row !important; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
 .pub-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: start; }
 .pub-grid--skills { gap: 4px 24px; }
-.pub-skill { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; min-width: 0; }
-.pub-skill > span:first-child { min-width: 0; }
-.pub-skill > :last-child { flex: none; }
+.pub-skill { display: flex; flex-direction: column; gap: 4px; padding: 8px 0; min-width: 0; }
+.pub-skill__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+.pub-skill__head > span:first-child { min-width: 0; font-weight: 600; }
+.pub-skill__head > :last-child { flex: none; }
+.pub-skill__can { margin: 0; color: var(--color-text-secondary); }
 .pub-row-text { flex: 1 1 200px; min-width: 0; }
 .pub-title { display: inline-flex; gap: 8px; align-items: center; }
 .pub-link { display: inline-flex; gap: 4px; align-items: center; width: fit-content; }
@@ -546,6 +548,11 @@ html[data-locale="en"]:not([data-i18n-ready]) body { visibility: hidden; }
 
 /* Estimated level (from portfolio evidence, not an assessment): info colour, dashed, never mistaken for a real result. */
 .sc-lvl--estimate { background: var(--color-info-subtle); color: var(--color-info-text); border: 1px dashed var(--color-info-border); }
+/* Skill level bars (skill report and everywhere SkillLevelIndicator is used): pine green.
+   #3A7D46 is about 5:1 on white; on dark surfaces the lighter mint-green reads better. */
+:root { --level-bar: #3A7D46; }
+html[data-theme="dark"], .sc-night { --level-bar: #5FCF6C; }
+.sc-lvlind__seg.on { background: var(--level-bar); }
 .sc-lvl--estimate .sc-bars i.on { background: var(--color-info); }
 .sc-lvlind--estimate .sc-lvlind__seg.on { background: repeating-linear-gradient(45deg, var(--color-info) 0 6px, var(--color-info-border) 6px 9px); }
 .estimate-box { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 8px; border: 1px dashed var(--color-info-border); background: var(--color-info-subtle); }
