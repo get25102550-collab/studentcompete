@@ -7,8 +7,9 @@ import { Badge, Button, Card } from "@/components/ui/core";
 import { Alert, EmptyState } from "@/components/ui/feedback";
 import { Page, PageHeader } from "@/components/ui/page";
 import { AiButton } from "@/components/ai/ai-button";
-import { kindProgress, listRewrites, remaining, rewritesReady, statusCounts, tableCounts } from "@/lib/thai-rewrite/service";
-import { applyAllAction, applyOneAction, rejectOneAction, runKindAction, runRewriteAction, undoOneAction } from "./actions";
+import { listRewrites, remaining, rewritesReady, statusCounts, tableCounts } from "@/lib/thai-rewrite/service";
+import { THAI_TERMS } from "@/lib/ai/thai-style";
+import { applyAllAction, applyOneAction, rejectOneAction, runRewriteAction, undoOneAction } from "./actions";
 
 export const metadata: Metadata = { title: "ปรับภาษาไทยด้วย AI" };
 // One run looks at as many items as fit in about 80 seconds.
@@ -23,8 +24,8 @@ const TABS = [
   { key: "unchanged", label: "ไม่ต้องแก้" },
 ] as const;
 
-const FIELD: Record<string, string> = { question: "ข้อสอบ", description: "รายละเอียด", eligibility_note: "เงื่อนไขผู้สมัคร", name_th: "ชื่อทักษะ", description_th: "คำอธิบายทักษะ", subskill_name_th: "ชื่อหัวข้อย่อย" };
-const TABLE: Record<string, string> = { question_versions: "ข้อสอบ", competitions: "การแข่งขัน", camps: "ค่าย", skills: "ทักษะ", rubric_versions: "เกณฑ์ระดับ", learning_objectives: "จุดประสงค์การเรียนรู้" };
+const FIELD: Record<string, string> = { question: "ข้อสอบ", description: "รายละเอียด", eligibility_note: "เงื่อนไขผู้สมัคร", name_th: "ชื่อทักษะ", description_th: "คำอธิบายทักษะ", subskill_name_th: "ชื่อหัวข้อย่อย", title: "ชื่อ", task_brief: "โจทย์งานปฏิบัติ" };
+const TABLE: Record<string, string> = { question_versions: "ข้อสอบ", competitions: "การแข่งขัน", camps: "ค่าย", skills: "ทักษะ", rubric_versions: "คำอธิบายระดับทักษะ", learning_objectives: "หัวข้อย่อยของทักษะ", assessments: "แบบประเมิน" };
 const fieldLabel = (f: string) => FIELD[f] ?? (/^(\d)\.(can_do|evidence)$/.test(f) ? `ระดับ ${f[0]} · ${f.endsWith("can_do") ? "สิ่งที่ทำได้" : "หลักฐาน"}` : f);
 
 type V = { prompt: string; code: string | null; choices: unknown; correct_choice: string; explanation: string } | null;
@@ -56,7 +57,7 @@ export default async function ThaiRewritePage({ searchParams }: { searchParams: 
   const status = TABS.some((t) => t.key === sp.status) ? sp.status! : "pending";
   const type = sp.type && sp.type in TABLE ? sp.type : null;
   const page = Math.max(0, Number(sp.page) || 0);
-  const [counts, perTable, left, list, progress] = await Promise.all([statusCounts(admin), tableCounts(admin, status), remaining(admin), listRewrites(admin, status, type, page), kindProgress(admin)]);
+  const [counts, perTable, left, list] = await Promise.all([statusCounts(admin), tableCounts(admin, status), remaining(admin), listRewrites(admin, status, type, page)]);
   const href = (o: { status?: string; type?: string | null; page?: number }) => {
     const q = new URLSearchParams({ status: o.status ?? status });
     const t = o.type === undefined ? type : o.type;
@@ -69,34 +70,13 @@ export default async function ThaiRewritePage({ searchParams }: { searchParams: 
 
   return (
     <Page>
-      <PageHeader title="ปรับภาษาไทยด้วย AI" description="ให้ AI อ่านข้อความที่มีอยู่ (การแข่งขัน ค่าย ทักษะ เกณฑ์ระดับ ชื่อหัวข้อย่อย และข้อสอบ) แล้วเสนอสำนวนที่อ่านเป็นธรรมชาติขึ้น โดยไม่เปลี่ยนความหมาย ตัวเลข โค้ด หรือคำตอบ" />
-      <Card title="สั่ง AI ตรวจ" subtitle={`ยังไม่ได้ตรวจ: การแข่งขันและค่าย ${left.listings} · ทักษะ เกณฑ์ระดับ และจุดประสงค์ ${left.skills} · ข้อสอบ ${left.questions} ข้อ`}>
-        <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>แต่ละครั้งจะตรวจเท่าที่ทำได้ในประมาณ 1 นาที กดซ้ำจนครบ ฉบับที่ AI แก้จะรออนุมัติด้านล่าง ยังไม่ขึ้นเว็บจนกว่าจะกดใช้ ข้อสอบและเกณฑ์ระดับจะเป็นเวอร์ชันใหม่ ส่วนเวอร์ชันเดิมยังเก็บไว้ และย้อนกลับได้ทุกรายการ (เกณฑ์ระดับของทักษะหนึ่งจะใช้หรือย้อนกลับพร้อมกันทั้งชุด)</p>
+      <PageHeader title="ปรับภาษาไทยด้วย AI" description="ให้ AI อ่านข้อความทั้งเว็บ (การแข่งขัน ค่าย ทักษะ คำอธิบายระดับทักษะ แบบประเมิน และข้อสอบ) แล้วเสนอสำนวนที่อ่านเป็นธรรมชาติขึ้น โดยไม่เปลี่ยนความหมาย ตัวเลข โค้ด หรือคำตอบ" />
+      <Card title="สั่ง AI ตรวจ" subtitle={`ยังไม่ได้ตรวจ: การแข่งขันและค่าย ${left.listings} · ทักษะ คำอธิบายระดับ และแบบประเมิน ${left.skills} · ข้อสอบ ${left.questions} ข้อ`}>
+        <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>{`ทุกครั้งที่กด ระบบจะเปลี่ยนคำในรายการคำก่อน (${THAI_TERMS.map(([a, b]) => `${a} → ${b}`).join(", ")}) ทุกจุดที่เจอ แล้ว AI ค่อยเกลาส่วนที่ยังไม่ได้ตรวจ `}แต่ละครั้งจะตรวจเท่าที่ทำได้ในประมาณ 1 นาที กดซ้ำจนครบ ฉบับที่ AI แก้จะรออนุมัติด้านล่าง ยังไม่ขึ้นเว็บจนกว่าจะกดใช้ ข้อสอบและเกณฑ์ระดับจะเป็นเวอร์ชันใหม่ ส่วนเวอร์ชันเดิมยังเก็บไว้ และย้อนกลับได้ทุกรายการ (เกณฑ์ระดับของทักษะหนึ่งจะใช้หรือย้อนกลับพร้อมกันทั้งชุด)</p>
         {aiConfigured()
-          ? leftTotal > 0 && <AiButton action={runRewriteAction} variant="primary">{`ให้ AI ตรวจต่อ (เหลือ ${leftTotal} รายการ)`}</AiButton>
+          ? <AiButton action={runRewriteAction} variant="primary">{leftTotal > 0 ? `ให้ AI ตรวจต่อ (เหลือ ${leftTotal} รายการ)` : "ตรวจอีกครั้ง"}</AiButton>
           : <Alert tone="warning">ยังไม่ได้ตั้งค่า AI บนเซิร์ฟเวอร์</Alert>}
         {leftTotal === 0 && <Badge tone="success">ตรวจครบทุกรายการแล้ว</Badge>}
-      </Card>
-
-      <Card title="ตรวจทีละประเภท" subtitle="ใช้เมื่อประเภทไหนยังอ่านแปลก AI จะตรวจเฉพาะประเภทนั้นแบบเข้มขึ้น">
-        {Object.entries(TABLE).map(([t, label]) => {
-          const pr = progress[t] ?? { total: 0, left: 0 };
-          return (
-            <div key={t} className="list-row">
-              <div className="stack-sm" style={{ gap: 2 }}>
-                <strong>{label}</strong>
-                <span className="sc-body-sm sc-muted">{`ทั้งหมด ${pr.total} · ตรวจแล้ว ${pr.total - pr.left} · ยังไม่ได้ตรวจ ${pr.left}`}</span>
-              </div>
-              {aiConfigured() && pr.total > 0 && (
-                <div className="inline-form">
-                  {pr.left > 0 && <AiButton action={runKindAction.bind(null, t, false)}>ตรวจประเภทนี้</AiButton>}
-                  {pr.left < pr.total && <AiButton action={runKindAction.bind(null, t, true)} variant="ghost">ตรวจซ้ำแบบเข้มขึ้น</AiButton>}
-                </div>
-              )}
-            </div>
-          );
-        })}
-        <p className="sc-body-sm sc-muted" style={{ margin: 0 }}>“ตรวจซ้ำแบบเข้มขึ้น” จะอ่านรายการที่ AI เคยบอกว่าไม่ต้องแก้หรือไม่ผ่านการตรวจอีกครั้ง รายการที่รออนุมัติหรือใช้ไปแล้วไม่เปลี่ยน</p>
       </Card>
 
       <div className="inline-form" role="tablist">

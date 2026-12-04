@@ -129,7 +129,7 @@ export const COPY = {
   ] as const,
   tasks: [
     [P("Define problem statement", "กำหนดโจทย์ปัญหา"), "Nicha Wongsakul"],
-    [P("Clean the transport dataset", "ทำความสะอาดข้อมูลการเดินทาง"), "Krit Anan"],
+    [P("Clean the transport dataset", "คลีนข้อมูลการเดินทาง"), "Krit Anan"],
     [P("Build dashboard prototype", "สร้างต้นแบบแดชบอร์ด"), "Mali Somchai"],
     [P("Draft pitch slides", "ร่างสไลด์นำเสนอ"), "Ton Rattana"],
     [P("Rehearse 5-minute pitch", "ซ้อมนำเสนอ 5 นาที"), "Nicha Wongsakul"],

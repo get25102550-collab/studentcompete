@@ -5,6 +5,7 @@ import { approveVersion, createEditedVersion, rejectVersion } from "@/lib/questi
 import type { Choice, DraftQuestion } from "@/lib/question-bank/types";
 import { AI_FAILURE_TEXT, type AiFailure } from "@/lib/ai/gemini";
 import { rewriteQuestions, rewriteTexts } from "./ai";
+import { THAI_TERMS } from "@/lib/ai/thai-style";
 import { checkQuestionRewrite, checkTextRewrite, questionUnchanged, sameText } from "./guards";
 
 /**
@@ -15,7 +16,7 @@ import { checkQuestionRewrite, checkTextRewrite, questionUnchanged, sameText } f
  *   only written to the listing when an admin applies it (undo writes it back).
  */
 
-type Table = "question_versions" | "competitions" | "camps" | "skills" | "rubric_versions" | "learning_objectives";
+type Table = "question_versions" | "competitions" | "camps" | "skills" | "rubric_versions" | "learning_objectives" | "assessments";
 type Field = string;
 export type Rewrite = {
   id: string; target_table: Table; target_id: string; field: Field; old_text: string | null; new_text: string | null;
@@ -43,6 +44,8 @@ const SOURCES: Source[] = [
     load: async (a) => ((await a.from("skills").select("id,name_th,description_th").order("id")).data ?? []).map((r) => ({ id: String(r.id), values: { name_th: r.name_th, description_th: r.description_th } })) },
   { table: "rubric_versions", kind: { can_do: "สิ่งที่ทำได้ในระดับนี้", evidence: "หลักฐานที่ใช้ยืนยันระดับนี้" }, max: () => 1000,
     load: async (a) => ((await a.from("rubric_versions").select("id,descriptors").eq("is_current", true).order("skill_id")).data ?? []).map((r) => ({ id: String(r.id), values: flatten(r.descriptors as Descriptors) })) },
+  { table: "assessments", kind: { title: "ชื่อแบบประเมิน (สั้น)", description: "คำอธิบายแบบประเมิน", task_brief: "โจทย์งานปฏิบัติ" }, max: (f) => (f === "title" ? 200 : f === "description" ? 2000 : 4000),
+    load: async (a) => ((await a.from("assessments").select("id,title,description,task_brief").order("id")).data ?? []).map((r) => ({ id: String(r.id), values: { title: r.title, description: r.description, task_brief: r.task_brief } })) },
   { table: "learning_objectives", kind: { subskill_name_th: "ชื่อหัวข้อย่อยของทักษะ (สั้น)" }, max: () => 120,
     load: async (a) => ((await a.from("learning_objectives").select("id,subskill_name_th").eq("is_active", true).order("id")).data ?? []).map((r) => ({ id: String(r.id), values: { subskill_name_th: r.subskill_name_th } })) },
 ];
@@ -72,10 +75,11 @@ async function done(admin: Admin, table: Table) {
 }
 
 async function record(admin: Admin, row: Partial<Rewrite> & { target_table: Table; target_id: string; field: Field; status: string }, actorId: string, model: string | null) {
-  await db(admin).from("thai_rewrites").upsert({ ...row, created_by: actorId, model }, { onConflict: "target_table,target_id,field", ignoreDuplicates: true });
+  // Plain insert: a second pending proposal for the same text is refused by the database and ignored here.
+  await db(admin).from("thai_rewrites").insert({ ...row, created_by: actorId, model });
 }
 
-export const KINDS: Table[] = ["competitions", "camps", "skills", "rubric_versions", "learning_objectives", "question_versions"];
+export const KINDS: Table[] = ["competitions", "camps", "skills", "rubric_versions", "learning_objectives", "assessments", "question_versions"];
 
 /** Items of each kind: how many exist and how many are not looked at yet. */
 export async function kindProgress(admin: Admin) {
@@ -113,7 +117,7 @@ export async function remaining(admin: Admin) {
   return {
     questions,
     listings: left.competitions + left.camps,
-    skills: left.skills + left.rubric_versions + left.learning_objectives,
+    skills: left.skills + left.rubric_versions + left.learning_objectives + left.assessments,
   };
 }
 
@@ -123,6 +127,15 @@ export type RunResult = { questions: number; texts: number; changed: number; fai
 export async function runRewriteBatch(admin: Admin, actorId: string, opts: { only?: Table | null; strict?: boolean; budgetMs?: number } = {}): Promise<RunResult> {
   const until = Date.now() + (opts.budgetMs ?? 80_000);
   const out: RunResult = { questions: 0, texts: 0, changed: 0, failed: 0, stoppedBy: null, left: 0 };
+
+  // First the owner's word list: swap those words in every text, checked or not.
+  if (!opts.only) {
+    for (const [find, replace] of THAI_TERMS) {
+      if (Date.now() >= until) break;
+      const r = await replaceEverywhere(admin, actorId, find, replace, until - Date.now());
+      out.changed += r.texts + r.questions;
+    }
+  }
 
   for (const src of SOURCES) {
     if (out.stoppedBy || Date.now() >= until) break;
@@ -138,10 +151,11 @@ export async function runRewriteBatch(admin: Admin, actorId: string, opts: { onl
       for (const it of chunk) {
         for (const [f, before] of Object.entries(it.values)) {
           if (!before?.trim()) continue;
-          const x = byKey.get(`${it.id}|${f}`);
+          const ai = byKey.get(`${it.id}|${f}`);
+          const x = ai ? { ...ai, text: withTerms(ai.text), changed: ai.changed || withTerms(before) !== before } : undefined;
           const base = { target_table: src.table, target_id: it.id, field: f, old_text: before };
           if (!x || !x.changed || sameText(before, x.text)) { await record(admin, { ...base, status: "unchanged" }, actorId, res.model); continue; }
-          const short = f === "name_th" || f === "subskill_name_th";
+          const short = f === "name_th" || f === "subskill_name_th" || f === "title";
           const why = checkTextRewrite(before, x.text, src.max(f)) ?? (short && x.text.length > before.length * 1.3 + 10 ? "ชื่อใหม่ยาวกว่าเดิมมาก" : null);
           if (why) { out.failed++; await record(admin, { ...base, new_text: x.text, status: "failed", note: why }, actorId, res.model); continue; }
           out.changed++;
@@ -170,7 +184,8 @@ export async function runRewriteBatch(admin: Admin, actorId: string, opts: { onl
         const base = { target_table: "question_versions" as const, target_id: v.id, field: "question" as const };
         out.questions++;
         if (!it || !it.changed) { await record(admin, { ...base, status: "unchanged" }, actorId, res.model); return; }
-        const after = { prompt: it.prompt, choices: it.choices, explanation: it.explanation, distractor_rationale: before.distractor_rationale ? it.distractor_rationale : null };
+        const rat = before.distractor_rationale && it.distractor_rationale ? Object.fromEntries(Object.entries(it.distractor_rationale).map(([k, t]) => [k, withTerms(t)])) : null;
+        const after = { prompt: withTerms(it.prompt), choices: it.choices.map((c) => ({ ...c, text: withTerms(c.text) })), explanation: withTerms(it.explanation), distractor_rationale: rat };
         if (questionUnchanged(before, after)) { await record(admin, { ...base, status: "unchanged" }, actorId, res.model); return; }
         const why = checkQuestionRewrite(before, after);
         if (why) { out.failed++; await record(admin, { ...base, status: "failed", note: why }, actorId, res.model); return; }
@@ -238,7 +253,7 @@ async function applyRubric(admin: Admin, actorId: string, rubricId: string): Pro
   return null;
 }
 
-const COLUMN_TABLES = new Set(["competitions", "camps", "skills", "learning_objectives"]);
+const COLUMN_TABLES = new Set(["competitions", "camps", "skills", "learning_objectives", "assessments"]);
 
 /** Put a pending rewrite live. Returns an error message, or null. */
 export async function applyRewrite(admin: Admin, actorId: string, id: string): Promise<string | null> {
@@ -298,7 +313,7 @@ export async function undoRewrite(admin: Admin, actorId: string, id: string): Pr
 
 /** English for rewritten text: the meaning did not change, so the English of the old wording still fits. */
 export async function rewritePairs(admin: Admin, toEnglish: (s: string) => string | null): Promise<Record<string, string>> {
-  const { data, error } = await db(admin).from("thai_rewrites").select("old_text,new_text").eq("status", "applied").in("target_table", ["skills", "rubric_versions", "learning_objectives"]).not("old_text", "is", null).not("new_text", "is", null).limit(5000);
+  const { data, error } = await db(admin).from("thai_rewrites").select("old_text,new_text").eq("status", "applied").in("target_table", ["skills", "rubric_versions", "learning_objectives", "assessments"]).not("old_text", "is", null).not("new_text", "is", null).limit(5000);
   if (error) return {};
   const out: Record<string, string> = {};
   for (const r of (data ?? []) as { old_text: string; new_text: string }[]) {
@@ -359,7 +374,7 @@ export async function listRewrites(admin: Admin, status: string, table: string |
 /** Rows of one status per kind of content, so every kind can be found (not only the newest 50). */
 export async function tableCounts(admin: Admin, status: string) {
   const out: Record<string, number> = {};
-  await Promise.all(["competitions", "camps", "skills", "rubric_versions", "learning_objectives", "question_versions"].map(async (t) => {
+  await Promise.all(KINDS.map(async (t) => {
     const { count } = await db(admin).from("thai_rewrites").select("id", { head: true, count: "exact" }).eq("status", status).eq("target_table", t);
     out[t] = count ?? 0;
   }));
@@ -372,5 +387,67 @@ export async function statusCounts(admin: Admin) {
     const { count } = await db(admin).from("thai_rewrites").select("id", { head: true, count: "exact" }).eq("status", s);
     out[s] = count ?? 0;
   }));
+  return out;
+}
+
+/* ------------------------------------------------------------------ */
+/* Replace one word everywhere                                         */
+/* ------------------------------------------------------------------ */
+
+export type ReplaceResult = { texts: number; questions: number; skipped: number; left: number };
+const swap = (text: string, find: string, replace: string) => text.split(find).join(replace);
+/** Text with the owner's word list applied. */
+export function withTerms(text: string) {
+  return THAI_TERMS.reduce((t, [a, b]) => swap(t, a, b), text);
+}
+
+/**
+ * Make a pending proposal for every text that contains `find`, with `find` replaced by
+ * `replace`. Nothing goes live until an admin applies it. A text that already has a
+ * pending proposal gets the replacement inside that proposal instead.
+ * Questions become new versions (checked like any edited question); a run stops after
+ * the time budget and can be run again (questions already done no longer contain the word).
+ */
+export async function replaceEverywhere(admin: Admin, actorId: string, find: string, replace: string, budgetMs = 80_000): Promise<ReplaceResult> {
+  const until = Date.now() + budgetMs;
+  const out: ReplaceResult = { texts: 0, questions: 0, skipped: 0, left: 0 };
+  const note = `แทนคำ “${find}” ด้วย “${replace}”`;
+  const { data: pend } = await db(admin).from("thai_rewrites").select("id,target_table,target_id,field,new_text,new_version_id").eq("status", "pending").limit(5000);
+  const pending = new Map(((pend ?? []) as Rewrite[]).map((r) => [`${r.target_table}|${r.target_id}|${r.field}`, r]));
+
+  for (const src of SOURCES) {
+    for (const it of await src.load(admin)) {
+      for (const [f, before] of Object.entries(it.values)) {
+        const p = pending.get(`${src.table}|${it.id}|${f}`);
+        if (p) {
+          if (p.new_text?.includes(find)) { await db(admin).from("thai_rewrites").update({ new_text: swap(p.new_text, find, replace) }).eq("id", p.id); out.texts++; }
+          continue;
+        }
+        if (!before?.includes(find)) continue;
+        await record(admin, { target_table: src.table, target_id: it.id, field: f, old_text: before, new_text: swap(before, find, replace), status: "pending", note }, actorId, null);
+        out.texts++;
+      }
+    }
+  }
+
+  const { data: bank } = await admin.from("question_bank").select("current_version_id").eq("is_retired", false).not("current_version_id", "is", null);
+  const ids = (bank ?? []).map((b) => b.current_version_id!);
+  const hits: { id: string; prompt: string; code: string | null; choices: Choice[]; correct_choice: string; explanation: string; distractor_rationale: Record<string, string> | null; difficulty: number }[] = [];
+  for (let i = 0; i < ids.length; i += 100) {
+    const { data } = await admin.from("question_versions").select("id,prompt,code,choices,correct_choice,explanation,distractor_rationale,difficulty").in("id", ids.slice(i, i + 100));
+    for (const v of data ?? []) {
+      if (JSON.stringify([v.prompt, v.choices, v.explanation, v.distractor_rationale]).includes(find)) hits.push(v as (typeof hits)[number]);
+    }
+  }
+  for (const v of hits) {
+    if (pending.has(`question_versions|${v.id}|question`)) { out.skipped++; continue; }
+    if (Date.now() >= until) { out.left++; continue; }
+    const rat = v.distractor_rationale ? Object.fromEntries(Object.entries(v.distractor_rationale).map(([k, t]) => [k, swap(t, find, replace)])) : null;
+    const draft: DraftQuestion = { prompt: swap(v.prompt, find, replace), code: v.code, choices: v.choices.map((c) => ({ ...c, text: swap(c.text, find, replace) })), correct_choice: v.correct_choice, explanation: swap(v.explanation, find, replace), distractor_rationale: rat, difficulty: v.difficulty, objective_code: "", topics_used: [] };
+    const made = await createEditedVersion(admin, actorId, v.id, draft, "human");
+    if (!made.ok || made.status === "rejected") { out.skipped++; continue; }
+    await record(admin, { target_table: "question_versions", target_id: v.id, field: "question", status: "pending", new_version_id: made.versionId, note }, actorId, null);
+    out.questions++;
+  }
   return out;
 }

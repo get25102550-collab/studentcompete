@@ -41,3 +41,11 @@ describe("AI reviewer's wording check", () => {
     expect(old.stages.some((s) => s.stage === "language")).toBe(false);
   });
 });
+
+describe("owner's word list", () => {
+  it("tells AI which words to use", async () => {
+    const { THAI_STYLE, THAI_TERMS } = await import("@/lib/ai/thai-style");
+    expect(THAI_TERMS).toContainEqual(["ทำความสะอาดข้อมูล", "คลีนข้อมูล"]);
+    expect(THAI_STYLE).toContain('ใช้ "คลีนข้อมูล" ไม่ใช้ "ทำความสะอาดข้อมูล"');
+  });
+});
