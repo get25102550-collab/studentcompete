@@ -1,4 +1,6 @@
 import { CompetitionLinksFor } from "@/components/competitions/competition-links";
+import { getCompetitionLinks } from "@/lib/data/competition-links";
+import { applyTarget } from "@/lib/competitions/extra-links";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getAiSuggestedSkills } from "@/lib/data/ai-competition-skills";
@@ -44,6 +46,7 @@ export default async function CompetitionDetail({ params }: { params: Promise<{ 
   ]);
   const m = matchCompetition(profileForMatch(profile), input, levels);
   const d = describeCompetition(c);
+  const apply = applyTarget(c.official_url, await getCompetitionLinks(c.id));
   const aiP = ai ? matchExplanationSchema.safeParse(ai.output) : null;
 
   return (
@@ -51,7 +54,7 @@ export default async function CompetitionDetail({ params }: { params: Promise<{ 
       <ExploreBeacon />
       <PageHeader eyebrow={categoryLabel(c.category)} title={c.title} description={c.organizer}
         meta={<div className="row" style={{ marginTop: 4 }}><StatusBadge status={m.status} />{m.recommendation && <RecommendationLabel type={m.recommendation} />}{c.is_sample && <span className="sc-badge sc-badge--warning">ตัวอย่างสมมติ ไม่ใช่การแข่งขันจริง</span>}</div>}
-        actions={<><BookmarkButton competitionId={c.id} saved={!!bm} size="md" /><LinkButton href={c.official_url} external iconRight={ExternalLink}>สมัครที่เว็บไซต์ทางการ</LinkButton></>} />
+        actions={<><BookmarkButton competitionId={c.id} saved={!!bm} size="md" />{apply && <LinkButton href={apply.url} external iconRight={ExternalLink}>{apply.label}</LinkButton>}</>} />
       <TwoCol side={320}>
         <div className="stack" style={{ gap: 24, minWidth: 0 }}>
           <Card title="รายละเอียด">

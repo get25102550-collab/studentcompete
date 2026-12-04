@@ -1,4 +1,6 @@
 import { CompetitionLinksFor } from "@/components/competitions/competition-links";
+import { getCompetitionLinks } from "@/lib/data/competition-links";
+import { applyTarget } from "@/lib/competitions/extra-links";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CalendarClock, ExternalLink, GraduationCap, Info, Lock, MapPin, Users } from "@/components/ui/icons";
@@ -50,10 +52,12 @@ const ATTENDANCE = {
 } as const;
 
 /** schema.org Event + breadcrumbs, so Google can show the competition's dates and organizer. */
-function competitionJsonLd(c: CompetitionRow, gallery: string[] = []) {
+function competitionJsonLd(c: CompetitionRow, gallery: string[] = [], applyUrl?: string) {
   const url = absoluteUrl(`/explore/${c.id}`);
+  // No official website (e.g. only a Google Form): point at the apply link, else this page.
+  const official = c.official_url ?? applyUrl ?? url;
   const place = { "@type": "Place", name: c.location || c.organizer, address: { "@type": "PostalAddress", addressLocality: c.location || "ประเทศไทย", addressCountry: "TH" } };
-  const virtual = { "@type": "VirtualLocation", url: c.official_url };
+  const virtual = { "@type": "VirtualLocation", url: official };
   const location = c.location_type === "online" ? virtual : c.location_type === "onsite" ? place : [virtual, place];
   const startDate = c.starts_on ?? c.deadline;
   const graph: Record<string, unknown>[] = [
@@ -78,10 +82,10 @@ function competitionJsonLd(c: CompetitionRow, gallery: string[] = []) {
       eventAttendanceMode: ATTENDANCE[c.location_type],
       location,
       image: c.poster_url || gallery.length ? [...(c.poster_url ? [c.poster_url] : []), ...gallery] : [absoluteUrl(DEFAULT_OG_IMAGE.url)],
-      organizer: { "@type": "Organization", name: c.organizer, url: c.official_url },
+      organizer: { "@type": "Organization", name: c.organizer, ...(c.official_url ? { url: c.official_url } : {}) },
       audience: { "@type": "EducationalAudience", educationalRole: "student" },
       inLanguage: "th-TH",
-      ...(c.deadline ? { offers: { "@type": "Offer", url: c.official_url, validThrough: c.deadline } } : {}),
+      ...(c.deadline ? { offers: { "@type": "Offer", url: applyUrl ?? official, validThrough: c.deadline } } : {}),
     });
   }
   return { "@context": "https://schema.org", "@graph": graph };
@@ -94,6 +98,7 @@ export default async function PublicCompetition({ params }: { params: Promise<{ 
   const [c, catalog, gallery] = await Promise.all([getCompetition(id), getCatalog(), getCompetitionGallery(id)]);
   if (!c || !c.is_published) notFound();
   const d = describeCompetition(c);
+  const apply = applyTarget(c.official_url, await getCompetitionLinks(c.id));
   const status = competitionStatus(c.deadline);
   const reqs = (c.competition_requirements ?? []).map((r) => ({ name: catalog.byId.get(r.skill_id)?.name_th ?? "ทักษะ", level: LEVELS.find((l) => l.level === r.required_level) }));
   // No listed skills: show the AI's suggestions (analysed once per competition, then stored).
@@ -105,10 +110,10 @@ export default async function PublicCompetition({ params }: { params: Promise<{ 
 
   return (
     <Page>
-      {!c.is_sample && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(competitionJsonLd(c, gallery))} />}
+      {!c.is_sample && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(competitionJsonLd(c, gallery, apply?.url))} />}
       <PageHeader eyebrow={categoryLabel(c.category)} title={c.title} description={c.organizer}
         meta={<div className="row" style={{ marginTop: 4 }}><StatusBadge status={status} />{c.is_sample && <span className="sc-badge sc-badge--warning">ตัวอย่างสมมติ ไม่ใช่การแข่งขันจริง</span>}</div>}
-        actions={<><LinkButton href="/explore" variant="ghost">กลับไปที่รายการ</LinkButton><LinkButton href={c.official_url} external iconRight={ExternalLink}>สมัครที่เว็บไซต์ทางการ</LinkButton></>} />
+        actions={<><LinkButton href="/explore" variant="ghost">กลับไปที่รายการ</LinkButton>{apply && <LinkButton href={apply.url} external iconRight={ExternalLink}>{apply.label}</LinkButton>}</>} />
       <TwoCol side={320}>
         <div className="stack" style={{ gap: 24, minWidth: 0 }}>
           <Card title="รายละเอียด">

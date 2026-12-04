@@ -45,7 +45,7 @@ export function CompetitionForm({ c, reqs = [], catalog, categories }: { c?: Tab
         <Field label="การจัด" name="location_type" required><Select name="location_type" defaultValue={c?.location_type ?? "online"} options={[{ value: "online", label: "ออนไลน์" }, { value: "onsite", label: "ออนไซต์" }, { value: "hybrid", label: "ไฮบริด" }]} /></Field>
         <Field label="สถานที่" name="location" optional><TextInput name="location" defaultValue={c?.location ?? ""} maxLength={200} /></Field>
       </div>
-      <Field label="เว็บไซต์ทางการ" name="official_url" required hint="ต้องเป็นแหล่งข้อมูลจริงของผู้จัด"><TextInput name="official_url" type="url" defaultValue={c?.official_url ?? ""} placeholder="https://" /></Field>
+      <Field label="เว็บไซต์ทางการ" name="official_url" optional hint="แหล่งข้อมูลจริงของผู้จัด ถ้างานนี้มีแค่ฟอร์มสมัคร เว้นว่างไว้แล้วใส่ลิงก์ฟอร์มในช่องลิงก์อื่นด้านล่าง"><TextInput name="official_url" type="url" defaultValue={c?.official_url ?? ""} placeholder="https://" /></Field>
       {/* select("*") on the edit page brings extra_links once the migration has run. */}
       <LinksField defaultValue={cleanExtraLinks((c as { extra_links?: unknown } | undefined)?.extra_links)} />
       <PosterField defaultValue={c?.poster_url} />

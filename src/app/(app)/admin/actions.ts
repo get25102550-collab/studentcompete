@@ -41,11 +41,13 @@ export async function saveCompetition(_: ActionState, fd: FormData): Promise<Act
     return { fieldErrors: fe };
   }
   const { requirements: reqs, ...row } = parsed.data;
+  // The official website is optional (some competitions only have a Google Form), but students need somewhere to apply.
+  if (!row.official_url && !links.data.length) return { fieldErrors: { official_url: "ใส่เว็บไซต์ทางการ หรือเพิ่มลิงก์อื่นอย่างน้อย 1 ลิงก์ เช่น Google Form สมัครแข่งขัน" } };
   if (row.is_published && !row.source_checked_at) return { fieldErrors: { source_checked_at: "ระบุวันที่ตรวจสอบข้อมูลกับแหล่งทางการก่อนเผยแพร่" } };
   const supabase = await createClient();
   const values = { ...row, min_year: row.min_year ?? null, max_year: row.max_year ?? null, team_size_min: row.team_size_min ?? null, team_size_max: row.team_size_max ?? null,
     description: row.description ?? null, deadline: row.deadline ?? null, starts_on: row.starts_on ?? null, eligibility_note: row.eligibility_note ?? null,
-    location: row.location ?? null, poster_url: row.poster_url ?? null, source_checked_at: row.source_checked_at ?? null };
+    location: row.location ?? null, official_url: row.official_url ?? null, poster_url: row.poster_url ?? null, source_checked_at: row.source_checked_at ?? null };
   let cid = id;
   let contentChanged = !id;
   // Before migration 20261204000026 the gallery column doesn't exist: save everything else.

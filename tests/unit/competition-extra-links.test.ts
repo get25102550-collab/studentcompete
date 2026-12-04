@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanExtraLinks, extraLinksFromForm, extraLinksSchema, linkKind, linkLabel } from "@/lib/competitions/extra-links";
+import { applyTarget, cleanExtraLinks, extraLinksFromForm, extraLinksSchema, linkKind, linkLabel } from "@/lib/competitions/extra-links";
 import { toEnglish } from "@/lib/i18n/translate";
 
 function form(rows: [string, string, string][]) {
@@ -45,8 +45,17 @@ describe("competition extra links", () => {
     expect(cleanExtraLinks([{ url: "javascript:x" }, { label: 1, url: "https://a.b" }, "x"])).toEqual([{ label: "", url: "https://a.b", note: "" }]);
   });
 
+  it("sends the apply button to the official site, else the form, else the first link", () => {
+    const fb = { label: "", url: "https://facebook.com/x", note: "" };
+    const gf = { label: "สมัคร", url: "https://forms.gle/x", note: "" };
+    expect(applyTarget("https://org.example", [gf])).toEqual({ url: "https://org.example", label: "สมัครที่เว็บไซต์ทางการ" });
+    expect(applyTarget(null, [fb, gf])).toEqual({ url: gf.url, label: "สมัครผ่านแบบฟอร์ม" });
+    expect(applyTarget(null, [fb])).toEqual({ url: fb.url, label: "เพจ Facebook" });
+    expect(applyTarget(null, [])).toBeNull();
+  });
+
   it("has English for the new UI text", () => {
-    for (const th of ["ลิงก์ที่เกี่ยวข้อง", "ลิงก์อื่นที่เกี่ยวข้อง", "เพิ่มลิงก์อีก", "หัวข้อลิงก์ที่ 2", "หัวข้อ เช่น แบบฟอร์ม Google Form", "เพจ Facebook"]) {
+    for (const th of ["ลิงก์ที่เกี่ยวข้อง", "ลิงก์อื่นที่เกี่ยวข้อง", "เพิ่มลิงก์อีก", "หัวข้อลิงก์ที่ 2", "หัวข้อ เช่น แบบฟอร์ม Google Form", "เพจ Facebook", "สมัครผ่านแบบฟอร์ม", "https:// ลิงก์ทางการ (ไม่บังคับ)"]) {
       expect(toEnglish(th), th).not.toBeNull();
     }
   });
