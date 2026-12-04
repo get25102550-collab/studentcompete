@@ -55,6 +55,15 @@ export async function updateSession(request: NextRequest) {
   const { data } = await supabase.auth.getClaims();
   const user = data?.claims?.sub ? data.claims : null;
 
+  // A redirect is a new response: carry over any session cookies getClaims()
+  // just refreshed, or the browser keeps the old (now rotated) refresh token
+  // and the next request can find the user signed out.
+  const redirect = (dest: URL) => {
+    const res = NextResponse.redirect(dest);
+    response.cookies.getAll().forEach((c) => res.cookies.set(c));
+    return res;
+  };
+
   const { pathname, search } = request.nextUrl;
   // Competition browsing is open to visitors: logged-out visitors get the public
   // view, signed-in users the full one (readiness, bookmarks, teams).
@@ -63,7 +72,7 @@ export async function updateSession(request: NextRequest) {
   if ((!user && comp) || (user && pub)) {
     const dest = request.nextUrl.clone();
     dest.pathname = `${user ? "/competitions" : "/explore"}${(comp ?? pub)![1] ?? ""}`;
-    return NextResponse.redirect(dest);
+    return redirect(dest);
   }
   // Academic camps work the same way: /camps signed in, /explore/camps for visitors.
   const camp = pathname.match(/^\/camps(\/[0-9a-f-]{36})?\/?$/i);
@@ -71,13 +80,13 @@ export async function updateSession(request: NextRequest) {
   if ((!user && camp) || (user && pubCamp)) {
     const dest = request.nextUrl.clone();
     dest.pathname = `${user ? "/camps" : "/explore/camps"}${(camp ?? pubCamp)![1] ?? ""}`;
-    return NextResponse.redirect(dest);
+    return redirect(dest);
   }
   if (!user && !isPublic(pathname) && isAppPath(pathname)) {
     const login = request.nextUrl.clone();
     login.pathname = pathname.startsWith("/admin") ? "/admin/login" : "/login";
     login.search = `?next=${encodeURIComponent(pathname + search)}`;
-    return NextResponse.redirect(login);
+    return redirect(login);
   }
   // Admin area: a second, early check against public.app_admins (a table only
   // the service role can write). Pages and actions still check again themselves.
@@ -93,14 +102,14 @@ export async function updateSession(request: NextRequest) {
       const dest = request.nextUrl.clone();
       dest.pathname = "/dashboard";
       dest.search = "";
-      return NextResponse.redirect(dest);
+      return redirect(dest);
     }
   }
   if (user && (pathname === "/login" || pathname === "/signup")) {
     const dest = request.nextUrl.clone();
     dest.pathname = "/dashboard";
     dest.search = "";
-    return NextResponse.redirect(dest);
+    return redirect(dest);
   }
   return response;
 }
