@@ -19,7 +19,10 @@ export default function robots(): MetadataRoute.Robots {
         disallow: [
           "/auth/", "/login", "/signup", "/forgot-password", "/reset-password", "/admin", "/setup", "/onboarding",
           "/dashboard", "/profile", "/settings", "/notifications", "/portfolio", "/skills", "/teams",
-          "/search", "/competitions", "/camps", "/assessments", "/learning-path", "/learn",
+          "/search", "/assessments", "/learning-path", "/learn",
+          // /competitions and /camps stay crawlable on purpose: visitors who are not
+          // signed in (Googlebot included) are redirected to the public /explore pages,
+          // so links in emails and shares lead Google to the indexable page.
         ],
       },
     ],

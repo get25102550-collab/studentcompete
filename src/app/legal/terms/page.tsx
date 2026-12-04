@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "ข้อกำหนดการใช้งาน",
   description: "ข้อตกลงการใช้งาน StudentCompete สิทธิ์และหน้าที่ของผู้ใช้ การใช้ AI ข้อมูลการแข่งขันและค่าย อีเมลแจ้งเตือน และการลบบัญชี",
+  alternates: { canonical: "/legal/terms" },
 };
 
 type Section = { title: string; paras?: string[]; items?: string[]; after?: string[]; email?: string };

@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "นโยบายความเป็นส่วนตัว",
   description: "StudentCompete เก็บ ใช้ และดูแลข้อมูลส่วนบุคคลของผู้ใช้อย่างไร และผู้ใช้มีสิทธิ์อะไรบ้าง",
+  alternates: { canonical: "/legal/privacy" },
 };
 
 type Section = { title: string; paras?: string[]; items?: string[]; after?: string[]; email?: string };
