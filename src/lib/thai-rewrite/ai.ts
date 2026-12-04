@@ -66,13 +66,15 @@ const textOut = z.object({
   items: z.array(z.object({ key: z.string(), changed: z.boolean(), text: z.string().max(4000), issues: z.array(z.string().max(200)).max(6).default([]) })),
 });
 
-/** Rewrites short listing texts (competition/camp descriptions and eligibility notes). */
+/** Rewrites short texts: listing descriptions, skill names/descriptions, level descriptors, sub-skill names. */
 export async function rewriteTexts(userId: string, texts: { key: string; kind: string; text: string }[], db?: AiDb) {
   return generateStructured({
     userId, db, feature: "thai_rewrite_listing", system: EDITOR_RULES, looseSchema: true,
     rateLimit: REWRITE_RATE_LIMIT, temperature: 0.2, maxOutputTokens: 8192, timeoutMs: 50_000,
     schema: textOut,
-    instruction: `ขัดเกลาภาษาไทยของข้อความทุกรายการใน INPUT.texts (รายละเอียดการแข่งขันหรือค่าย และเงื่อนไขผู้สมัคร) ตอบหนึ่งรายการต่อข้อความ ใช้ key เดิม
+    instruction: `ขัดเกลาภาษาไทยของข้อความทุกรายการใน INPUT.texts ตอบหนึ่งรายการต่อข้อความ ใช้ key เดิม
+- kind บอกว่าข้อความนั้นคืออะไร เช่น รายละเอียดการแข่งขัน ชื่อทักษะ หรือสิ่งที่ทำได้ในแต่ละระดับ
+- ชื่อ (ชื่อทักษะ ชื่อหัวข้อย่อย) ให้แก้เฉพาะเมื่อแปลกจริง และต้องยังสั้นเท่าเดิม
 - คงการขึ้นบรรทัดใหม่และหัวข้อย่อยตามเดิม
 - issues: ระบุคำหรือวลีที่แปลกในข้อความเดิมสั้น ๆ`,
     input: { texts },
