@@ -548,11 +548,12 @@ html[data-locale="en"]:not([data-i18n-ready]) body { visibility: hidden; }
 
 /* Estimated level (from portfolio evidence, not an assessment): info colour, dashed, never mistaken for a real result. */
 .sc-lvl--estimate { background: var(--color-info-subtle); color: var(--color-info-text); border: 1px dashed var(--color-info-border); }
-/* Skill level bars (skill report and everywhere SkillLevelIndicator is used): pine green.
-   #3A7D46 is about 5:1 on white; on dark surfaces the lighter mint-green reads better. */
-:root { --level-bar: #3A7D46; }
-html[data-theme="dark"], .sc-night { --level-bar: #5FCF6C; }
-.sc-lvlind__seg.on { background: var(--level-bar); }
+/* Skill level bars (skill report and everywhere SkillLevelIndicator is used): the brand yellow.
+   Yellow alone is too faint on white, so on light surfaces each filled segment gets a
+   darker yellow edge; on dark surfaces the yellow stands on its own. */
+:root { --level-bar: var(--color-cta); --level-bar-edge: var(--color-cta-active); }
+html[data-theme="dark"], .sc-night { --level-bar-edge: transparent; }
+.sc-lvlind__seg.on { background: var(--level-bar); box-shadow: inset 0 0 0 1px var(--level-bar-edge); }
 .sc-lvl--estimate .sc-bars i.on { background: var(--color-info); }
 .sc-lvlind--estimate .sc-lvlind__seg.on { background: repeating-linear-gradient(45deg, var(--color-info) 0 6px, var(--color-info-border) 6px 9px); }
 .estimate-box { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 8px; border: 1px dashed var(--color-info-border); background: var(--color-info-subtle); }
