@@ -75,6 +75,31 @@ async function record(admin: Admin, row: Partial<Rewrite> & { target_table: Tabl
   await db(admin).from("thai_rewrites").upsert({ ...row, created_by: actorId, model }, { onConflict: "target_table,target_id,field", ignoreDuplicates: true });
 }
 
+export const KINDS: Table[] = ["competitions", "camps", "skills", "rubric_versions", "learning_objectives", "question_versions"];
+
+/** Items of each kind: how many exist and how many are not looked at yet. */
+export async function kindProgress(admin: Admin) {
+  const out: Record<string, { total: number; left: number }> = {};
+  for (const src of SOURCES) {
+    const seen = await done(admin, src.table);
+    const items = (await src.load(admin)).filter(hasText);
+    out[src.table] = { total: items.length, left: items.filter((it) => !seen.has(it.id)).length };
+  }
+  const qDone = await done(admin, "question_versions");
+  const { data: bank } = await admin.from("question_bank").select("current_version_id").eq("is_retired", false).not("current_version_id", "is", null);
+  out.question_versions = { total: bank?.length ?? 0, left: (bank ?? []).filter((b) => !qDone.has(b.current_version_id!)).length };
+  return out;
+}
+
+/**
+ * Look at one kind again: forget the "nothing to fix" and "failed the checks" results
+ * so the next run reads those items again. Pending, applied and undone items are kept.
+ */
+export async function resetKind(admin: Admin, table: Table) {
+  const { count } = await db(admin).from("thai_rewrites").delete({ count: "exact" }).eq("target_table", table).in("status", ["unchanged", "failed"]);
+  return count ?? 0;
+}
+
 /** How much is left to look at. */
 export async function remaining(admin: Admin) {
   const qDone = await done(admin, "question_versions");
@@ -95,18 +120,19 @@ export async function remaining(admin: Admin) {
 export type RunResult = { questions: number; texts: number; changed: number; failed: number; stoppedBy: AiFailure | null; left: number };
 
 /** Look at the next items until the time budget runs out. Safe to call again: finished items are skipped. */
-export async function runRewriteBatch(admin: Admin, actorId: string, budgetMs = 80_000): Promise<RunResult> {
-  const until = Date.now() + budgetMs;
+export async function runRewriteBatch(admin: Admin, actorId: string, opts: { only?: Table | null; strict?: boolean; budgetMs?: number } = {}): Promise<RunResult> {
+  const until = Date.now() + (opts.budgetMs ?? 80_000);
   const out: RunResult = { questions: 0, texts: 0, changed: 0, failed: 0, stoppedBy: null, left: 0 };
 
   for (const src of SOURCES) {
     if (out.stoppedBy || Date.now() >= until) break;
+    if (opts.only && opts.only !== src.table) continue;
     const seen = await done(admin, src.table);
     const todo = (await src.load(admin)).filter((it) => !seen.has(it.id) && hasText(it));
     for (let i = 0; i < todo.length && Date.now() < until && !out.stoppedBy; i += 6) {
       const chunk = todo.slice(i, i + 6);
       const texts = chunk.flatMap((it) => Object.entries(it.values).filter(([, v]) => v?.trim()).map(([f, v]) => ({ key: `${it.id}|${f}`, kind: kindOf(src, f), text: v! })));
-      const res = await rewriteTexts(actorId, texts);
+      const res = await rewriteTexts(actorId, texts, undefined, opts.strict);
       if (!res.ok) { out.stoppedBy = res.reason; break; }
       const byKey = new Map(res.data.items.map((x) => [x.key, x]));
       for (const it of chunk) {
@@ -127,7 +153,7 @@ export async function runRewriteBatch(admin: Admin, actorId: string, budgetMs = 
   }
 
   // Questions: the version students get now.
-  if (!out.stoppedBy && Date.now() < until) {
+  if (!out.stoppedBy && Date.now() < until && (!opts.only || opts.only === "question_versions")) {
     const seen = await done(admin, "question_versions");
     const { data: bank } = await admin.from("question_bank").select("current_version_id").eq("is_retired", false).not("current_version_id", "is", null);
     const ids = (bank ?? []).map((b) => b.current_version_id!).filter((id) => !seen.has(id));
@@ -136,7 +162,7 @@ export async function runRewriteBatch(admin: Admin, actorId: string, budgetMs = 
       const list = versions ?? [];
       if (!list.length) continue;
       const input = list.map((v) => ({ prompt: v.prompt, code: v.code, choices: v.choices as Choice[], correct_choice: v.correct_choice, explanation: v.explanation, distractor_rationale: v.distractor_rationale as Record<string, string> | null }));
-      const res = await rewriteQuestions(actorId, input);
+      const res = await rewriteQuestions(actorId, input, undefined, opts.strict);
       if (!res.ok) { out.stoppedBy = res.reason; break; }
       await Promise.all(list.map(async (v, idx) => {
         const before = input[idx];

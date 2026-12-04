@@ -7,8 +7,8 @@ import { Badge, Button, Card } from "@/components/ui/core";
 import { Alert, EmptyState } from "@/components/ui/feedback";
 import { Page, PageHeader } from "@/components/ui/page";
 import { AiButton } from "@/components/ai/ai-button";
-import { listRewrites, remaining, rewritesReady, statusCounts, tableCounts } from "@/lib/thai-rewrite/service";
-import { applyAllAction, applyOneAction, rejectOneAction, runRewriteAction, undoOneAction } from "./actions";
+import { kindProgress, listRewrites, remaining, rewritesReady, statusCounts, tableCounts } from "@/lib/thai-rewrite/service";
+import { applyAllAction, applyOneAction, rejectOneAction, runKindAction, runRewriteAction, undoOneAction } from "./actions";
 
 export const metadata: Metadata = { title: "ปรับภาษาไทยด้วย AI" };
 // One run looks at as many items as fit in about 80 seconds.
@@ -56,7 +56,7 @@ export default async function ThaiRewritePage({ searchParams }: { searchParams: 
   const status = TABS.some((t) => t.key === sp.status) ? sp.status! : "pending";
   const type = sp.type && sp.type in TABLE ? sp.type : null;
   const page = Math.max(0, Number(sp.page) || 0);
-  const [counts, perTable, left, list] = await Promise.all([statusCounts(admin), tableCounts(admin, status), remaining(admin), listRewrites(admin, status, type, page)]);
+  const [counts, perTable, left, list, progress] = await Promise.all([statusCounts(admin), tableCounts(admin, status), remaining(admin), listRewrites(admin, status, type, page), kindProgress(admin)]);
   const href = (o: { status?: string; type?: string | null; page?: number }) => {
     const q = new URLSearchParams({ status: o.status ?? status });
     const t = o.type === undefined ? type : o.type;
@@ -76,6 +76,27 @@ export default async function ThaiRewritePage({ searchParams }: { searchParams: 
           ? leftTotal > 0 && <AiButton action={runRewriteAction} variant="primary">{`ให้ AI ตรวจต่อ (เหลือ ${leftTotal} รายการ)`}</AiButton>
           : <Alert tone="warning">ยังไม่ได้ตั้งค่า AI บนเซิร์ฟเวอร์</Alert>}
         {leftTotal === 0 && <Badge tone="success">ตรวจครบทุกรายการแล้ว</Badge>}
+      </Card>
+
+      <Card title="ตรวจทีละประเภท" subtitle="ใช้เมื่อประเภทไหนยังอ่านแปลก AI จะตรวจเฉพาะประเภทนั้นแบบเข้มขึ้น">
+        {Object.entries(TABLE).map(([t, label]) => {
+          const pr = progress[t] ?? { total: 0, left: 0 };
+          return (
+            <div key={t} className="list-row">
+              <div className="stack-sm" style={{ gap: 2 }}>
+                <strong>{label}</strong>
+                <span className="sc-body-sm sc-muted">{`ทั้งหมด ${pr.total} · ตรวจแล้ว ${pr.total - pr.left} · ยังไม่ได้ตรวจ ${pr.left}`}</span>
+              </div>
+              {aiConfigured() && pr.total > 0 && (
+                <div className="inline-form">
+                  {pr.left > 0 && <AiButton action={runKindAction.bind(null, t, false)}>ตรวจประเภทนี้</AiButton>}
+                  {pr.left < pr.total && <AiButton action={runKindAction.bind(null, t, true)} variant="ghost">ตรวจซ้ำแบบเข้มขึ้น</AiButton>}
+                </div>
+              )}
+            </div>
+          );
+        })}
+        <p className="sc-body-sm sc-muted" style={{ margin: 0 }}>“ตรวจซ้ำแบบเข้มขึ้น” จะอ่านรายการที่ AI เคยบอกว่าไม่ต้องแก้หรือไม่ผ่านการตรวจอีกครั้ง รายการที่รออนุมัติหรือใช้ไปแล้วไม่เปลี่ยน</p>
       </Card>
 
       <div className="inline-form" role="tablist">

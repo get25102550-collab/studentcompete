@@ -35,7 +35,7 @@ export type QuestionInput = {
 };
 
 /** Rewrites the Thai wording of several questions in one call. Code blocks are sent for context only. */
-export async function rewriteQuestions(userId: string, questions: QuestionInput[], db?: AiDb) {
+export async function rewriteQuestions(userId: string, questions: QuestionInput[], db?: AiDb, strict = false) {
   const res = await generateStructured({
     userId, db, feature: "thai_rewrite_question", system: EDITOR_RULES, looseSchema: true,
     rateLimit: REWRITE_RATE_LIMIT, temperature: 0.2, maxOutputTokens: 8192, timeoutMs: 50_000,
@@ -44,7 +44,7 @@ export async function rewriteQuestions(userId: string, questions: QuestionInput[
 - แก้ได้เฉพาะ prompt, ข้อความของ choices, explanation และ distractor_rationale
 - คง id ของตัวเลือกและลำดับไว้ตามเดิม คำตอบที่ถูกต้องคือ correct_choice ต้องยังถูกอยู่หลังแก้
 - ห้ามแก้ code (ส่งมาให้อ่านประกอบเท่านั้น) และห้ามเพิ่มคำใบ้ที่ทำให้เดาคำตอบได้ง่ายขึ้น
-- issues: ระบุคำหรือวลีที่แปลกในข้อความเดิมสั้น ๆ`,
+- issues: ระบุคำหรือวลีที่แปลกในข้อความเดิมสั้น ๆ${strict ? STRICT_NOTE : ""}`,
     input: {
       questions: questions.map((q, index) => ({
         index, prompt: q.prompt, code: q.code ?? null, choices: q.choices, correct_choice: q.correct_choice, explanation: q.explanation,
@@ -67,7 +67,9 @@ const textOut = z.object({
 });
 
 /** Rewrites short texts: listing descriptions, skill names/descriptions, level descriptors, sub-skill names. */
-export async function rewriteTexts(userId: string, texts: { key: string; kind: string; text: string }[], db?: AiDb) {
+export const STRICT_NOTE = `\n- รอบนี้ผู้ดูแลอ่านแล้วเห็นว่าข้อความเหล่านี้ยังอ่านแข็งหรือไม่เป็นธรรมชาติ ให้เสนอฉบับที่อ่านลื่นขึ้นทุกข้อความ (changed = true) เว้นแต่ปรับไม่ได้จริง ๆ โดยยังห้ามเปลี่ยนความหมาย`;
+
+export async function rewriteTexts(userId: string, texts: { key: string; kind: string; text: string }[], db?: AiDb, strict = false) {
   return generateStructured({
     userId, db, feature: "thai_rewrite_listing", system: EDITOR_RULES, looseSchema: true,
     rateLimit: REWRITE_RATE_LIMIT, temperature: 0.2, maxOutputTokens: 8192, timeoutMs: 50_000,
@@ -76,7 +78,7 @@ export async function rewriteTexts(userId: string, texts: { key: string; kind: s
 - kind บอกว่าข้อความนั้นคืออะไร เช่น รายละเอียดการแข่งขัน ชื่อทักษะ หรือสิ่งที่ทำได้ในแต่ละระดับ
 - ชื่อ (ชื่อทักษะ ชื่อหัวข้อย่อย) ให้แก้เฉพาะเมื่อแปลกจริง และต้องยังสั้นเท่าเดิม
 - คงการขึ้นบรรทัดใหม่และหัวข้อย่อยตามเดิม
-- issues: ระบุคำหรือวลีที่แปลกในข้อความเดิมสั้น ๆ`,
+- issues: ระบุคำหรือวลีที่แปลกในข้อความเดิมสั้น ๆ${strict ? STRICT_NOTE : ""}`,
     input: { texts },
   });
 }
