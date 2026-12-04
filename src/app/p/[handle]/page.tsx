@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { signPublic, signPublicAvatar } from "@/lib/data/portfolio";
 import { PublicPortfolioView } from "@/components/portfolio/public-view";
+import { ExtraTranslations } from "@/components/i18n/translator";
+import { rewritePairsForLocale } from "@/lib/thai-rewrite/english";
 
 type Params = { params: Promise<{ handle: string }> };
 const valid = (h: string) => /^[a-z0-9][a-z0-9-]{2,30}$/.test(h);
@@ -45,10 +47,13 @@ export default async function PublicPortfolio({ params }: Params) {
     supabase.from("rubric_versions").select("skill_id,descriptors").eq("is_current", true),
     signPublicAvatar(p.avatar_path),
   ]);
-  const fileUrls = await signPublic([...(projects ?? []).map((x) => x.image_path), ...(certs ?? []).map((x) => x.file_path)]);
+  const [fileUrls, reworded] = await Promise.all([signPublic([...(projects ?? []).map((x) => x.image_path), ...(certs ?? []).map((x) => x.file_path)]), rewritePairsForLocale()]);
   return (
+    <>
+    <ExtraTranslations pairs={reworded} />
     <PublicPortfolioView p={p} projects={projects ?? []} entries={entries ?? []} achievements={achievements ?? []} certs={certs ?? []}
       evidence={evidence ?? []} levels={levels ?? []} estimates={estimates ?? []} avatarUrl={avatarUrl}
       canDo={Object.fromEntries((rubrics ?? []).map((r) => [r.skill_id, r.descriptors as Record<string, { can_do?: string }>]))} skillNames={Object.fromEntries((skills ?? []).map((s) => [s.id, s.name_th]))} urls={Object.fromEntries(fileUrls)} />
+    </>
   );
 }

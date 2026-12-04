@@ -23,8 +23,9 @@ const TABS = [
   { key: "unchanged", label: "ไม่ต้องแก้" },
 ] as const;
 
-const FIELD: Record<string, string> = { question: "ข้อสอบ", description: "รายละเอียด", eligibility_note: "เงื่อนไขผู้สมัคร" };
-const TABLE: Record<string, string> = { question_versions: "ข้อสอบ", competitions: "การแข่งขัน", camps: "ค่าย" };
+const FIELD: Record<string, string> = { question: "ข้อสอบ", description: "รายละเอียด", eligibility_note: "เงื่อนไขผู้สมัคร", name_th: "ชื่อทักษะ", description_th: "คำอธิบายทักษะ", subskill_name_th: "ชื่อหัวข้อย่อย" };
+const TABLE: Record<string, string> = { question_versions: "ข้อสอบ", competitions: "การแข่งขัน", camps: "ค่าย", skills: "ทักษะ", rubric_versions: "เกณฑ์ระดับ", learning_objectives: "จุดประสงค์การเรียนรู้" };
+const fieldLabel = (f: string) => FIELD[f] ?? (/^(\d)\.(can_do|evidence)$/.test(f) ? `ระดับ ${f[0]} · ${f.endsWith("can_do") ? "สิ่งที่ทำได้" : "หลักฐาน"}` : f);
 
 type V = { prompt: string; code: string | null; choices: unknown; correct_choice: string; explanation: string } | null;
 function QuestionText({ v }: { v: V }) {
@@ -54,13 +55,13 @@ export default async function ThaiRewritePage({ searchParams }: { searchParams: 
   const sp = await searchParams;
   const status = TABS.some((t) => t.key === sp.status) ? sp.status! : "pending";
   const [counts, left, list] = await Promise.all([statusCounts(admin), remaining(admin), listRewrites(admin, status)]);
-  const leftTotal = left.questions + left.competitions + left.camps;
+  const leftTotal = left.questions + left.listings + left.skills;
 
   return (
     <Page>
-      <PageHeader title="ปรับภาษาไทยด้วย AI" description="ให้ AI อ่านข้อสอบและรายละเอียดการแข่งขัน/ค่ายที่มีอยู่ แล้วเสนอสำนวนที่อ่านเป็นธรรมชาติขึ้น โดยไม่เปลี่ยนความหมาย ตัวเลข โค้ด หรือคำตอบ" />
-      <Card title="สั่ง AI ตรวจ" subtitle={`ยังไม่ได้ตรวจ: ข้อสอบ ${left.questions} ข้อ · การแข่งขัน ${left.competitions} · ค่าย ${left.camps}`}>
-        <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>แต่ละครั้งจะตรวจเท่าที่ทำได้ในประมาณ 1 นาที กดซ้ำจนครบ ฉบับที่ AI แก้จะรออนุมัติด้านล่าง ยังไม่ขึ้นเว็บจนกว่าจะกดใช้ ข้อสอบจะเป็นเวอร์ชันใหม่ ส่วนเวอร์ชันเดิมยังเก็บไว้ และย้อนกลับได้ทุกรายการ</p>
+      <PageHeader title="ปรับภาษาไทยด้วย AI" description="ให้ AI อ่านข้อความที่มีอยู่ (การแข่งขัน ค่าย ทักษะ เกณฑ์ระดับ ชื่อหัวข้อย่อย และข้อสอบ) แล้วเสนอสำนวนที่อ่านเป็นธรรมชาติขึ้น โดยไม่เปลี่ยนความหมาย ตัวเลข โค้ด หรือคำตอบ" />
+      <Card title="สั่ง AI ตรวจ" subtitle={`ยังไม่ได้ตรวจ: การแข่งขันและค่าย ${left.listings} · ทักษะ เกณฑ์ระดับ และจุดประสงค์ ${left.skills} · ข้อสอบ ${left.questions} ข้อ`}>
+        <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>แต่ละครั้งจะตรวจเท่าที่ทำได้ในประมาณ 1 นาที กดซ้ำจนครบ ฉบับที่ AI แก้จะรออนุมัติด้านล่าง ยังไม่ขึ้นเว็บจนกว่าจะกดใช้ ข้อสอบและเกณฑ์ระดับจะเป็นเวอร์ชันใหม่ ส่วนเวอร์ชันเดิมยังเก็บไว้ และย้อนกลับได้ทุกรายการ (เกณฑ์ระดับของทักษะหนึ่งจะใช้หรือย้อนกลับพร้อมกันทั้งชุด)</p>
         {aiConfigured()
           ? leftTotal > 0 && <AiButton action={runRewriteAction} variant="primary">{`ให้ AI ตรวจต่อ (เหลือ ${leftTotal} รายการ)`}</AiButton>
           : <Alert tone="warning">ยังไม่ได้ตั้งค่า AI บนเซิร์ฟเวอร์</Alert>}
@@ -82,7 +83,7 @@ export default async function ThaiRewritePage({ searchParams }: { searchParams: 
       )}
 
       {!list.rows.length ? <EmptyState title="ไม่มีรายการ" /> : list.rows.map((r) => (
-        <Card key={r.id} title={<span className="inline-form"><Badge size="sm">{TABLE[r.target_table]}</Badge>{r.title ?? FIELD[r.field]}{r.title ? ` · ${FIELD[r.field]}` : ""}</span>}
+        <Card key={r.id} title={<span className="inline-form"><Badge size="sm">{TABLE[r.target_table]}</Badge>{r.title || fieldLabel(r.field)}{r.title ? ` · ${fieldLabel(r.field)}` : ""}</span>}
           subtitle={r.note ?? undefined}
           action={
             status === "pending" ? (

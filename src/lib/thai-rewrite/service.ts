@@ -15,14 +15,39 @@ import { checkQuestionRewrite, checkTextRewrite, questionUnchanged, sameText } f
  *   only written to the listing when an admin applies it (undo writes it back).
  */
 
-type Table = "question_versions" | "competitions" | "camps";
-type Field = "question" | "description" | "eligibility_note";
+type Table = "question_versions" | "competitions" | "camps" | "skills" | "rubric_versions" | "learning_objectives";
+type Field = string;
 export type Rewrite = {
   id: string; target_table: Table; target_id: string; field: Field; old_text: string | null; new_text: string | null;
-  new_version_id: string | null; status: string; note: string | null; created_at: string;
+  new_version_id: string | null; new_rubric_id: number | null; status: string; note: string | null; created_at: string;
 };
 
-const LIMITS: Record<string, number> = { "camps.description": 4000, "camps.eligibility_note": 500, "competitions.description": 4000, "competitions.eligibility_note": 1000 };
+type Item = { id: string; values: Record<string, string | null> };
+type Source = { table: Exclude<Table, "question_versions">; kind: Record<string, string>; max: (field: string) => number; load: (admin: Admin) => Promise<Item[]> };
+
+const RUBRIC_FIELD = /^[1-4]\.(can_do|evidence)$/;
+type Descriptors = Record<string, Record<string, string>>;
+function flatten(d: Descriptors) {
+  const out: Record<string, string> = {};
+  for (const [lvl, v] of Object.entries(d ?? {})) for (const [k, t] of Object.entries(v ?? {})) if (typeof t === "string" && RUBRIC_FIELD.test(`${lvl}.${k}`)) out[`${lvl}.${k}`] = t;
+  return out;
+}
+
+/** Text that is read like a sentence. Listings first: there are few of them and students see them most. */
+const SOURCES: Source[] = [
+  { table: "competitions", kind: { description: "รายละเอียดการแข่งขัน", eligibility_note: "เงื่อนไขผู้สมัคร" }, max: (f) => (f === "description" ? 4000 : 1000),
+    load: async (a) => ((await a.from("competitions").select("id,description,eligibility_note").order("created_at", { ascending: false })).data ?? []).map((r) => ({ id: r.id, values: { description: r.description, eligibility_note: r.eligibility_note } })) },
+  { table: "camps", kind: { description: "รายละเอียดค่าย", eligibility_note: "เงื่อนไขผู้สมัคร" }, max: (f) => (f === "description" ? 4000 : 500),
+    load: async (a) => ((await a.from("camps").select("id,description,eligibility_note").order("created_at", { ascending: false })).data ?? []).map((r) => ({ id: r.id, values: { description: r.description, eligibility_note: r.eligibility_note } })) },
+  { table: "skills", kind: { name_th: "ชื่อทักษะ (สั้น เป็นชื่อเฉพาะ)", description_th: "คำอธิบายทักษะ" }, max: (f) => (f === "name_th" ? 120 : 1000),
+    load: async (a) => ((await a.from("skills").select("id,name_th,description_th").order("id")).data ?? []).map((r) => ({ id: String(r.id), values: { name_th: r.name_th, description_th: r.description_th } })) },
+  { table: "rubric_versions", kind: { can_do: "สิ่งที่ทำได้ในระดับนี้", evidence: "หลักฐานที่ใช้ยืนยันระดับนี้" }, max: () => 1000,
+    load: async (a) => ((await a.from("rubric_versions").select("id,descriptors").eq("is_current", true).order("skill_id")).data ?? []).map((r) => ({ id: String(r.id), values: flatten(r.descriptors as Descriptors) })) },
+  { table: "learning_objectives", kind: { subskill_name_th: "ชื่อหัวข้อย่อยของทักษะ (สั้น)" }, max: () => 120,
+    load: async (a) => ((await a.from("learning_objectives").select("id,subskill_name_th").eq("is_active", true).order("id")).data ?? []).map((r) => ({ id: String(r.id), values: { subskill_name_th: r.subskill_name_th } })) },
+];
+const kindOf = (src: Source, field: string) => src.kind[field] ?? src.kind[field.split(".")[1]] ?? field;
+const hasText = (it: Item) => Object.values(it.values).some((v) => v?.trim());
 const db = (a: Admin) => a as unknown as SupabaseClient;
 
 /** False until migration 20261205000031 has been run. */
@@ -34,9 +59,13 @@ export async function rewritesReady(admin: Admin) {
 async function done(admin: Admin, table: Table) {
   const ids = new Set<string>();
   for (let from = 0; ; from += 1000) {
-    const { data } = await db(admin).from("thai_rewrites").select("target_id,new_version_id").eq("target_table", table).range(from, from + 999);
-    // A question version made by a rewrite counts as done too, so it is never rewritten again.
-    for (const r of (data ?? []) as { target_id: string; new_version_id: string | null }[]) { ids.add(r.target_id); if (r.new_version_id) ids.add(r.new_version_id); }
+    const { data } = await db(admin).from("thai_rewrites").select("target_id,new_version_id,new_rubric_id").eq("target_table", table).range(from, from + 999);
+    // A question or rubric version made by a rewrite counts as done too, so it is never rewritten again.
+    for (const r of (data ?? []) as { target_id: string; new_version_id: string | null; new_rubric_id: number | null }[]) {
+      ids.add(r.target_id);
+      if (r.new_version_id) ids.add(r.new_version_id);
+      if (r.new_rubric_id) ids.add(String(r.new_rubric_id));
+    }
     if (!data || data.length < 1000) break;
   }
   return ids;
@@ -48,16 +77,18 @@ async function record(admin: Admin, row: Partial<Rewrite> & { target_table: Tabl
 
 /** How much is left to look at. */
 export async function remaining(admin: Admin) {
-  const [qDone, cDone, kDone] = await Promise.all([done(admin, "question_versions"), done(admin, "competitions"), done(admin, "camps")]);
+  const qDone = await done(admin, "question_versions");
   const { data: bank } = await admin.from("question_bank").select("current_version_id").eq("is_retired", false).not("current_version_id", "is", null);
   const questions = (bank ?? []).filter((b) => !qDone.has(b.current_version_id!)).length;
-  const { data: comps } = await admin.from("competitions").select("id,description,eligibility_note");
-  const { data: camps } = await admin.from("camps").select("id,description,eligibility_note");
-  const has = (r: { description: string | null; eligibility_note: string | null }) => !!(r.description?.trim() || r.eligibility_note?.trim());
+  const left: Record<string, number> = {};
+  for (const src of SOURCES) {
+    const seen = await done(admin, src.table);
+    left[src.table] = (await src.load(admin)).filter((it) => hasText(it) && !seen.has(it.id)).length;
+  }
   return {
     questions,
-    competitions: (comps ?? []).filter((c) => has(c) && !cDone.has(c.id)).length,
-    camps: (camps ?? []).filter((c) => has(c) && !kDone.has(c.id)).length,
+    listings: left.competitions + left.camps,
+    skills: left.skills + left.rubric_versions + left.learning_objectives,
   };
 }
 
@@ -68,28 +99,27 @@ export async function runRewriteBatch(admin: Admin, actorId: string, budgetMs = 
   const until = Date.now() + budgetMs;
   const out: RunResult = { questions: 0, texts: 0, changed: 0, failed: 0, stoppedBy: null, left: 0 };
 
-  // Listings first: there are few of them and students see them most.
-  for (const table of ["competitions", "camps"] as const) {
-    const seen = await done(admin, table);
-    const { data } = await admin.from(table).select("id,description,eligibility_note").order("created_at", { ascending: false });
-    const todo = (data ?? []).filter((r) => !seen.has(r.id) && (r.description?.trim() || r.eligibility_note?.trim()));
+  for (const src of SOURCES) {
+    if (out.stoppedBy || Date.now() >= until) break;
+    const seen = await done(admin, src.table);
+    const todo = (await src.load(admin)).filter((it) => !seen.has(it.id) && hasText(it));
     for (let i = 0; i < todo.length && Date.now() < until && !out.stoppedBy; i += 6) {
       const chunk = todo.slice(i, i + 6);
-      const texts = chunk.flatMap((r) => (["description", "eligibility_note"] as const).filter((f) => r[f]?.trim()).map((f) => ({ key: `${r.id}:${f}`, kind: f === "description" ? "รายละเอียด" : "เงื่อนไขผู้สมัคร", text: r[f]! })));
+      const texts = chunk.flatMap((it) => Object.entries(it.values).filter(([, v]) => v?.trim()).map(([f, v]) => ({ key: `${it.id}|${f}`, kind: kindOf(src, f), text: v! })));
       const res = await rewriteTexts(actorId, texts);
       if (!res.ok) { out.stoppedBy = res.reason; break; }
-      const byKey = new Map(res.data.items.map((it) => [it.key, it]));
-      for (const r of chunk) {
-        for (const f of ["description", "eligibility_note"] as const) {
-          const before = r[f];
+      const byKey = new Map(res.data.items.map((x) => [x.key, x]));
+      for (const it of chunk) {
+        for (const [f, before] of Object.entries(it.values)) {
           if (!before?.trim()) continue;
-          const it = byKey.get(`${r.id}:${f}`);
-          const base = { target_table: table, target_id: r.id, field: f, old_text: before };
-          if (!it || !it.changed || sameText(before, it.text)) { await record(admin, { ...base, status: "unchanged" }, actorId, res.model); continue; }
-          const why = checkTextRewrite(before, it.text, LIMITS[`${table}.${f}`]);
-          if (why) { out.failed++; await record(admin, { ...base, new_text: it.text, status: "failed", note: why }, actorId, res.model); continue; }
+          const x = byKey.get(`${it.id}|${f}`);
+          const base = { target_table: src.table, target_id: it.id, field: f, old_text: before };
+          if (!x || !x.changed || sameText(before, x.text)) { await record(admin, { ...base, status: "unchanged" }, actorId, res.model); continue; }
+          const short = f === "name_th" || f === "subskill_name_th";
+          const why = checkTextRewrite(before, x.text, src.max(f)) ?? (short && x.text.length > before.length * 1.3 + 10 ? "ชื่อใหม่ยาวกว่าเดิมมาก" : null);
+          if (why) { out.failed++; await record(admin, { ...base, new_text: x.text, status: "failed", note: why }, actorId, res.model); continue; }
           out.changed++;
-          await record(admin, { ...base, new_text: it.text, status: "pending", note: it.issues.join(" · ").slice(0, 1000) || null }, actorId, res.model);
+          await record(admin, { ...base, new_text: x.text, status: "pending", note: x.issues.join(" · ").slice(0, 1000) || null }, actorId, res.model);
         }
         out.texts++;
       }
@@ -131,12 +161,12 @@ export async function runRewriteBatch(admin: Admin, actorId: string, budgetMs = 
     }
   }
   const left = await remaining(admin);
-  out.left = left.questions + left.competitions + left.camps;
+  out.left = left.questions + left.listings + left.skills;
   return out;
 }
 
 export function runMessage(r: RunResult) {
-  const parts = [`ตรวจข้อสอบ ${r.questions} ข้อ และข้อความการแข่งขัน/ค่าย ${r.texts} รายการ`, `AI เสนอแก้ ${r.changed} รายการ`];
+  const parts = [`ตรวจข้อสอบ ${r.questions} ข้อ และข้อความอื่น ${r.texts} รายการ`, `AI เสนอแก้ ${r.changed} รายการ`];
   if (r.failed) parts.push(`${r.failed} รายการไม่ผ่านการตรวจ จึงคงข้อความเดิม`);
   if (r.stoppedBy) parts.push(`หยุดก่อนเพราะ: ${AI_FAILURE_TEXT[r.stoppedBy]}`);
   parts.push(r.left > 0 ? `เหลืออีก ${r.left} รายการ กดอีกครั้งเพื่อทำต่อ` : "ตรวจครบทุกรายการแล้ว");
@@ -152,21 +182,53 @@ async function mark(admin: Admin, id: string, actorId: string, status: string, n
   await db(admin).from("thai_rewrites").update({ status, decided_by: actorId, decided_at: new Date().toISOString(), ...(note ? { note } : {}) }).eq("id", id);
 }
 
+/**
+ * Rubric versions are append-only: apply every pending rewrite of one rubric as a
+ * single new version (same scoring), then make it the current one.
+ */
+async function applyRubric(admin: Admin, actorId: string, rubricId: string): Promise<string | null> {
+  const { data: rows } = await db(admin).from("thai_rewrites").select("*").eq("target_table", "rubric_versions").eq("target_id", rubricId).eq("status", "pending");
+  const pending = (rows ?? []) as Rewrite[];
+  if (!pending.length) return "รายการนี้ไม่ได้รออนุมัติแล้ว";
+  const { data: old } = await admin.from("rubric_versions").select("id,skill_id,version,descriptors,scoring,is_current").eq("id", Number(rubricId)).single();
+  if (!old?.is_current) return "เกณฑ์ระดับของทักษะนี้มีเวอร์ชันใหม่แล้ว จึงไม่ได้เปลี่ยน";
+  const d = structuredClone(old.descriptors as Descriptors);
+  for (const r of pending) {
+    const [lvl, key] = r.field.split(".");
+    if (d[lvl]?.[key] === r.old_text) d[lvl][key] = r.new_text!;
+  }
+  const { data: versions } = await admin.from("rubric_versions").select("version").eq("skill_id", old.skill_id);
+  let n = 1;
+  while ((versions ?? []).some((v) => v.version === `${old.version}-th${n}`)) n++;
+  const { data: made, error } = await admin.from("rubric_versions")
+    .insert({ skill_id: old.skill_id, version: `${old.version}-th${n}`.slice(0, 40), descriptors: d, scoring: old.scoring, is_current: false })
+    .select("id").single();
+  if (error || !made) return "สร้างเกณฑ์ระดับเวอร์ชันใหม่ไม่สำเร็จ";
+  await admin.from("rubric_versions").update({ is_current: false }).eq("id", old.id);
+  const { error: e2 } = await admin.from("rubric_versions").update({ is_current: true }).eq("id", made.id);
+  if (e2) { await admin.from("rubric_versions").update({ is_current: true }).eq("id", old.id); return "เปลี่ยนเกณฑ์ระดับไม่สำเร็จ"; }
+  const now = new Date().toISOString();
+  await db(admin).from("thai_rewrites").update({ status: "applied", new_rubric_id: made.id, decided_by: actorId, decided_at: now }).in("id", pending.map((r) => r.id));
+  return null;
+}
+
+const COLUMN_TABLES = new Set(["competitions", "camps", "skills", "learning_objectives"]);
+
 /** Put a pending rewrite live. Returns an error message, or null. */
 export async function applyRewrite(admin: Admin, actorId: string, id: string): Promise<string | null> {
   const r = await getRow(admin, id);
   if (!r || r.status !== "pending") return "รายการนี้ไม่ได้รออนุมัติแล้ว";
+  if (r.target_table === "rubric_versions") return applyRubric(admin, actorId, r.target_id);
   if (r.target_table === "question_versions") {
     if (!r.new_version_id) return "ไม่พบเวอร์ชันใหม่";
     const err = await approveVersion(admin, actorId, r.new_version_id, "ปรับสำนวนภาษาไทยด้วย AI");
     if (err) return err;
-  } else {
-    const table = r.target_table, field = r.field as "description" | "eligibility_note";
+  } else if (COLUMN_TABLES.has(r.target_table)) {
     // Only replace the wording the AI read: if an admin edited it since, keep their edit.
-    const { data, error } = await db(admin).from(table).update({ [field]: r.new_text }).eq("id", r.target_id).eq(field, r.old_text!).select("id");
+    const { data, error } = await db(admin).from(r.target_table).update({ [r.field]: r.new_text }).eq("id", r.target_id).eq(r.field, r.old_text!).select("id");
     if (error) return "บันทึกไม่สำเร็จ";
     if (!data?.length) { await mark(admin, id, actorId, "rejected", "ข้อความถูกแก้ไปแล้วหลังจาก AI อ่าน จึงไม่ได้เปลี่ยน"); return "ข้อความนี้ถูกแก้ไปแล้วหลังจาก AI อ่าน จึงคงฉบับปัจจุบันไว้"; }
-  }
+  } else return "ไม่รู้จักประเภทข้อมูลนี้";
   await mark(admin, id, actorId, "applied");
   return null;
 }
@@ -191,13 +253,33 @@ export async function undoRewrite(admin: Admin, actorId: string, id: string): Pr
     await admin.from("question_versions").update({ status: "approved" }).eq("id", r.target_id).eq("status", "superseded");
     await admin.from("question_bank").update({ current_version_id: r.target_id }).eq("id", v!.question_id);
     await admin.from("question_versions").update({ status: "superseded" }).eq("id", r.new_version_id!).eq("status", "approved");
+  } else if (r.target_table === "rubric_versions") {
+    // Undo the whole new version: every wording change of that rubric goes back together.
+    if (!r.new_rubric_id) return "ไม่พบเกณฑ์ระดับเวอร์ชันใหม่";
+    const { data: cur } = await admin.from("rubric_versions").select("id,is_current").eq("id", r.new_rubric_id).single();
+    if (!cur?.is_current) return "เกณฑ์ระดับของทักษะนี้มีเวอร์ชันใหม่กว่าแล้ว จึงย้อนกลับจากที่นี่ไม่ได้";
+    await admin.from("rubric_versions").update({ is_current: false }).eq("id", r.new_rubric_id);
+    await admin.from("rubric_versions").update({ is_current: true }).eq("id", Number(r.target_id));
+    await db(admin).from("thai_rewrites").update({ status: "undone", decided_by: actorId, decided_at: new Date().toISOString() }).eq("new_rubric_id", r.new_rubric_id).eq("status", "applied");
+    return null;
   } else {
-    const field = r.field as "description" | "eligibility_note";
-    const { data } = await db(admin).from(r.target_table).update({ [field]: r.old_text }).eq("id", r.target_id).eq(field, r.new_text!).select("id");
+    const { data } = await db(admin).from(r.target_table).update({ [r.field]: r.old_text }).eq("id", r.target_id).eq(r.field, r.new_text!).select("id");
     if (!data?.length) return "ข้อความถูกแก้ไปแล้วหลังจากนั้น จึงย้อนกลับอัตโนมัติไม่ได้";
   }
   await mark(admin, id, actorId, "undone");
   return null;
+}
+
+/** English for rewritten text: the meaning did not change, so the English of the old wording still fits. */
+export async function rewritePairs(admin: Admin, toEnglish: (s: string) => string | null): Promise<Record<string, string>> {
+  const { data, error } = await db(admin).from("thai_rewrites").select("old_text,new_text").eq("status", "applied").in("target_table", ["skills", "rubric_versions", "learning_objectives"]).not("old_text", "is", null).not("new_text", "is", null).limit(5000);
+  if (error) return {};
+  const out: Record<string, string> = {};
+  for (const r of (data ?? []) as { old_text: string; new_text: string }[]) {
+    const en = toEnglish(r.old_text);
+    if (en) out[r.new_text] = en;
+  }
+  return out;
 }
 
 /** Apply every pending rewrite. */
@@ -205,6 +287,8 @@ export async function applyAllPending(admin: Admin, actorId: string) {
   const { data } = await db(admin).from("thai_rewrites").select("id").eq("status", "pending").order("created_at").limit(500);
   let ok = 0, failed = 0;
   for (const r of (data ?? []) as { id: string }[]) {
+    const cur = await getRow(admin, r.id);
+    if (cur?.status !== "pending") { if (cur?.status === "applied") ok++; continue; }
     if (await applyRewrite(admin, actorId, r.id)) failed++;
     else ok++;
   }
@@ -223,11 +307,24 @@ export async function listRewrites(admin: Admin, status: string, limit = 50) {
     const ids = rows.filter((r) => r.target_table === t).map((r) => r.target_id);
     if (!ids.length) continue;
     const { data: ls } = await admin.from(t).select("id,title").in("id", ids);
-    for (const l of ls ?? []) names.set(l.id, l.title);
+    for (const l of ls ?? []) names.set(`${t}:${l.id}`, l.title);
+  }
+  const { data: skills } = await admin.from("skills").select("id,name_th");
+  const skillName = new Map((skills ?? []).map((k) => [k.id, k.name_th]));
+  for (const r of rows.filter((x) => x.target_table === "skills")) names.set(`skills:${r.target_id}`, skillName.get(Number(r.target_id)) ?? "");
+  const rubricIds = rows.filter((r) => r.target_table === "rubric_versions").map((r) => Number(r.target_id));
+  if (rubricIds.length) {
+    const { data: rv } = await admin.from("rubric_versions").select("id,skill_id").in("id", rubricIds);
+    for (const v of rv ?? []) names.set(`rubric_versions:${v.id}`, skillName.get(v.skill_id) ?? "");
+  }
+  const objIds = rows.filter((r) => r.target_table === "learning_objectives").map((r) => Number(r.target_id));
+  if (objIds.length) {
+    const { data: ob } = await admin.from("learning_objectives").select("id,skill_id,code").in("id", objIds);
+    for (const o of ob ?? []) names.set(`learning_objectives:${o.id}`, `${skillName.get(o.skill_id) ?? ""} · ${o.code}`);
   }
   return {
     count: count ?? rows.length,
-    rows: rows.map((r) => ({ ...r, title: names.get(r.target_id) ?? null, before: vmap.get(r.target_id) ?? null, after: r.new_version_id ? vmap.get(r.new_version_id) ?? null : null })),
+    rows: rows.map((r) => ({ ...r, title: names.get(`${r.target_table}:${r.target_id}`) ?? null, before: vmap.get(r.target_id) ?? null, after: r.new_version_id ? vmap.get(r.new_version_id) ?? null : null })),
   };
 }
 
