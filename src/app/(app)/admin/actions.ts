@@ -13,6 +13,8 @@ import { analyzeCompetitionSkills } from "@/lib/ai/competitions";
 import { storeSkillSuggestions } from "./ai-store";
 import { extraLinksFromForm, extraLinksSchema } from "@/lib/competitions/extra-links";
 import { saveCompetitionLinks } from "@/lib/data/competition-links";
+import { feeItemsFromForm, feeItemsSchema } from "@/lib/competitions/fees";
+import { saveCompetitionFees } from "@/lib/data/competition-fees";
 import { checkEnglish, englishFromForm, saveEnglishContent } from "@/lib/data/english-content";
 
 const nOrNull = (v: string) => (v === "" ? null : v);
@@ -23,6 +25,9 @@ export async function saveCompetition(_: ActionState, fd: FormData): Promise<Act
   // Extra links (Google Form, Facebook, LINE…): checked first, saved after the competition row.
   const links = extraLinksSchema.safeParse(extraLinksFromForm(fd));
   if (!links.success) return { fieldErrors: { extra_links: links.error.issues[0]?.message ?? "ตรวจสอบลิงก์เพิ่มเติมอีกครั้ง" } };
+  // Application fees as sub-items (per person, per team, early bird…): checked first, saved after the competition row.
+  const fees = feeItemsSchema.safeParse(feeItemsFromForm(fd));
+  if (!fees.success) return { fieldErrors: { fee_items: fees.error.issues[0]?.message ?? "ตรวจสอบค่าใช้จ่ายในการสมัครอีกครั้ง" } };
   const english = englishFromForm(fd);
   const englishErrors = checkEnglish(english);
   if (englishErrors) return { fieldErrors: englishErrors };
@@ -90,6 +95,7 @@ export async function saveCompetition(_: ActionState, fd: FormData): Promise<Act
   }
   let note = "";
   note += await saveCompetitionLinks(supabase, cid, links.data);
+  note += await saveCompetitionFees(supabase, cid, fees.data);
   note += await saveEnglishContent(supabase, "competitions", cid, english);
   if (aiConfigured()) {
     const v = await embed(`${row.title}\n${row.category}\n${row.organizer}\n${row.description ?? ""}`);

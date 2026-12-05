@@ -1,4 +1,6 @@
 import { LinksField } from "@/components/admin/links-field";
+import { FeesField } from "@/components/admin/fees-field";
+import { cleanFeeItems } from "@/lib/competitions/fees";
 import { cleanExtraLinks } from "@/lib/competitions/extra-links";
 import { LEVELS } from "@/lib/domain/levels";
 import type { Tables } from "@/lib/database.types";
@@ -44,6 +46,8 @@ export function CompetitionForm({ c, reqs = [], catalog, categories }: { c?: Tab
         <Field label="ขนาดทีมต่ำสุด" name="team_size_min" optional><TextInput name="team_size_min" type="number" min={1} max={20} defaultValue={c?.team_size_min ?? ""} /></Field>
         <Field label="ขนาดทีมสูงสุด" name="team_size_max" optional><TextInput name="team_size_max" type="number" min={1} max={20} defaultValue={c?.team_size_max ?? ""} /></Field>
       </div>
+      {/* select("*") on the edit page brings fee_items once migration 20261205000034 has run. */}
+      <FeesField defaultValue={cleanFeeItems((c as { fee_items?: unknown } | undefined)?.fee_items)} />
       <div className="form-grid">
         <Field label="การจัด" name="location_type" required><Select name="location_type" defaultValue={c?.location_type ?? "online"} options={[{ value: "online", label: "ออนไลน์" }, { value: "onsite", label: "ออนไซต์" }, { value: "hybrid", label: "ไฮบริด" }]} /></Field>
         <Field label="สถานที่" name="location" optional><TextInput name="location" defaultValue={c?.location ?? ""} maxLength={200} /></Field>
