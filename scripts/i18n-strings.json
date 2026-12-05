@@ -72,6 +72,14 @@
   ]
  },
  {
+  "th": "ตรวจสอบค่าใช้จ่ายในการสมัครอีกครั้ง",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/actions.ts",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
   "th": "ตรวจสอบลิงก์เพิ่มเติมอีกครั้ง",
   "kind": "str",
   "files": [
@@ -801,6 +809,7 @@
   "files": [
    "app/(app)/admin/camps/camp-form.tsx",
    "app/(app)/admin/competition-form.tsx",
+   "app/(app)/admin/thai-rewrite/page.tsx",
    "app/(app)/camps/[id]/loading.tsx",
    "app/(app)/competitions/[id]/loading.tsx",
    "app/(app)/competitions/[id]/page.tsx",
@@ -1005,6 +1014,7 @@
   "kind": "str",
   "files": [
    "app/(app)/admin/camps/page.tsx",
+   "app/(app)/admin/thai-rewrite/page.tsx",
    "lib/i18n/en-extra.ts"
   ]
  },
@@ -1480,6 +1490,7 @@
    "app/(app)/admin/catalog/page.tsx",
    "app/(app)/admin/questions/page.tsx",
    "app/(app)/admin/skill-suggestions.tsx",
+   "app/(app)/admin/thai-rewrite/page.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -2373,6 +2384,7 @@
   "kind": "str",
   "files": [
    "app/(app)/admin/import/page.tsx",
+   "app/(app)/admin/thai-rewrite/page.tsx",
    "app/(app)/admin/usage/page.tsx",
    "app/(app)/portfolio/evidence/page.tsx",
    "app/(app)/search/page.tsx",
@@ -2822,6 +2834,14 @@
   ]
  },
  {
+  "th": "ปรับภาษาไทยด้วย AI",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/admin/page.tsx",
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
   "th": "เพิ่มเฉพาะการแข่งขันที่ตรวจสอบกับเว็บไซต์ผู้จัดแล้ว รายการ “ตัวอย่าง” มีไว้ทดสอบในเครื่องเท่านั้น และไม่ควรมีใน production",
   "kind": "jsx",
   "files": [
@@ -3096,7 +3116,8 @@
    "app/(app)/portfolio/import/actions.ts",
    "lib/i18n/en-question-bank.ts",
    "lib/i18n/en.ts",
-   "lib/question-bank/auto-service.ts"
+   "lib/question-bank/auto-service.ts",
+   "lib/thai-rewrite/service.ts"
   ]
  },
  {
@@ -3498,6 +3519,7 @@
   "files": [
    "app/(app)/admin/questions/bank/page.tsx",
    "app/(app)/admin/questions/framework/page.tsx",
+   "app/(app)/admin/thai-rewrite/page.tsx",
    "app/(app)/portfolio/evidence/page.tsx",
    "app/(app)/search/page.tsx",
    "app/explore/[id]/page.tsx",
@@ -3857,6 +3879,7 @@
   "files": [
    "app/(app)/admin/questions/calibration/page.tsx",
    "app/(app)/admin/questions/q/[id]/page.tsx",
+   "app/(app)/admin/thai-rewrite/page.tsx",
    "lib/i18n/en-question-bank.ts"
   ]
  },
@@ -4407,6 +4430,7 @@
   "kind": "jsx",
   "files": [
    "app/(app)/admin/questions/framework/page.tsx",
+   "app/(app)/admin/thai-rewrite/page.tsx",
    "app/(app)/teams/[id]/workspace/page.tsx",
    "lib/i18n/en.ts"
   ]
@@ -6025,6 +6049,360 @@
   ]
  },
  {
+  "th": "· {} รายการใช้ไม่ได้ (ดูหมายเหตุในแท็บ \"ไม่ได้ใช้\")",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/admin/thai-rewrite/actions.ts"
+  ]
+ },
+ {
+  "th": "ใช้ฉบับแก้แล้ว {} รายการ{}",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/admin/thai-rewrite/actions.ts"
+  ]
+ },
+ {
+  "th": "ยังไม่ได้สร้างตาราง thai_rewrites ในฐานข้อมูล (รัน SQL migration 20261205000031 ก่อน)",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/thai-rewrite/actions.ts"
+  ]
+ },
+ {
+  "th": "{}แต่ละครั้งจะตรวจเท่าที่ทำได้ในประมาณ 1 นาที กดซ้ำจนครบ ฉบับที่ AI แก้จะรออนุมัติด้านล่าง ยังไม่ขึ้นเว็บจนกว่าจะกดใช้ ข้อสอบและเกณฑ์ระดับจะเป็นเวอร์ชันใหม่ ส่วนเวอร์ชันเดิมยังเก็บไว้ และย้อนกลับได้ทุกรายการ (เกณฑ์ระดับของทักษะหนึ่งจะใช้หรือย้อนกลับพร้อมกันทั้งชุด)",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "ก่อนหน้า",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "คำอธิบายทักษะ",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx",
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "คำอธิบายระดับทักษะ",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "เงื่อนไขผู้สมัคร",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx",
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "โจทย์งานปฏิบัติ",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx",
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "ฉบับแก้",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "เฉลย:",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "เฉลย: {}",
+  "kind": "run",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "ชื่อทักษะ",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "ชื่อหัวข้อย่อย",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "ใช้",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "ใช้ฉบับแก้ทั้งหมด ({})",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "ใช้แล้ว",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "เดิม",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "ตรวจครบทุกรายการแล้ว",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx",
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "ตรวจอีกครั้ง",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "แต่ละครั้งจะตรวจเท่าที่ทำได้ในประมาณ 1 นาที กดซ้ำจนครบ ฉบับที่ AI แก้จะรออนุมัติด้านล่าง ยังไม่ขึ้นเว็บจนกว่าจะกดใช้ ข้อสอบและเกณฑ์ระดับจะเป็นเวอร์ชันใหม่ ส่วนเวอร์ชันเดิมยังเก็บไว้ และย้อนกลับได้ทุกรายการ (เกณฑ์ระดับของทักษะหนึ่งจะใช้หรือย้อนกลับพร้อมกันทั้งชุด)",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "ถัดไป",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx",
+   "app/onboarding/page.tsx",
+   "components/shell/tour.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ทุกครั้งที่กด ระบบจะเปลี่ยนคำในรายการคำก่อน ({}) ทุกจุดที่เจอ แล้ว AI ค่อยเกลาส่วนที่ยังไม่ได้ตรวจ",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "ทุกประเภท ({})",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "ในฐานข้อมูลก่อน หน้านี้จึงจะใช้งานได้",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "แบบประเมิน",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx",
+   "app/(app)/assessments/[id]/page.tsx",
+   "app/(app)/assessments/[id]/take/[attemptId]/page.tsx",
+   "lib/i18n/en.ts",
+   "lib/question-bank/assessment-service.ts"
+  ]
+ },
+ {
+  "th": "ประเภทข้อมูล",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "ไม่ได้ใช้",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "ไม่ต้องแก้",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "ไม่ผ่านการตรวจ",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "ไม่มีรายการ",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "ย้อนกลับ",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx",
+   "app/onboarding/page.tsx",
+   "components/shell/tour.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "ย้อนกลับแล้ว",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "ยังไม่ได้ตรวจ: การแข่งขันและค่าย {} · ทักษะ คำอธิบายระดับ และแบบประเมิน {} · ข้อสอบ {} ข้อ",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "ยังไม่ได้ตั้งค่า AI บนเซิร์ฟเวอร์",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "ยังไม่ได้ติดตั้ง",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "รออนุมัติ",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "รออนุมัติ {} รายการ",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "ระดับ {} · {}",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx",
+   "app/(app)/assessments/skill/[skillId]/page.tsx",
+   "app/(app)/skills/[skillId]/page.tsx",
+   "app/explore/[id]/page.tsx",
+   "lib/i18n/en.ts"
+  ]
+ },
+ {
+  "th": "รัน SQL migration",
+  "kind": "jsx",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "สั่ง AI ตรวจ",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "สิ่งที่ทำได้",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "หน้า {} จาก {}",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "หลักฐาน",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "หัวข้อย่อยของทักษะ",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "ให้ AI ตรวจต่อ (เหลือ {} รายการ)",
+  "kind": "tpl",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "ให้ AI อ่านข้อความทั้งเว็บ (การแข่งขัน ค่าย ทักษะ คำอธิบายระดับทักษะ แบบประเมิน และข้อสอบ) แล้วเสนอสำนวนที่อ่านเป็นธรรมชาติขึ้น โดยไม่เปลี่ยนความหมาย ตัวเลข โค้ด หรือคำตอบ",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
+  "th": "อ่านผ่าน ๆ แล้วกดใช้ทั้งหมด หรือเลือกเป็นรายการด้านล่าง (ใช้ทุกประเภท ไม่ใช่เฉพาะที่กรองอยู่)",
+  "kind": "str",
+  "files": [
+   "app/(app)/admin/thai-rewrite/page.tsx"
+  ]
+ },
+ {
   "th": "· รีเฟรชหน้าเพื่อดูค่าล่าสุด",
   "kind": "jsx",
   "files": [
@@ -6952,16 +7330,6 @@
   "files": [
    "app/(app)/assessments/[id]/page.tsx",
    "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "แบบประเมิน",
-  "kind": "str",
-  "files": [
-   "app/(app)/assessments/[id]/page.tsx",
-   "app/(app)/assessments/[id]/take/[attemptId]/page.tsx",
-   "lib/i18n/en.ts",
-   "lib/question-bank/assessment-service.ts"
   ]
  },
  {
@@ -7938,16 +8306,6 @@
   ]
  },
  {
-  "th": "ระดับ {} · {}",
-  "kind": "run",
-  "files": [
-   "app/(app)/assessments/skill/[skillId]/page.tsx",
-   "app/(app)/skills/[skillId]/page.tsx",
-   "app/explore/[id]/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "กลับไปที่รายการ",
   "kind": "jsx",
   "files": [
@@ -8264,7 +8622,8 @@
   "kind": "str",
   "files": [
    "app/(app)/competitions/[id]/page.tsx",
-   "lib/i18n/en.ts"
+   "lib/i18n/en.ts",
+   "lib/thai-rewrite/service.ts"
   ]
  },
  {
@@ -9145,6 +9504,7 @@
   "kind": "jsx",
   "files": [
    "app/(app)/learn/page.tsx",
+   "lib/competitions/fees.ts",
    "lib/email/templates.ts",
    "lib/i18n/en.ts"
   ]
@@ -16305,15 +16665,6 @@
   ]
  },
  {
-  "th": "ถัดไป",
-  "kind": "jsx",
-  "files": [
-   "app/onboarding/page.tsx",
-   "components/shell/tour.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
   "th": "ทักษะ โครงงาน รางวัล และผลการประเมิน เพิ่มภายหลังได้ ไม่ต้องกรอกตอนนี้",
   "kind": "jsx",
   "files": [
@@ -16350,15 +16701,6 @@
   "kind": "str",
   "files": [
    "app/onboarding/page.tsx",
-   "lib/i18n/en.ts"
-  ]
- },
- {
-  "th": "ย้อนกลับ",
-  "kind": "jsx",
-  "files": [
-   "app/onboarding/page.tsx",
-   "components/shell/tour.tsx",
    "lib/i18n/en.ts"
   ]
  },
@@ -16578,6 +16920,127 @@
   "files": [
    "components/admin/doc-import.tsx",
    "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "ค่าใช้จ่ายในการสมัคร",
+  "kind": "str",
+  "files": [
+   "components/admin/fees-field.tsx",
+   "components/competitions/competition-fees.tsx",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "จำนวนเงิน (บาท) เช่น 500 หรือ 0 ถ้าฟรี",
+  "kind": "str",
+  "files": [
+   "components/admin/fees-field.tsx",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "จำนวนเงินรายการที่ {} (บาท)",
+  "kind": "tpl",
+  "files": [
+   "components/admin/fees-field.tsx",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "เพิ่มค่าใช้จ่าย",
+  "kind": "str",
+  "files": [
+   "components/admin/fees-field.tsx",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "เพิ่มรายการอีก",
+  "kind": "str",
+  "files": [
+   "components/admin/fees-field.tsx",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "ไม่มีค่าสมัคร",
+  "kind": "str",
+  "files": [
+   "components/admin/fees-field.tsx",
+   "lib/competitions/fees.ts",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "แยกเป็นรายการย่อยได้ เช่น ค่าสมัครต่อคน ค่าสมัครต่อทีม ราคา Early Bird ใส่ 0 ถ้าฟรี เว้นจำนวนเงินว่างถ้าไม่มีราคาตายตัว (ไม่เกิน {} รายการ)",
+  "kind": "tpl",
+  "files": [
+   "components/admin/fees-field.tsx"
+  ]
+ },
+ {
+  "th": "รายละเอียด เช่น ชำระภายใน 15 ม.ค. รวมค่าอาหารแล้ว (ไม่บังคับ)",
+  "kind": "str",
+  "files": [
+   "components/admin/fees-field.tsx",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "รายละเอียดค่าใช้จ่ายที่ {}",
+  "kind": "tpl",
+  "files": [
+   "components/admin/fees-field.tsx",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "ลบรายการนี้",
+  "kind": "jsx",
+  "files": [
+   "components/admin/fees-field.tsx",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "เลื่อนรายการขึ้น",
+  "kind": "str",
+  "files": [
+   "components/admin/fees-field.tsx",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "เลื่อนรายการลง",
+  "kind": "str",
+  "files": [
+   "components/admin/fees-field.tsx",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "สมัครฟรี",
+  "kind": "jsx",
+  "files": [
+   "components/admin/fees-field.tsx",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "หัวข้อ เช่น ค่าสมัครต่อทีม",
+  "kind": "str",
+  "files": [
+   "components/admin/fees-field.tsx",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "หัวข้อค่าใช้จ่ายที่ {}",
+  "kind": "tpl",
+  "files": [
+   "components/admin/fees-field.tsx",
+   "lib/i18n/en-fees.ts"
   ]
  },
  {
@@ -18618,8 +19081,29 @@
   ]
  },
  {
-  "th": "แนวการเขียนภาษาไทย (ใช้กับทุกข้อความภาษาไทยที่คุณเขียน): - เขียนเหมือนครูหรือรุ่นพี่อธิบายให้นักเรียน ม.ปลาย และนักศึกษาฟัง สุภาพแต่เป็นกันเอง ไม่ใช้ภาษาราชการหรือภาษาทางการที่แข็ง - ประโยคสั้นและตรง หนึ่งประโยคหนึ่งใจความ ไม่เรียงอนุประโยคยาวด้วย \"ซึ่ง\" \"โดยที่\" \"ที่ซึ่ง\" ต่อกันหลายชั้น - ห้ามใช้สำนวนแปลจากภาษาอังกฤษ เช่น \"ทำการ…\" \"มีความ…\" (เมื่อมีคำกริยาตรง ๆ ใช้ได้) \"ได้รับการ…\" ที่ไม่จำเป็น \"ในการที่จะ\" \"เป็นสิ่งที่\" \"อย่างไรก็ตาม\" ขึ้นต้นประโยคบ่อย ๆ - ศัพท์เทคนิคที่คนไทยใช้ทับศัพท์หรือเขียนเป็นภาษาอังกฤษอยู่แล้ว ให้ใช้ตามนั้น (เช่น function, loop, dataset, API, prototype) อย่าแปลเป็นคำไทยที่ไม่มีใครใช้ ชื่อโค้ด คำสั่ง และตัวแปรเขียนตามจริง - ใช้คำเรียกให้ตรงกับเว็บไซต์: แบบประเมิน, ระดับ (เริ่มต้น พื้นฐาน ปานกลาง ขั้นสูง), หลักฐาน, พอร์ตโฟลิโอ, การแข่งขัน, ค่ายวิชาการ, เส้นทางการเรียนรู้, ทีม, หัวหน้าทีม - เรียกผู้อ่านว่า \"คุณ\" ไม่ใช้คำลงท้าย ครับ ค่ะ นะ จ้า และไม่ใช้อีโมจิ - เว้นวรรคระหว่างประโยคตามแบบไทย ใช้เลขอารบิก - ก่อนตอบ อ่านทวนทุกประโยคว่าฟังเหมือนคนไทยเขียนเองหรือไม่ ถ้าฟังเหมือนแปลมา ให้เรียบเรียงใหม่โดยความหมายเท่าเดิม",
+  "th": "คลีนข้อมูล",
   "kind": "str",
+  "files": [
+   "lib/ai/thai-style.ts"
+  ]
+ },
+ {
+  "th": "ใช้ \"{}\" ไม่ใช้ \"{}\"",
+  "kind": "tpl",
+  "files": [
+   "lib/ai/thai-style.ts"
+  ]
+ },
+ {
+  "th": "ทำความสะอาดข้อมูล",
+  "kind": "str",
+  "files": [
+   "lib/ai/thai-style.ts"
+  ]
+ },
+ {
+  "th": "แนวการเขียนภาษาไทย (ใช้กับทุกข้อความภาษาไทยที่คุณเขียน): - เขียนเหมือนครูหรือรุ่นพี่อธิบายให้นักเรียน ม.ปลาย และนักศึกษาฟัง สุภาพแต่เป็นกันเอง ไม่ใช้ภาษาราชการหรือภาษาทางการที่แข็ง - ประโยคสั้นและตรง หนึ่งประโยคหนึ่งใจความ ไม่เรียงอนุประโยคยาวด้วย \"ซึ่ง\" \"โดยที่\" \"ที่ซึ่ง\" ต่อกันหลายชั้น - ห้ามใช้สำนวนแปลจากภาษาอังกฤษ เช่น \"ทำการ…\" \"มีความ…\" (เมื่อมีคำกริยาตรง ๆ ใช้ได้) \"ได้รับการ…\" ที่ไม่จำเป็น \"ในการที่จะ\" \"เป็นสิ่งที่\" \"อย่างไรก็ตาม\" ขึ้นต้นประโยคบ่อย ๆ - ศัพท์เทคนิคที่คนไทยใช้ทับศัพท์หรือเขียนเป็นภาษาอังกฤษอยู่แล้ว ให้ใช้ตามนั้น (เช่น function, loop, dataset, API, prototype) อย่าแปลเป็นคำไทยที่ไม่มีใครใช้ ชื่อโค้ด คำสั่ง และตัวแปรเขียนตามจริง - ใช้คำเรียกให้ตรงกับเว็บไซต์: แบบประเมิน, ระดับ (เริ่มต้น พื้นฐาน ปานกลาง ขั้นสูง), หลักฐาน, พอร์ตโฟลิโอ, การแข่งขัน, ค่ายวิชาการ, เส้นทางการเรียนรู้, ทีม, หัวหน้าทีม - คำที่ต้องใช้แทน: {} - เรียกผู้อ่านว่า \"คุณ\" ไม่ใช้คำลงท้าย ครับ ค่ะ นะ จ้า และไม่ใช้อีโมจิ - เว้นวรรคระหว่างประโยคตามแบบไทย ใช้เลขอารบิก - ก่อนตอบ อ่านทวนทุกประโยคว่าฟังเหมือนคนไทยเขียนเองหรือไม่ ถ้าฟังเหมือนแปลมา ให้เรียบเรียงใหม่โดยความหมายเท่าเดิม",
+  "kind": "tpl",
   "files": [
    "lib/ai/thai-style.ts"
   ]
@@ -18679,6 +19163,7 @@
   "kind": "str",
   "files": [
    "lib/competitions/extra-links.ts",
+   "lib/competitions/fees.ts",
    "lib/i18n/en-links.ts"
   ]
  },
@@ -18747,6 +19232,132 @@
   ]
  },
  {
+  "th": "{} บาท",
+  "kind": "tpl",
+  "files": [
+   "lib/competitions/fees.ts"
+  ]
+ },
+ {
+  "th": "ค่าเดินทาง",
+  "kind": "str",
+  "files": [
+   "lib/competitions/fees.ts",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "ค่าที่พัก",
+  "kind": "str",
+  "files": [
+   "lib/competitions/fees.ts",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "ค่ามัดจำ",
+  "kind": "str",
+  "files": [
+   "lib/competitions/fees.ts",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "ค่าสมัคร Early Bird",
+  "kind": "str",
+  "files": [
+   "lib/competitions/fees.ts",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "ค่าสมัครต่อคน",
+  "kind": "str",
+  "files": [
+   "lib/competitions/fees.ts",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "ค่าสมัครต่อทีม",
+  "kind": "str",
+  "files": [
+   "lib/competitions/fees.ts",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "ค่าสมัครปกติ",
+  "kind": "str",
+  "files": [
+   "lib/competitions/fees.ts",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "ค่าอาหาร",
+  "kind": "str",
+  "files": [
+   "lib/competitions/fees.ts",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "จำนวนเงินต้องไม่ติดลบ",
+  "kind": "str",
+  "files": [
+   "lib/competitions/fees.ts",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "จำนวนเงินมากเกินไป",
+  "kind": "str",
+  "files": [
+   "lib/competitions/fees.ts",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "เพิ่มค่าใช้จ่ายได้ไม่เกิน {} รายการ",
+  "kind": "tpl",
+  "files": [
+   "lib/competitions/fees.ts"
+  ]
+ },
+ {
+  "th": "ใส่จำนวนเงินเป็นจำนวนเต็ม (บาท)",
+  "kind": "str",
+  "files": [
+   "lib/competitions/fees.ts",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "ใส่จำนวนเงินเป็นตัวเลข (บาท) หรือเว้นว่าง",
+  "kind": "str",
+  "files": [
+   "lib/competitions/fees.ts",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "ใส่หัวข้อค่าใช้จ่ายทุกรายการ",
+  "kind": "str",
+  "files": [
+   "lib/competitions/fees.ts",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "หัวข้อค่าใช้จ่ายยาวได้ไม่เกิน 80 ตัวอักษร",
+  "kind": "str",
+  "files": [
+   "lib/competitions/fees.ts",
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
   "th": "ค่าใช้จ่าย {} บาท",
   "kind": "tpl",
   "files": [
@@ -18784,6 +19395,20 @@
   "files": [
    "lib/data/camps.ts",
    "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "· บันทึกค่าใช้จ่ายในการสมัครไม่สำเร็จ กรุณาลองบันทึกอีกครั้ง",
+  "kind": "str",
+  "files": [
+   "lib/data/competition-fees.ts"
+  ]
+ },
+ {
+  "th": "(ยังบันทึกค่าใช้จ่ายในการสมัครไม่ได้ ต้องรัน migration ค่าใช้จ่ายในฐานข้อมูลก่อน)",
+  "kind": "str",
+  "files": [
+   "lib/data/competition-fees.ts"
   ]
  },
  {
@@ -21542,6 +22167,62 @@
   "kind": "str",
   "files": [
    "lib/i18n/en-extra.ts"
+  ]
+ },
+ {
+  "th": "{*} บาท",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "ค่าสมัคร",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "บันทึกแล้ว · บันทึกค่าใช้จ่ายในการสมัครไม่สำเร็จ กรุณาลองบันทึกอีกครั้ง",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "บันทึกแล้ว · บันทึกค่าใช้จ่ายในการสมัครไม่สำเร็จ กรุณาลองบันทึกอีกครั้ง{}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "บันทึกแล้ว (ยังบันทึกค่าใช้จ่ายในการสมัครไม่ได้ ต้องรัน migration ค่าใช้จ่ายในฐานข้อมูลก่อน)",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "บันทึกแล้ว (ยังบันทึกค่าใช้จ่ายในการสมัครไม่ได้ ต้องรัน migration ค่าใช้จ่ายในฐานข้อมูลก่อน){}",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "เพิ่มค่าใช้จ่ายได้ไม่เกิน 10 รายการ",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-fees.ts"
+  ]
+ },
+ {
+  "th": "แยกเป็นรายการย่อยได้ เช่น ค่าสมัครต่อคน ค่าสมัครต่อทีม ราคา Early Bird ใส่ 0 ถ้าฟรี เว้นจำนวนเงินว่างถ้าไม่มีราคาตายตัว (ไม่เกิน 10 รายการ)",
+  "kind": "str",
+  "files": [
+   "lib/i18n/en-fees.ts"
   ]
  },
  {
@@ -25354,6 +26035,321 @@
   "kind": "tpl",
   "files": [
    "lib/question-bank/validation.ts"
+  ]
+ },
+ {
+  "th": "- รอบนี้ผู้ดูแลอ่านแล้วเห็นว่าข้อความเหล่านี้ยังอ่านแข็งหรือไม่เป็นธรรมชาติ ให้เสนอฉบับที่อ่านลื่นขึ้นทุกข้อความ (changed = true) เว้นแต่ปรับไม่ได้จริง ๆ โดยยังห้ามเปลี่ยนความหมาย",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/ai.ts"
+  ]
+ },
+ {
+  "th": "ขัดเกลาภาษาไทยของข้อความทุกรายการใน INPUT.texts ตอบหนึ่งรายการต่อข้อความ ใช้ key เดิม - kind บอกว่าข้อความนั้นคืออะไร เช่น รายละเอียดการแข่งขัน ชื่อทักษะ หรือสิ่งที่ทำได้ในแต่ละระดับ - ชื่อ (ชื่อทักษะ ชื่อหัวข้อย่อย) ให้แก้เฉพาะเมื่อแปลกจริง และต้องยังสั้นเท่าเดิม - คงการขึ้นบรรทัดใหม่และหัวข้อย่อยตามเดิม - issues: ระบุคำหรือวลีที่แปลกในข้อความเดิมสั้น ๆ{}",
+  "kind": "tpl",
+  "files": [
+   "lib/thai-rewrite/ai.ts"
+  ]
+ },
+ {
+  "th": "ขัดเกลาภาษาไทยของข้อสอบทุกข้อใน INPUT.questions ตอบหนึ่งรายการต่อข้อ ใช้ index ตามลำดับใน INPUT (เริ่มที่ 0) - แก้ได้เฉพาะ prompt, ข้อความของ choices, explanation และ distractor_rationale - คง id ของตัวเลือกและลำดับไว้ตามเดิม คำตอบที่ถูกต้องคือ correct_choice ต้องยังถูกอยู่หลังแก้ - ห้ามแก้ code (ส่งมาให้อ่านประกอบเท่านั้น) และห้ามเพิ่มคำใบ้ที่ทำให้เดาคำตอบได้ง่ายขึ้น - issues: ระบุคำหรือวลีที่แปลกในข้อความเดิมสั้น ๆ{}",
+  "kind": "tpl",
+  "files": [
+   "lib/thai-rewrite/ai.ts"
+  ]
+ },
+ {
+  "th": "คุณเป็นบรรณาธิการภาษาไทยของแพลตฟอร์ม StudentCompete (นักเรียนมัธยมและนักศึกษาไทย) งานของคุณคือขัดเกลาสำนวนของข้อความที่มีอยู่แล้ว ให้อ่านเป็นภาษาไทยที่คนไทยเขียนเอง ไม่ใช่ภาษาแปล กฎที่ห้ามละเมิด: - ห้ามเปลี่ยนความหมาย ข้อเท็จจริง เงื่อนไข หรือระดับความยาก ห้ามเพิ่มหรือตัดเนื้อหา - ตัวเลข วันที่ เวลา จำนวนเงิน ลิงก์ ชื่อเฉพาะ โค้ด ชื่อตัวแปร ชื่อฟังก์ชัน และคำภาษาอังกฤษ ต้องคงไว้ทุกตัวตามเดิม สะกดเหมือนเดิม - ถ้าข้อความเดิมอ่านเป็นธรรมชาติอยู่แล้ว ให้ตอบ changed = false และส่งข้อความเดิมกลับมา - แก้เฉพาะจุดที่แปลกจริง เช่น สำนวนแปล (\"ทำการ…\", \"มีความ…\" ที่ไม่จำเป็น, \"ซึ่ง\" ซ้อนหลายชั้น) คำเชื่อมฟุ่มเฟือย ลำดับคำแบบอังกฤษ ศัพท์ที่คนไทยไม่ใช้",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/ai.ts"
+  ]
+ },
+ {
+  "th": "ข้อความใหม่ยาวกว่าเดิมมาก อาจมีการเพิ่มเนื้อหา",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/guards.ts"
+  ]
+ },
+ {
+  "th": "ข้อความใหม่ยาวเกินที่บันทึกได้",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/guards.ts"
+  ]
+ },
+ {
+  "th": "ข้อความใหม่ว่างเปล่า",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/guards.ts"
+  ]
+ },
+ {
+  "th": "จำนวนตัวเลือกไม่เท่าเดิม",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/guards.ts"
+  ]
+ },
+ {
+  "th": "โจทย์มีตัวเลข โค้ด หรือคำภาษาอังกฤษเปลี่ยนไป",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/guards.ts"
+  ]
+ },
+ {
+  "th": "เฉลยมีตัวเลข โค้ด หรือคำภาษาอังกฤษเปลี่ยนไป",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/guards.ts"
+  ]
+ },
+ {
+  "th": "ตัวเลข วันที่ ลิงก์ หรือคำภาษาอังกฤษเปลี่ยนไป",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/guards.ts"
+  ]
+ },
+ {
+  "th": "ตัวเลือก {} มีตัวเลข โค้ด หรือคำภาษาอังกฤษเปลี่ยนไป",
+  "kind": "tpl",
+  "files": [
+   "lib/thai-rewrite/guards.ts"
+  ]
+ },
+ {
+  "th": "ลำดับหรือรหัสตัวเลือกเปลี่ยน",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/guards.ts"
+  ]
+ },
+ {
+  "th": "เหตุผลของตัวเลือก {} มีตัวเลขหรือคำภาษาอังกฤษเปลี่ยนไป",
+  "kind": "tpl",
+  "files": [
+   "lib/thai-rewrite/guards.ts"
+  ]
+ },
+ {
+  "th": "เหตุผลของตัวเลือกผิดไม่ครบเหมือนเดิม",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/guards.ts"
+  ]
+ },
+ {
+  "th": "{} รายการไม่ผ่านการตรวจ จึงคงข้อความเดิม",
+  "kind": "tpl",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "AI เสนอแก้ {} รายการ",
+  "kind": "tpl",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "เกณฑ์ระดับของทักษะนี้มีเวอร์ชันใหม่กว่าแล้ว จึงย้อนกลับจากที่นี่ไม่ได้",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "เกณฑ์ระดับของทักษะนี้มีเวอร์ชันใหม่แล้ว จึงไม่ได้เปลี่ยน",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "ข้อความถูกแก้ไปแล้วหลังจาก AI อ่าน จึงไม่ได้เปลี่ยน",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "ข้อความถูกแก้ไปแล้วหลังจากนั้น จึงย้อนกลับอัตโนมัติไม่ได้",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "ข้อความนี้ถูกแก้ไปแล้วหลังจาก AI อ่าน จึงคงฉบับปัจจุบันไว้",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "ข้อนี้มีเวอร์ชันใหม่กว่าแล้ว จึงย้อนกลับจากที่นี่ไม่ได้",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "คำอธิบายแบบประเมิน",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "ชื่อทักษะ (สั้น เป็นชื่อเฉพาะ)",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "ชื่อแบบประเมิน (สั้น)",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "ชื่อหัวข้อย่อยของทักษะ (สั้น)",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "ชื่อใหม่ยาวกว่าเดิมมาก",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "ตรวจข้อสอบ {} ข้อ และข้อความอื่น {} รายการ",
+  "kind": "tpl",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "ตัวตรวจข้อสอบไม่ผ่านเวอร์ชันที่แก้ จึงคงข้อเดิมไว้",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "แทนคำ “{}” ด้วย “{}”",
+  "kind": "tpl",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "ปรับสำนวนภาษาไทยด้วย AI",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "เปลี่ยนเกณฑ์ระดับไม่สำเร็จ",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "ไม่ใช้ฉบับปรับสำนวนจาก AI",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "ไม่พบเกณฑ์ระดับเวอร์ชันใหม่",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "ไม่พบเวอร์ชันใหม่",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "ไม่รู้จักประเภทข้อมูลนี้",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "ย้อนกลับได้เฉพาะรายการที่ใช้แล้ว",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "รายการนี้ไม่ได้รออนุมัติแล้ว",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "รายละเอียดค่าย",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "สร้างเกณฑ์ระดับเวอร์ชันใหม่ไม่สำเร็จ",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "สิ่งที่ทำได้ในระดับนี้",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "หยุดก่อนเพราะ: {}",
+  "kind": "tpl",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "หลักฐานที่ใช้ยืนยันระดับนี้",
+  "kind": "str",
+  "files": [
+   "lib/thai-rewrite/service.ts"
+  ]
+ },
+ {
+  "th": "เหลืออีก {} รายการ กดอีกครั้งเพื่อทำต่อ",
+  "kind": "tpl",
+  "files": [
+   "lib/thai-rewrite/service.ts"
   ]
  },
  {
