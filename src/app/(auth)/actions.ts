@@ -9,6 +9,9 @@ import { SITE_URL } from "@/lib/env";
 import { isFullNameTaken } from "@/lib/accounts";
 import { clientIp, RATE_LIMITED, withinLimits, type LimitName } from "@/lib/security/rate-limit";
 import { CAPTCHA_FAILED, verifyCaptcha } from "@/lib/security/captcha";
+import { findReferrer } from "@/lib/referral-server";
+import { isWellFormedReferralCode, normalizeReferralCode, REFERRAL_INVALID, REFERRAL_SELF } from "@/lib/referral";
+import { getSessionUser } from "@/lib/auth";
 
 /** Rate limits first (cheap, stops floods), then the CAPTCHA. Returns an error message or null. */
 async function guard(fd: FormData, checks: (ip: string) => [LimitName, string][]): Promise<string | null> {
@@ -38,13 +41,22 @@ export async function signUp(_: ActionState, fd: FormData): Promise<ActionState>
   if (!parsed.success) return { fieldErrors: fieldErrorsFrom(parsed.error) };
   const blocked = await guard(fd, (ip) => [["signup_ip", ip]]);
   if (blocked) return { error: blocked };
+  // Optional referral code (the friend's public_handle). Checked here for a clear
+  // message; the database trigger checks it again when it records the referral.
+  const referralCode = normalizeReferralCode(str(fd, "referral_code"));
+  if (referralCode) {
+    const referrer = isWellFormedReferralCode(referralCode) ? await findReferrer(referralCode) : null;
+    if (referrer === null) return { fieldErrors: { referral_code: REFERRAL_INVALID } };
+    const me = await getSessionUser();
+    if (referrer && me?.id === referrer) return { fieldErrors: { referral_code: REFERRAL_SELF } };
+  }
   // One account per person: refuse a name that is already registered.
   if (await isFullNameTaken(parsed.data.full_name)) return { fieldErrors: { full_name: NAME_TAKEN } };
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
-    options: { data: { full_name: parsed.data.full_name, full_name_en: parsed.data.full_name_en }, emailRedirectTo: `${SITE_URL}/auth/callback?next=/onboarding` },
+    options: { data: { full_name: parsed.data.full_name, full_name_en: parsed.data.full_name_en, ...(referralCode ? { referral_code: referralCode } : {}) }, emailRedirectTo: `${SITE_URL}/auth/callback?next=/onboarding` },
   });
   if (error) {
     const m = authMessage(error.message);
@@ -123,4 +135,21 @@ export async function adminSignIn(_: ActionState, fd: FormData): Promise<ActionS
   revalidatePath("/", "layout");
   const next = safeNext(str(fd, "next"));
   redirect(next.startsWith("/admin") ? next : "/admin");
+}
+
+/**
+ * Live check for the optional referral code on the sign-up form. Answers only
+ * valid / not found / own code, never whose code it is.
+ */
+export async function checkReferralCode(raw: string): Promise<{ status: "empty" | "valid" | "invalid" | "self" | "unknown"; code?: string }> {
+  const code = normalizeReferralCode(typeof raw === "string" ? raw.slice(0, 300) : "");
+  if (!code) return { status: "empty" };
+  if (!isWellFormedReferralCode(code)) return { status: "invalid", code };
+  if (!(await withinLimits([["ref_check_ip", await clientIp()]]))) return { status: "unknown", code };
+  const referrer = await findReferrer(code);
+  if (referrer === undefined) return { status: "unknown", code };
+  if (referrer === null) return { status: "invalid", code };
+  const me = await getSessionUser();
+  if (me?.id === referrer) return { status: "self", code };
+  return { status: "valid", code };
 }

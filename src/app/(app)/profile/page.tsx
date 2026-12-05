@@ -10,6 +10,8 @@ import { Page, PageHeader, TwoCol } from "@/components/ui/page";
 import { InstitutionPicker } from "@/components/onboarding/institution-picker";
 import { YearSelect } from "@/components/onboarding/year-select";
 import { removeAvatar, updateProfile, uploadAvatar } from "./actions";
+import { hasReferralBadge } from "@/lib/referral-server";
+import { ReferralBadge } from "@/components/referral/referral-badge";
 
 export const metadata: Metadata = { title: "โปรไฟล์" };
 
@@ -17,7 +19,10 @@ export default async function ProfilePage() {
   const { user, profile: p } = await requireOnboardedUser();
   const supabase = await createClient();
   const lists = await getOptionLists();
-  const avatar = p.avatar_path ? (await supabase.storage.from("avatars").createSignedUrl(p.avatar_path, 600)).data?.signedUrl : null;
+  const [avatar, referralBadge] = await Promise.all([
+    p.avatar_path ? supabase.storage.from("avatars").createSignedUrl(p.avatar_path, 600).then((r) => r.data?.signedUrl ?? null) : Promise.resolve(null),
+    hasReferralBadge(user.id),
+  ]);
   return (
     <Page>
       <PageHeader title="โปรไฟล์" description="ข้อมูลนี้ใช้ปรับคำแนะนำ การจับคู่การแข่งขัน และการจับคู่ทีมให้เหมาะกับคุณ" />
@@ -75,6 +80,14 @@ export default async function ProfilePage() {
               {p.avatar_path && <form action={removeAvatar}><ConfirmSubmit variant="ghost" icon={Trash2} title="ลบรูปโปรไฟล์?" confirmLabel="ลบรูป">ลบรูป</ConfirmSubmit></form>}
             </div>
           </Card>
+          {referralBadge && (
+            <Card title="เหรียญรางวัล">
+              <div className="stack-sm">
+                <ReferralBadge />
+                <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>ชวนเพื่อนมาใช้ StudentCompete สำเร็จครบ 3 คน แสดงในพอร์ตโฟลิโอสาธารณะของคุณด้วยถ้าเปิดไว้</p>
+              </div>
+            </Card>
+          )}
           <Card title="บัญชี" variant="muted">
             <p className="sc-body-sm" style={{ margin: 0 }}>อีเมล: <span data-testid="profile-email">{user.email}</span></p>
             <p className="sc-body-sm sc-secondary">เปลี่ยนรหัสผ่านและการตั้งค่าความเป็นส่วนตัวได้ที่หน้าตั้งค่า</p>

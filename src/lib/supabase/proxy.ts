@@ -2,12 +2,12 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import type { Database } from "@/lib/database.types";
 
-const PUBLIC_PREFIXES = ["/", "/login", "/signup", "/forgot-password", "/reset-password", "/auth", "/p/", "/legal", "/admin/login", "/explore", "/about", "/api/cron", "/api/track", "/api/institutions", "/api/email", "/email"];
+const PUBLIC_PREFIXES = ["/", "/login", "/signup", "/register", "/forgot-password", "/reset-password", "/auth", "/p/", "/legal", "/admin/login", "/explore", "/about", "/api/cron", "/api/track", "/api/institutions", "/api/email", "/email"];
 
 /** Signed-in areas. Anonymous visitors are sent to log in only here; any other unknown path gets the 404 page instead of a login wall. */
 const APP_PREFIXES = [
   "/dashboard", "/assessments", "/camps", "/competitions", "/growth", "/learn", "/learning-path", "/notifications",
-  "/portfolio", "/profile", "/search", "/settings", "/skills", "/teams", "/admin", "/onboarding", "/api",
+  "/portfolio", "/profile", "/referrals", "/search", "/settings", "/skills", "/teams", "/admin", "/onboarding", "/api",
 ];
 
 function isAppPath(pathname: string) {

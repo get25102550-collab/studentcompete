@@ -3,7 +3,7 @@ import Link from "next/link";
 import { LanguageSwitch } from "@/components/i18n/language-switch";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Bell, Briefcase, ChevronDown, ChevronRight, GraduationCap, LogOut, Menu, School, Settings, UserRound } from "lucide-react";
+import { Bell, Briefcase, ChevronDown, ChevronRight, GraduationCap, LogOut, Menu, School, Settings, UserPlus, UserRound } from "lucide-react";
 import { Avatar, Ico } from "@/components/ui/core";
 import { relative } from "@/lib/format";
 import { Sidebar } from "./sidebar";
@@ -84,6 +84,7 @@ function UserMenu({ name, email, edu, avatar, signOut }: { name: string; email: 
           <div className="sc-menu__sep" />
           <Link href="/profile" role="menuitem" className="sc-menu__item" onClick={() => setOpen(false)}><Ico icon={UserRound} />โปรไฟล์นักเรียน</Link>
           <Link href="/portfolio" role="menuitem" className="sc-menu__item" onClick={() => setOpen(false)}><Ico icon={Briefcase} />พอร์ตโฟลิโอ</Link>
+          <Link href="/referrals" role="menuitem" className="sc-menu__item" onClick={() => setOpen(false)}><Ico icon={UserPlus} />ชวนเพื่อน</Link>
           <Link href="/settings" role="menuitem" className="sc-menu__item" onClick={() => setOpen(false)}><Ico icon={Settings} />ตั้งค่า</Link>
           <div className="sc-menu__sep" />
           <div style={{ padding: "6px 10px" }} className="stack-sm">

@@ -42,6 +42,7 @@ export function activeHref(pathname: string, hrefs: string[]) {
 /** Pages that are not in the menu but still need a title on the mobile top bar. */
 const EXTRA_TITLES: { href: string; label: string }[] = [
   { href: "/settings", label: "ตั้งค่า" },
+  { href: "/referrals", label: "ชวนเพื่อน" },
   { href: "/notifications", label: "การแจ้งเตือน" },
   { href: "/admin", label: "ผู้ดูแลระบบ" },
   { href: "/search", label: "ค้นหา" },

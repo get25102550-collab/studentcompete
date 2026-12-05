@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CalendarClock, ClipboardCheck, Bookmark, Paperclip, Sparkles, Users, ArrowRight, GraduationCap, School } from "@/components/ui/icons";
+import { CalendarClock, ClipboardCheck, Bookmark, Paperclip, Sparkles, Users, ArrowRight, GraduationCap, School, UserPlus } from "@/components/ui/icons";
 import { requireOnboardedUser } from "@/lib/auth";
 import { displayName } from "@/lib/action";
 import { getLocale } from "@/lib/i18n/server";
@@ -124,6 +124,15 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         </div>
 
         <div className="stack">
+          <section className="sc-card ref-invite" data-reveal aria-labelledby="ref-invite-title">
+            <div className="row" style={{ gap: 10, alignItems: "center" }}>
+              <span className="ref-invite__icon"><Ico icon={UserPlus} size={18} /></span>
+              <h3 className="sc-card__title" id="ref-invite-title">ชวนเพื่อนมาใช้ด้วยกัน</h3>
+            </div>
+            <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>ชวนเพื่อนมาเป็นส่วนหนึ่งของ StudentCompete ไปด้วยกัน เพียงแชร์ลิงก์หรือรหัสแนะนำของคุณ เมื่อเพื่อนสมัครสมาชิกและยืนยันอีเมลสำเร็จ คุณจะได้รับ 50 Referral Points ต่อคน</p>
+            <LinkButton href="/referrals" icon={UserPlus} block>เชิญเพื่อนมาสิ!</LinkButton>
+            <p className="sc-body-sm sc-muted" style={{ margin: 0 }}>เพียงให้เพื่อนเปิดลิงก์ของคุณ หรือกรอกรหัสแนะนำในหน้าสมัครสมาชิก ระบบจะบันทึกการแนะนำให้อัตโนมัติ</p>
+          </section>
           <Card title="ภาพรวมทักษะ" action={<LinkButton href="/skills" variant="ghost" size="sm">รายงาน</LinkButton>}>
             {results.size === 0 ? (
               <p className="sc-body-sm sc-muted" style={{ margin: 0 }}>ยังไม่มีผลประเมิน ทุกทักษะแสดงเป็น &quot;ยังไม่ได้ประเมิน&quot; จนกว่าคุณจะทำแบบประเมิน</p>

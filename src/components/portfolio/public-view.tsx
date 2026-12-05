@@ -1,3 +1,4 @@
+import { ReferralBadge } from "@/components/referral/referral-badge";
 import Link from "next/link";
 import { LanguageSwitch } from "@/components/i18n/language-switch";
 import { Award, Download, ExternalLink, FileBadge, FolderOpen, Medal, Trophy } from "@/components/ui/icons";
@@ -24,10 +25,11 @@ export type PublicPortfolioData = {
   avatarUrl?: string | null;
   skillNames: Record<number, string>;
   urls: Record<string, string>;
+  badges?: string[];
 };
 
 /** The public portfolio page body (shared by /p/[handle]). Data must already be filtered to public items. */
-export function PublicPortfolioView({ p, projects, entries, achievements, certs, evidence, levels, estimates = [], canDo = {}, avatarUrl, skillNames, urls: urlRec }: PublicPortfolioData) {
+export function PublicPortfolioView({ badges = [], p, projects, entries, achievements, certs, evidence, levels, estimates = [], canDo = {}, avatarUrl, skillNames, urls: urlRec }: PublicPortfolioData) {
   const urls = new Map(Object.entries(urlRec));
   const name = new Map(Object.entries(skillNames).map(([k, v]) => [Number(k), v]));
   const assessed = levels.filter((l) => l.skill_id != null);
@@ -48,6 +50,7 @@ export function PublicPortfolioView({ p, projects, entries, achievements, certs,
           <div className="stack-sm" style={{ gap: 4, minWidth: 0, flex: "1 1 220px" }}>
             <h1 className="sc-h2" style={{ margin: 0 }}>{p.full_name}</h1>
             {p.full_name_en && <p className="sc-body sc-secondary" style={{ margin: 0 }} data-no-translate>{p.full_name_en}</p>}
+            {badges.includes("referral") && <ReferralBadge size="sm" />}
             <p className="sc-secondary" style={{ margin: 0 }}>{[p.education_level && EDU_LABEL[p.education_level], yearLabel(p.education_level, p.academic_year), p.faculty, p.institution].filter(Boolean).join(" · ")}</p>
             {p.bio && <p data-no-translate className="sc-body" style={{ margin: "8px 0 0", whiteSpace: "pre-wrap" }}>{p.bio}</p>}
           </div>

@@ -66,6 +66,10 @@ import {
   Trophy as TrophyIcon,
   Upload as UploadIcon,
   UserMinus as UserMinusIcon,
+  UserPlus as UserPlusIcon,
+  Copy as CopyIcon,
+  Gift as GiftIcon,
+  Hourglass as HourglassIcon,
   UserRound as UserRoundIcon,
   UserSearch as UserSearchIcon,
   Users as UsersIcon,
@@ -133,6 +137,10 @@ export const TrendingUp = TrendingUpIcon;
 export const Trophy = TrophyIcon;
 export const Upload = UploadIcon;
 export const UserMinus = UserMinusIcon;
+export const UserPlus = UserPlusIcon;
+export const Copy = CopyIcon;
+export const Gift = GiftIcon;
+export const Hourglass = HourglassIcon;
 export const UserRound = UserRoundIcon;
 export const UserSearch = UserSearchIcon;
 export const Users = UsersIcon;
