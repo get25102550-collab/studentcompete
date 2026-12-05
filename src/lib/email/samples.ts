@@ -2,7 +2,7 @@
  * Example content for previewing the emails (admin page and screenshots).
  * Clearly fictional; never sent to students.
  */
-import { announcementEmail, digestEmail, invitationEmail, reminderEmail, savedTeamEmail, teamReminderEmail, type EmailKind, type Rendered } from "./templates";
+import { announcementEmail, digestEmail, invitationEmail, referralInviteEmail, reminderEmail, savedTeamEmail, teamReminderEmail, type EmailKind, type Rendered } from "./templates";
 
 export function sampleEmails(siteUrl: string, name = "มายด์"): Record<EmailKind, Rendered> {
   const c = { name, siteUrl, prefsUrl: `${siteUrl}/email/preferences?t=example`, unsubscribeUrl: `${siteUrl}/email/preferences?t=example&off=x` };
@@ -54,6 +54,9 @@ export function sampleEmails(siteUrl: string, name = "มายด์"): Record<
         { title: "นักออกแบบสไลด์", skill: "การออกแบบ UX/UI ระดับปานกลางขึ้นไป", description: null, fits: false, yours: "ยังไม่ได้ประเมิน" },
       ],
       members: 2, capacity: 4,
+    }),
+    referral_invite: referralInviteEmail({
+      ...c, code: "maind-s", link: `${siteUrl}/signup?ref=maind-s`, successful: 1, points: 50, badgeAt: 3,
     }),
   };
 }

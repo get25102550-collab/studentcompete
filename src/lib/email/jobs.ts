@@ -5,7 +5,9 @@ import { displayName } from "@/lib/action";
 import { SITE_URL } from "@/lib/env";
 import { todayISO } from "@/lib/format";
 import { isoWeek, matchCamps, matchCompetitions, matchTeams, suggestSkills, type DigestCamp, type DigestCompetition, type DigestProfile, type DigestTeam } from "./matching";
-import { announcementEmail, digestEmail, invitationEmail, reminderEmail, savedTeamEmail, teamReminderEmail, type EmailKind, type Rendered } from "./templates";
+import { announcementEmail, digestEmail, invitationEmail, referralInviteEmail, reminderEmail, savedTeamEmail, teamReminderEmail, type EmailKind, type Rendered } from "./templates";
+import { planReferralInvites, REFERRAL_INVITE_EVERY_DAYS } from "./referral-invite";
+import { REFERRAL_BADGE_AT, REFERRAL_POINTS, referralUrl } from "@/lib/referral";
 import { planReminders, qualificationsFor, REMIND_EVERY_DAYS, type SavedCompetition } from "./saved";
 import { toLevelState, type LevelState } from "@/lib/domain/levels";
 import { sendEmail, sendMany, type Outgoing, type SendResult } from "./send";
@@ -14,10 +16,10 @@ type Db = SupabaseClient<Database>;
 type Prefs = Database["public"]["Tables"]["email_preferences"]["Row"];
 
 /** Which preference switch controls each email type. */
-export type PrefKey = "admin_news" | "daily_digest" | "team_updates" | "assessment_reminder" | "saved_competitions";
+export type PrefKey = "admin_news" | "daily_digest" | "team_updates" | "assessment_reminder" | "saved_competitions" | "referral_invites";
 export const PREF_FOR: Record<EmailKind, PrefKey> = {
   announcement: "admin_news", daily_digest: "daily_digest", team_invitation: "team_updates", assessment_reminder: "assessment_reminder",
-  team_reminder: "saved_competitions", saved_team: "saved_competitions",
+  team_reminder: "saved_competitions", saved_team: "saved_competitions", referral_invite: "referral_invites",
 };
 
 export const prefsUrl = (token: string) => `${SITE_URL}/email/preferences?t=${token}`;
@@ -336,4 +338,49 @@ export async function runSavedTeamCatchUp(db: Db, now = new Date()) {
     sent += "sent" in r ? r.sent ?? 0 : 0; failed += "failed" in r ? r.failed ?? 0 : 0;
   }
   return { teams: teams?.length ?? 0, sent, failed };
+}
+
+// ---------------------------------------------------------------------------
+// 7. "ชวนเพื่อน" (evening cron; per student at most once every 45 days)
+// ---------------------------------------------------------------------------
+export async function runReferralInvites(db: Db, now = new Date()) {
+  const today = todayISO();
+  const recipients = await loadRecipients(db);
+  // Migration 37 not run yet: the switch and the log kind are missing, so send nothing.
+  if (recipients.length && !("referral_invites" in recipients[0].prefs)) return { skipped: "migration 20261206000037 not applied", sent: 0, failed: 0 };
+  const optedIn = recipients.filter((r) => (r.prefs as Prefs & { referral_invites?: boolean }).referral_invites !== false);
+  if (!optedIn.length) return { sent: 0, failed: 0, skipped: 0 };
+
+  const loose = db as unknown as SupabaseClient;
+  const [{ data: profiles, error: pe }, { data: refs, error: re }, { data: logRows, error: le }] = await Promise.all([
+    db.from("profiles").select("id,public_handle,onboarding_completed_at").not("onboarding_completed_at", "is", null),
+    loose.from("referrals").select("referrer_id").eq("status", "successful"),
+    db.from("email_log").select("user_id,created_at").eq("kind", "referral_invite").eq("status", "sent")
+      .gte("created_at", new Date(now.getTime() - (REFERRAL_INVITE_EVERY_DAYS + 1) * 86_400_000).toISOString()).order("created_at", { ascending: false }),
+  ]);
+  if (pe) throw new Error(`profiles: ${pe.message}`);
+  if (re) throw new Error(`referrals: ${re.message}`);
+  if (le) throw new Error(`email_log: ${le.message}`);
+  const prof = new Map((profiles ?? []).map((p) => [p.id, p]));
+  const successful = new Map<string, number>();
+  for (const r of (refs ?? []) as { referrer_id: string }[]) successful.set(r.referrer_id, (successful.get(r.referrer_id) ?? 0) + 1);
+  const lastSent = new Map<string, string>();
+  for (const l of logRows ?? []) if (l.user_id && !lastSent.has(l.user_id)) lastSent.set(l.user_id, l.created_at);
+
+  const byId = new Map(optedIn.map((r) => [r.id, r]));
+  const plan = planReferralInvites(optedIn.map((r) => ({
+    id: r.id, handle: prof.get(r.id)?.public_handle ?? null, onboardedAt: prof.get(r.id)?.onboarding_completed_at ?? null,
+    successful: successful.get(r.id) ?? 0, lastSentAt: lastSent.get(r.id) ?? null,
+  })), { now, badgeAt: REFERRAL_BADGE_AT });
+  if (!plan.length) return { sent: 0, failed: 0, skipped: 0 };
+
+  const to = plan.map((p) => byId.get(p.id)!);
+  const msgs = plan.map((p, i) => outgoing(to[i], "referral_invite", referralInviteEmail({
+    ...common(to[i], "referral_invite"), code: p.handle!, link: referralUrl(SITE_URL, p.handle!),
+    successful: p.successful, points: p.successful * REFERRAL_POINTS, badgeAt: REFERRAL_BADGE_AT,
+  })));
+  const results = await sendMany(msgs);
+  await log(db, to.map((r, i) => ({ user_id: r.id, kind: "referral_invite", ref: today, r: results[i] })));
+  const sent = results.filter((r) => r.ok).length, failed = results.filter((r) => !r.ok && !("skipped" in r && r.skipped)).length;
+  return { candidates: plan.length, sent, failed, skipped: results.length - sent - failed };
 }
