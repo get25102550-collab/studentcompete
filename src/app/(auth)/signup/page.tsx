@@ -4,10 +4,14 @@ import { Lock, Mail, UserRound } from "@/components/ui/icons";
 import { ActionForm, Field, FormMessage, SubmitButton, TextInput } from "@/components/ui/forms";
 import { signUp } from "../actions";
 import { Captcha } from "@/components/security/captcha";
+import { ReferralCodeField } from "@/components/referral/referral-code-field";
+import { normalizeReferralCode } from "@/lib/referral";
 
 export const metadata: Metadata = { title: "สมัครใช้งาน" };
 
-export default function SignUpPage() {
+export default async function SignUpPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const sp = await searchParams;
+  const ref = normalizeReferralCode(Array.isArray(sp.ref) ? sp.ref[0] : sp.ref)?.slice(0, 40) ?? null;
   return (
     <>
       <div className="stack-sm">
@@ -27,6 +31,7 @@ export default function SignUpPage() {
         <Field label="รหัสผ่าน" htmlFor="password" name="password" required hint="อย่างน้อย 8 ตัวอักษร มีทั้งตัวอักษรและตัวเลข">
           <TextInput id="password" name="password" type="password" autoComplete="new-password" icon={Lock} minLength={8} required />
         </Field>
+        <ReferralCodeField initial={ref} />
         <Field name="accept">
           <label className="sc-choice">
             <input type="checkbox" name="accept" required />

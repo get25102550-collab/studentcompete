@@ -18,6 +18,8 @@ export const LIMITS = {
   admin_login_ip: { window: 900, max: 10 },
   // Explore-page visit counter (/api/track/explore); browsers send at most one a day.
   track_ip: { window: 3600, max: 30 },
+  // Live referral-code check on the sign-up form (as the visitor types).
+  ref_check_ip: { window: 600, max: 60 },
 } as const;
 export type LimitName = keyof typeof LIMITS;
 

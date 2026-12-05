@@ -47,12 +47,17 @@ export default async function PublicPortfolio({ params }: Params) {
     supabase.from("rubric_versions").select("skill_id,descriptors").eq("is_current", true),
     signPublicAvatar(p.avatar_path),
   ]);
-  const [fileUrls, reworded] = await Promise.all([signPublic([...(projects ?? []).map((x) => x.image_path), ...(certs ?? []).map((x) => x.file_path)]), rewritePairsForLocale()]);
+  const [fileUrls, reworded, badges] = await Promise.all([
+    signPublic([...(projects ?? []).map((x) => x.image_path), ...(certs ?? []).map((x) => x.file_path)]),
+    rewritePairsForLocale(),
+    // Earned badges (migration 36); empty when the migration is not applied yet.
+    (supabase.rpc as unknown as (fn: string, args: object) => PromiseLike<{ data: string[] | null }>)("portfolio_badges", { p_user: uid }).then((r) => r.data ?? [], () => [] as string[]),
+  ]);
   return (
     <>
     <ExtraTranslations pairs={reworded} />
     <PublicPortfolioView p={p} projects={projects ?? []} entries={entries ?? []} achievements={achievements ?? []} certs={certs ?? []}
-      evidence={evidence ?? []} levels={levels ?? []} estimates={estimates ?? []} avatarUrl={avatarUrl}
+      evidence={evidence ?? []} badges={badges} levels={levels ?? []} estimates={estimates ?? []} avatarUrl={avatarUrl}
       canDo={Object.fromEntries((rubrics ?? []).map((r) => [r.skill_id, r.descriptors as Record<string, { can_do?: string }>]))} skillNames={Object.fromEntries((skills ?? []).map((s) => [s.id, s.name_th]))} urls={Object.fromEntries(fileUrls)} />
     </>
   );
