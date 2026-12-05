@@ -27,7 +27,12 @@ export const NAME_IN_USE = "ชื่อ-นามสกุลนี้มีบ
 
 /** The unique index that allows one account per full name. */
 export function isNameConflict(err: { message?: string; code?: string } | null | undefined) {
-  return err?.code === "23505" && /profiles_full_name_unique/.test(err.message ?? "");
+  return err?.code === "23505" && /profiles_full_name_(key_)?unique/.test(err.message ?? "");
+}
+
+/** The database refused a name that is not a real first + last name (migration 35). */
+export function isRealNameRejected(err: { message?: string; code?: string } | null | undefined) {
+  return err?.code === "23514" && /profiles_full_name_real/.test(err.message ?? "");
 }
 
 export const USERNAME_IN_USE = "ชื่อผู้ใช้นี้มีคนใช้แล้ว ลองชื่ออื่น";

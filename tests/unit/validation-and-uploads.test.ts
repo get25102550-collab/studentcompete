@@ -10,8 +10,8 @@ describe("validation", () => {
     expect(signUpSchema.safeParse({ full_name: "A", email: "a@b.co", password: "goodpass1", accept: undefined }).success).toBe(false);
   });
   it("high school year must be 1–6", () => {
-    expect(onboardingStep1.safeParse({ full_name: "A", full_name_en: "Ann B", education_level: "high_school", institution: "School", faculty: "", academic_year: "7" }).success).toBe(false);
-    expect(onboardingStep1.safeParse({ full_name: "A", full_name_en: "Ann B", education_level: "high_school", institution: "School", faculty: "", academic_year: "5" }).success).toBe(true);
+    expect(onboardingStep1.safeParse({ full_name: "สมชาย ใจดี", full_name_en: "Somchai Jaidee", education_level: "high_school", institution: "School", faculty: "", academic_year: "7" }).success).toBe(false);
+    expect(onboardingStep1.safeParse({ full_name: "สมชาย ใจดี", full_name_en: "Somchai Jaidee", education_level: "high_school", institution: "School", faculty: "", academic_year: "5" }).success).toBe(true);
   });
   it("privacy settings never take a link name from the form (it is generated)", () => {
     const r = privacySchema.safeParse({ is_discoverable: false, portfolio_public: true, show_skills_public: false, public_handle: "someone-else" });

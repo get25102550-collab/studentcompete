@@ -24,7 +24,7 @@ export default async function ProfilePage() {
       <TwoCol side={340}>
         <Card>
           <ActionForm action={updateProfile} className="stack">
-            <Field label="ชื่อ-นามสกุล (ภาษาไทย)" name="full_name" required><TextInput name="full_name" defaultValue={p.full_name ?? ""} maxLength={120} /></Field>
+            <Field label="ชื่อ-นามสกุล (ภาษาไทย)" name="full_name" required hint="ชื่อจริงและนามสกุลจริง ไม่ต้องใส่คำนำหน้า ชื่อเล่นตั้งได้ที่ “ชื่อผู้ใช้” ด้านล่าง"><TextInput name="full_name" defaultValue={p.full_name ?? ""} maxLength={120} /></Field>
             <Field label="ชื่อ-นามสกุล (ภาษาอังกฤษ)" name="full_name_en" required hint={p.public_handle ? `ลิงก์พอร์ตโฟลิโอของคุณคือ /p/${p.public_handle} และจะไม่เปลี่ยนตามชื่อ` : "ใช้สร้างลิงก์พอร์ตโฟลิโอของคุณ เช่น Somchai Jaidee จะได้ลิงก์ somchai-j"}>
               <TextInput name="full_name_en" defaultValue={p.full_name_en ?? ""} lang="en" maxLength={120} placeholder="Somchai Jaidee" />
             </Field>

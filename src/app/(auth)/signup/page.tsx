@@ -15,7 +15,7 @@ export default function SignUpPage() {
         <p className="sc-secondary" style={{ margin: 0 }}>ใช้งานฟรี และเราไม่ขายข้อมูลของคุณ · มีบัญชีแล้ว? <Link href="/login">เข้าสู่ระบบ</Link></p>
       </div>
       <ActionForm action={signUp} className="stack" refreshOnSuccess={false}>
-        <Field label="ชื่อ-นามสกุล (ภาษาไทย)" htmlFor="full_name" name="full_name" required hint="ใช้แสดงในโปรไฟล์และในทีม ให้เพื่อนร่วมทีมรู้ว่าคุณคือใคร">
+        <Field label="ชื่อ-นามสกุล (ภาษาไทย)" htmlFor="full_name" name="full_name" required hint="ชื่อจริงและนามสกุลจริง ไม่ต้องใส่คำนำหน้า ชื่อเล่นตั้งได้ภายหลังที่ “ชื่อผู้ใช้” ในหน้าโปรไฟล์">
           <TextInput id="full_name" name="full_name" autoComplete="name" icon={UserRound} maxLength={120} placeholder="สมชาย ใจดี" required />
         </Field>
         <Field label="ชื่อ-นามสกุล (ภาษาอังกฤษ)" htmlFor="full_name_en" name="full_name_en" required hint="ใช้สร้างลิงก์พอร์ตโฟลิโอของคุณ เช่น Somchai Jaidee จะได้ลิงก์ somchai-j">
