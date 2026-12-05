@@ -6,6 +6,9 @@
  */
 export const EXTRA_EXACT: Record<string, string> = {
   // Referrals (ชวนเพื่อน)
+  "ชวนเพื่อนมาใช้ StudentCompete": "Invite friends to StudentCompete",
+  "นาน ๆ ครั้ง ไม่เกิน 1 ฉบับทุก 45 วัน พร้อมลิงก์และรหัสแนะนำของคุณ หยุดส่งเมื่อชวนเพื่อนสำเร็จครบ 3 คน": "Only now and then, at most once every 45 days, with your referral link and code. Stops once 3 friends have joined",
+  "ทุกวัน 18:00 น. วันละไม่เกิน 20 คน (คนละไม่เกิน 1 ฉบับทุก 45 วัน ไม่ส่งในสัปดาห์แรก และหยุดเมื่อชวนสำเร็จครบ 3 คน)": "Daily at 18:00, up to 20 people a day (each at most once every 45 days, not in their first week, stops after 3 successful referrals)",
   "ชวนเพื่อน": "Invite friends",
   "รหัสแนะนำจากเพื่อน": "Referral code",
   "กรอกรหัสแนะนำของเพื่อน": "Enter your friend's referral code",

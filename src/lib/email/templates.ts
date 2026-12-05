@@ -15,7 +15,7 @@ const C = {
 };
 const FONT = "'IBM Plex Sans Thai','Noto Sans Thai','Segoe UI',Tahoma,Arial,sans-serif";
 
-export type EmailKind = "announcement" | "daily_digest" | "team_invitation" | "assessment_reminder" | "team_reminder" | "saved_team";
+export type EmailKind = "announcement" | "daily_digest" | "team_invitation" | "assessment_reminder" | "team_reminder" | "saved_team" | "referral_invite";
 
 /** What each preference switch is called, for the footer and the preferences page. */
 export const KIND_LABEL: Record<EmailKind, string> = {
@@ -25,6 +25,7 @@ export const KIND_LABEL: Record<EmailKind, string> = {
   assessment_reminder: "ชวนทำแบบประเมินรายสัปดาห์",
   team_reminder: "ชวนตั้งทีมสำหรับงานแข่งที่บันทึกไว้",
   saved_team: "ทีมใหม่ในงานแข่งที่บันทึกไว้",
+  referral_invite: "ชวนเพื่อนมาใช้ StudentCompete",
 };
 
 export type Rendered = { subject: string; html: string; text: string };
@@ -275,5 +276,38 @@ ${fit ? `<div style="font-size:12px;line-height:1.6;margin-top:4px;">${fit}</div
     subject,
     html: layout({ title: subject, preheader: `${c.leader} ตั้งทีม ${c.team}${hasQual ? " · ดูคุณสมบัติที่ต้องการ" : ""}`, content, reason: `คุณได้รับอีเมลนี้เพราะบันทึก “${c.competition}” ไว้และเปิดรับ “${KIND_LABEL.saved_team}”`, prefsUrl: c.prefsUrl, unsubscribeUrl: c.unsubscribeUrl }),
     text: `${text}\nดูทีมและขอเข้าร่วม: ${c.siteUrl}/teams/${c.teamId}${textFooter(c)}`,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 7. Invite your friends (occasional, at most once every 45 days)
+// ---------------------------------------------------------------------------
+export function referralInviteEmail(c: Common & { link: string; code: string; successful: number; points: number; badgeAt: number }): Rendered {
+  const subject = c.successful > 0
+    ? `ชวนเพื่อนอีก ${Math.max(c.badgeAt - c.successful, 1)} คน รับ Referral Badge`
+    : "ชวนเพื่อนมาใช้ StudentCompete ด้วยกันไหม?";
+  const p = (t: string, extra = "") => `<p style="margin:0 0 14px;font-size:15px;line-height:1.75;color:${C.body};${extra}">${t}</p>`;
+  const intro = "มีเพื่อนที่ชอบแข่งขัน หาทีม หรืออยากพัฒนาทักษะเหมือนคุณไหม? ชวนเขามาใช้ StudentCompete ด้วยกันสิ จะได้หาเพื่อนร่วมทีมและเตรียมตัวแข่งไปพร้อมกัน";
+  const progress = c.successful > 0
+    ? `ตอนนี้คุณชวนเพื่อนสำเร็จแล้ว ${c.successful} จาก ${c.badgeAt} คน และได้ ${c.points} Referral Points แล้ว ชวนอีก ${Math.max(c.badgeAt - c.successful, 0)} คนก็จะได้รับ Referral Badge`
+    : null;
+  const box = `<div style="margin:0 0 16px;padding:14px 16px;background:${C.soft};border-left:3px solid ${C.pine};border-radius:6px;">
+<div style="font-size:13px;color:${C.muted};">ลิงก์ชวนเพื่อนของคุณ</div>
+<div style="font-size:14px;line-height:1.6;margin:2px 0 10px;word-break:break-all;"><a href="${esc(c.link)}" style="color:${C.pine};font-weight:600;">${esc(c.link)}</a></div>
+<div style="font-size:13px;color:${C.muted};">หรือให้เพื่อนกรอกรหัสแนะนำในหน้าสมัคร</div>
+<div style="font-size:18px;font-weight:700;letter-spacing:.5px;color:${C.night};margin-top:2px;">${esc(c.code)}</div>
+</div>`;
+  const rewards = `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 14px;">
+<tr><td style="padding:3px 10px 3px 0;font-size:14px;color:${C.pine};font-weight:700;vertical-align:top;">50</td><td style="padding:3px 0;font-size:14px;line-height:1.6;color:${C.body};">Referral Points ต่อเพื่อน 1 คนที่สมัครและยืนยันอีเมลสำเร็จ</td></tr>
+<tr><td style="padding:3px 10px 3px 0;font-size:14px;color:${C.pine};font-weight:700;vertical-align:top;">${c.badgeAt}</td><td style="padding:3px 0;font-size:14px;line-height:1.6;color:${C.body};">ชวนสำเร็จครบ ${c.badgeAt} คน รับ Referral Badge ไว้โชว์ในโปรไฟล์และพอร์ตโฟลิโอ</td></tr>
+</table>`;
+  const content = hello(c.name) + p(esc(intro)) + (progress ? p(esc(progress), `font-weight:600;color:${C.night};`) : "")
+    + box + rewards
+    + button(`${c.siteUrl}/referrals`, "เปิดหน้าชวนเพื่อน")
+    + `<p style="margin:12px 0 0;font-size:13px;line-height:1.7;color:${C.muted};">เพียงส่งลิงก์ให้เพื่อน ระบบจะบันทึกการแนะนำให้อัตโนมัติ และเมื่อ StudentCompete เติบโตขึ้น เรามีแผนจะเพิ่มสิทธิพิเศษสำหรับคนที่ช่วยชวนเพื่อนด้วย</p>`;
+  return {
+    subject,
+    html: layout({ title: subject, preheader: progress ?? intro, content, reason: `คุณได้รับอีเมลนี้เพราะเปิดรับ “${KIND_LABEL.referral_invite}” (ส่งนาน ๆ ครั้ง ไม่เกิน 1 ฉบับทุก 45 วัน)`, prefsUrl: c.prefsUrl, unsubscribeUrl: c.unsubscribeUrl }),
+    text: `${subject}\n\n${intro}${progress ? `\n\n${progress}` : ""}\n\nลิงก์ชวนเพื่อน: ${c.link}\nรหัสแนะนำ: ${c.code}\n\n- 50 Referral Points ต่อเพื่อน 1 คนที่สมัครและยืนยันอีเมลสำเร็จ\n- ชวนสำเร็จครบ ${c.badgeAt} คน รับ Referral Badge\n\nหน้าชวนเพื่อน: ${c.siteUrl}/referrals${textFooter(c)}`,
   };
 }

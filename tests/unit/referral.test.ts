@@ -53,3 +53,37 @@ describe("referral wording", () => {
     expect(toEnglish("รอยืนยันอีเมลอีก 2 คน")).toBe("2 waiting for email confirmation");
   });
 });
+
+import { planReferralInvites, REFERRAL_INVITE_MAX_PER_RUN } from "@/lib/email/referral-invite";
+import { referralInviteEmail } from "@/lib/email/templates";
+
+describe("referral invite email", () => {
+  const now = new Date("2027-01-31T11:00:00Z");
+  const ago = (d: number) => new Date(now.getTime() - d * 86_400_000).toISOString();
+  const base = { handle: "mint-k", onboardedAt: ago(30), successful: 0, lastSentAt: null as string | null };
+
+  it("waits a week after onboarding, every 45 days, and stops at the badge", () => {
+    const plan = planReferralInvites([
+      { ...base, id: "new", onboardedAt: ago(3) },
+      { ...base, id: "fresh" },
+      { ...base, id: "recent", lastSentAt: ago(20) },
+      { ...base, id: "due", lastSentAt: ago(46) },
+      { ...base, id: "done", successful: 3 },
+      { ...base, id: "nohandle", handle: null },
+    ], { now, badgeAt: 3 });
+    expect(plan.map((p) => p.id)).toEqual(["fresh", "due"]);
+  });
+  it("caps each run", () => {
+    const many = Array.from({ length: 50 }, (_, i) => ({ ...base, id: String(i) }));
+    expect(planReferralInvites(many, { now, badgeAt: 3 })).toHaveLength(REFERRAL_INVITE_MAX_PER_RUN);
+  });
+  it("shows the link, code and progress, escaped", () => {
+    const r = referralInviteEmail({ name: "มายด์", siteUrl: "https://x.dev", prefsUrl: "https://x.dev/p", unsubscribeUrl: "https://x.dev/u",
+      link: "https://x.dev/signup?ref=mint-k", code: "mint-k", successful: 2, points: 100, badgeAt: 3 });
+    expect(r.subject).toBe("ชวนเพื่อนอีก 1 คน รับ Referral Badge");
+    expect(r.html).toContain("https://x.dev/signup?ref=mint-k");
+    expect(r.html).toContain("2 จาก 3 คน");
+    expect(r.text).toContain("รหัสแนะนำ: mint-k");
+    expect(r.html).toContain("https://x.dev/u");
+  });
+});

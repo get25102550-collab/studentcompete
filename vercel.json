@@ -6,6 +6,7 @@
     {"path": "/api/cron/discover-competitions", "schedule": "0 1 * * *"},
     {"path": "/api/cron/email-daily", "schedule": "0 2 * * *"},
     {"path": "/api/cron/email-weekly", "schedule": "0 2 * * 0"},
-    {"path": "/api/cron/email-team-reminder", "schedule": "0 7 * * *"}
+    {"path": "/api/cron/email-team-reminder", "schedule": "0 7 * * *"},
+    {"path": "/api/cron/email-referral", "schedule": "0 11 * * *"}
   ]
 }

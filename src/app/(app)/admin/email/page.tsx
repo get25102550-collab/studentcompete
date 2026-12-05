@@ -29,6 +29,7 @@ const SCHEDULE: Record<EmailKind, string> = {
   assessment_reminder: "ทุกวันอาทิตย์ 09:00 น.",
   team_reminder: "ทุกวัน 14:00 น. เฉพาะคนที่บันทึกงานแข่งแต่ยังไม่มีทีม (คนละไม่เกิน 1 ฉบับทุก 10 วัน)",
   saved_team: "ทันทีที่มีคนตั้งทีมสำหรับงานที่บันทึกไว้ · ส่งซ้ำที่พลาดตอน 09:00 น.",
+  referral_invite: "ทุกวัน 18:00 น. วันละไม่เกิน 20 คน (คนละไม่เกิน 1 ฉบับทุก 45 วัน ไม่ส่งในสัปดาห์แรก และหยุดเมื่อชวนสำเร็จครบ 3 คน)",
 };
 const PREF_COL = PREF_FOR;
 
@@ -39,7 +40,7 @@ export default async function AdminEmailPage() {
   const db = createAdminClient();
   const weekAgo = daysAgoISO(7);
   const [{ data: prefs, error: missing }, { data: history }, { data: recent }] = await Promise.all([
-    db.from("email_preferences").select("admin_news,daily_digest,team_updates,assessment_reminder,saved_competitions"),
+    db.from("email_preferences").select("*"),
     db.from("email_announcements").select("*").order("created_at", { ascending: false }).limit(20),
     db.from("email_log").select("kind,status").gte("created_at", weekAgo).limit(20000),
   ]);
