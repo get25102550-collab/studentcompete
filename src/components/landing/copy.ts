@@ -1,4 +1,6 @@
 /** Landing copy ported from the StudentCompete landing mockup (TH default, EN toggle). Sample people/competitions are fictional and labelled. */
+import { HOME_TITLE } from "@/lib/seo";
+
 export type Lang = "th" | "en";
 type Pair = readonly [en: string, th: string];
 const P = (en: string, th: string): Pair => [en, th] as const;
@@ -17,7 +19,8 @@ export const COPY = {
   compEmpty: P("New competitions are being added. Check the full list in the meantime.", "กำลังเพิ่มการแข่งขันใหม่ ดูรายการทั้งหมดได้ที่หน้าการแข่งขัน"),
   ftExplore: P("Explore", "สำรวจ"), ftOpenComps: P("Open competitions", "การแข่งขันที่เปิดรับ"), ftCamps: P("Academic camps", "ค่ายวิชาการ"), ftAbout: P("About", "เกี่ยวกับ"),
   login: P("Log in", "เข้าสู่ระบบ"), start: P("Get started", "เริ่มต้นใช้งาน"), signup: P("Sign up", "สมัครสมาชิก"),
-  pageTitle: P("StudentCompete · Competitions and skill building for students", "StudentCompete · รวมงานแข่งขันและพัฒนาทักษะ สำหรับนักเรียน นักศึกษา"),
+  // The Thai title must match the server-rendered <title> (HOME_TITLE): this copy replaces document.title after load.
+  pageTitle: P("StudentCompete | Skill building and competition finder", HOME_TITLE),
   heroCta: P("Get Started — It's Free", "เริ่มต้นใช้งานฟรี"), heroCta2: P("Explore the Platform", "สำรวจแพลตฟอร์ม"),
   tagline: P("Learn · Assess · Compete · Grow", "เรียนรู้ · ประเมิน · แข่งขัน · เติบโต"),
   heroH: P("Turn Your Potential into Proven Ability.", "เปลี่ยนศักยภาพ ให้เป็นความสามารถ\u200bที่พิสูจน์ได้"),

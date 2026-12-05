@@ -1,6 +1,9 @@
 import { PUBLIC_BASE_URL } from "@/lib/env";
 
 export const SITE_NAME = "StudentCompete";
+/** Home page title and description. The root layout's default title uses the same text, so the two never disagree. */
+export const HOME_TITLE = "StudentCompete | แพลตฟอร์มพัฒนาทักษะและค้นหาการแข่งขัน";
+export const HOME_DESCRIPTION = "แพลตฟอร์มพัฒนาทักษะ ประเมินศักยภาพ วางแผนการเรียนรู้ และค้นหาการแข่งขันสำหรับนักเรียนและนักศึกษา";
 export const DEFAULT_OG_IMAGE = { url: "/og-image.jpg", width: 1200, height: 630, alt: "StudentCompete รวมงานแข่งขันสำหรับนักเรียนและนักศึกษา" };
 
 /** Thai Buddhist-era year, e.g. 2569. Search terms like "งานแข่ง 2569" use it. */

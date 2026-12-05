@@ -11,7 +11,7 @@ import { Translator } from "@/components/i18n/translator";
 import { LOCALE_BOOT_SCRIPT } from "@/lib/i18n/locale";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme";
 import { PUBLIC_BASE_URL } from "@/lib/env";
-import { DEFAULT_OG_IMAGE, SITE_NAME } from "@/lib/seo";
+import { DEFAULT_OG_IMAGE, HOME_DESCRIPTION, HOME_TITLE, SITE_NAME } from "@/lib/seo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const plexThai = IBM_Plex_Sans_Thai({ subsets: ["thai", "latin"], weight: ["400", "500", "600", "700"], variable: "--font-plex-thai", display: "swap" });
@@ -21,8 +21,9 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", 
 
 export const metadata: Metadata = {
   metadataBase: new URL(PUBLIC_BASE_URL),
-  title: { default: "StudentCompete รวมงานแข่งขันสำหรับนักเรียน นักศึกษา", template: "%s | StudentCompete" },
-  description: "รวมงานแข่งขันสำหรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัย ทั้ง AI เขียนโปรแกรม นวัตกรรม วิทยาศาสตร์ ธุรกิจ พร้อมประเมินทักษะ หาทีม และสร้างพอร์ตโฟลิโอฟรี",
+  // Every page sets its own title through the template; the default is only a fallback and matches the home page.
+  title: { default: HOME_TITLE, template: "%s | StudentCompete" },
+  description: HOME_DESCRIPTION,
   applicationName: SITE_NAME,
   keywords: ["รวมงานแข่ง", "รวมงานแข่งขัน", "งานแข่งขัน", "การแข่งขันนักเรียน", "การแข่งขันนักศึกษา", "งานแข่ง ม.ปลาย", "แข่งขันเขียนโปรแกรม", "hackathon", "StudentCompete"],
   openGraph: { type: "website", siteName: SITE_NAME, locale: "th_TH", images: [DEFAULT_OG_IMAGE] },

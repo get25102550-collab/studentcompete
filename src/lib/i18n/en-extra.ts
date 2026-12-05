@@ -85,6 +85,8 @@ export const EXTRA_EXACT: Record<string, string> = {
   "StudentCompete รวมงานแข่งขันสำหรับนักเรียน นักศึกษา": "StudentCompete · Competitions for students",
   "StudentCompete รวมงานแข่งขันสำหรับนักเรียนและนักศึกษา": "StudentCompete · Competitions for students",
   "StudentCompete · รวมงานแข่งขันและพัฒนาทักษะ สำหรับนักเรียน นักศึกษา": "StudentCompete · Competitions and skill building for students",
+  "StudentCompete | แพลตฟอร์มพัฒนาทักษะและค้นหาการแข่งขัน": "StudentCompete | Skill building and competition finder",
+  "แพลตฟอร์มพัฒนาทักษะ ประเมินศักยภาพ วางแผนการเรียนรู้ และค้นหาการแข่งขันสำหรับนักเรียนและนักศึกษา": "A platform for students to build skills, assess their potential, plan their learning and find competitions",
   "รวมงานแข่งขัน StudentCompete": "StudentCompete competitions",
   "รวมงานแข่งขันสำหรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัย ทั้ง AI เขียนโปรแกรม นวัตกรรม วิทยาศาสตร์ ธุรกิจ พร้อมประเมินทักษะ หาทีม และสร้างพอร์ตโฟลิโอฟรี": "Competitions for high school and university students in AI, programming, innovation, science and business, with free skill assessment, team finding and portfolios",
   "รวมงานแข่งขันสำหรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัย พร้อมประเมินทักษะ หาทีม และสร้างพอร์ตโฟลิโอ": "Competitions for high school and university students, with skill assessment, team finding and portfolios",

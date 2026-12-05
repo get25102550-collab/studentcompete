@@ -2,19 +2,17 @@ import type { Metadata } from "next";
 import { Landing } from "@/components/landing/landing";
 import { PUBLIC_BASE_URL } from "@/lib/env";
 import { getLandingData } from "@/lib/data/landing";
-import { DEFAULT_OG_IMAGE, SITE_NAME, absoluteUrl, jsonLdHtml } from "@/lib/seo";
+import { DEFAULT_OG_IMAGE, HOME_DESCRIPTION, HOME_TITLE, SITE_NAME, absoluteUrl, jsonLdHtml } from "@/lib/seo";
 
 // Real listing counts and the next competitions to close: refreshed at most every 10 minutes.
 export const revalidate = 600;
 
-const TITLE = "StudentCompete · รวมงานแข่งขันและพัฒนาทักษะ สำหรับนักเรียน นักศึกษา";
-const DESCRIPTION = "รวมงานแข่งขันสำหรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัยไว้ในที่เดียว พร้อมประเมินทักษะ วางเส้นทางการเรียนรู้ หาทีม และสร้างพอร์ตโฟลิโอที่มีหลักฐานรองรับ ใช้งานฟรี";
-
 export const metadata: Metadata = {
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
   alternates: { canonical: "/" },
-  openGraph: { type: "website", siteName: SITE_NAME, locale: "th_TH", url: "/", title: TITLE, description: DESCRIPTION, images: [DEFAULT_OG_IMAGE] },
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "th_TH", url: "/", title: HOME_TITLE, description: HOME_DESCRIPTION, images: [DEFAULT_OG_IMAGE] },
+  twitter: { card: "summary_large_image", title: HOME_TITLE, description: HOME_DESCRIPTION, images: [DEFAULT_OG_IMAGE.url] },
 };
 
 const jsonLd = {

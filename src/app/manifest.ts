@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
-import { SITE_NAME } from "@/lib/seo";
+import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME } from "@/lib/seo";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "StudentCompete รวมงานแข่งขันสำหรับนักเรียน นักศึกษา",
+    name: HOME_TITLE,
     short_name: SITE_NAME,
-    description: "รวมงานแข่งขันสำหรับนักเรียนมัธยมและนักศึกษามหาวิทยาลัย พร้อมประเมินทักษะ หาทีม และสร้างพอร์ตโฟลิโอ",
+    description: HOME_DESCRIPTION,
     start_url: "/",
     display: "standalone",
     background_color: "#FFFFFF",
