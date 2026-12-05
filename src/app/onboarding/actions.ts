@@ -1,9 +1,11 @@
 "use server";
+import { REAL_NAME_MESSAGE } from "@/lib/real-name";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { requireUser } from "@/lib/auth";
-import { fieldErrorsFrom, friendlyDbError, isMissingColumn, isNameConflict, NAME_IN_USE, type ActionState } from "@/lib/action";
+import { fieldErrorsFrom, friendlyDbError, isMissingColumn, isNameConflict, isRealNameRejected, NAME_IN_USE, type ActionState } from "@/lib/action";
+import { isFullNameTaken } from "@/lib/accounts";
 import { list, onboardingStep1, onboardingStep2, onboardingStep3, str } from "@/lib/validation";
 
 export async function saveStep1(_: ActionState, fd: FormData): Promise<ActionState> {
@@ -13,14 +15,24 @@ export async function saveStep1(_: ActionState, fd: FormData): Promise<ActionSta
     institution: str(fd, "institution"), faculty: str(fd, "faculty"), academic_year: str(fd, "academic_year") || undefined,
   });
   if (!parsed.success) return { fieldErrors: fieldErrorsFrom(parsed.error) };
+  if (await isFullNameTaken(parsed.data.full_name, user.id)) return { fieldErrors: { full_name: NAME_IN_USE } };
   const supabase = await createClient();
-  let { error } = await supabase.from("profiles").update({ ...parsed.data, onboarding_step: 2 }).eq("id", user.id);
+  const { data: current } = await supabase.from("profiles").select("onboarding_completed_at,onboarding_step").eq("id", user.id).maybeSingle();
+  // Finished accounts fixing their details keep their place; others move to step 2.
+  const done = !!current?.onboarding_completed_at;
+  const step = done ? current!.onboarding_step : Math.max(current?.onboarding_step ?? 1, 2);
+  let { error } = await supabase.from("profiles").update({ ...parsed.data, onboarding_step: step }).eq("id", user.id);
   // Before migration 15 the English name column does not exist; save the rest.
   if (isMissingColumn(error, "full_name_en")) {
     const { full_name_en: _en, ...rest } = parsed.data; void _en;
-    ({ error } = await supabase.from("profiles").update({ ...rest, onboarding_step: 2 }).eq("id", user.id));
+    ({ error } = await supabase.from("profiles").update({ ...rest, onboarding_step: step }).eq("id", user.id));
   }
-  if (error) return isNameConflict(error) ? { fieldErrors: { full_name: NAME_IN_USE } } : { error: friendlyDbError(error) };
+  if (error) {
+    if (isNameConflict(error)) return { fieldErrors: { full_name: NAME_IN_USE } };
+    if (isRealNameRejected(error)) return { fieldErrors: { full_name: REAL_NAME_MESSAGE } };
+    return { error: friendlyDbError(error) };
+  }
+  if (done) { revalidatePath("/", "layout"); redirect("/dashboard"); }
   redirect("/onboarding?step=2");
 }
 

@@ -1,8 +1,10 @@
 "use server";
+import { isFullNameTaken } from "@/lib/accounts";
+import { REAL_NAME_MESSAGE } from "@/lib/real-name";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { requireOnboardedUser } from "@/lib/auth";
-import { fieldErrorsFrom, friendlyDbError, isMissingColumn, isNameConflict, isUsernameConflict, NAME_IN_USE, USERNAME_IN_USE, type ActionState } from "@/lib/action";
+import { fieldErrorsFrom, friendlyDbError, isMissingColumn, isNameConflict, isRealNameRejected, isUsernameConflict, NAME_IN_USE, USERNAME_IN_USE, type ActionState } from "@/lib/action";
 import { bool, list, profileSchema, str } from "@/lib/validation";
 import { validateUpload } from "@/lib/uploads";
 
@@ -15,6 +17,7 @@ export async function updateProfile(_: ActionState, fd: FormData): Promise<Actio
     team_preference: str(fd, "team_preference"), experience_level: str(fd, "experience_level"),
   });
   if (!parsed.success) return { fieldErrors: fieldErrorsFrom(parsed.error) };
+  if (await isFullNameTaken(parsed.data.full_name, user.id)) return { fieldErrors: { full_name: NAME_IN_USE } };
   const supabase = await createClient();
   let { error } = await supabase.from("profiles").update(parsed.data).eq("id", user.id);
   // Before migration 15 the English name column does not exist; save the rest.
@@ -31,6 +34,7 @@ export async function updateProfile(_: ActionState, fd: FormData): Promise<Actio
   }
   if (error) {
     if (isNameConflict(error)) return { fieldErrors: { full_name: NAME_IN_USE } };
+    if (isRealNameRejected(error)) return { fieldErrors: { full_name: REAL_NAME_MESSAGE } };
     if (isUsernameConflict(error)) return { fieldErrors: { username: USERNAME_IN_USE } };
     return { error: friendlyDbError(error) };
   }

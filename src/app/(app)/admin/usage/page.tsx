@@ -165,7 +165,7 @@ export default async function AdminUsage() {
       {stats && (
         <>
           <Grid min={200}>
-            <StatCard label="ผู้ใช้ทั้งหมด" value={num(stats.users.total)} icon={Users} caption={`ยืนยันอีเมลแล้ว ${num(stats.users.confirmed)} · ตั้งค่าโปรไฟล์ครบ ${num(stats.onboarded)}`} />
+            <StatCard label="สมัครสำเร็จ (กรอกครบ)" value={num(stats.onboarded)} icon={Users} caption={`บัญชีทั้งหมด ${num(stats.users.total)} · ยังกรอกไม่ครบ ${num(Math.max(stats.users.total - stats.onboarded, 0))} · ยืนยันอีเมลแล้ว ${num(stats.users.confirmed)}`} />
             <StatCard label="สมัครใหม่ 7 วัน" value={num(stats.users.new_7d)} icon={TrendingUp} caption={`30 วัน ${num(stats.users.new_30d)} คน`} />
             <StatCard label="เข้าสู่ระบบ 24 ชม." value={num(stats.users.active_1d)} caption={`7 วัน ${num(stats.users.active_7d)} · 30 วัน ${num(stats.users.active_30d)}`} />
             <StatCard label="เรียก AI วันนี้" value={num(stats.ai_quota_day.calls)} icon={Sparkles} caption={`ล้มเหลว ${num(stats.ai_quota_day.failed)} · นับจากเที่ยงคืนเวลาแปซิฟิก`} />

@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import type { Tables } from "@/lib/database.types";
 import { isSupabaseConfigured } from "@/lib/env";
+import { missingProfileFields } from "@/lib/profile-complete";
 
 export type Profile = Tables<"profiles">;
 
@@ -45,6 +46,9 @@ export async function requireOnboardedUser() {
   if (!profile) redirect("/setup?reason=profile");
   // Admin accounts may skip the student onboarding.
   if (!profile.onboarding_completed_at && !(await isAdmin())) redirect("/onboarding");
+  // Finished onboarding before the stricter rules (real first + last name, all
+  // required fields): ask them to complete step 1 before using the app.
+  if (profile.onboarding_completed_at && missingProfileFields(profile).length && !(await isAdmin())) redirect("/onboarding?step=1&fix=1");
   return { user, profile };
 }
 

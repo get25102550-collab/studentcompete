@@ -13,6 +13,8 @@ import { getOptionLists } from "@/lib/catalog/options";
 import { InstitutionPicker } from "@/components/onboarding/institution-picker";
 import { YearSelect } from "@/components/onboarding/year-select";
 import { saveStep1, saveStep2, saveStep3 } from "./actions";
+import { missingProfileFields } from "@/lib/profile-complete";
+import { REAL_NAME_MESSAGE } from "@/lib/real-name";
 
 export const metadata: Metadata = { title: "เริ่มต้นใช้งาน" };
 const STEPS = ["ข้อมูลพื้นฐาน", "ความสนใจและเป้าหมาย", "ความชอบด้านการแข่งขัน"];
@@ -22,23 +24,33 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
   const p = await getMyProfile();
   const lists = await getOptionLists();
   if (!p) redirect("/setup?reason=profile");
-  if (p.onboarding_completed_at) redirect("/dashboard");
+  // Accounts that finished onboarding before the stricter rules come back here
+  // only to fix step 1 (real name and required fields).
+  const fixing = !!p.onboarding_completed_at;
+  if (fixing && missingProfileFields(p).length === 0) redirect("/dashboard");
   const sp = await searchParams;
-  const maxStep = Math.min(p.onboarding_step, 3);
+  const maxStep = fixing ? 1 : Math.min(p.onboarding_step, 3);
   const step = Math.min(Math.max(Number(sp.step) || maxStep, 1), maxStep);
+  const badName = missingProfileFields(p).includes("full_name") && !!p.full_name;
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--color-background)" }}>
       <ExtraTranslations pairs={lists.en} />
       <header className="sc-topnav"><Wordmark size={18} /><span className="sc-topnav__actions sc-body-sm sc-muted"><span className="hide-mobile">บันทึกความคืบหน้าอัตโนมัติทุกขั้น</span><LanguageSwitch compact /></span></header>
       <main style={{ maxWidth: 760, margin: "0 auto", padding: "32px 16px 64px", display: "flex", flexDirection: "column", gap: 24 }}>
-        <StepIndicator steps={STEPS} current={step - 1} />
+        {fixing ? (
+          <div className="sc-card" style={{ gap: 8 }} role="status">
+            <h1 className="sc-h3" style={{ margin: 0 }}>กรอกข้อมูลให้ครบอีกนิดก่อนใช้งานต่อ</h1>
+            <p className="sc-secondary" style={{ margin: 0 }}>เราปรับให้ทุกบัญชีใช้ชื่อจริงและข้อมูลการศึกษาครบถ้วน เพื่อให้เพื่อนร่วมทีมและผู้จัดการแข่งขันรู้ว่าคุณคือใคร</p>
+            {badName && <p className="sc-body-sm" style={{ margin: 0 }}>{REAL_NAME_MESSAGE}</p>}
+          </div>
+        ) : <StepIndicator steps={STEPS} current={step - 1} />}
         <section className="sc-card" style={{ gap: 24 }} data-pop key={step}>
           {step === 1 && (
             <ActionForm action={saveStep1} className="stack" refreshOnSuccess={false}>
               <div className="stack-sm"><h1 className="sc-h2">ข้อมูลพื้นฐาน</h1><p className="sc-secondary" style={{ margin: 0 }}>ใช้ปรับคำแนะนำให้เหมาะกับระดับการศึกษาของคุณ</p></div>
-              <Field label="ชื่อ-นามสกุล (ภาษาไทย)" htmlFor="full_name" name="full_name" required>
-                <TextInput id="full_name" name="full_name" defaultValue={p.full_name ?? ""} icon={UserRound} maxLength={120} />
+              <Field label="ชื่อ-นามสกุล (ภาษาไทย)" htmlFor="full_name" name="full_name" required hint="ชื่อจริงและนามสกุลจริง ไม่ต้องใส่คำนำหน้า ชื่อเล่นตั้งได้ภายหลังที่ “ชื่อผู้ใช้” ในหน้าโปรไฟล์">
+                <TextInput id="full_name" name="full_name" defaultValue={p.full_name ?? ""} icon={UserRound} maxLength={120} placeholder="สมชาย ใจดี" />
               </Field>
               <Field label="ชื่อ-นามสกุล (ภาษาอังกฤษ)" htmlFor="full_name_en" name="full_name_en" required hint="ใช้สร้างลิงก์พอร์ตโฟลิโอของคุณ เช่น Somchai Jaidee จะได้ลิงก์ somchai-j">
                 <TextInput id="full_name_en" name="full_name_en" defaultValue={p.full_name_en ?? ""} lang="en" icon={UserRound} maxLength={120} placeholder="Somchai Jaidee" />
@@ -61,7 +73,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
                 </Field>
               </div>
               <FormMessage />
-              <div className="row" style={{ justifyContent: "flex-end" }}><SubmitButton iconRight={undefined}>ถัดไป</SubmitButton></div>
+              <div className="row" style={{ justifyContent: "flex-end" }}><SubmitButton iconRight={undefined}>{fixing ? "บันทึก" : "ถัดไป"}</SubmitButton></div>
             </ActionForm>
           )}
           {step === 2 && (

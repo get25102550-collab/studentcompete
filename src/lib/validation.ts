@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { cleanName, realNameProblem } from "@/lib/real-name";
 
 const trimmed = (max: number, msg = `ไม่เกิน ${max} ตัวอักษร`) => z.string().trim().max(max, msg);
 const optionalText = (max: number) =>
@@ -29,15 +30,29 @@ export const passwordSchema = z
   .regex(/[A-Za-z]/, "ต้องมีตัวอักษรอย่างน้อย 1 ตัว")
   .regex(/[0-9]/, "ต้องมีตัวเลขอย่างน้อย 1 ตัว");
 
+/** Real first + last name (Thai or English); nicknames go in the username field. */
+export const realFullName = z
+  .string()
+  .transform(cleanName)
+  .pipe(z.string().max(120, "ไม่เกิน 120 ตัวอักษร"))
+  .superRefine((v, ctx) => {
+    const problem = realNameProblem(v);
+    if (problem) ctx.addIssue({ code: "custom", message: problem });
+  });
+
 /** English name, used for the portfolio link name (e.g. "Varongwet Thongjamroon" -> varongwet-t). */
 export const fullNameEn = z
   .string()
   .trim()
   .transform((v) => v.replace(/\s+/g, " "))
-  .pipe(z.string().min(2, "กรอกชื่อ-นามสกุลภาษาอังกฤษ").max(120, "ไม่เกิน 120 ตัวอักษร").regex(/^[A-Za-z][A-Za-z .'-]*$/, "ใช้ตัวอักษรภาษาอังกฤษเท่านั้น เช่น Somchai Jaidee"));
+  .pipe(z.string().min(2, "กรอกชื่อ-นามสกุลภาษาอังกฤษ").max(120, "ไม่เกิน 120 ตัวอักษร").regex(/^[A-Za-z][A-Za-z .'-]*$/, "ใช้ตัวอักษรภาษาอังกฤษเท่านั้น เช่น Somchai Jaidee"))
+  .superRefine((v, ctx) => {
+    const problem = realNameProblem(v);
+    if (problem) ctx.addIssue({ code: "custom", message: problem.replace("สมชาย ใจดี", "Somchai Jaidee") });
+  });
 
 export const signUpSchema = z.object({
-  full_name: z.string().trim().min(1, "กรอกชื่อ-นามสกุล").max(120),
+  full_name: realFullName,
   full_name_en: fullNameEn,
   email: emailSchema,
   password: passwordSchema,
@@ -51,7 +66,7 @@ export const newPasswordSchema = z
 
 export const onboardingStep1 = z
   .object({
-    full_name: z.string().trim().min(1, "กรอกชื่อ-นามสกุล").max(120),
+    full_name: realFullName,
     full_name_en: fullNameEn,
     education_level: z.enum(["high_school", "university"], { error: "เลือกระดับการศึกษา" }),
     institution: z.string().trim().min(2, "กรอกชื่อโรงเรียนหรือมหาวิทยาลัย").max(160),
