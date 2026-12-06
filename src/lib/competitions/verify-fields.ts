@@ -40,7 +40,7 @@ export type VerifyCompetition = {
   gallery_urls?: unknown; extra_links?: unknown; fee_items?: unknown; tracks?: unknown; is_sample?: boolean | null; is_published?: boolean | null;
 };
 
-export type FieldStatus = "match" | "mismatch" | "missing" | "not_found" | "filled";
+export type FieldStatus = "match" | "mismatch" | "missing" | "not_found" | "filled" | "fixed";
 export type SourceKind = "poster" | "gallery" | "official_url" | "extra_link";
 export type FieldResult = {
   key: VerifyFieldKey; stored: string; status: FieldStatus; found: string; note: string;
@@ -127,7 +127,7 @@ export function overallStatus(fields: FieldResult[], error?: string): OverallSta
   if (error && !fields.some((f) => f.status !== "not_found")) return "error";
   if (fields.some((f) => f.status === "mismatch")) return "mismatch";
   if (fields.some((f) => f.status === "missing")) return "missing";
-  if (fields.some((f) => f.status === "match" || f.status === "filled")) return "ok";
+  if (fields.some((f) => f.status === "match" || f.status === "filled" || f.status === "fixed")) return "ok";
   return "unverified";
 }
 
@@ -139,7 +139,7 @@ export const STATUS_TEXT: Record<OverallStatus, string> = {
   error: "ตรวจไม่สำเร็จ",
 };
 export const FIELD_STATUS_TEXT: Record<FieldStatus, string> = {
-  match: "ตรง", mismatch: "ไม่ตรง", missing: "ยังไม่ได้กรอก", not_found: "ไม่พบในแหล่งข้อมูล", filled: "AI กรอกให้แล้ว",
+  match: "ตรง", mismatch: "ไม่ตรง", missing: "ยังไม่ได้กรอก", not_found: "ไม่พบในแหล่งข้อมูล", filled: "AI กรอกให้แล้ว", fixed: "แก้ตาม AI แล้ว",
 };
 export const SOURCE_TEXT: Record<SourceKind, string> = {
   poster: "โปสเตอร์", gallery: "รูปเพิ่มเติม", official_url: "เว็บไซต์ทางการ", extra_link: "ลิงก์เพิ่มเติม",
@@ -150,3 +150,7 @@ export function sortResults(a: VerifyResult, b: VerifyResult) {
   const rank: Record<OverallStatus, number> = { mismatch: 0, missing: 1, error: 2, unverified: 3, ok: 4 };
   return rank[a.status] - rank[b.status] || b.checked_at.localeCompare(a.checked_at);
 }
+
+/** Fields the "แก้ตาม AI" button can write back (links are left to the admin). */
+export const FIXABLE_FIELDS: VerifyFieldKey[] = ["title", "organizer", "deadline", "starts_on", "eligibility", "team", "location", "fees", "tracks"];
+export const canFix = (f: FieldResult) => (f.status === "mismatch" || f.status === "missing") && FIXABLE_FIELDS.includes(f.key) && !!f.found.trim();

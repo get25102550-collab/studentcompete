@@ -58,7 +58,7 @@ export async function loadVerifyState(db: SupabaseClient) {
   return { results: s.items, approvals: s.approvals };
 }
 
-const saveResult = (db: SupabaseClient, result: VerifyResult) => updateStore(db, (s) => { s.items[result.id] = result; });
+export const saveResult = (db: SupabaseClient, result: VerifyResult) => updateStore(db, (s) => { s.items[result.id] = result; });
 
 export const setApproval = (db: SupabaseClient, id: string, approval: Approval | null) =>
   updateStore(db, (s) => { if (approval) s.approvals[id] = approval; else delete s.approvals[id]; });

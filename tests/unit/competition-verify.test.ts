@@ -61,3 +61,15 @@ describe("competition tracks", () => {
     expect(storedValues(base).tracks).toBe(EMPTY);
   });
 });
+
+import { canFix } from "@/lib/competitions/verify-fields";
+describe("fix with AI", () => {
+  const f = (over: Partial<FieldResult>): FieldResult => ({ key: "deadline", stored: "2027-01-15", status: "mismatch", found: "20 ม.ค. 2570", note: "", source: "poster", source_url: null, ...over });
+  it("offers a fix only for mismatched or missing values the AI actually read", () => {
+    expect(canFix(f({}))).toBe(true);
+    expect(canFix(f({ status: "missing", stored: EMPTY }))).toBe(true);
+    expect(canFix(f({ status: "match" }))).toBe(false);
+    expect(canFix(f({ found: " " }))).toBe(false);
+    expect(canFix(f({ key: "links" }))).toBe(false);
+  });
+});
