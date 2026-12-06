@@ -3,7 +3,9 @@ import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { AI_FAILURE_TEXT, aiConfigured } from "@/lib/ai/gemini";
-import { runVerificationBatch, setApproval } from "@/lib/competitions/verify";
+import { loadVerifyState, runVerificationBatch, saveResult, setApproval } from "@/lib/competitions/verify";
+import { fixFromResult } from "@/lib/competitions/verify-fix";
+import { FIELD_LABEL, FIXABLE_FIELDS, type VerifyCompetition, type VerifyFieldKey } from "@/lib/competitions/verify-fields";
 import type { ActionState } from "@/lib/action";
 
 async function run(ids?: string[]): Promise<ActionState> {
@@ -45,4 +47,31 @@ export async function setVerifyApproval(id: string, approve: boolean): Promise<A
   revalidatePath("/admin/verify");
   revalidatePath("/admin");
   return { ok: true, message: approve ? "อนุมัติแล้ว AI จะไม่ตรวจรายการนี้ซ้ำ" : "ยกเลิกอนุมัติแล้ว" };
+}
+
+/** Writes what the AI found on the poster/links into the competition: one field, or every fixable field when key is "all". */
+export async function fixWithAi(id: string, key: VerifyFieldKey | "all"): Promise<ActionState> {
+  const { user } = await requireAdmin();
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return { error: "ไม่พบการแข่งขัน" };
+  if (key !== "all" && !FIXABLE_FIELDS.includes(key)) return { error: "ช่องนี้แก้ตาม AI ไม่ได้" };
+  if (!aiConfigured()) return { error: AI_FAILURE_TEXT.not_configured };
+  let db;
+  try { db = createAdminClient(); } catch { return { error: "เซิร์ฟเวอร์ยังไม่ได้ตั้งค่า SUPABASE_SECRET_KEY" }; }
+  try {
+    const [{ results }, { data: comp }] = await Promise.all([loadVerifyState(db), db.from("competitions").select("*").eq("id", id).maybeSingle()]);
+    const result = results[id];
+    if (!comp || !result) return { error: "ไม่พบผลการตรวจของรายการนี้" };
+    const out = await fixFromResult(db, { userId: user.id, db, rateLimit: 300 }, comp as VerifyCompetition, result, key === "all" ? FIXABLE_FIELDS : [key]);
+    if (!out.ok) return { error: out.error };
+    if (out.result) await saveResult(db, out.result);
+    revalidatePath("/admin/verify");
+    revalidatePath("/admin", "layout");
+    revalidatePath("/competitions", "layout");
+    revalidatePath("/explore", "layout");
+    const names = (ks: VerifyFieldKey[]) => ks.map((k) => FIELD_LABEL[k]).join(", ");
+    return { ok: true, message: `แก้ตาม AI แล้ว: ${names(out.fixed)}${out.skipped.length ? ` · แก้ไม่ได้: ${names(out.skipped)}` : ""}${out.note}` };
+  } catch (e) {
+    console.error("[admin verify fix]", (e as Error).message);
+    return { error: "แก้ไม่สำเร็จ กรุณาลองใหม่" };
+  }
 }

@@ -9,10 +9,11 @@ import { Grid, Page, PageHeader } from "@/components/ui/page";
 import { AiButton } from "@/components/ai/ai-button";
 import { listCompetitionsForCheck, loadVerifyState, needsCheck, type Approval } from "@/lib/competitions/verify";
 import {
-  VERIFY_VERSION, FIELD_LABEL, FIELD_STATUS_TEXT, SOURCE_TEXT, STATUS_TEXT, sortResults,
+  VERIFY_VERSION, FIELD_LABEL, canFix, FIELD_STATUS_TEXT, SOURCE_TEXT, STATUS_TEXT, sortResults,
   type FieldStatus, type OverallStatus, type VerifyCompetition, type VerifyResult,
 } from "@/lib/competitions/verify-fields";
-import { setVerifyApproval, verifyOne, verifyPending } from "./actions";
+import { fixWithAi, setVerifyApproval, verifyOne, verifyPending } from "./actions";
+import { FixButton } from "./fix-button";
 import { ApproveButton } from "./approve-button";
 
 export const metadata: Metadata = { title: "ตรวจข้อมูลกับโปสเตอร์" };
@@ -21,7 +22,7 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
 const STATUS_TONE: Record<OverallStatus, Tone> = { ok: "success", mismatch: "error", missing: "warning", unverified: "neutral", error: "error" };
-const FIELD_TONE: Record<FieldStatus, Tone> = { match: "success", mismatch: "error", missing: "warning", not_found: "neutral", filled: "info" };
+const FIELD_TONE: Record<FieldStatus, Tone> = { match: "success", mismatch: "error", missing: "warning", not_found: "neutral", filled: "info", fixed: "success" };
 const nf = new Intl.NumberFormat("th-TH");
 
 async function load(): Promise<{ comps: VerifyCompetition[]; results: Record<string, VerifyResult>; approvals: Record<string, Approval> } | null> {
@@ -43,6 +44,7 @@ function ResultCard({ r, stale, approval }: { r: VerifyResult; stale: boolean; a
   const shown = r.fields.filter((f) => f.status !== "not_found");
   const notFound = r.fields.filter((f) => f.status === "not_found");
   const problem = !approval && (r.status === "mismatch" || r.status === "missing");
+  const fixable = approval ? [] : r.fields.filter(canFix);
   return (
     <Card padding="compact" title={<Link href={`/admin/competitions/${r.id}`}>{r.title}</Link>}
       subtitle={`ตรวจเมื่อ ${thDateTime(r.checked_at)}${(r.version ?? 1) !== VERIFY_VERSION ? " · ผลจากเกณฑ์เก่า รอตรวจใหม่" : stale ? " · ข้อมูลถูกแก้ไขหลังตรวจ" : ""}`}
@@ -63,7 +65,8 @@ function ResultCard({ r, stale, approval }: { r: VerifyResult; stale: boolean; a
                 <td>{FIELD_LABEL[f.key]}</td>
                 <td>{f.stored}</td>
                 <td>{f.found}{f.note ? <div className="sc-body-sm sc-muted">{f.note}</div> : null}</td>
-                <td><Badge tone={FIELD_TONE[f.status]} size="sm">{FIELD_STATUS_TEXT[f.status]}</Badge></td>
+                <td><div className="stack-sm" style={{ gap: 6, alignItems: "flex-start" }}><Badge tone={FIELD_TONE[f.status]} size="sm">{FIELD_STATUS_TEXT[f.status]}</Badge>
+                  {!approval && canFix(f) && <FixButton action={fixWithAi.bind(null, r.id, f.key)} variant="ghost">แก้ตามนี้</FixButton>}</div></td>
                 <td className="sc-body-sm">{f.source ? (f.source_url ? <a href={f.source_url} target="_blank" rel="noreferrer">{SOURCE_TEXT[f.source]}</a> : SOURCE_TEXT[f.source]) : "–"}</td>
               </tr>
             ))}</tbody>
@@ -80,6 +83,7 @@ function ResultCard({ r, stale, approval }: { r: VerifyResult; stale: boolean; a
         </p>
       )}
       <div className="inline-form" style={{ marginTop: 8, alignItems: "flex-start" }}>
+        {fixable.length > 0 && <FixButton action={fixWithAi.bind(null, r.id, "all")} variant="primary">{`แก้ทุกช่องตาม AI (${fixable.length})`}</FixButton>}
         <ApproveButton action={setVerifyApproval.bind(null, r.id, !approval)} approved={!!approval} />
         {!approval && <AiButton action={verifyOne.bind(null, r.id)} variant="ghost">ตรวจใหม่</AiButton>}
       </div>
