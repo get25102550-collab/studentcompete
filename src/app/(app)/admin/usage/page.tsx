@@ -39,6 +39,14 @@ type Stats = {
   ai_max_per_user_24h: number;
   explore?: Explore;
 };
+type Engagement = {
+  tracking_since: string | null;
+  active: { today: number; d7: number; d30: number };
+  returned: { eligible: number; n: number };
+  d7: { eligible: number; n: number };
+  cohorts: { week: string; size: number; returned: number; d7_eligible: number; d7: number }[];
+  by_day: { day: string; n: number; new: number }[];
+};
 
 const FEATURE_TH: Record<string, string> = {
   camp_import: "นำเข้าค่ายจากลิงก์",
@@ -119,16 +127,50 @@ function LimitNote({ children }: { children: React.ReactNode }) {
   return <p className="sc-body-sm sc-muted" style={{ margin: 0 }}>{children}</p>;
 }
 
+const rate = (n: number, of: number) => (of > 0 ? `${Math.round((n / of) * 100)}%` : "–");
+
+/** Active users and 7-day retention, from public.user_activity_days (migration 038). */
+function EngagementSection({ data }: { data: Engagement | null }) {
+  if (!data) return <Alert tone="info" title="ยังไม่ได้เริ่มนับผู้ใช้ที่กลับมาใช้งาน">รันไฟล์ 20261206000038_user_activity.sql ใน Supabase SQL Editor แล้วระบบจะเริ่มนับ Active Users และ Retention ตั้งแต่ตอนนั้น</Alert>;
+  const since = data.tracking_since ? new Date(data.tracking_since + "T00:00:00").toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "numeric" }) : null;
+  return (
+    <Card title="Active Users และ Retention" subtitle={since ? `นับการเข้าใช้จริงตั้งแต่ ${since} · หนึ่งคนนับวันละครั้ง (เวลาไทย)` : "เริ่มนับแล้ว รอผู้ใช้คนแรกเข้าระบบ"}>
+      <Grid min={180} gap={12}>
+        <StatCard label="Active วันนี้" value={num(data.active.today)} icon={Users} caption={`7 วัน ${num(data.active.d7)} · 30 วัน ${num(data.active.d30)} คน`} />
+        <StatCard label="สมัครแล้วกลับมาใช้" value={rate(data.returned.n, data.returned.eligible)} icon={TrendingUp}
+          caption={`${num(data.returned.n)} จาก ${num(data.returned.eligible)} คน กลับมาอีกอย่างน้อย 1 วันหลังวันสมัคร`} />
+        <StatCard label="Retention 7 วัน" value={rate(data.d7.n, data.d7.eligible)}
+          caption={`${num(data.d7.n)} จาก ${num(data.d7.eligible)} คน ยังกลับมาในวันที่ 7 หลังสมัครหรือหลังจากนั้น`} />
+      </Grid>
+      <DayBars data={data.by_day.map((d) => ({ day: d.day, n: d.n, failed: d.new }))} label="ผู้ใช้ที่เข้าใช้งาน" unit="คน"
+        partLabel="สมัครวันนั้น" partColor="var(--color-secondary)" />
+      {data.cohorts.length > 0 && (
+        <div className="sc-table-wrap"><table className="sc-table">
+          <thead><tr><th>สมัครสัปดาห์ของ</th><th style={{ textAlign: "right" }}>จำนวนสมัคร</th><th style={{ textAlign: "right" }}>กลับมาใช้</th><th style={{ textAlign: "right" }}>Retention 7 วัน</th></tr></thead>
+          <tbody>{data.cohorts.map((c) => (
+            <tr key={c.week}><td>{dayLabel(c.week)}</td><td style={{ textAlign: "right" }}>{num(c.size)}</td>
+              <td style={{ textAlign: "right" }}>{`${num(c.returned)} (${rate(c.returned, c.size)})`}</td>
+              <td style={{ textAlign: "right" }}>{c.d7_eligible ? `${num(c.d7)} (${rate(c.d7, c.d7_eligible)})` : "ยังไม่ครบ 7 วัน"}</td></tr>
+          ))}</tbody>
+        </table></div>
+      )}
+      <LimitNote>สีน้ำเงินในกราฟคือคนที่สมัครวันนั้น ส่วนสีเขียวคือคนที่กลับมาใช้ Retention 7 วันนับเฉพาะคนที่สมัครมาแล้วอย่างน้อย 7 วัน ผู้ใช้ที่สมัครก่อนเริ่มนับมีข้อมูลแค่วันสมัครและวันล็อกอินล่าสุด ตัวเลขของกลุ่มนี้จึงต่ำกว่าความจริง และจะแม่นขึ้นเรื่อย ๆ หลังจากนี้</LimitNote>
+    </Card>
+  );
+}
+
 export default async function AdminUsage() {
   await requireAdmin();
 
   let stats: Stats | null = null;
+  let engagement: Engagement | null = null;
   let problem: "no_key" | "no_function" | null = null;
   let counts: Record<string, number | null> = {};
   try {
     const db = createAdminClient();
-    const [rpc, ...c] = await Promise.all([
+    const [rpc, eng, ...c] = await Promise.all([
       db.rpc("admin_usage_stats"),
+      db.rpc("admin_engagement_stats"),
       countRows(db, "competitions"),
       countRows(db, "competitions", ["is_published", true]),
       countRows(db, "camps"),
@@ -142,6 +184,7 @@ export default async function AdminUsage() {
       optimizedPosterCount(db),
     ]);
     if (rpc.error) { problem = "no_function"; console.error("[admin-usage]", rpc.error.message); } else stats = rpc.data as unknown as Stats;
+    if (eng.error) console.error("[admin-usage] engagement", eng.error.message); else engagement = eng.data as unknown as Engagement;
     const keys = ["competitions", "competitionsPublished", "camps", "campsPublished", "teams", "projects", "questions", "reviewsPending", "importsPending", "entriesPending", "posters"];
     counts = Object.fromEntries(keys.map((k, i) => [k, c[i]]));
   } catch {
@@ -170,6 +213,8 @@ export default async function AdminUsage() {
             <StatCard label="เข้าสู่ระบบ 24 ชม." value={num(stats.users.active_1d)} caption={`7 วัน ${num(stats.users.active_7d)} · 30 วัน ${num(stats.users.active_30d)}`} />
             <StatCard label="เรียก AI วันนี้" value={num(stats.ai_quota_day.calls)} icon={Sparkles} caption={`ล้มเหลว ${num(stats.ai_quota_day.failed)} · นับจากเที่ยงคืนเวลาแปซิฟิก`} />
           </Grid>
+
+          <EngagementSection data={engagement} />
 
           <Card title="ผู้ใช้สมัครใหม่รายวัน" subtitle="30 วันล่าสุด (เวลาไทย)">
             <DayBars data={stats.signups_by_day} label="ผู้ใช้สมัครใหม่" unit="คน" />

@@ -111,5 +111,29 @@ export async function updateSession(request: NextRequest) {
     dest.search = "";
     return redirect(dest);
   }
+  if (user) await recordActiveDay(supabase, request, response);
   return response;
+}
+
+const SEEN_COOKIE = "sc_seen";
+
+/**
+ * Daily activity for Active Users / retention on /admin/usage: one row per user
+ * per Bangkok day. A cookie holding today's date keeps it to one tiny RPC per
+ * browser per day. Never blocks the page: errors are logged and skipped.
+ */
+async function recordActiveDay(supabase: ReturnType<typeof createServerClient<Database>>, request: NextRequest, response: NextResponse) {
+  // Prefetches and API calls are not visits.
+  if (request.headers.get("next-router-prefetch") || request.headers.get("purpose") === "prefetch") return;
+  if (request.nextUrl.pathname.startsWith("/api/")) return;
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Bangkok" });
+  if (request.cookies.get(SEEN_COOKIE)?.value === today) return;
+  try {
+    const { error } = await supabase.rpc("touch_activity");
+    if (error) console.error("[activity]", error.message);
+  } catch (e) {
+    console.error("[activity]", e);
+  }
+  // Set even after an error (e.g. migration not run yet) so a failing call is not retried on every request.
+  response.cookies.set(SEEN_COOKIE, today, { path: "/", maxAge: 60 * 60 * 36, sameSite: "lax", httpOnly: true, secure: process.env.NODE_ENV === "production" });
 }

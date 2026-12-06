@@ -5,6 +5,21 @@
  * (a title, organizer or category) that may stay as written, {y} is a Buddhist-era year.
  */
 export const EXTRA_EXACT: Record<string, string> = {
+  // Active users and retention (admin)
+  "ผู้ใช้ที่กลับมาใช้งาน": "Returning users",
+  "Active Users และ Retention": "Active users and retention",
+  "เริ่มนับแล้ว รอผู้ใช้คนแรกเข้าระบบ": "Tracking is on, waiting for the first signed-in visit",
+  "Active วันนี้": "Active today",
+  "Active 7 วัน": "Active in 7 days",
+  "สมัครแล้วกลับมาใช้": "Came back after signing up",
+  "Retention 7 วัน": "7-day retention",
+  "สมัครสัปดาห์ของ": "Signed up week of",
+  "จำนวนสมัคร": "Sign-ups",
+  "กลับมาใช้": "Came back",
+  "ยังไม่ครบ 7 วัน": "Not 7 days yet",
+  "ยังไม่ได้เริ่มนับผู้ใช้ที่กลับมาใช้งาน": "Returning users aren't being counted yet",
+  "รันไฟล์ 20261206000038_user_activity.sql ใน Supabase SQL Editor แล้วระบบจะเริ่มนับ Active Users และ Retention ตั้งแต่ตอนนั้น": "Run 20261206000038_user_activity.sql in the Supabase SQL Editor. Active users and retention are counted from then on.",
+  "สีน้ำเงินในกราฟคือคนที่สมัครวันนั้น ส่วนสีเขียวคือคนที่กลับมาใช้ Retention 7 วันนับเฉพาะคนที่สมัครมาแล้วอย่างน้อย 7 วัน ผู้ใช้ที่สมัครก่อนเริ่มนับมีข้อมูลแค่วันสมัครและวันล็อกอินล่าสุด ตัวเลขของกลุ่มนี้จึงต่ำกว่าความจริง และจะแม่นขึ้นเรื่อย ๆ หลังจากนี้": "Blue bars are people who signed up that day, green are people coming back. 7-day retention only counts people who signed up at least 7 days ago. For people who signed up before tracking started we only know their sign-up day and last sign-in, so their numbers are lower than reality and get more accurate from now on.",
   // Referrals (ชวนเพื่อน)
   "ชวนเพื่อนมาใช้ StudentCompete": "Invite friends to StudentCompete",
   "นาน ๆ ครั้ง ไม่เกิน 1 ฉบับทุก 45 วัน พร้อมลิงก์และรหัสแนะนำของคุณ หยุดส่งเมื่อชวนเพื่อนสำเร็จครบ 3 คน": "Only now and then, at most once every 45 days, with your referral link and code. Stops once 3 friends have joined",
@@ -536,6 +551,13 @@ export const EXTRA_EXACT: Record<string, string> = {
 };
 
 export const EXTRA_PATTERNS: [string, string][] = [
+  // Active users and retention (admin)
+  ["นับการเข้าใช้จริงตั้งแต่ {} · หนึ่งคนนับวันละครั้ง (เวลาไทย)", "Real visits counted since {} · one count per person per day (Thai time)"],
+  ["{} จาก {} คน กลับมาอีกอย่างน้อย 1 วันหลังวันสมัคร", "{} of {} came back on at least one later day"],
+  ["{} จาก {} คน ยังกลับมาในวันที่ 7 หลังสมัครหรือหลังจากนั้น", "{} of {} still came back on day 7 or later"],
+  ["{} จาก {} คน", "{} of {} people"],
+  ["วันนี้ {} · 30 วัน {} คน", "Today {} · 30 days {}"],
+  ["7 วัน {} · 30 วัน {} คน", "7 days {} · 30 days {}"],
   // Referrals (ชวนเพื่อน)
   ["รอยืนยันอีเมลอีก {} คน", "{} waiting for email confirmation"],
   ["ได้ {} พอยต์ต่อเพื่อน 1 คน", "{} points per friend"],
