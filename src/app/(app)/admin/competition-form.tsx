@@ -1,6 +1,8 @@
 import { LinksField } from "@/components/admin/links-field";
 import { FeesField } from "@/components/admin/fees-field";
 import { cleanFeeItems } from "@/lib/competitions/fees";
+import { TracksField } from "@/components/admin/tracks-field";
+import { cleanTracks } from "@/lib/competitions/tracks";
 import { cleanExtraLinks } from "@/lib/competitions/extra-links";
 import { LEVELS } from "@/lib/domain/levels";
 import type { Tables } from "@/lib/database.types";
@@ -46,6 +48,8 @@ export function CompetitionForm({ c, reqs = [], catalog, categories }: { c?: Tab
         <Field label="ขนาดทีมต่ำสุด" name="team_size_min" optional><TextInput name="team_size_min" type="number" min={1} max={20} defaultValue={c?.team_size_min ?? ""} /></Field>
         <Field label="ขนาดทีมสูงสุด" name="team_size_max" optional><TextInput name="team_size_max" type="number" min={1} max={20} defaultValue={c?.team_size_max ?? ""} /></Field>
       </div>
+      {/* select("*") on the edit page brings tracks once migration 20261207000039 has run. */}
+      <TracksField defaultValue={cleanTracks((c as { tracks?: unknown } | undefined)?.tracks)} />
       {/* select("*") on the edit page brings fee_items once migration 20261205000034 has run. */}
       <FeesField defaultValue={cleanFeeItems((c as { fee_items?: unknown } | undefined)?.fee_items)} />
       <div className="form-grid">

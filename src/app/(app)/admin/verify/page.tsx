@@ -9,7 +9,7 @@ import { Grid, Page, PageHeader } from "@/components/ui/page";
 import { AiButton } from "@/components/ai/ai-button";
 import { listCompetitionsForCheck, loadVerifyState, needsCheck, type Approval } from "@/lib/competitions/verify";
 import {
-  FIELD_LABEL, FIELD_STATUS_TEXT, SOURCE_TEXT, STATUS_TEXT, sortResults,
+  VERIFY_VERSION, FIELD_LABEL, FIELD_STATUS_TEXT, SOURCE_TEXT, STATUS_TEXT, sortResults,
   type FieldStatus, type OverallStatus, type VerifyCompetition, type VerifyResult,
 } from "@/lib/competitions/verify-fields";
 import { setVerifyApproval, verifyOne, verifyPending } from "./actions";
@@ -21,7 +21,7 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
 const STATUS_TONE: Record<OverallStatus, Tone> = { ok: "success", mismatch: "error", missing: "warning", unverified: "neutral", error: "error" };
-const FIELD_TONE: Record<FieldStatus, Tone> = { match: "success", mismatch: "error", missing: "warning", not_found: "neutral" };
+const FIELD_TONE: Record<FieldStatus, Tone> = { match: "success", mismatch: "error", missing: "warning", not_found: "neutral", filled: "info" };
 const nf = new Intl.NumberFormat("th-TH");
 
 async function load(): Promise<{ comps: VerifyCompetition[]; results: Record<string, VerifyResult>; approvals: Record<string, Approval> } | null> {
@@ -45,11 +45,14 @@ function ResultCard({ r, stale, approval }: { r: VerifyResult; stale: boolean; a
   const problem = !approval && (r.status === "mismatch" || r.status === "missing");
   return (
     <Card padding="compact" title={<Link href={`/admin/competitions/${r.id}`}>{r.title}</Link>}
-      subtitle={`ตรวจเมื่อ ${thDateTime(r.checked_at)}${stale ? " · ข้อมูลถูกแก้ไขหลังตรวจ" : ""}`}
+      subtitle={`ตรวจเมื่อ ${thDateTime(r.checked_at)}${(r.version ?? 1) !== VERIFY_VERSION ? " · ผลจากเกณฑ์เก่า รอตรวจใหม่" : stale ? " · ข้อมูลถูกแก้ไขหลังตรวจ" : ""}`}
       action={<div className="inline-form">
         {approval && <Badge tone="success" size="sm">{`อนุมัติแล้ว ${thDateTime(approval.at)}`}</Badge>}
         <Badge tone={approval ? "neutral" : STATUS_TONE[r.status]} size="sm">{`AI: ${STATUS_TEXT[r.status]}`}</Badge></div>}>
       {r.error && <p className="sc-body-sm sc-muted" style={{ margin: "0 0 8px" }}>{r.error}</p>}
+      {r.tracks_filled && ("error" in r.tracks_filled
+        ? <p className="sc-body-sm" style={{ margin: "0 0 8px" }}>{`พบประเภทการแข่งขันหลายแบบในแหล่งข้อมูล แต่${r.tracks_filled.error}`}</p>
+        : <p className="sc-body-sm" style={{ margin: "0 0 8px" }}>{`AI กรอกประเภทการแข่งขัน ${r.tracks_filled.count} ประเภทให้แล้ว จาก${SOURCE_TEXT[r.tracks_filled.source]} ตรวจหรือแก้ได้ในหน้าแก้ไขการแข่งขัน`}</p>)}
       {shown.length > 0 && (
         <details open={problem}>
           <summary className="sc-body-sm" style={{ cursor: "pointer" }}>{`ผลรายช่อง (${shown.length} ช่องที่พบในแหล่งข้อมูล)`}</summary>
@@ -119,7 +122,7 @@ export default async function VerifyPage() {
         <StatCard label="ยืนยันไม่ได้ / ตรวจไม่สำเร็จ" value={nf.format(count("unverified") + count("error"))} />
       </Grid>
       <Card title="ตรวจรายการที่ยังไม่ได้ตรวจ" subtitle={`รอตรวจ ${nf.format(pending.length)} รายการ (ยังไม่เคยตรวจ ${nf.format(neverChecked.length)} · แก้ไขหลังตรวจหรือตรวจนานเกิน 30 วัน ${nf.format(pending.length - neverChecked.length)})`}>
-        <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>ตรวจครั้งละ 5 รายการ ระบบจะตรวจรายการใหม่หรือที่ถูกแก้ไขให้เองทุกคืนช่วง 00:00–03:00 น. ผลเป็นคำแนะนำจาก AI ควรเปิดโปสเตอร์ดูอีกครั้งก่อนแก้ข้อมูล รายการที่กดอนุมัติแล้ว AI จะไม่ตรวจซ้ำ</p>
+        <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>ตรวจครั้งละ 5 รายการ ระบบจะตรวจรายการใหม่หรือที่ถูกแก้ไขให้เองทุกคืนช่วง 00:00–03:00 น. ถ้างานไหนยังไม่มีประเภทการแข่งขัน แต่โปสเตอร์หรือลิงก์แบ่งไว้หลายประเภท AI จะกรอกให้เอง ผลเป็นคำแนะนำจาก AI ควรเปิดโปสเตอร์ดูอีกครั้งก่อนแก้ข้อมูล รายการที่กดอนุมัติแล้ว AI จะไม่ตรวจซ้ำ</p>
         {pending.length > 0 && <AiButton action={verifyPending} variant="primary">{`ตรวจตอนนี้ (${Math.min(5, pending.length)} จาก ${pending.length} รายการ)`}</AiButton>}
       </Card>
       {!checked.length ? <EmptyState title="ยังไม่มีผลการตรวจ" description="กดปุ่มตรวจตอนนี้ หรือรอระบบตรวจอัตโนมัติ" /> : checked.map((r) => {

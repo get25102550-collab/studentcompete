@@ -37,3 +37,27 @@ describe("competition verification", () => {
     expect(verifyInputKey({ ...base, deadline: "2027-01-20" })).not.toBe(verifyInputKey(base));
   });
 });
+
+import { cleanTracks, tracksFromForm, tracksSchema } from "@/lib/competitions/tracks";
+describe("competition tracks", () => {
+  it("reads rows from the form and drops empty ones", () => {
+    const fd = new FormData();
+    for (const [n, d, s, e, note] of [["ม.ปลาย", "2027-01-10", "2027-02-01", "2027-02-02", "ทีมละ 3 คน"], ["", "", "", "", ""]]) {
+      fd.append("track_name", n); fd.append("track_deadline", d); fd.append("track_starts_on", s); fd.append("track_ends_on", e); fd.append("track_note", note);
+    }
+    const t = tracksFromForm(fd);
+    expect(t).toEqual([{ name: "ม.ปลาย", deadline: "2027-01-10", starts_on: "2027-02-01", ends_on: "2027-02-02", note: "ทีมละ 3 คน" }]);
+    expect(tracksSchema.safeParse(t).success).toBe(true);
+  });
+  it("rejects an end date before the start", () => {
+    expect(tracksSchema.safeParse([{ name: "A", deadline: null, starts_on: "2027-02-02", ends_on: "2027-02-01", note: "" }]).success).toBe(false);
+  });
+  it("cleans AI output: bad dates become null, nameless items are dropped", () => {
+    expect(cleanTracks([{ name: " ม.ต้น ", deadline: "15 ม.ค.", starts_on: "", ends_on: "", note: "" }, { name: "", deadline: "2027-01-01" }]))
+      .toEqual([{ name: "ม.ต้น", deadline: null, starts_on: null, ends_on: null, note: "" }]);
+  });
+  it("includes tracks in the stored values compared with the poster", () => {
+    expect(storedValues({ ...base, tracks: [{ name: "ม.ต้น", deadline: "2027-01-10", starts_on: null, ends_on: null, note: "" }] }).tracks).toBe("ม.ต้น · ปิดรับสมัคร 2027-01-10");
+    expect(storedValues(base).tracks).toBe(EMPTY);
+  });
+});

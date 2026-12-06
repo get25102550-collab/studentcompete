@@ -2,6 +2,7 @@ import { QB_EXACT, QB_PATTERNS } from "./en-question-bank";
 import { EXTRA_EXACT, EXTRA_PATTERNS } from "./en-extra";
 import { LINKS_EXACT, LINKS_PATTERNS } from "./en-links";
 import { FEES_EXACT, FEES_PATTERNS } from "./en-fees";
+import { TRACKS_EXACT, TRACKS_PATTERNS } from "./en-tracks";
 
 // Generated from the Thai UI strings in src/ (scripts/i18n-extract). Thai text is the key.
 // Edit translations here; add new Thai strings by re-running the extractor.
@@ -10,6 +11,7 @@ export const EN_EXACT: Record<string, string> = {
   ...EXTRA_EXACT,
   ...LINKS_EXACT,
   ...FEES_EXACT,
+  ...TRACKS_EXACT,
  "ค่ายวิชาการ": "Academic camps",
  "เกี่ยวกับเรา": "About us",
  "เกี่ยวกับ": "About",
@@ -2192,5 +2194,6 @@ export const EN_PATTERNS: [string, string][] = [
   ...EXTRA_PATTERNS,
   ...LINKS_PATTERNS,
   ...FEES_PATTERNS,
+  ...TRACKS_PATTERNS,
   ...QB_PATTERNS
 ];

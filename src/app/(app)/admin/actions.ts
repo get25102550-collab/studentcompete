@@ -15,6 +15,8 @@ import { extraLinksFromForm, extraLinksSchema } from "@/lib/competitions/extra-l
 import { saveCompetitionLinks } from "@/lib/data/competition-links";
 import { feeItemsFromForm, feeItemsSchema } from "@/lib/competitions/fees";
 import { saveCompetitionFees } from "@/lib/data/competition-fees";
+import { tracksFromForm, tracksSchema } from "@/lib/competitions/tracks";
+import { saveCompetitionTracks } from "@/lib/data/competition-tracks";
 import { checkEnglish, englishFromForm, saveEnglishContent } from "@/lib/data/english-content";
 
 const nOrNull = (v: string) => (v === "" ? null : v);
@@ -28,6 +30,9 @@ export async function saveCompetition(_: ActionState, fd: FormData): Promise<Act
   // Application fees as sub-items (per person, per team, early bird…): checked first, saved after the competition row.
   const fees = feeItemsSchema.safeParse(feeItemsFromForm(fd));
   if (!fees.success) return { fieldErrors: { fee_items: fees.error.issues[0]?.message ?? "ตรวจสอบค่าใช้จ่ายในการสมัครอีกครั้ง" } };
+  // Categories/tracks with their own dates, saved after the competition row like the fees.
+  const tracks = tracksSchema.safeParse(tracksFromForm(fd));
+  if (!tracks.success) return { fieldErrors: { tracks: tracks.error.issues[0]?.message ?? "ตรวจสอบประเภทการแข่งขันอีกครั้ง" } };
   const english = englishFromForm(fd);
   const englishErrors = checkEnglish(english);
   if (englishErrors) return { fieldErrors: englishErrors };
@@ -96,6 +101,7 @@ export async function saveCompetition(_: ActionState, fd: FormData): Promise<Act
   let note = "";
   note += await saveCompetitionLinks(supabase, cid, links.data);
   note += await saveCompetitionFees(supabase, cid, fees.data);
+  note += await saveCompetitionTracks(supabase, cid, tracks.data);
   note += await saveEnglishContent(supabase, "competitions", cid, english);
   if (aiConfigured()) {
     const v = await embed(`${row.title}\n${row.category}\n${row.organizer}\n${row.description ?? ""}`);
