@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { FolderOpen, Search, Send, Sparkles, UserSearch } from "@/components/ui/icons";
+import { FolderOpen, Send, Sparkles, UserSearch } from "@/components/ui/icons";
 import { requireOnboardedUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { getMyLevelMap } from "@/lib/data/skills";
@@ -12,35 +12,62 @@ import { Alert, EmptyState } from "@/components/ui/feedback";
 import { ActionForm, FormMessage, Select, SubmitButton, Textarea } from "@/components/ui/forms";
 import { SkillLevelBadge } from "@/components/ui/skill";
 import { Grid, Page, PageHeader } from "@/components/ui/page";
+import { ThailandMap } from "@/components/teams/thailand-map";
+import { TeammateFilters } from "@/components/teams/teammate-filters";
+import { provinceOfInstitution } from "@/lib/catalog/institutions";
+import { isProvince, isRegionId, regionName, regionOf } from "@/lib/geo/thailand";
 import { inviteStudent } from "../actions";
 
 export const metadata: Metadata = { title: "หาเพื่อนร่วมทีม" };
 
-export default async function Teammates({ searchParams }: { searchParams: Promise<{ q?: string; edu?: string; same?: string }> }) {
+type SP = { q?: string; edu?: string; region?: string; province?: string; inst?: string };
+const one = (v: unknown) => (typeof v === "string" ? v : "");
+
+export default async function Teammates({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
-  const q = (sp.q ?? "").trim().slice(0, 80).replace(/[%,()]/g, "");
+  const q = one(sp.q).trim().slice(0, 80);
+  const edu = sp.edu === "high_school" || sp.edu === "university" ? sp.edu : "";
+  const province = isProvince(sp.province) ? sp.province : "";
+  const region = province ? regionOf(province)! : isRegionId(sp.region) ? sp.region : "";
+  const inst = one(sp.inst).trim().slice(0, 160);
   const { user, profile } = await requireOnboardedUser();
   const supabase = await createClient();
-  let query = supabase.from("profile_cards").select("*").eq("is_discoverable", true).neq("id", user.id).limit(60);
-  if (q) query = query.or(`full_name.ilike.%${q}%,institution.ilike.%${q}%`);
-  if (sp.edu === "high_school" || sp.edu === "university") query = query.eq("education_level", sp.edu);
-  if (sp.same === "1" && profile.institution) query = query.eq("institution", profile.institution);
-  const [{ data: people }, myLevels, names, { data: owned }] = await Promise.all([
-    query, getMyLevelMap(user.id), skillNameMap(),
+  // Everyone open to invites (Supabase returns at most 1000 rows): the map, counts and
+  // school list need all of them; places are worked out from each institution name.
+  const [{ data: everyone }, myLevels, names, { data: owned }] = await Promise.all([
+    supabase.from("profile_cards").select("*").eq("is_discoverable", true).neq("id", user.id).limit(1000),
+    getMyLevelMap(user.id), skillNameMap(),
     supabase.from("teams").select("id,name,team_positions(id,title,is_open)").eq("owner_id", user.id),
   ]);
-  const ids = (people ?? []).map((p) => p.id!).filter(Boolean);
+  const placed = (everyone ?? []).map((p) => ({ p, province: provinceOfInstitution(p.institution) }));
+  const ql = q.toLowerCase();
+  const byText = placed.filter(({ p }) => (!edu || p.education_level === edu)
+    && (!ql || (p.full_name ?? "").toLowerCase().includes(ql) || (p.institution ?? "").toLowerCase().includes(ql)));
+  // Map pins count students matching the search and level, in every place, so other areas stay visible.
+  const counts: Record<string, number> = {};
+  let unplaced = 0;
+  for (const { province: pv } of byText) if (pv) counts[pv] = (counts[pv] ?? 0) + 1; else unplaced++;
+  const inArea = byText.filter(({ province: pv }) => (!province || pv === province) && (!region || regionOf(pv) === region));
+  const schoolCount = new Map<string, number>();
+  for (const { p } of inArea) if (p.institution) schoolCount.set(p.institution, (schoolCount.get(p.institution) ?? 0) + 1);
+  const schools = [...schoolCount].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "th"));
+  const people = inArea.filter(({ p }) => !inst || p.institution === inst).slice(0, 60).map(({ p }) => p);
+  const schoolProvince = inst ? provinceOfInstitution(inst) : null;
+
+  const ids = people.map((p) => p.id!).filter(Boolean);
   const [levels, { data: portfolios }, avatars] = await Promise.all([
     levelsFor(ids),
     // Only portfolios their owners made public appear in this view.
     ids.length ? supabase.from("public_portfolios").select("id,public_handle").in("id", ids) : Promise.resolve({ data: [] as { id: string | null; public_handle: string | null }[] }),
-    avatarUrls((people ?? []).map((p) => p.avatar_path)),
+    avatarUrls(people.map((p) => p.avatar_path)),
   ]);
   const handleOf = new Map((portfolios ?? []).filter((x) => x.id && x.public_handle).map((x) => [x.id!, x.public_handle!]));
   const me = toPerson(profile, myLevels);
-  const rows = (people ?? []).map((p) => ({ p, lv: levels.get(p.id!) ?? new Map(), m: matchTeammate(me, toPerson(p, levels.get(p.id!)), names) }))
+  const rows = people.map((p) => ({ p, lv: levels.get(p.id!) ?? new Map(), m: matchTeammate(me, toPerson(p, levels.get(p.id!)), names) }))
     .sort((a, b) => b.m.score - a.m.score);
   const teamOpts = (owned ?? []).map((t) => ({ value: t.id, label: t.name }));
+  const filtered = !!(q || edu || region || province || inst);
+  const area = inst || province || regionName(region);
 
   return (
     <Page>
@@ -48,22 +75,19 @@ export default async function Teammates({ searchParams }: { searchParams: Promis
       <LinkTabs tabs={TEAM_TABS} active="teammates" />
       {!profile.is_discoverable && <Alert tone="info" title="โปรไฟล์ของคุณยังไม่เปิดให้ค้นหา" action={<LinkButton href="/settings" size="sm" variant="outline">ตั้งค่าความเป็นส่วนตัว</LinkButton>}>คนอื่นจะไม่เห็นคุณในหน้านี้และไม่สามารถเชิญคุณเข้าทีมได้</Alert>}
       {teamOpts.length === 0 && <Alert tone="info" title="ต้องมีทีมก่อนจึงจะเชิญได้" action={<LinkButton href="/teams/new" size="sm">สร้างทีม</LinkButton>}>คุณดูโปรไฟล์ได้เลย แต่การส่งคำเชิญต้องทำในฐานะหัวหน้าทีม</Alert>}
-      <form role="search" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-        <div className="sc-control" style={{ flex: "1 1 240px" }}><Ico icon={Search} size={16} /><input name="q" defaultValue={sp.q ?? ""} placeholder="ค้นหาชื่อหรือสถาบัน" aria-label="ค้นหานักเรียน" maxLength={80} /></div>
-        <div className="sc-control sc-control--select" style={{ flex: "0 1 200px" }}>
-          <select name="edu" defaultValue={sp.edu ?? ""} aria-label="ระดับการศึกษา"><option value="">ทุกระดับการศึกษา</option><option value="high_school">มัธยม</option><option value="university">มหาวิทยาลัย</option></select>
-        </div>
-        {profile.institution && (
-          <label className="row sc-body-sm" style={{ gap: 6, cursor: "pointer" }}>
-            <input type="checkbox" name="same" value="1" defaultChecked={sp.same === "1"} style={{ accentColor: "var(--color-primary)" }} />เฉพาะคนจาก{profile.institution}
-          </label>
-        )}
-        <button type="submit" className="sc-btn sc-btn--secondary sc-btn--sm">ค้นหา</button>
-      </form>
+      <TeammateFilters values={{ q, edu, region, province, inst }} provinceCounts={counts} schools={schools} />
+      <div className="tm-layout">
+        <ThailandMap counts={counts} unplaced={unplaced} selected={{ region: region || null, province: province || null, schoolProvince }} />
+        <div className="stack-sm" style={{ minWidth: 0 }}>
+          <p className="sc-body-sm sc-secondary" style={{ margin: 0 }} aria-live="polite">
+            {area ? <>พบ {inArea.filter(({ p }) => !inst || p.institution === inst).length} คนใน{area}</> : <>พบ {byText.length} คน</>}
+          </p>
       {rows.length === 0 ? (
-        <Card><EmptyState icon={UserSearch} title="ยังไม่พบนักเรียนที่เปิดให้ค้นหา" description="เมื่อมีนักเรียนเปิดโปรไฟล์ให้ค้นหาได้ จะปรากฏที่นี่" /></Card>
+        <Card>{filtered
+          ? <EmptyState icon={UserSearch} title="ไม่พบนักเรียนที่ตรงกับตัวกรอง" description="ลองเลือกภาคหรือจังหวัดอื่นบนแผนที่ หรือล้างตัวกรอง" />
+          : <EmptyState icon={UserSearch} title="ยังไม่พบนักเรียนที่เปิดให้ค้นหา" description="เมื่อมีนักเรียนเปิดโปรไฟล์ให้ค้นหาได้ จะปรากฏที่นี่" />}</Card>
       ) : (
-        <Grid min={320}>
+        <Grid min={300}>
           {rows.map(({ p, lv, m }) => (
             <Card key={p.id} as="article">
               <div className="stack-sm">
@@ -104,6 +128,8 @@ export default async function Teammates({ searchParams }: { searchParams: Promis
           ))}
         </Grid>
       )}
+        </div>
+      </div>
     </Page>
   );
 }

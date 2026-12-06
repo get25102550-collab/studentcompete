@@ -1,5 +1,7 @@
 import "server-only";
 import data from "./institutions-th.json";
+import { UNIVERSITY_PROVINCE } from "./university-provinces";
+import { provinceInText } from "@/lib/geo/thailand";
 
 /**
  * Thai schools (secondary level) and universities, for the institution picker.
@@ -57,3 +59,23 @@ export function isListedInstitution(name: string) {
 }
 
 export const INSTITUTION_SOURCE = (data as { source: string }).source;
+
+let provinceByKey: Map<string, string | null> | null = null;
+/**
+ * Province of an institution: from the school list, the university campus map,
+ * or a province named in a name a student typed. Null when it cannot be told.
+ */
+export function provinceOfInstitution(name: string | null | undefined): string | null {
+  if (!name) return null;
+  if (!provinceByKey) {
+    provinceByKey = new Map();
+    for (const r of all()) {
+      const p = r.kind === "school" ? r.province : UNIVERSITY_PROVINCE[r.name];
+      if (!p) continue;
+      const seen = provinceByKey.get(r.key);
+      // The same school name in two provinces: null marks it ambiguous.
+      provinceByKey.set(r.key, seen === undefined || seen === p ? p : null);
+    }
+  }
+  return provinceByKey.get(strip(name)) || provinceInText(name);
+}

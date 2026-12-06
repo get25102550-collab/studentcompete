@@ -881,3 +881,49 @@ html[data-theme="dark"] .ref-invite__icon { box-shadow: inset 0 0 0 1px #255436;
   .ref-share .sc-btn { flex: 1 1 100%; justify-content: center; }
   .ref-toast { bottom: calc(16px + env(safe-area-inset-bottom)); }
 }
+
+/* Teammate finder: filters, Thailand map and list (teams/teammates). */
+.tm-filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.tm-filters[aria-busy] { opacity: .7; }
+.tm-filters__q { flex: 1 1 220px; }
+.tm-filters__drop { flex: 0 1 180px; min-width: 150px; }
+.tm-filters__drop--wide { flex: 1 1 240px; }
+.tm-filters__drop select { text-overflow: ellipsis; white-space: nowrap; overflow: hidden; min-width: 0; }
+@media (max-width: 639px) {
+  .tm-filters { display: grid; grid-template-columns: 1fr 1fr; }
+  .tm-filters__q, .tm-filters__drop--wide { grid-column: 1 / -1; }
+  .tm-filters__drop { min-width: 0; }
+}
+.tm-layout { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.tm-layout > .tm-map { position: sticky; top: 16px; }
+@media (max-width: 1023px) {
+  .tm-layout { grid-template-columns: minmax(0, 1fr); }
+  .tm-layout > .tm-map { position: relative; top: auto; max-width: 440px; width: 100%; margin: 0 auto; }
+}
+.tm-map { border-radius: var(--radius-xl, 16px); padding: 14px 14px 10px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+.tm-map[aria-busy] .tm-map__svg { opacity: .85; }
+.tm-map__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.tm-map__title { margin: 0; font-weight: 600; font-size: 16px; color: #fff; }
+.tm-map__sub, .tm-map__note { margin: 0; font-size: 13px; color: var(--night-text-muted, #A9BAC4); }
+.tm-map__svg { display: block; width: 100%; height: auto; max-height: min(70vh, 640px); touch-action: manipulation; }
+.tm-map__view { transform-origin: 0 0; }
+.tm-prov { fill: #1B3544; stroke: rgba(181, 255, 188, .16); stroke-width: .6; transition: fill .2s ease, opacity .2s ease; cursor: pointer; }
+.tm-prov:hover { fill: #22424F; }
+.tm-prov.is-out { opacity: .28; cursor: default; }
+.tm-prov.is-out:hover { fill: #1B3544; }
+.tm-prov.is-area { fill: #23463F; stroke: rgba(181, 255, 188, .4); }
+.tm-prov.is-area:hover { fill: #2A5249; }
+.tm-prov.is-lit { fill: #2E6A3B; stroke: #B5FFBC; stroke-width: 1; }
+.tm-prov.is-lit:hover { fill: #3A7D46; }
+.tm-pin { cursor: pointer; outline: none; }
+.tm-pin__body { fill: #3A7D46; stroke: #0F212E; stroke-width: 1.5; transition: fill .15s ease; }
+.tm-pin:hover .tm-pin__body, .tm-pin:focus-visible .tm-pin__body { fill: #4C9A59; }
+.tm-pin:focus-visible .tm-pin__body { stroke: #B5FFBC; stroke-width: 2.5; }
+.tm-pin.is-active .tm-pin__body { fill: #B5FFBC; }
+.tm-pin__count { fill: #fff; font-weight: 700; pointer-events: none; font-family: inherit; }
+.tm-pin.is-active .tm-pin__count { fill: #0F212E; }
+.tm-pin__label { fill: #E2EAEE; font-size: 11px; font-weight: 600; pointer-events: none; paint-order: stroke; stroke: #0F212E; stroke-width: 3px; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .tm-map__view { transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+  .tm-pin { transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+}
