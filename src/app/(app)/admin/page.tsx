@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ClipboardCheck, Mail, Plus, Sparkles, ListChecks, Tent, TrendingUp, Users } from "@/components/ui/icons";
+import { ClipboardCheck, Mail, Plus, ShieldCheck, Sparkles, ListChecks, Tent, TrendingUp, Users } from "@/components/ui/icons";
 import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -11,6 +11,7 @@ import { Grid, Page, PageHeader } from "@/components/ui/page";
 import { AiButton } from "@/components/ai/ai-button";
 import { analyzeMissingSkills } from "./ai-actions";
 import { competitionsMissingSkills } from "./ai-store";
+import { loadResults } from "@/lib/competitions/verify";
 
 export const metadata: Metadata = { title: "ผู้ดูแลระบบ" };
 // "Analyse all" runs several AI calls in one request.
@@ -23,6 +24,16 @@ async function engagementSummary(): Promise<EngagementSummary | null> {
   try {
     const { data, error } = await createAdminClient().rpc("admin_engagement_stats");
     return error ? null : (data as unknown as EngagementSummary);
+  } catch {
+    return null;
+  }
+}
+
+/** Competitions whose data disagrees with their poster or links (or lacks what they show). Null when unavailable. */
+async function verifyProblems(): Promise<number | null> {
+  try {
+    const items = Object.values(await loadResults(createAdminClient()));
+    return items.filter((r) => r.status === "mismatch" || r.status === "missing").length;
   } catch {
     return null;
   }
@@ -43,7 +54,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
     competitionsMissingSkills(),
     supabase.from("competition_skill_suggestions").select("competition_id").eq("status", "pending"),
   ]);
-  const engagement = await engagementSummary();
+  const [engagement, problems] = await Promise.all([engagementSummary(), verifyProblems()]);
   const { count: campDrafts } = await supabase.from("camps").select("id", { count: "exact", head: true }).eq("is_published", false);
   const pendingByComp = new Map<string, number>();
   for (const s of pendingSugg ?? []) pendingByComp.set(s.competition_id, (pendingByComp.get(s.competition_id) ?? 0) + 1);
@@ -51,6 +62,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
     <Page>
       <PageHeader title="ผู้ดูแลระบบ" description="จัดการข้อมูลการแข่งขันที่ตรวจสอบแล้ว และตรวจงานปฏิบัติจริงตามเกณฑ์"
         actions={<div className="inline-form"><LinkButton href="/admin/competitions/new" icon={Plus}>เพิ่มการแข่งขัน</LinkButton>
+          <LinkButton href="/admin/verify" variant="outline" icon={ShieldCheck}>{`ตรวจข้อมูลกับโปสเตอร์${problems ? ` (ไม่ตรง ${problems})` : ""}`}</LinkButton>
           <LinkButton href="/admin/camps" variant="outline" icon={Tent}>ค่ายวิชาการ{campDrafts ? ` (${campDrafts})` : ""}</LinkButton>
           <LinkButton href="/admin/import" variant="outline" icon={Sparkles}>นำเข้าด้วย AI{imports ? ` (${imports})` : ""}</LinkButton>
           <LinkButton href="/admin/catalog" variant="outline" icon={ListChecks}>รายการตัวเลือก{entries ? ` (${entries})` : ""}</LinkButton>
