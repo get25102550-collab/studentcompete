@@ -16,11 +16,37 @@ export const TRACKS_EXACT: Record<string, string> = {
   "เพิ่มประเภทการแข่งขันได้ไม่เกิน 10 รายการ": "You can add up to 10 categories",
   "ตรวจสอบประเภทการแข่งขันอีกครั้ง": "Please check the categories",
 };
+Object.assign(TRACKS_EXACT, {
+  "กำหนดการ": "Schedule",
+  "หัวข้อ": "Heading",
+  "วันที่": "Date",
+  "เช่น ปิดรับสมัคร หรือ ประกาศผล": "e.g. Applications close or Results announced",
+  "เพิ่มกำหนดการ": "Add a date",
+  "เพิ่มวันสำคัญ": "Add an important date",
+  "เลื่อนประเภทขึ้น": "Move category up",
+  "เลื่อนประเภทลง": "Move category down",
+  "ลบประเภทนี้": "Remove this category",
+  "ใส่หัวข้อกำหนดการทุกรายการ": "Give every date a heading",
+  "หัวข้อกำหนดการยาวได้ไม่เกิน 80 ตัวอักษร": "Date headings can be up to 80 characters",
+  "ใส่วันที่ของกำหนดการทุกรายการ": "Give every schedule item a date",
+  "วันสิ้นสุดต้องไม่ก่อนวันเริ่ม": "The end date can't be before the start date",
+  "เพิ่มกำหนดการได้ไม่เกิน 12 รายการ": "You can add up to 12 dates",
+  "ตรวจสอบกำหนดการอีกครั้ง": "Please check the schedule",
+  "ส่งผลงานรอบแรก": "First-round submission",
+  "ประกาศผลรอบคัดเลือก": "Shortlist announced",
+  "รอบชิงชนะเลิศ": "Final round",
+  "ประกาศผล": "Results announced",
+  "ปฐมนิเทศ": "Orientation",
+  "วันแข่งขัน": "Competition day",
+  "วันแข่ง": "Competition day",
+});
+
 export const TRACKS_PATTERNS: [string, string][] = [
   ["ชื่อประเภทการแข่งขันที่ {}", "Category {} name"],
   ["รายละเอียดประเภทการแข่งขันที่ {}", "Category {} details"],
   ["ปิดรับสมัคร {*} · วันแข่ง {*}", "Closes {} · Event {}"],
   ["วันแข่ง {*}", "Event {}"],
+  ["หัวข้อกำหนดการที่ {}", "Date {} heading"],
   ["บันทึกแล้ว (ยังบันทึกประเภทการแข่งขันไม่ได้ ต้องรัน migration ประเภทการแข่งขันในฐานข้อมูลก่อน){}", "Saved (categories weren't saved yet: the categories database migration needs to be run first){}"],
   ["บันทึกแล้ว · บันทึกประเภทการแข่งขันไม่สำเร็จ กรุณาลองบันทึกอีกครั้ง{}", "Saved · the categories couldn't be saved. Please save again{}"],
 ];

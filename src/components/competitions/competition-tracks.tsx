@@ -1,6 +1,6 @@
 import { Layers } from "lucide-react";
 import { getCompetitionTracks } from "@/lib/data/competition-tracks";
-import { thDate } from "@/lib/format";
+import { ScheduleList } from "./competition-schedule";
 import type { TrackItem } from "@/lib/competitions/tracks";
 
 /** Categories/tracks of a competition, each with its own closing date and event dates. */
@@ -13,13 +13,7 @@ export function CompetitionTracks({ items }: { items: TrackItem[] }) {
         {items.map((t, i) => (
           <li key={i} className="stack-sm" style={{ gap: 2, padding: "10px 12px", borderTop: i ? "1px solid var(--color-border)" : undefined }}>
             <strong lang="th" data-no-translate style={{ overflowWrap: "anywhere" }}>{t.name}</strong>
-            {(t.deadline || t.starts_on) && (
-              <span className="sc-body-sm">
-                {t.deadline && <>ปิดรับสมัคร {thDate(t.deadline)}</>}
-                {t.deadline && t.starts_on && " · "}
-                {t.starts_on && <>วันแข่ง {thDate(t.starts_on)}{t.ends_on && t.ends_on !== t.starts_on ? ` – ${thDate(t.ends_on)}` : ""}</>}
-              </span>
-            )}
+            <ScheduleList items={t.schedule} inline />
             {t.note && <span className="sc-body-sm sc-secondary" lang="th" data-no-translate style={{ overflowWrap: "anywhere" }}>{t.note}</span>}
           </li>
         ))}
