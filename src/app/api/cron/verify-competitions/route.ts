@@ -8,23 +8,17 @@ export const maxDuration = 300;
 
 const same = (a: string, b: string) => { const x = Buffer.from(a), y = Buffer.from(b); return x.length === y.length && timingSafeEqual(x, y); };
 
-/**
- * Vercel Cron sends CRON_SECRET as a Bearer token. VERIFY_RUN_TOKEN (optional,
- * at least 24 characters) lets a one-off run be started from a plain link
- * (?token=...); remove the variable afterwards to turn that off.
- */
 function authorized(req: Request) {
-  const given = req.headers.get("authorization") ?? "";
-  if (process.env.CRON_SECRET && same(given, `Bearer ${process.env.CRON_SECRET}`)) return true;
-  const token = new URL(req.url).searchParams.get("token") ?? "";
-  const runToken = process.env.VERIFY_RUN_TOKEN ?? "";
-  return runToken.length >= 24 && same(token, runToken);
+  const secret = process.env.CRON_SECRET;
+  return !!secret && same(req.headers.get("authorization") ?? "", `Bearer ${secret}`);
 }
 
 /**
  * Daily check of competition data against posters and attached links
  * (lib/competitions/verify.ts). Checks competitions that are new, edited since
  * their last check, or not checked for 30 days. Results show on /admin/verify.
+ * Scheduled four times a night (00:00–03:00 Asia/Bangkok, see vercel.json) so a
+ * large backlog clears in one night; runs with nothing to check end at once.
  */
 export async function GET(req: Request) {
   if (!authorized(req)) return new Response("Unauthorized", { status: 401 });

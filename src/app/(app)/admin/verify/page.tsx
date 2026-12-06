@@ -109,7 +109,7 @@ export default async function VerifyPage() {
         <StatCard label="ยืนยันไม่ได้ / ตรวจไม่สำเร็จ" value={nf.format(count("unverified") + count("error"))} />
       </Grid>
       <Card title="ตรวจรายการที่ยังไม่ได้ตรวจ" subtitle={`รอตรวจ ${nf.format(pending.length)} รายการ (ยังไม่เคยตรวจ ${nf.format(neverChecked.length)} · แก้ไขหลังตรวจหรือตรวจนานเกิน 30 วัน ${nf.format(pending.length - neverChecked.length)})`}>
-        <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>ตรวจครั้งละ 5 รายการ ระบบจะตรวจรายการใหม่หรือที่ถูกแก้ไขให้เองทุกวันเวลา 03:00 น. ผลเป็นคำแนะนำจาก AI ควรเปิดโปสเตอร์ดูอีกครั้งก่อนแก้ข้อมูล</p>
+        <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>ตรวจครั้งละ 5 รายการ ระบบจะตรวจรายการใหม่หรือที่ถูกแก้ไขให้เองทุกคืนช่วง 00:00–03:00 น. ผลเป็นคำแนะนำจาก AI ควรเปิดโปสเตอร์ดูอีกครั้งก่อนแก้ข้อมูล</p>
         {pending.length > 0 && <AiButton action={verifyPending} variant="primary">{`ตรวจตอนนี้ (${Math.min(5, pending.length)} จาก ${pending.length} รายการ)`}</AiButton>}
       </Card>
       {!checked.length ? <EmptyState title="ยังไม่มีผลการตรวจ" description="กดปุ่มตรวจตอนนี้ หรือรอระบบตรวจอัตโนมัติ" /> : checked.map((r) => {
