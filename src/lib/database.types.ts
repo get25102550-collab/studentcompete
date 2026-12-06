@@ -1460,6 +1460,12 @@ isOneToOne: false
 "admin_usage_stats":
 { Args: never; Returns: Json
                            },
+"admin_engagement_stats":
+{ Args: never; Returns: Json
+                           },
+"touch_activity":
+{ Args: never; Returns: undefined
+                           },
 "portfolio_is_public":
 { Args: { "p_user": string }; Returns: boolean
                            },
