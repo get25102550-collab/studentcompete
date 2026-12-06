@@ -15,40 +15,61 @@ import {
 */
 const BUCKET = "competition-checks";
 const FILE = "results.json";
-type Store = { version: 1; updated_at: string; items: Record<string, VerifyResult> };
+/** An admin confirmed the data is right: the AI does not check it again until the approval is removed. */
+export type Approval = { at: string; by: string };
+type Store = { version: 1; updated_at: string; items: Record<string, VerifyResult>; approvals: Record<string, Approval> };
 
-export async function loadResults(db: SupabaseClient): Promise<Record<string, VerifyResult>> {
+async function loadStore(db: SupabaseClient): Promise<Store> {
+  const empty: Store = { version: 1, updated_at: "", items: {}, approvals: {} };
   const { data, error } = await db.storage.from(BUCKET).download(FILE);
-  if (error || !data) return {};
+  if (error || !data) return empty;
   try {
-    const parsed = JSON.parse(await data.text()) as Store;
-    return parsed?.items && typeof parsed.items === "object" ? parsed.items : {};
+    const parsed = JSON.parse(await data.text()) as Partial<Store>;
+    return {
+      ...empty,
+      items: parsed?.items && typeof parsed.items === "object" ? parsed.items : {},
+      approvals: parsed?.approvals && typeof parsed.approvals === "object" ? parsed.approvals : {},
+    };
   } catch {
-    return {};
+    return empty;
   }
 }
 
-async function saveResult(db: SupabaseClient, result: VerifyResult) {
+/** Reads the store again just before writing, so changes saved by another run in between are kept. */
+async function updateStore(db: SupabaseClient, change: (s: Store) => void) {
   const { error: bucketErr } = await db.storage.getBucket(BUCKET);
   if (bucketErr) {
     const { error } = await db.storage.createBucket(BUCKET, { public: false });
     if (error && !/exist/i.test(error.message)) throw new Error(`create bucket: ${error.message}`);
   }
-  // Read again just before writing, so results saved by another run in between are kept.
-  const items = await loadResults(db);
-  items[result.id] = result;
-  const body: Store = { version: 1, updated_at: new Date().toISOString(), items };
-  const { error } = await db.storage.from(BUCKET).upload(FILE, new Blob([JSON.stringify(body)], { type: "application/json" }), { upsert: true, contentType: "application/json", cacheControl: "0" });
+  const store = await loadStore(db);
+  change(store);
+  store.updated_at = new Date().toISOString();
+  const { error } = await db.storage.from(BUCKET).upload(FILE, new Blob([JSON.stringify(store)], { type: "application/json" }), { upsert: true, contentType: "application/json", cacheControl: "0" });
   if (error) throw new Error(`save results: ${error.message}`);
 }
 
-/** Removes results of competitions that were deleted. */
+export async function loadResults(db: SupabaseClient): Promise<Record<string, VerifyResult>> {
+  return (await loadStore(db)).items;
+}
+export async function loadVerifyState(db: SupabaseClient) {
+  const s = await loadStore(db);
+  return { results: s.items, approvals: s.approvals };
+}
+
+const saveResult = (db: SupabaseClient, result: VerifyResult) => updateStore(db, (s) => { s.items[result.id] = result; });
+
+export const setApproval = (db: SupabaseClient, id: string, approval: Approval | null) =>
+  updateStore(db, (s) => { if (approval) s.approvals[id] = approval; else delete s.approvals[id]; });
+
+/** Removes results and approvals of competitions that were deleted. */
 export async function pruneResults(db: SupabaseClient, keepIds: Set<string>) {
-  const items = await loadResults(db);
-  const gone = Object.keys(items).filter((id) => !keepIds.has(id));
-  if (!gone.length) return;
-  for (const id of gone) delete items[id];
-  await db.storage.from(BUCKET).upload(FILE, new Blob([JSON.stringify({ version: 1, updated_at: new Date().toISOString(), items })], { type: "application/json" }), { upsert: true, contentType: "application/json", cacheControl: "0" });
+  const s = await loadStore(db);
+  if (![...Object.keys(s.items), ...Object.keys(s.approvals)].some((id) => !keepIds.has(id))) return;
+  await updateStore(db, (st) => {
+    for (const id of Object.keys(st.items)) if (!keepIds.has(id)) delete st.items[id];
+    for (const id of Object.keys(st.approvals)) if (!keepIds.has(id)) delete st.approvals[id];
+  });
 }
 
 /* ------------------------------------------------------------------------- */
@@ -224,7 +245,7 @@ export async function listCompetitionsForCheck(db: SupabaseClient): Promise<Veri
   return ((data ?? []) as VerifyCompetition[]).filter((c) => !c.is_sample);
 }
 
-export type BatchSummary = { checked: { id: string; title: string; status: VerifyResult["status"] }[]; left: number; total: number; stopped?: string };
+export type BatchSummary = { checked: { id: string; title: string; status: VerifyResult["status"] }[]; left: number; total: number; approved: number; stopped?: string };
 
 /**
  * Checks up to `max` competitions (the given ids, or those that need a check),
@@ -233,9 +254,10 @@ export type BatchSummary = { checked: { id: string; title: string; status: Verif
 export async function runVerificationBatch(db: SupabaseClient, ai: AiOpts, opts: { ids?: string[]; max: number; budgetMs: number }): Promise<BatchSummary> {
   const started = Date.now();
   const all = await listCompetitionsForCheck(db);
-  const prev = await loadResults(db);
+  const { results: prev, approvals } = await loadVerifyState(db);
   await pruneResults(db, new Set(all.map((c) => c.id))).catch(() => undefined);
-  const todo = opts.ids ? all.filter((c) => opts.ids!.includes(c.id)) : all.filter((c) => needsCheck(c, prev[c.id]));
+  // Approved competitions are never checked again, not even when asked by id.
+  const todo = all.filter((c) => !approvals[c.id] && (opts.ids ? opts.ids.includes(c.id) : needsCheck(c, prev[c.id])));
   const checked: BatchSummary["checked"] = [];
   let stopped: string | undefined;
   for (const c of todo.slice(0, opts.max)) {
@@ -245,5 +267,5 @@ export async function runVerificationBatch(db: SupabaseClient, ai: AiOpts, opts:
     await saveResult(db, r);
     checked.push({ id: c.id, title: c.title, status: r.status });
   }
-  return { checked, left: Math.max(0, todo.length - checked.length), total: all.length, stopped };
+  return { checked, left: Math.max(0, todo.length - checked.length), total: all.length, approved: Object.keys(approvals).length, stopped };
 }

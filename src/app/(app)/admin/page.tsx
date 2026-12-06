@@ -11,7 +11,7 @@ import { Grid, Page, PageHeader } from "@/components/ui/page";
 import { AiButton } from "@/components/ai/ai-button";
 import { analyzeMissingSkills } from "./ai-actions";
 import { competitionsMissingSkills } from "./ai-store";
-import { loadResults } from "@/lib/competitions/verify";
+import { loadVerifyState } from "@/lib/competitions/verify";
 
 export const metadata: Metadata = { title: "ผู้ดูแลระบบ" };
 // "Analyse all" runs several AI calls in one request.
@@ -32,8 +32,8 @@ async function engagementSummary(): Promise<EngagementSummary | null> {
 /** Competitions whose data disagrees with their poster or links (or lacks what they show). Null when unavailable. */
 async function verifyProblems(): Promise<number | null> {
   try {
-    const items = Object.values(await loadResults(createAdminClient()));
-    return items.filter((r) => r.status === "mismatch" || r.status === "missing").length;
+    const { results, approvals } = await loadVerifyState(createAdminClient());
+    return Object.values(results).filter((r) => !approvals[r.id] && (r.status === "mismatch" || r.status === "missing")).length;
   } catch {
     return null;
   }
