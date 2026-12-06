@@ -1,5 +1,7 @@
 import { CompetitionFeesFor } from "@/components/competitions/competition-fees";
 import { CompetitionTracksFor } from "@/components/competitions/competition-tracks";
+import { ScheduleList } from "@/components/competitions/competition-schedule";
+import { getCompetitionSchedule } from "@/lib/data/competition-schedule";
 import { CompetitionLinksFor } from "@/components/competitions/competition-links";
 import { getCompetitionLinks } from "@/lib/data/competition-links";
 import { applyTarget } from "@/lib/competitions/extra-links";
@@ -101,6 +103,7 @@ export default async function PublicCompetition({ params }: { params: Promise<{ 
   const [c, catalog, gallery] = await Promise.all([getCompetition(id), getCatalog(), getCompetitionGallery(id)]);
   if (!c || !c.is_published) notFound();
   const d = describeCompetition(c);
+  const schedule = await getCompetitionSchedule(c.id);
   const apply = applyTarget(c.official_url, await getCompetitionLinks(c.id));
   const status = competitionStatus(c.deadline);
   const reqs = (c.competition_requirements ?? []).map((r) => ({ name: catalog.byId.get(r.skill_id)?.name_th ?? "ทักษะ", level: LEVELS.find((l) => l.level === r.required_level) }));
@@ -122,13 +125,14 @@ export default async function PublicCompetition({ params }: { params: Promise<{ 
           <Card title="รายละเอียด">
             <ListingDescription table="competitions" id={c.id} text={c.description} />
             <div className="sc-meta" style={{ flexDirection: "column", gap: 8 }}>
-              {d.deadline && <span><Ico icon={CalendarClock} size={14} />ปิดรับสมัคร {d.deadline}</span>}
-              {c.starts_on && <span><Ico icon={CalendarClock} size={14} />เริ่มแข่งขัน {thDate(c.starts_on)}</span>}
+              {!schedule.length && d.deadline && <span><Ico icon={CalendarClock} size={14} />ปิดรับสมัคร {d.deadline}</span>}
+              {!schedule.length && c.starts_on && <span><Ico icon={CalendarClock} size={14} />เริ่มแข่งขัน {thDate(c.starts_on)}</span>}
               <span><Ico icon={Users} size={14} />{d.format}</span>
               <span><Ico icon={MapPin} size={14} />{d.location}</span>
               <span><Ico icon={GraduationCap} size={14} />{d.eligibility}{c.min_year || c.max_year ? ` · ชั้นปี ${c.min_year ?? 1}–${c.max_year ?? "ขึ้นไป"}` : ""}</span>
             </div>
             {c.eligibility_note && <p className="sc-body-sm sc-secondary" style={{ margin: 0 }}>เงื่อนไขเพิ่มเติม: <span lang="th" data-no-translate>{c.eligibility_note}</span></p>}
+            <ScheduleList items={schedule} />
             <CompetitionTracksFor competitionId={c.id} />
             <CompetitionFeesFor competitionId={c.id} />
             <CompetitionLinksFor competitionId={c.id} />

@@ -17,6 +17,8 @@ import { feeItemsFromForm, feeItemsSchema } from "@/lib/competitions/fees";
 import { saveCompetitionFees } from "@/lib/data/competition-fees";
 import { tracksFromForm, tracksSchema } from "@/lib/competitions/tracks";
 import { saveCompetitionTracks } from "@/lib/data/competition-tracks";
+import { deriveDates, scheduleFromJson, scheduleSchema } from "@/lib/competitions/schedule";
+import { saveCompetitionSchedule } from "@/lib/data/competition-schedule";
 import { checkEnglish, englishFromForm, saveEnglishContent } from "@/lib/data/english-content";
 
 const nOrNull = (v: string) => (v === "" ? null : v);
@@ -31,6 +33,10 @@ export async function saveCompetition(_: ActionState, fd: FormData): Promise<Act
   const fees = feeItemsSchema.safeParse(feeItemsFromForm(fd));
   if (!fees.success) return { fieldErrors: { fee_items: fees.error.issues[0]?.message ?? "ตรวจสอบค่าใช้จ่ายในการสมัครอีกครั้ง" } };
   // Categories/tracks with their own dates, saved after the competition row like the fees.
+  // Schedule with admin-written headings; deadline / starts_on come from its "ปิดรับสมัคร" and "แข่ง/เริ่ม" rows.
+  const schedule = scheduleSchema.safeParse(scheduleFromJson(fd.get("schedule")));
+  if (!schedule.success) return { fieldErrors: { schedule: schedule.error.issues[0]?.message ?? "ตรวจสอบกำหนดการอีกครั้ง" } };
+  const derived = fd.has("schedule") ? deriveDates(schedule.data) : { deadline: str(fd, "deadline") || null, starts_on: str(fd, "starts_on") || null };
   const tracks = tracksSchema.safeParse(tracksFromForm(fd));
   if (!tracks.success) return { fieldErrors: { tracks: tracks.error.issues[0]?.message ?? "ตรวจสอบประเภทการแข่งขันอีกครั้ง" } };
   const english = englishFromForm(fd);
@@ -41,7 +47,7 @@ export async function saveCompetition(_: ActionState, fd: FormData): Promise<Act
     .map(([k, v]) => ({ skill_id: Number(k.slice(4)), required_level: Number(v) }));
   const parsed = competitionSchema.safeParse({
     title: str(fd, "title"), organizer: str(fd, "organizer"), category: str(fd, "category"), description: str(fd, "description"),
-    deadline: str(fd, "deadline"), starts_on: str(fd, "starts_on"), eligibility_levels: list(fd, "eligibility_levels"),
+    deadline: derived.deadline ?? "", starts_on: derived.starts_on ?? "", eligibility_levels: list(fd, "eligibility_levels"),
     min_year: nOrNull(str(fd, "min_year")), max_year: nOrNull(str(fd, "max_year")), eligibility_note: str(fd, "eligibility_note"),
     format: str(fd, "format"), team_size_min: nOrNull(str(fd, "team_size_min")), team_size_max: nOrNull(str(fd, "team_size_max")),
     location_type: str(fd, "location_type"), location: str(fd, "location"), official_url: str(fd, "official_url"), poster_url: str(fd, "poster_url"),
@@ -102,6 +108,7 @@ export async function saveCompetition(_: ActionState, fd: FormData): Promise<Act
   note += await saveCompetitionLinks(supabase, cid, links.data);
   note += await saveCompetitionFees(supabase, cid, fees.data);
   note += await saveCompetitionTracks(supabase, cid, tracks.data);
+  if (fd.has("schedule")) note += await saveCompetitionSchedule(supabase, cid, schedule.data);
   note += await saveEnglishContent(supabase, "competitions", cid, english);
   if (aiConfigured()) {
     const v = await embed(`${row.title}\n${row.category}\n${row.organizer}\n${row.description ?? ""}`);

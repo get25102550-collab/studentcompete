@@ -2,6 +2,8 @@ import { LinksField } from "@/components/admin/links-field";
 import { FeesField } from "@/components/admin/fees-field";
 import { cleanFeeItems } from "@/lib/competitions/fees";
 import { TracksField } from "@/components/admin/tracks-field";
+import { ScheduleField } from "@/components/admin/schedule-editor";
+import { scheduleOrLegacy } from "@/lib/competitions/schedule";
 import { cleanTracks } from "@/lib/competitions/tracks";
 import { cleanExtraLinks } from "@/lib/competitions/extra-links";
 import { LEVELS } from "@/lib/domain/levels";
@@ -28,10 +30,8 @@ export function CompetitionForm({ c, reqs = [], catalog, categories }: { c?: Tab
       {/* Optional English versions (migration 20261204000030), shown to visitors who choose English. */}
       <Field label="ชื่อ (ภาษาอังกฤษ)" name="title_en" optional hint="แสดงเมื่อผู้ใช้เลือก English ถ้าเว้นว่างจะแสดงชื่อภาษาไทย"><TextInput name="title_en" defaultValue={(c as { title_en?: string | null } | undefined)?.title_en ?? ""} maxLength={200} lang="en" /></Field>
       <Field label="รายละเอียด (ภาษาอังกฤษ)" name="description_en" optional hint="ถ้าเว้นว่าง หน้าภาษาอังกฤษจะแสดงรายละเอียดภาษาไทยพร้อมหมายเหตุ"><Textarea name="description_en" defaultValue={(c as { description_en?: string | null } | undefined)?.description_en ?? ""} rows={5} maxLength={4000} lang="en" /></Field>
-      <div className="form-grid">
-        <Field label="ปิดรับสมัคร" name="deadline" optional><TextInput name="deadline" type="date" defaultValue={c?.deadline ?? ""} /></Field>
-        <Field label="วันเริ่มแข่ง" name="starts_on" optional><TextInput name="starts_on" type="date" defaultValue={c?.starts_on ?? ""} /></Field>
-      </div>
+      {/* Dated items with admin-written headings; deadline / starts_on are derived from them on save (migration 20261207000040). */}
+      <ScheduleField defaultValue={scheduleOrLegacy((c as { schedule?: unknown } | undefined)?.schedule, c?.deadline, c?.starts_on)} />
       <Field label="ระดับการศึกษาที่สมัครได้" name="eligibility_levels" required>
         <div className="inline-form">
           <Checkbox name="eligibility_levels" value="high_school" label="มัธยม" defaultChecked={c ? c.eligibility_levels.includes("high_school") : true} />

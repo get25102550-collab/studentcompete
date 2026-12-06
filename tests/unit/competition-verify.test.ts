@@ -39,25 +39,35 @@ describe("competition verification", () => {
 });
 
 import { cleanTracks, tracksFromForm, tracksSchema } from "@/lib/competitions/tracks";
-describe("competition tracks", () => {
-  it("reads rows from the form and drops empty ones", () => {
+import { deriveDates, scheduleFromJson, scheduleOrLegacy, scheduleSchema, syncSchedule } from "@/lib/competitions/schedule";
+describe("competition tracks and schedule", () => {
+  it("reads tracks with their own schedule from the form", () => {
     const fd = new FormData();
-    for (const [n, d, s, e, note] of [["ม.ปลาย", "2027-01-10", "2027-02-01", "2027-02-02", "ทีมละ 3 คน"], ["", "", "", "", ""]]) {
-      fd.append("track_name", n); fd.append("track_deadline", d); fd.append("track_starts_on", s); fd.append("track_ends_on", e); fd.append("track_note", note);
-    }
+    fd.append("track_name", "ม.ปลาย"); fd.append("track_note", "ทีมละ 3 คน");
+    fd.append("track_schedule", JSON.stringify([{ label: "ส่งผลงานรอบแรก", date: "2027-01-10", end_date: null }, { label: "ปิดรับสมัคร", date: "", end_date: null }]));
+    fd.append("track_name", ""); fd.append("track_note", ""); fd.append("track_schedule", "[]");
     const t = tracksFromForm(fd);
-    expect(t).toEqual([{ name: "ม.ปลาย", deadline: "2027-01-10", starts_on: "2027-02-01", ends_on: "2027-02-02", note: "ทีมละ 3 คน" }]);
+    expect(t).toEqual([{ name: "ม.ปลาย", schedule: [{ label: "ส่งผลงานรอบแรก", date: "2027-01-10", end_date: null }], note: "ทีมละ 3 คน" }]);
     expect(tracksSchema.safeParse(t).success).toBe(true);
   });
   it("rejects an end date before the start", () => {
-    expect(tracksSchema.safeParse([{ name: "A", deadline: null, starts_on: "2027-02-02", ends_on: "2027-02-01", note: "" }]).success).toBe(false);
+    expect(scheduleSchema.safeParse([{ label: "แข่ง", date: "2027-02-02", end_date: "2027-02-01" }]).success).toBe(false);
   });
-  it("cleans AI output: bad dates become null, nameless items are dropped", () => {
-    expect(cleanTracks([{ name: " ม.ต้น ", deadline: "15 ม.ค.", starts_on: "", ends_on: "", note: "" }, { name: "", deadline: "2027-01-01" }]))
-      .toEqual([{ name: "ม.ต้น", deadline: null, starts_on: null, ends_on: null, note: "" }]);
+  it("turns old or AI items with fixed date fields into schedule rows", () => {
+    expect(cleanTracks([{ name: " ม.ต้น ", deadline: "2027-01-10", starts_on: "2027-02-01", ends_on: "2027-02-02", note: "" }, { name: "", deadline: "2027-01-01" }]))
+      .toEqual([{ name: "ม.ต้น", schedule: [{ label: "ปิดรับสมัคร", date: "2027-01-10", end_date: null }, { label: "วันแข่ง", date: "2027-02-01", end_date: "2027-02-02" }], note: "" }]);
+  });
+  it("derives deadline and start date from headings the admin wrote", () => {
+    const items = scheduleFromJson(JSON.stringify([{ label: "ส่งผลงานรอบแรก", date: "2027-01-05" }, { label: "ปิดรับสมัครรอบสุดท้าย", date: "2027-01-20" }, { label: "วันแข่งขันรอบชิง", date: "2027-02-01" }]));
+    expect(deriveDates(items)).toEqual({ deadline: "2027-01-20", starts_on: "2027-02-01" });
+    expect(deriveDates([])).toEqual({ deadline: null, starts_on: null });
+  });
+  it("starts the form from the old columns and keeps the schedule in step with fixes", () => {
+    expect(scheduleOrLegacy([], "2027-01-10", null)).toEqual([{ label: "ปิดรับสมัคร", date: "2027-01-10", end_date: null }]);
+    expect(syncSchedule([{ label: "ปิดรับสมัคร", date: "2027-01-10", end_date: null }], { deadline: "2027-01-20" })[0].date).toBe("2027-01-20");
   });
   it("includes tracks in the stored values compared with the poster", () => {
-    expect(storedValues({ ...base, tracks: [{ name: "ม.ต้น", deadline: "2027-01-10", starts_on: null, ends_on: null, note: "" }] }).tracks).toBe("ม.ต้น · ปิดรับสมัคร 2027-01-10");
+    expect(storedValues({ ...base, tracks: [{ name: "ม.ต้น", schedule: [{ label: "ปิดรับสมัคร", date: "2027-01-10", end_date: null }], note: "" }] }).tracks).toBe("ม.ต้น · ปิดรับสมัคร 2027-01-10");
     expect(storedValues(base).tracks).toBe(EMPTY);
   });
 });

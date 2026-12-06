@@ -37,7 +37,7 @@ export type VerifyCompetition = {
   eligibility_levels: string[] | null; min_year: number | null; max_year: number | null; eligibility_note: string | null;
   format: string | null; team_size_min: number | null; team_size_max: number | null;
   location_type: string | null; location: string | null; official_url: string | null; poster_url: string | null;
-  gallery_urls?: unknown; extra_links?: unknown; fee_items?: unknown; tracks?: unknown; is_sample?: boolean | null; is_published?: boolean | null;
+  gallery_urls?: unknown; extra_links?: unknown; fee_items?: unknown; tracks?: unknown; schedule?: unknown; is_sample?: boolean | null; is_published?: boolean | null;
 };
 
 export type FieldStatus = "match" | "mismatch" | "missing" | "not_found" | "filled" | "fixed";

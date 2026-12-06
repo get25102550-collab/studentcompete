@@ -4,6 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { generateStructured, hashInput, type AiDb, type AiFailure } from "@/lib/ai/gemini";
 import { cleanFeeItems, feeItemsSchema } from "./fees";
 import { cleanTracks, tracksSchema } from "./tracks";
+import { cleanSchedule, syncSchedule } from "./schedule";
 import { canFix, storedValues, verifyInputKey, overallStatus, type VerifyCompetition, type VerifyFieldKey, type VerifyResult } from "./verify-fields";
 
 /*
@@ -58,7 +59,7 @@ export async function fixFromResult(
   const row: Record<string, unknown> = {};
   const fixed: VerifyFieldKey[] = [], skipped: VerifyFieldKey[] = [];
   const done = (k: VerifyFieldKey, ok: boolean) => (ok ? fixed : skipped).push(k);
-  const extra: { fee_items?: unknown; tracks?: unknown } = {};
+  const extra: { fee_items?: unknown; tracks?: unknown; schedule?: unknown } = {};
   for (const f of todo) {
     switch (f.key) {
       case "title": if (d.title.trim()) row.title = d.title.trim(); done(f.key, !!d.title.trim()); break;
@@ -97,6 +98,9 @@ export async function fixFromResult(
       default: done(f.key, false);
     }
   }
+  // Keep the schedule (headings the admin wrote) in step with the fixed deadline / start date.
+  const sched = cleanSchedule(c.schedule);
+  if (sched.length && (row.deadline || row.starts_on)) extra.schedule = syncSchedule(sched, { deadline: row.deadline as string | undefined, starts_on: row.starts_on as string | undefined });
   if (!fixed.length) return { ok: false, error: "AI แปลงค่าที่อ่านได้เป็นข้อมูลที่บันทึกได้ไม่สำเร็จ ลองแก้เองในหน้าแก้ไข" };
   if (Object.keys(row).length) {
     const { error } = await db.from("competitions").update(row).eq("id", c.id);
@@ -105,6 +109,7 @@ export async function fixFromResult(
   let note = "";
   for (const [col, value] of Object.entries(extra)) {
     const { error } = await db.from("competitions").update({ [col]: value }).eq("id", c.id);
+    if (error && col === "schedule") { note += " (ปรับกำหนดการไม่สำเร็จ ตรวจในหน้าแก้ไขอีกครั้ง)"; continue; }
     if (error) {
       const k: VerifyFieldKey = col === "tracks" ? "tracks" : "fees";
       fixed.splice(fixed.indexOf(k), 1); skipped.push(k);
