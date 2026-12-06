@@ -9,6 +9,10 @@
 import { COMP_FORMAT_LABEL, EDU_LABEL, FORMAT_LABEL } from "@/lib/options";
 import { cleanExtraLinks } from "./extra-links";
 import { cleanFeeItems, feeAmountText } from "./fees";
+import { cleanTracks, trackText } from "./tracks";
+
+/** Bump when the checks change, so every competition is checked again with the new rules. */
+export const VERIFY_VERSION = 2;
 
 export const VERIFY_FIELDS = [
   { key: "title", label: "ชื่อการแข่งขัน" },
@@ -19,6 +23,7 @@ export const VERIFY_FIELDS = [
   { key: "team", label: "รูปแบบและจำนวนคนต่อทีม" },
   { key: "location", label: "สถานที่จัด" },
   { key: "fees", label: "ค่าสมัคร" },
+  { key: "tracks", label: "ประเภทหรือหัวข้อการแข่งขันและกำหนดการ" },
   { key: "links", label: "ลิงก์สมัคร / เว็บไซต์" },
 ] as const;
 export type VerifyFieldKey = (typeof VERIFY_FIELDS)[number]["key"];
@@ -32,10 +37,10 @@ export type VerifyCompetition = {
   eligibility_levels: string[] | null; min_year: number | null; max_year: number | null; eligibility_note: string | null;
   format: string | null; team_size_min: number | null; team_size_max: number | null;
   location_type: string | null; location: string | null; official_url: string | null; poster_url: string | null;
-  gallery_urls?: unknown; extra_links?: unknown; fee_items?: unknown; is_sample?: boolean | null; is_published?: boolean | null;
+  gallery_urls?: unknown; extra_links?: unknown; fee_items?: unknown; tracks?: unknown; is_sample?: boolean | null; is_published?: boolean | null;
 };
 
-export type FieldStatus = "match" | "mismatch" | "missing" | "not_found";
+export type FieldStatus = "match" | "mismatch" | "missing" | "not_found" | "filled";
 export type SourceKind = "poster" | "gallery" | "official_url" | "extra_link";
 export type FieldResult = {
   key: VerifyFieldKey; stored: string; status: FieldStatus; found: string; note: string;
@@ -46,6 +51,10 @@ export type OverallStatus = "ok" | "mismatch" | "missing" | "unverified" | "erro
 export type VerifyResult = {
   id: string; title: string; checked_at: string; data_hash: string; status: OverallStatus;
   fields: FieldResult[]; sources: SourceLog[]; model: string | null; error?: string;
+  /** Rules version the check ran with (missing on results from before version 2). */
+  version?: number;
+  /** Tracks the AI wrote into the competition because none were stored. */
+  tracks_filled?: { count: number; source: SourceKind; source_url: string } | { error: string };
 };
 
 export const EMPTY = "(ไม่ได้กรอก)";
@@ -66,6 +75,7 @@ export function storedValues(c: VerifyCompetition): Record<VerifyFieldKey, strin
     : "";
   const where = c.location_type && c.location_type in FORMAT_LABEL ? FORMAT_LABEL[c.location_type as keyof typeof FORMAT_LABEL] : "";
   const fees = cleanFeeItems(c.fee_items).map((f) => [f.label, feeAmountText(f.amount), f.note].filter(Boolean).join(" ")).join("; ");
+  const tracks = cleanTracks(c.tracks).map(trackText).join("; ");
   const links = [c.official_url?.trim(), ...cleanExtraLinks(c.extra_links).map((l) => l.url)].filter(Boolean).join(" , ");
   const or = (s: string) => s.trim() || EMPTY;
   return {
@@ -77,6 +87,7 @@ export function storedValues(c: VerifyCompetition): Record<VerifyFieldKey, strin
     team: or([format, size].filter(Boolean).join(" · ")),
     location: or([where, c.location?.trim() ?? ""].filter(Boolean).join(" · ")),
     fees: or(fees),
+    tracks: or(tracks),
     links: or(links),
   };
 }
@@ -102,7 +113,7 @@ export function linkSources(c: VerifyCompetition): { kind: SourceKind; url: stri
 
 /** Changes when anything the check depends on changes, so edited competitions are checked again. */
 export function verifyInputKey(c: VerifyCompetition) {
-  return JSON.stringify([storedValues(c), c.poster_url ?? "", galleryOf(c), linkSources(c).map((l) => l.url)]);
+  return JSON.stringify([VERIFY_VERSION, storedValues(c), c.poster_url ?? "", galleryOf(c), linkSources(c).map((l) => l.url)]);
 }
 
 /** Turns the AI's verdict into a field status: a value the poster has but the database lacks is "missing". */
@@ -116,7 +127,7 @@ export function overallStatus(fields: FieldResult[], error?: string): OverallSta
   if (error && !fields.some((f) => f.status !== "not_found")) return "error";
   if (fields.some((f) => f.status === "mismatch")) return "mismatch";
   if (fields.some((f) => f.status === "missing")) return "missing";
-  if (fields.some((f) => f.status === "match")) return "ok";
+  if (fields.some((f) => f.status === "match" || f.status === "filled")) return "ok";
   return "unverified";
 }
 
@@ -128,7 +139,7 @@ export const STATUS_TEXT: Record<OverallStatus, string> = {
   error: "ตรวจไม่สำเร็จ",
 };
 export const FIELD_STATUS_TEXT: Record<FieldStatus, string> = {
-  match: "ตรง", mismatch: "ไม่ตรง", missing: "ยังไม่ได้กรอก", not_found: "ไม่พบในแหล่งข้อมูล",
+  match: "ตรง", mismatch: "ไม่ตรง", missing: "ยังไม่ได้กรอก", not_found: "ไม่พบในแหล่งข้อมูล", filled: "AI กรอกให้แล้ว",
 };
 export const SOURCE_TEXT: Record<SourceKind, string> = {
   poster: "โปสเตอร์", gallery: "รูปเพิ่มเติม", official_url: "เว็บไซต์ทางการ", extra_link: "ลิงก์เพิ่มเติม",

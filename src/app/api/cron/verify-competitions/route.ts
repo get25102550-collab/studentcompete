@@ -27,7 +27,7 @@ export async function GET(req: Request) {
   const { data: admins } = await db.from("app_admins").select("user_id").order("created_at");
   const actor = admins?.[0]?.user_id;
   if (!actor) return Response.json({ skipped: "no admin account" });
-  const max = Math.min(12, Math.max(1, Number(new URL(req.url).searchParams.get("max")) || 8));
+  const max = Math.min(12, Math.max(1, Number(new URL(req.url).searchParams.get("max")) || 12));
   try {
     const summary = await runVerificationBatch(db, { userId: actor, db, rateLimit: 300 }, { max, budgetMs: 220_000 });
     console.log("[cron verify-competitions]", JSON.stringify(summary));

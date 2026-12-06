@@ -4,8 +4,9 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { generateStructured, hashInput, type AiDb, type AiFailure } from "@/lib/ai/gemini";
 import { fetchPage } from "@/lib/fetch-page";
 import { SITE_URL } from "@/lib/env";
+import { cleanTracks, trackText, type TrackItem } from "./tracks";
 import {
-  EMPTY, FIELD_LABEL, POSTER_ONLY_FIELDS, VERIFY_FIELDS, fieldStatus, galleryOf, linkSources, overallStatus, storedValues, verifyInputKey,
+  EMPTY, FIELD_LABEL, VERIFY_VERSION, POSTER_ONLY_FIELDS, VERIFY_FIELDS, fieldStatus, galleryOf, linkSources, overallStatus, storedValues, verifyInputKey,
   type FieldResult, type SourceKind, type SourceLog, type VerifyCompetition, type VerifyFieldKey, type VerifyResult,
 } from "./verify-fields";
 
@@ -101,6 +102,9 @@ const verdictSchema = (keys: VerifyFieldKey[]) => z.object({
     found: z.string().max(400),
     note: z.string().max(300),
   })).max(keys.length * 2),
+  tracks_found: z.array(z.object({
+    name: z.string().max(120), deadline: z.string().max(10), starts_on: z.string().max(10), ends_on: z.string().max(10), note: z.string().max(300),
+  })).max(10),
 });
 
 const INSTRUCTION = (kind: "image" | "page") => `คุณตรวจความถูกต้องของข้อมูลการแข่งขันที่แอดมินบันทึกไว้ (INPUT.stored) เทียบกับ${kind === "image" ? "รูปโปสเตอร์ที่แนบมา (อ่านข้อความทั้งหมดบนรูป)" : "ข้อความจากหน้าเว็บใน INPUT.page"}
@@ -115,14 +119,17 @@ const INSTRUCTION = (kind: "image" | "page") => `คุณตรวจควา�
 - deadline คือวันปิดรับสมัคร ถ้ามีหลายรอบให้ใช้วันปิดรับสมัครรอบแรกหรือรอบหลัก starts_on คือวันเริ่มแข่ง/วันแข่งรอบแรก
 - eligibility ถ้าแหล่งข้อมูลระบุกว้างกว่าหรือแคบกว่า stored อย่างมีนัยสำคัญ ให้ถือว่า mismatch
 - fees: "ฟรี"/"ไม่มีค่าใช้จ่าย" เท่ากับ 0 บาท
+- tracks: ประเภท/หัวข้อ/รุ่น/ระดับการแข่งขันที่แยกกันในงานเดียว และวันของแต่ละแบบ เทียบกับ stored ถ้า stored เป็น "${EMPTY}" และแหล่งข้อมูลมีตั้งแต่ 2 ประเภทขึ้นไปให้ตอบ mismatch
+- tracks_found: ถ้าแหล่งข้อมูลแบ่งการแข่งขันเป็นตั้งแต่ 2 ประเภทขึ้นไป หรือหลายหัวข้อ (เช่น ระดับ ม.ต้น/ม.ปลาย ประเภทเดี่ยว/ทีม หัวข้อการแข่งขันที่สมัครแยกกัน หรือหลายรายการแข่งในงานเดียว) ให้ใส่ทุกประเภทตามลำดับในแหล่งข้อมูล: name ชื่อประเภท, deadline วันปิดรับสมัครของประเภทนั้น, starts_on วันแข่งวันแรก, ends_on วันแข่งวันสุดท้าย (YYYY-MM-DD ค.ศ. ถ้าไม่ระบุใส่ ""), note รายละเอียดสั้น ๆ เช่น ระดับชั้น จำนวนคนต่อทีม ถ้ามีประเภทเดียวหรือไม่ได้แบ่งให้ใส่ []
 - links: เทียบเฉพาะลิงก์หรือชื่อเว็บไซต์ที่เขียนเป็นตัวอักษรบนโปสเตอร์ (ไม่ต้องอ่าน QR code) ถ้าไม่มีให้ not_found
 - ใช้เฉพาะข้อมูลที่เห็นในแหล่งข้อมูลนี้ ห้ามใช้ความรู้อื่น`;
 
 type Verdict = { field: VerifyFieldKey; status: "match" | "mismatch" | "not_found"; found: string; note: string };
+type FoundTrack = { name: string; deadline: string; starts_on: string; ends_on: string; note: string };
 type AiOpts = { userId: string; db: AiDb; rateLimit: number };
 
 async function askSource(ai: AiOpts, stored: Record<VerifyFieldKey, string>, keys: VerifyFieldKey[], src: { images?: { mimeType: string; data: string }[]; page?: { url: string; title: string; text: string } }):
-  Promise<{ ok: true; verdicts: Verdict[]; model: string } | { ok: false; reason: AiFailure }> {
+  Promise<{ ok: true; verdicts: Verdict[]; tracks: FoundTrack[]; model: string } | { ok: false; reason: AiFailure }> {
   const input = {
     fields: keys.map((k) => ({ field: k, meaning: FIELD_LABEL[k] })),
     stored: Object.fromEntries(keys.map((k) => [k, stored[k]])),
@@ -136,7 +143,7 @@ async function askSource(ai: AiOpts, stored: Record<VerifyFieldKey, string>, key
     files: src.images,
   });
   if (!res.ok) return res;
-  return { ok: true, verdicts: res.data.results, model: res.model };
+  return { ok: true, verdicts: res.data.results, tracks: res.data.tracks_found, model: res.model };
 }
 
 /**
@@ -145,6 +152,12 @@ async function askSource(ai: AiOpts, stored: Record<VerifyFieldKey, string>, key
  * unconfirmed. Never throws; failures are recorded in the result.
  */
 export async function verifyCompetition(c: VerifyCompetition, ai: AiOpts): Promise<VerifyResult> {
+  const storedTracks = cleanTracks(c.tracks);
+  let foundTracks: { items: TrackItem[]; kind: SourceKind; url: string } | null = null;
+  const noteTracks = (raw: FoundTrack[], kind: SourceKind, url: string) => {
+    const items = cleanTracks(raw);
+    if (!foundTracks && items.length >= 2) foundTracks = { items, kind, url };
+  };
   const stored = storedValues(c);
   const fields = new Map<VerifyFieldKey, FieldResult>(VERIFY_FIELDS.map((f) => [f.key, {
     key: f.key, stored: stored[f.key], status: "not_found", found: "", note: "", source: null, source_url: null,
@@ -190,6 +203,7 @@ export async function verifyCompetition(c: VerifyCompetition, ai: AiOpts): Promi
         model = res.model;
         const firstImage = imgLogs[0];
         const n = apply(res.verdicts, firstImage?.kind ?? "poster", firstImage?.url ?? imageUrls[0], keys);
+        noteTracks(res.tracks, firstImage?.kind ?? "poster", firstImage?.url ?? imageUrls[0]);
         if (firstImage) firstImage.fields_checked = n;
       } else {
         for (const s of imgLogs) { s.ok = false; s.error = "AI อ่านรูปไม่สำเร็จ"; }
@@ -213,7 +227,23 @@ export async function verifyCompetition(c: VerifyCompetition, ai: AiOpts): Promi
       continue;
     }
     model ??= res.model;
+    noteTracks(res.tracks, link.kind, link.url);
     sources.push({ ...link, ok: true, fields_checked: apply(res.verdicts, link.kind, link.url, keys) });
+  }
+  // 3) No tracks stored but the sources list several: the AI fills them in.
+  let tracksFilled: VerifyResult["tracks_filled"];
+  const found = foundTracks as { items: TrackItem[]; kind: SourceKind; url: string } | null;
+  if (!storedTracks.length && found) {
+    const { error: saveErr } = await (ai.db as unknown as SupabaseClient).from("competitions").update({ tracks: found.items }).eq("id", c.id);
+    const f = fields.get("tracks")!;
+    if (!saveErr) {
+      c = { ...c, tracks: found.items };
+      tracksFilled = { count: found.items.length, source: found.kind, source_url: found.url };
+      fields.set("tracks", { ...f, stored: found.items.map(trackText).join("; "), status: "filled", found: found.items.map(trackText).join("; "), note: "", source: found.kind, source_url: found.url });
+    } else {
+      tracksFilled = { error: /tracks/.test(saveErr.message) ? "ยังบันทึกประเภทการแข่งขันไม่ได้ ต้องรัน migration 0039 ก่อน" : "บันทึกประเภทการแข่งขันไม่สำเร็จ" };
+      if (f.status === "not_found") fields.set("tracks", { ...f, status: "missing", found: found.items.map(trackText).join("; "), source: found.kind, source_url: found.url });
+    }
   }
   return finish();
 
@@ -221,7 +251,8 @@ export async function verifyCompetition(c: VerifyCompetition, ai: AiOpts): Promi
     const list = [...fields.values()];
     if (!imageUrls.length && !linkSources(c).length) error ??= "ไม่มีโปสเตอร์หรือลิงก์ให้ตรวจ";
     return {
-      id: c.id, title: c.title, checked_at: new Date().toISOString(), data_hash: hashInput(verifyInputKey(c)),
+      id: c.id, title: c.title, checked_at: new Date().toISOString(), data_hash: hashInput(verifyInputKey(c)), version: VERIFY_VERSION,
+      ...(tracksFilled ? { tracks_filled: tracksFilled } : {}),
       status: overallStatus(list, error), fields: list, sources, model, ...(error ? { error } : {}),
     };
   }
@@ -234,7 +265,7 @@ const RECHECK_DAYS = 30;
 /** Competitions that need a check: never checked, edited since, last check failed, or older than 30 days. */
 export function needsCheck(c: VerifyCompetition, prev: VerifyResult | undefined, now = Date.now()) {
   if (!prev) return true;
-  if (prev.data_hash !== hashInput(verifyInputKey(c))) return true;
+  if ((prev.version ?? 1) !== VERIFY_VERSION || prev.data_hash !== hashInput(verifyInputKey(c))) return true;
   if (prev.status === "error") return now - Date.parse(prev.checked_at) > 6 * 3600_000;
   return now - Date.parse(prev.checked_at) > RECHECK_DAYS * 86400_000;
 }
