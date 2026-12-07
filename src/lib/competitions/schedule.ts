@@ -15,7 +15,8 @@ export const DEADLINE_LABEL = "ปิดรับสมัคร";
 export const START_LABEL = "วันเริ่มแข่ง";
 
 const isIso = (s: unknown): s is string => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s));
-const DEADLINE_RE = /ปิดรับ|หมดเขต|รับสมัครถึง|สมัครภายใน|deadline|closing/i;
+// "เปิดรับสมัคร" (applications open) contains "ปิดรับ" too: not a deadline.
+const DEADLINE_RE = /(?<!เ)ปิดรับ|หมดเขต|รับสมัครถึง|สมัครภายใน|deadline|closing/i;
 const START_RE = /แข่ง|เริ่ม|start|competition day|event/i;
 
 export const scheduleSchema = z
