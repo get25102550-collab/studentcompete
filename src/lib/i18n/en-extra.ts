@@ -20,6 +20,10 @@ export const EXTRA_EXACT: Record<string, string> = {
   "ยังไม่ได้เริ่มนับผู้ใช้ที่กลับมาใช้งาน": "Returning users aren't being counted yet",
   "รันไฟล์ 20261206000038_user_activity.sql ใน Supabase SQL Editor แล้วระบบจะเริ่มนับ Active Users และ Retention ตั้งแต่ตอนนั้น": "Run 20261206000038_user_activity.sql in the Supabase SQL Editor. Active users and retention are counted from then on.",
   "สีน้ำเงินในกราฟคือคนที่สมัครวันนั้น ส่วนสีเขียวคือคนที่กลับมาใช้ Retention 7 วันนับเฉพาะคนที่สมัครมาแล้วอย่างน้อย 7 วัน ผู้ใช้ที่สมัครก่อนเริ่มนับมีข้อมูลแค่วันสมัครและวันล็อกอินล่าสุด ตัวเลขของกลุ่มนี้จึงต่ำกว่าความจริง และจะแม่นขึ้นเรื่อย ๆ หลังจากนี้": "Blue bars are people who signed up that day, green are people coming back. 7-day retention only counts people who signed up at least 7 days ago. For people who signed up before tracking started we only know their sign-up day and last sign-in, so their numbers are lower than reality and get more accurate from now on.",
+  // Portfolio invite email (ชวนกรอกพอร์ตโฟลิโอ)
+  "ชวนกรอกและเปิดพอร์ตโฟลิโอสาธารณะ": "Reminders to fill in and publish your portfolio",
+  "ไม่เกิน 1 ฉบับทุก 2 สัปดาห์ เพื่อให้คนเห็นผลงานและชวนคุณเข้าทีม หยุดส่งเมื่อพอร์ตโฟลิโอของคุณเป็นสาธารณะแล้ว": "At most once every 2 weeks, so others can see your work and invite you to teams. Stops once your portfolio is public",
+  "ทุกวัน 17:00 น. วันละไม่เกิน 25 คน เฉพาะคนที่พอร์ตโฟลิโอยังไม่เป็นสาธารณะ (คนละไม่เกิน 1 ฉบับทุก 2 สัปดาห์ ไม่ส่งใน 3 วันแรก)": "Daily at 17:00, up to 25 people a day, only those whose portfolio is not public yet (each at most once every 2 weeks, not in their first 3 days)",
   // Referrals (ชวนเพื่อน)
   "ชวนเพื่อนมาใช้ StudentCompete": "Invite friends to StudentCompete",
   "นาน ๆ ครั้ง ไม่เกิน 1 ฉบับทุก 45 วัน พร้อมลิงก์และรหัสแนะนำของคุณ หยุดส่งเมื่อชวนเพื่อนสำเร็จครบ 3 คน": "Only now and then, at most once every 45 days, with your referral link and code. Stops once 3 friends have joined",

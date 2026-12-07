@@ -1,5 +1,5 @@
 "use server";
-import { updateWithoutMissingReferralPref } from "@/lib/email/preferences";
+import { updateWithoutMissingPrefs } from "@/lib/email/preferences";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
@@ -25,10 +25,10 @@ export async function updatePrivacy(_: ActionState, fd: FormData): Promise<Actio
 export async function updateEmailPrefs(_: ActionState, fd: FormData): Promise<ActionState> {
   const { user } = await requireOnboardedUser();
   const supabase = await createClient();
-  const { data, error } = await updateWithoutMissingReferralPref({
+  const { data, error } = await updateWithoutMissingPrefs({
     admin_news: bool(fd, "admin_news"), daily_digest: bool(fd, "daily_digest"),
     team_updates: bool(fd, "team_updates"), assessment_reminder: bool(fd, "assessment_reminder"),
-    saved_competitions: bool(fd, "saved_competitions"), referral_invites: bool(fd, "referral_invites"),
+    saved_competitions: bool(fd, "saved_competitions"), referral_invites: bool(fd, "referral_invites"), portfolio_invites: bool(fd, "portfolio_invites"),
   }, (p) => supabase.from("email_preferences").update(p as never).eq("user_id", user.id).select("user_id"));
   if (error) return { error: friendlyDbError(error) };
   if (!data?.length) return { error: "ยังบันทึกการตั้งค่าอีเมลไม่ได้ กรุณาลองใหม่ภายหลัง" };
