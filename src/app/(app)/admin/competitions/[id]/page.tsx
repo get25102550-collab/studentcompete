@@ -13,10 +13,12 @@ import { CompetitionForm } from "../../competition-form";
 import { deleteCompetition } from "../../actions";
 import { SkillSuggestions } from "../../skill-suggestions";
 import { aiConfigured } from "@/lib/ai/gemini";
+import { SocialPostCard } from "../../social-post-card";
+import type { SocialPostInput } from "@/lib/competitions/social-post";
 
 export const metadata: Metadata = { title: "แก้ไขการแข่งขัน" };
 
-export default async function EditCompetition({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string; imported?: string }> }) {
+export default async function EditCompetition({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string; imported?: string; ribbon?: string; h?: string; t?: string }> }) {
   const { id } = await params;
   const sp = await searchParams;
   await requireAdmin();
@@ -44,6 +46,7 @@ export default async function EditCompetition({ params, searchParams }: { params
       {sp.imported && <Alert tone="info" title="สร้างฉบับร่างจากข้อมูลที่ AI ดึงมาแล้ว">ยังไม่เผยแพร่ ตรวจสอบทุกช่องกับเว็บไซต์ทางการ ใส่วันที่ตรวจสอบ แล้วจึงติ๊ก “เผยแพร่”</Alert>}
       <SkillSuggestions competitionId={id} suggestions={suggestions ?? []} current={new Map((reqs ?? []).map((r) => [r.skill_id, r.required_level]))} catalog={catalog.domains} aiReady={aiConfigured()} />
       <Card><CompetitionForm key={(reqs ?? []).map((r) => `${r.skill_id}:${r.required_level}`).join(",")} c={c} reqs={reqs ?? []} catalog={catalog.domains} categories={lists.compCategories} /></Card>
+      <SocialPostCard c={c as unknown as SocialPostInput} sp={{ ribbon: sp.ribbon, h: sp.h, t: sp.t }} />
       <Card title="ลบการแข่งขัน" variant="muted">
         <p className="sc-body-sm sc-secondary" style={{ marginTop: 0 }}>บุ๊กมาร์กของนักเรียนจะหายไป ทีมที่ผูกกับการแข่งขันนี้จะยังอยู่แต่ไม่มีการแข่งขันกำกับ</p>
         <form action={deleteCompetition}><input type="hidden" name="id" value={id} /><ConfirmSubmit icon={Trash2} title="ลบการแข่งขันนี้?" confirmLabel="ลบถาวร">ลบ</ConfirmSubmit></form>
