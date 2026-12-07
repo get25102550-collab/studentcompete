@@ -5,8 +5,9 @@ import { displayName } from "@/lib/action";
 import { SITE_URL } from "@/lib/env";
 import { todayISO } from "@/lib/format";
 import { isoWeek, matchCamps, matchCompetitions, matchTeams, suggestSkills, type DigestCamp, type DigestCompetition, type DigestProfile, type DigestTeam } from "./matching";
-import { announcementEmail, digestEmail, invitationEmail, referralInviteEmail, reminderEmail, savedTeamEmail, teamReminderEmail, type EmailKind, type Rendered } from "./templates";
+import { announcementEmail, digestEmail, invitationEmail, referralInviteEmail, portfolioInviteEmail, reminderEmail, savedTeamEmail, teamReminderEmail, type EmailKind, type Rendered } from "./templates";
 import { planReferralInvites, REFERRAL_INVITE_EVERY_DAYS } from "./referral-invite";
+import { isPortfolioPublic, planPortfolioInvites, PORTFOLIO_INVITE_EVERY_DAYS } from "./portfolio-invite";
 import { REFERRAL_BADGE_AT, REFERRAL_POINTS, referralUrl } from "@/lib/referral";
 import { planReminders, qualificationsFor, REMIND_EVERY_DAYS, type SavedCompetition } from "./saved";
 import { toLevelState, type LevelState } from "@/lib/domain/levels";
@@ -16,10 +17,10 @@ type Db = SupabaseClient<Database>;
 type Prefs = Database["public"]["Tables"]["email_preferences"]["Row"];
 
 /** Which preference switch controls each email type. */
-export type PrefKey = "admin_news" | "daily_digest" | "team_updates" | "assessment_reminder" | "saved_competitions" | "referral_invites";
+export type PrefKey = "admin_news" | "daily_digest" | "team_updates" | "assessment_reminder" | "saved_competitions" | "referral_invites" | "portfolio_invites";
 export const PREF_FOR: Record<EmailKind, PrefKey> = {
   announcement: "admin_news", daily_digest: "daily_digest", team_invitation: "team_updates", assessment_reminder: "assessment_reminder",
-  team_reminder: "saved_competitions", saved_team: "saved_competitions", referral_invite: "referral_invites",
+  team_reminder: "saved_competitions", saved_team: "saved_competitions", referral_invite: "referral_invites", portfolio_invite: "portfolio_invites",
 };
 
 export const prefsUrl = (token: string) => `${SITE_URL}/email/preferences?t=${token}`;
@@ -381,6 +382,60 @@ export async function runReferralInvites(db: Db, now = new Date()) {
   })));
   const results = await sendMany(msgs);
   await log(db, to.map((r, i) => ({ user_id: r.id, kind: "referral_invite", ref: today, r: results[i] })));
+  const sent = results.filter((r) => r.ok).length, failed = results.filter((r) => !r.ok && !("skipped" in r && r.skipped)).length;
+  return { candidates: plan.length, sent, failed, skipped: results.length - sent - failed };
+}
+
+// ---------------------------------------------------------------------------
+// 8. "ชวนกรอกพอร์ตโฟลิโอ" (daily cron; per student at most once every 14 days,
+//    never once their portfolio is public)
+// ---------------------------------------------------------------------------
+export async function runPortfolioInvites(db: Db, now = new Date()) {
+  const today = todayISO();
+  const recipients = await loadRecipients(db);
+  // Migration 41 not run yet: the switch and the log kind are missing, so send nothing.
+  if (recipients.length && !("portfolio_invites" in recipients[0].prefs)) return { skipped: "migration 20261207000041 not applied", sent: 0, failed: 0 };
+  const optedIn = recipients.filter((r) => (r.prefs as Prefs & { portfolio_invites?: boolean }).portfolio_invites !== false);
+  if (!optedIn.length) return { sent: 0, failed: 0, skipped: 0 };
+
+  const [{ data: profiles, error: pe }, { data: logRows, error: le }] = await Promise.all([
+    db.from("profiles").select("id,portfolio_public,public_handle,is_discoverable,bio,onboarding_completed_at").not("onboarding_completed_at", "is", null),
+    db.from("email_log").select("user_id,created_at").eq("kind", "portfolio_invite").eq("status", "sent")
+      .gte("created_at", new Date(now.getTime() - (PORTFOLIO_INVITE_EVERY_DAYS + 1) * 86_400_000).toISOString()).order("created_at", { ascending: false }).limit(5000),
+  ]);
+  if (pe) throw new Error(`profiles: ${pe.message}`);
+  if (le) throw new Error(`email_log: ${le.message}`);
+  const prof = new Map((profiles ?? []).map((p) => [p.id, p]));
+  const lastSent = new Map<string, string>();
+  for (const l of logRows ?? []) if (l.user_id && !lastSent.has(l.user_id)) lastSent.set(l.user_id, l.created_at);
+
+  const byId = new Map(optedIn.map((r) => [r.id, r]));
+  const plan = planPortfolioInvites(optedIn.filter((r) => prof.has(r.id)).map((r) => {
+    const p = prof.get(r.id)!;
+    return { id: r.id, isPublic: isPortfolioPublic(p), onboardedAt: p.onboarding_completed_at, lastSentAt: lastSent.get(r.id) ?? null };
+  }), { now });
+  if (!plan.length) return { sent: 0, failed: 0, skipped: 0 };
+
+  // How much each chosen student already has, so the email can say what is left.
+  const ids = plan.map((p) => p.id);
+  const items = new Map<string, number>();
+  const tables = ["projects", "competition_entries", "achievements", "certificates"] as const;
+  const counted = await Promise.all(tables.map((t) => db.from(t).select("user_id").in("user_id", ids).limit(10000)));
+  for (const [i, { data, error }] of counted.entries()) {
+    if (error) throw new Error(`${tables[i]}: ${error.message}`);
+    for (const row of (data ?? []) as { user_id: string }[]) items.set(row.user_id, (items.get(row.user_id) ?? 0) + 1);
+  }
+
+  const to = plan.map((p) => byId.get(p.id)!);
+  const msgs = plan.map((p, i) => {
+    const pr = prof.get(p.id)!;
+    return outgoing(to[i], "portfolio_invite", portfolioInviteEmail({
+      ...common(to[i], "portfolio_invite"), items: items.get(p.id) ?? 0, hasBio: !!pr.bio?.trim(),
+      hasHandle: !!pr.public_handle, switchOn: !!pr.portfolio_public, discoverable: !!pr.is_discoverable,
+    }));
+  });
+  const results = await sendMany(msgs);
+  await log(db, to.map((r, i) => ({ user_id: r.id, kind: "portfolio_invite", ref: today, r: results[i] })));
   const sent = results.filter((r) => r.ok).length, failed = results.filter((r) => !r.ok && !("skipped" in r && r.skipped)).length;
   return { candidates: plan.length, sent, failed, skipped: results.length - sent - failed };
 }

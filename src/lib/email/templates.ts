@@ -15,7 +15,7 @@ const C = {
 };
 const FONT = "'IBM Plex Sans Thai','Noto Sans Thai','Segoe UI',Tahoma,Arial,sans-serif";
 
-export type EmailKind = "announcement" | "daily_digest" | "team_invitation" | "assessment_reminder" | "team_reminder" | "saved_team" | "referral_invite";
+export type EmailKind = "announcement" | "daily_digest" | "team_invitation" | "assessment_reminder" | "team_reminder" | "saved_team" | "referral_invite" | "portfolio_invite";
 
 /** What each preference switch is called, for the footer and the preferences page. */
 export const KIND_LABEL: Record<EmailKind, string> = {
@@ -26,6 +26,7 @@ export const KIND_LABEL: Record<EmailKind, string> = {
   team_reminder: "ชวนตั้งทีมสำหรับงานแข่งที่บันทึกไว้",
   saved_team: "ทีมใหม่ในงานแข่งที่บันทึกไว้",
   referral_invite: "ชวนเพื่อนมาใช้ StudentCompete",
+  portfolio_invite: "ชวนกรอกและเปิดพอร์ตโฟลิโอสาธารณะ",
 };
 
 export type Rendered = { subject: string; html: string; text: string };
@@ -309,5 +310,48 @@ export function referralInviteEmail(c: Common & { link: string; code: string; su
     subject,
     html: layout({ title: subject, preheader: progress ?? intro, content, reason: `คุณได้รับอีเมลนี้เพราะเปิดรับ “${KIND_LABEL.referral_invite}” (ส่งนาน ๆ ครั้ง ไม่เกิน 1 ฉบับทุก 45 วัน)`, prefsUrl: c.prefsUrl, unsubscribeUrl: c.unsubscribeUrl }),
     text: `${subject}\n\n${intro}${progress ? `\n\n${progress}` : ""}\n\nลิงก์ชวนเพื่อน: ${c.link}\nรหัสแนะนำ: ${c.code}\n\n- 50 Referral Points ต่อเพื่อน 1 คนที่สมัครและยืนยันอีเมลสำเร็จ\n- ชวนสำเร็จครบ ${c.badgeAt} คน รับ Referral Badge\n\nหน้าชวนเพื่อน: ${c.siteUrl}/referrals${textFooter(c)}`,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// 8. Fill in your portfolio and make it public (every 2 weeks, until public)
+// ---------------------------------------------------------------------------
+export type PortfolioState = { items: number; hasBio: boolean; hasHandle: boolean; switchOn?: boolean; discoverable: boolean };
+
+export function portfolioInviteEmail(c: Common & PortfolioState): Rendered {
+  const empty = c.items === 0;
+  const subject = empty
+    ? "เริ่มกรอกพอร์ตโฟลิโอ ให้คนเห็นผลงานและชวนคุณเข้าทีม"
+    : "เปิดพอร์ตโฟลิโอสาธารณะ ให้คนเห็นผลงานและชวนคุณเข้าทีม";
+  const p = (t: string, extra = "") => `<p style="margin:0 0 14px;font-size:15px;line-height:1.75;color:${C.body};${extra}">${t}</p>`;
+  const intro = empty
+    ? "พอร์ตโฟลิโอของคุณยังว่างอยู่ ลองเพิ่มโครงงาน งานแข่ง หรือใบประกาศที่เคยทำไว้ แล้วเปิดเป็นสาธารณะ เพื่อนที่กำลังหาสมาชิกจะได้เห็นว่าคุณถนัดอะไร และชวนคุณเข้าทีมได้ง่ายขึ้น"
+    : `พอร์ตโฟลิโอของคุณมีผลงานแล้ว ${c.items} รายการ แต่ตอนนี้ยังเป็นส่วนตัว มีเพียงคุณที่เห็น เปิดเป็นสาธารณะเพื่อให้เพื่อนที่กำลังหาสมาชิกเห็นผลงานของคุณและชวนคุณเข้าทีมได้`;
+  const steps: { done: boolean; title: string; hint: string }[] = [
+    { done: c.hasBio, title: "เขียนแนะนำตัวสั้น ๆ ในโปรไฟล์", hint: "บอกว่าคุณถนัดอะไร สนใจงานแข่งแบบไหน" },
+    { done: !empty, title: "เพิ่มผลงานในพอร์ตโฟลิโอ", hint: "โครงงาน งานแข่ง สอบแข่งขัน หรือใบประกาศ อัปโหลดไฟล์พอร์ตเดิมให้ AI ช่วยกรอกก็ได้" },
+    ...(c.hasHandle ? [] : [{ done: false, title: "ใส่ชื่อภาษาอังกฤษในโปรไฟล์", hint: "ระบบจะสร้างลิงก์พอร์ตโฟลิโอของคุณให้อัตโนมัติ" }]),
+    { done: !!c.switchOn && c.hasHandle, title: "เปิดพอร์ตโฟลิโอสาธารณะ", hint: "ที่หน้าตั้งค่า > ความเป็นส่วนตัว คนอื่นจะเห็นเฉพาะรายการที่คุณเลือกแสดงเท่านั้น" },
+    { done: c.discoverable, title: "ให้นักเรียนคนอื่นค้นหาโปรไฟล์ของคุณได้", hint: "เพื่อให้คุณขึ้นในหน้าหาเพื่อนร่วมทีม" },
+  ];
+  const mark = (done: boolean) => done
+    ? `<span style="display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:10px;background:${C.pine};color:#ffffff;font-size:12px;font-weight:700;">&#10003;</span>`
+    : `<span style="display:inline-block;width:18px;height:18px;border-radius:10px;border:1px solid ${C.muted};"></span>`;
+  const list = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 16px;background:${C.soft};border-left:3px solid ${C.pine};border-radius:6px;">
+${steps.map((s) => `<tr><td style="padding:10px 0 10px 14px;width:24px;vertical-align:top;">${mark(s.done)}</td><td style="padding:9px 14px 9px 10px;">
+<div style="font-size:14px;line-height:1.5;font-weight:600;color:${s.done ? C.muted : C.night};${s.done ? "text-decoration:line-through;" : ""}">${esc(s.title)}</div>
+<div style="font-size:13px;line-height:1.6;color:${C.muted};">${esc(s.hint)}</div></td></tr>`).join("")}
+</table>`;
+  const target = empty ? `${c.siteUrl}/portfolio` : `${c.siteUrl}/settings#privacy`;
+  const label = empty ? "เริ่มกรอกพอร์ตโฟลิโอ" : "เปิดพอร์ตโฟลิโอสาธารณะ";
+  const second = empty
+    ? `<p style="margin:12px 0 0;font-size:13px;line-height:1.7;color:${C.muted};">กรอกเสร็จแล้ว <a href="${esc(`${c.siteUrl}/settings#privacy`)}" style="color:${C.pine};">เปิดเป็นสาธารณะได้ที่หน้าตั้งค่า</a> เมื่อเปิดแล้วเราจะไม่ส่งอีเมลนี้อีก</p>`
+    : `<p style="margin:12px 0 0;font-size:13px;line-height:1.7;color:${C.muted};">อยากเพิ่มผลงานก่อน? <a href="${esc(`${c.siteUrl}/portfolio`)}" style="color:${C.pine};">ไปที่พอร์ตโฟลิโอ</a> เมื่อเปิดเป็นสาธารณะแล้วเราจะไม่ส่งอีเมลนี้อีก</p>`;
+  const content = hello(c.name) + p(esc(intro)) + list + button(target, label) + second;
+  const textSteps = steps.map((s) => `${s.done ? "[x]" : "[ ]"} ${s.title} (${s.hint})`).join("\n");
+  return {
+    subject,
+    html: layout({ title: subject, preheader: intro, content, reason: `คุณได้รับอีเมลนี้เพราะเปิดรับ “${KIND_LABEL.portfolio_invite}” (ไม่เกิน 1 ฉบับทุก 2 สัปดาห์ และหยุดส่งเมื่อพอร์ตโฟลิโอเป็นสาธารณะแล้ว)`, prefsUrl: c.prefsUrl, unsubscribeUrl: c.unsubscribeUrl }),
+    text: `${subject}\n\n${intro}\n\n${textSteps}\n\n${label}: ${target}\nพอร์ตโฟลิโอ: ${c.siteUrl}/portfolio${textFooter(c)}`,
   };
 }

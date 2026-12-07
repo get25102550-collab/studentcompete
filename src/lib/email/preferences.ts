@@ -4,26 +4,34 @@ import type { EmailKind } from "./templates";
 import { PREF_FOR } from "./jobs";
 import { isMissingColumn } from "@/lib/action";
 
-export type PrefFlags = { admin_news: boolean; daily_digest: boolean; team_updates: boolean; assessment_reminder: boolean; saved_competitions: boolean; referral_invites: boolean };
-export const PREF_KEYS = ["admin_news", "daily_digest", "team_updates", "assessment_reminder", "saved_competitions", "referral_invites"] as const;
+export type PrefFlags = { admin_news: boolean; daily_digest: boolean; team_updates: boolean; assessment_reminder: boolean; saved_competitions: boolean; referral_invites: boolean; portfolio_invites: boolean };
+export const PREF_KEYS = ["admin_news", "daily_digest", "team_updates", "assessment_reminder", "saved_competitions", "referral_invites", "portfolio_invites"] as const;
+/** Switches added by later migrations (37, 41): missing until the SQL is run. */
+const LATE_KEYS = ["referral_invites", "portfolio_invites"] as const;
+type LateKey = (typeof LATE_KEYS)[number];
+export type PickedPrefs = Omit<PrefFlags, LateKey> & Partial<Pick<PrefFlags, LateKey>>;
 
-/** The switches only (never the unsubscribe token), from a row read with select("*"). referral_invites is missing before migration 37. */
-export function pickPrefs(row: Record<string, unknown> | null | undefined): (Omit<PrefFlags, "referral_invites"> & { referral_invites?: boolean }) | null {
+/** The switches only (never the unsubscribe token), from a row read with select("*"). */
+export function pickPrefs(row: Record<string, unknown> | null | undefined): PickedPrefs | null {
   if (!row) return null;
   const out: Record<string, boolean> = {};
   for (const k of PREF_KEYS) if (typeof row[k] === "boolean") out[k] = row[k] as boolean;
-  return out as Omit<PrefFlags, "referral_invites"> & { referral_invites?: boolean };
+  return out as PickedPrefs;
 }
 
-/** Retry an update without referral_invites when the column does not exist yet (migration 37 not run). */
-export async function updateWithoutMissingReferralPref<T extends { error: { message?: string; code?: string } | null }>(patch: Partial<PrefFlags>, run: (p: Partial<PrefFlags>) => PromiseLike<T>): Promise<T> {
-  const first = await run(patch);
-  if (first.error && "referral_invites" in patch && isMissingColumn(first.error, "referral_invites")) {
-    const rest = { ...patch };
-    delete rest.referral_invites;
-    return Object.keys(rest).length ? run(rest) : first;
+/** Retry an update without the late switches whose columns do not exist yet (their migration not run). */
+export async function updateWithoutMissingPrefs<T extends { error: { message?: string; code?: string } | null }>(patch: Partial<PrefFlags>, run: (p: Partial<PrefFlags>) => PromiseLike<T>): Promise<T> {
+  let current = { ...patch };
+  let res = await run(current);
+  for (let i = 0; i < LATE_KEYS.length && res.error; i++) {
+    const missing = LATE_KEYS.find((k) => k in current && isMissingColumn(res.error!, k));
+    if (!missing) break;
+    delete current[missing];
+    if (!Object.keys(current).length) break;
+    current = { ...current };
+    res = await run(current);
   }
-  return first;
+  return res;
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -43,7 +51,7 @@ export async function prefsByToken(token: string) {
 export async function updatePrefsByToken(token: string, patch: Partial<PrefFlags>) {
   if (!isToken(token)) return false;
   const db = createAdminClient();
-  const { data, error } = await updateWithoutMissingReferralPref(patch, (p) => db.from("email_preferences").update(p as never).eq("unsubscribe_token", token).select("user_id"));
+  const { data, error } = await updateWithoutMissingPrefs(patch, (p) => db.from("email_preferences").update(p as never).eq("unsubscribe_token", token).select("user_id"));
   if (error) console.error("[email prefs]", error.message);
   return !error && !!data?.length;
 }
