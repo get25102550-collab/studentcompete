@@ -5,10 +5,11 @@ import { displayName } from "@/lib/action";
 import { SITE_URL } from "@/lib/env";
 import { todayISO } from "@/lib/format";
 import { isoWeek, matchCamps, matchCompetitions, matchTeams, suggestSkills, type DigestCamp, type DigestCompetition, type DigestProfile, type DigestTeam } from "./matching";
-import { announcementEmail, digestEmail, invitationEmail, referralInviteEmail, portfolioInviteEmail, reminderEmail, savedTeamEmail, teamReminderEmail, type EmailKind, type Rendered } from "./templates";
+import { announcementEmail, digestEmail, interestTeamEmail, invitationEmail, referralInviteEmail, portfolioInviteEmail, reminderEmail, savedTeamEmail, teamReminderEmail, type EmailKind, type Rendered } from "./templates";
 import { planReferralInvites, REFERRAL_INVITE_EVERY_DAYS } from "./referral-invite";
 import { isPortfolioPublic, planPortfolioInvites, PORTFOLIO_INVITE_EVERY_DAYS } from "./portfolio-invite";
 import { REFERRAL_BADGE_AT, REFERRAL_POINTS, referralUrl } from "@/lib/referral";
+import { INTEREST_TEAM_GAP_HOURS, planInterestTeams, type InterestTeam } from "./interest-team";
 import { planReminders, qualificationsFor, REMIND_EVERY_DAYS, type SavedCompetition } from "./saved";
 import { toLevelState, type LevelState } from "@/lib/domain/levels";
 import { sendEmail, sendMany, type Outgoing, type SendResult } from "./send";
@@ -339,6 +340,92 @@ export async function runSavedTeamCatchUp(db: Db, now = new Date()) {
     sent += "sent" in r ? r.sent ?? 0 : 0; failed += "failed" in r ? r.failed ?? 0 : 0;
   }
   return { teams: teams?.length ?? 0, sent, failed };
+}
+
+// ---------------------------------------------------------------------------
+// 6b. A team is recruiting for a competition that matches a student's interests
+//     (right after the team is created, plus a daily catch-up that also covers
+//     teams created before this email existed). Pref: team_updates.
+//     Logged as kind "team_invitation" with ref INTEREST_TEAM_REF; each team a
+//     student was told about goes into email_digest_items, so neither this
+//     email nor the daily digest repeats it.
+// ---------------------------------------------------------------------------
+export const INTEREST_TEAM_REF = "interest-team";
+/** Emails per run, to stay inside Resend's daily quota; the rest go out on the next run. */
+const INTEREST_TEAM_MAX_PER_RUN = 80;
+
+export async function runInterestTeams(db: Db, o: { teamIds?: string[]; now?: Date; maxEmails?: number } = {}) {
+  const now = o.now ?? new Date();
+  const today = todayISO();
+  let q = db.from("teams")
+    .select("id,name,description,requirements,capacity,created_at,owner_id,team_members(user_id),team_positions(title,skill_id,is_open),competitions(id,title,category,deadline,is_published,is_sample,eligibility_levels,min_year,max_year,competition_requirements(skill_id))")
+    .eq("is_recruiting", true).not("competition_id", "is", null);
+  if (o.teamIds) q = q.in("id", o.teamIds);
+  else q = q.gte("created_at", new Date(now.getTime() - 60 * 86_400_000).toISOString());
+  const { data: rows, error } = await q;
+  if (error) throw new Error(`teams: ${error.message}`);
+  const teams: InterestTeam[] = [];
+  for (const t of rows ?? []) {
+    const c = t.competitions;
+    if (!c || !c.is_published || c.is_sample) continue;
+    teams.push({
+      id: t.id, name: t.name, owner_id: t.owner_id, member_ids: (t.team_members ?? []).map((m) => m.user_id), capacity: t.capacity,
+      description: t.description, requirements: t.requirements, created_at: t.created_at,
+      open_positions: (t.team_positions ?? []).filter((p) => p.is_open).map((p) => ({ title: p.title, skill_id: p.skill_id })),
+      competition: {
+        id: c.id, title: c.title, category: c.category, deadline: c.deadline, eligibility_levels: c.eligibility_levels ?? [],
+        min_year: c.min_year, max_year: c.max_year, skill_ids: (c.competition_requirements ?? []).map((r) => r.skill_id),
+      },
+    });
+  }
+  if (!teams.length) return { teams: 0, recipients: 0, sent: 0, failed: 0 };
+
+  const compIds = [...new Set(teams.map((t) => t.competition.id))];
+  const teamIds = teams.map((t) => t.id);
+  const recentSince = new Date(now.getTime() - INTEREST_TEAM_GAP_HOURS * 3_600_000).toISOString();
+  const [recipientsAll, { data: skills }, { data: marks }, { data: compTeams }, { data: digestRows }, { data: savedRows }, { data: recentRows }] = await Promise.all([
+    loadRecipients(db),
+    db.from("skills").select("id,code,name_th,name_en"),
+    db.from("competition_bookmarks").select("user_id,competition_id").in("competition_id", compIds),
+    db.from("teams").select("competition_id,owner_id,team_members(user_id)").in("competition_id", compIds),
+    db.from("email_digest_items").select("user_id,item_id").eq("item_type", "team").in("item_id", teamIds),
+    db.from("email_log").select("user_id,ref").eq("kind", "saved_team").eq("status", "sent").in("ref", teamIds),
+    db.from("email_log").select("user_id").eq("kind", "team_invitation").eq("ref", INTEREST_TEAM_REF).eq("status", "sent").gte("created_at", recentSince),
+  ]);
+  const addTo = (m: Map<string, Set<string>>, k: string, v: string) => { const s = m.get(k) ?? new Set<string>(); s.add(v); m.set(k, s); };
+  const savers = new Map<string, Set<string>>();
+  for (const b of marks ?? []) addTo(savers, b.competition_id, b.user_id);
+  const hasTeamFor = new Map<string, Set<string>>();
+  for (const t of compTeams ?? []) {
+    if (!t.competition_id) continue;
+    addTo(hasTeamFor, t.competition_id, t.owner_id);
+    for (const m of t.team_members ?? []) addTo(hasTeamFor, t.competition_id, m.user_id);
+  }
+  const told = new Set<string>([
+    ...(digestRows ?? []).map((r) => `${r.user_id}:${r.item_id}`),
+    ...(savedRows ?? []).map((r) => `${r.user_id}:${r.ref}`),
+  ]);
+  const recent = new Set((recentRows ?? []).map((r) => r.user_id).filter((u): u is string => !!u));
+  const recipients = recipientsAll.filter((r) => r.prefs.team_updates);
+
+  const plan = planInterestTeams({ teams, students: recipients, skills: skills ?? [], today, savers, hasTeamFor, told, recent });
+  const chosen = recipients.filter((r) => plan.has(r.id)).slice(0, o.maxEmails ?? INTEREST_TEAM_MAX_PER_RUN);
+  if (!chosen.length) return { teams: teams.length, recipients: 0, sent: 0, failed: 0 };
+
+  const msgs = chosen.map((r) => outgoing(r, "team_invitation", interestTeamEmail({
+    ...common(r, "team_invitation"),
+    items: plan.get(r.id)!.map(({ team: t, reason }) => ({
+      teamId: t.id, team: t.name, competition: t.competition.title, deadline: t.competition.deadline, reason,
+      requirements: t.requirements, positions: t.open_positions.map((p) => p.title),
+      members: new Set([t.owner_id, ...t.member_ids]).size, capacity: t.capacity,
+    })),
+  })));
+  const results = await sendMany(msgs);
+  await log(db, chosen.map((r, i) => ({ user_id: r.id, kind: "team_invitation", ref: INTEREST_TEAM_REF, r: results[i] })));
+  const delivered = chosen.flatMap((r, i) => (results[i].ok ? plan.get(r.id)!.map((m) => ({ user_id: r.id, item_type: "team", item_id: m.team.id })) : []));
+  for (let i = 0; i < delivered.length; i += 500) await db.from("email_digest_items").upsert(delivered.slice(i, i + 500), { ignoreDuplicates: true });
+  const sent = results.filter((r) => r.ok).length, failed = results.filter((r) => !r.ok && !("skipped" in r && r.skipped)).length;
+  return { teams: teams.length, recipients: chosen.length, waiting: plan.size - chosen.length, sent, failed };
 }
 
 // ---------------------------------------------------------------------------

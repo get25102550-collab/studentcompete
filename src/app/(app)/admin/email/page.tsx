@@ -12,7 +12,7 @@ import { KIND_LABEL, type EmailKind } from "@/lib/email/templates";
 import { sampleEmails } from "@/lib/email/samples";
 import { emailConfigured } from "@/lib/email/send";
 import { PREF_FOR } from "@/lib/email/jobs";
-import { publishAnnouncement, sendSamplesToMe } from "./actions";
+import { publishAnnouncement, sendInterestTeamsNow, sendSamplesToMe } from "./actions";
 
 export const metadata: Metadata = { title: "อีเมลแจ้งเตือน" };
 // Sending an announcement to every student runs inside the request.
@@ -91,6 +91,16 @@ export default async function AdminEmailPage() {
             <SubmitButton variant="outline" icon={Mail} name="mode" value="test">ส่งทดสอบถึงตัวเองก่อน</SubmitButton>
           </div>
         </ActionForm>
+      </Card>
+
+      <Card title="ทีมเปิดรับสมาชิกที่ตรงกับความสนใจ" subtitle="ส่งอัตโนมัติทันทีที่มีคนตั้งทีม และทุกวัน 09:00 สำหรับทีมที่ยังไม่ได้แจ้ง">
+        <div className="stack-sm">
+          <p className="sc-body-sm sc-muted">ส่งให้นักเรียนที่งานแข่งของทีมตรงกับความสนใจในโปรไฟล์ ไม่ส่งซ้ำทีมเดิม ไม่ส่งให้คนที่บันทึกงานแข่งไว้ (ได้อีเมลแยกแล้ว) หรือมีทีมในงานแข่งนั้นแล้ว</p>
+          <ActionForm action={sendInterestTeamsNow}>
+            <FormMessage />
+            <SubmitButton variant="outline" size="sm" icon={Send} pendingText="กำลังส่ง">ส่งตอนนี้สำหรับทีมที่ยังไม่ได้แจ้ง</SubmitButton>
+          </ActionForm>
+        </div>
       </Card>
 
       <Card title="ตัวอย่างอีเมล" subtitle="ข้อมูลในตัวอย่างเป็นข้อมูลสมมติ">

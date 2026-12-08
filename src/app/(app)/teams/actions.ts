@@ -2,7 +2,7 @@
 import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { notifySavedTeam, sendInvitationEmail } from "@/lib/email/jobs";
+import { notifySavedTeam, runInterestTeams, sendInvitationEmail } from "@/lib/email/jobs";
 import { emailConfigured } from "@/lib/email/send";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
@@ -18,11 +18,15 @@ const nil = (v: string) => (v === "" ? null : v);
 const ok = (message: string, ...paths: string[]): ActionState => { paths.forEach((p) => revalidatePath(p)); return { ok: true, message }; };
 
 // ---------------- Teams ----------------
-/** After the response: tell students who saved the team's competition (email + in-app). */
+/** After the response: tell students who saved the team's competition (email + in-app), then students whose interests match it. */
 function notifySaversLater(teamId: string) {
   after(async () => {
-    try { await notifySavedTeam(createAdminClient(), teamId); }
+    const db = createAdminClient();
+    try { await notifySavedTeam(db, teamId); }
     catch (e) { console.error("[saved team email]", (e as Error).message); }
+    // Then students whose interests match the competition (savers are skipped there).
+    try { await runInterestTeams(db, { teamIds: [teamId] }); }
+    catch (e) { console.error("[interest team email]", (e as Error).message); }
   });
 }
 

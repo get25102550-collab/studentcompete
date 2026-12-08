@@ -9,7 +9,7 @@ import { SITE_URL } from "@/lib/env";
 import { announcementEmail } from "@/lib/email/templates";
 import { sampleEmails } from "@/lib/email/samples";
 import { emailConfigured, sendEmail } from "@/lib/email/send";
-import { prefsUrl, sendAnnouncement, unsubscribeUrl } from "@/lib/email/jobs";
+import { prefsUrl, runInterestTeams, sendAnnouncement, unsubscribeUrl } from "@/lib/email/jobs";
 
 const announcementSchema = z.object({
   subject: z.string().trim().min(3, "หัวข้ออย่างน้อย 3 ตัวอักษร").max(150, "หัวข้อยาวเกิน 150 ตัวอักษร"),
@@ -83,4 +83,21 @@ export async function sendSamplesToMe(): Promise<ActionState> {
     if (r.ok) ok++;
   }
   return ok ? { ok: true, message: `ส่งตัวอย่าง ${ok} ฉบับไปที่ ${user.email} แล้ว` } : { error: "ส่งตัวอย่างไม่สำเร็จ" };
+}
+
+/** Send "a team is recruiting for a competition that matches your interests" now, instead of waiting for the 09:00 run. */
+export async function sendInterestTeamsNow(): Promise<ActionState> {
+  await requireAdmin();
+  if (!emailConfigured()) return { error: NO_KEY };
+  try {
+    const r = await runInterestTeams(createAdminClient());
+    revalidatePath("/admin/email");
+    const waiting = "waiting" in r && r.waiting ? ` อีก ${r.waiting} คนจะได้รับในรอบถัดไป (จำกัดต่อรอบเพื่อไม่เกินโควตา)` : "";
+    return r.recipients
+      ? { ok: true, message: `ส่งแล้ว ${r.sent} ฉบับ จากทีมที่เปิดรับ ${r.teams} ทีม${r.failed ? ` (ไม่สำเร็จ ${r.failed})` : ""}${waiting}` }
+      : { ok: true, message: `ไม่มีใครต้องได้รับเพิ่ม (ทีมที่เปิดรับ ${r.teams} ทีม ทุกคนที่ตรงได้รับแจ้งแล้ว)` };
+  } catch (e) {
+    console.error("[interest teams now]", (e as Error).message);
+    return { error: "ส่งไม่สำเร็จ ลองใหม่อีกครั้ง (คนที่ได้รับแล้วจะไม่ได้รับซ้ำ)" };
+  }
 }
