@@ -281,6 +281,48 @@ ${fit ? `<div style="font-size:12px;line-height:1.6;margin-top:4px;">${fit}</div
 }
 
 // ---------------------------------------------------------------------------
+// 6b. A team is recruiting for a competition that matches the student's interests
+// ---------------------------------------------------------------------------
+export type InterestTeamItem = {
+  teamId: string; team: string; competition: string; deadline: string | null; reason: string;
+  requirements: string | null; positions: string[]; members: number; capacity: number;
+};
+export function interestTeamEmail(c: Common & { items: InterestTeamItem[] }): Rendered {
+  const one = c.items.length === 1 ? c.items[0] : null;
+  const subject = one
+    ? `มีทีมเปิดรับสมาชิกใน “${one.competition}” ที่ตรงกับความสนใจของคุณ`
+    : `มี ${c.items.length} ทีมเปิดรับสมาชิกในงานแข่งที่ตรงกับความสนใจของคุณ`;
+  const deadline = (d: string | null) => (d ? `ปิดรับสมัคร ${thDate(d)}` : "");
+  const meta = (i: InterestTeamItem) => [
+    `แข่ง ${i.competition}`, `สมาชิก ${i.members}/${i.capacity} คน`, deadline(i.deadline),
+  ].filter(Boolean).join(" · ");
+  const wants = (i: InterestTeamItem) => [
+    i.positions.length ? `ตำแหน่งที่เปิด: ${i.positions.slice(0, 3).join(", ")}` : "",
+    i.requirements?.trim() ? `คุณสมบัติ: ${i.requirements.trim().replace(/\s+/g, " ").slice(0, 140)}${i.requirements.trim().length > 140 ? "…" : ""}` : "",
+  ].filter(Boolean);
+  const rows = c.items.map((i) => `<tr><td style="padding:12px 0;border-top:1px solid ${C.line};">
+<a href="${esc(`${c.siteUrl}/teams/${i.teamId}`)}" style="font-size:15px;font-weight:600;color:${C.night};text-decoration:none;">${esc(i.team)}</a>
+<div style="font-size:13px;line-height:1.6;color:${C.muted};margin-top:2px;">${esc(meta(i))}</div>
+${wants(i).map((w) => `<div style="font-size:13px;line-height:1.6;color:${C.body};margin-top:2px;">${esc(w)}</div>`).join("")}
+<div style="font-size:12px;line-height:1.6;color:${C.pine};margin-top:2px;">ตรงกับความสนใจ: ${esc(i.reason)}</div>
+</td></tr>`).join("");
+  const intro = one
+    ? `มีคนตั้งทีมและกำลังหาสมาชิกสำหรับงานแข่งที่ตรงกับความสนใจในโปรไฟล์ของคุณ ลองดูว่าทีมนี้ต้องการคนแบบไหน แล้วขอเข้าร่วมได้เลย`
+    : `มีหลายทีมกำลังหาสมาชิกสำหรับงานแข่งที่ตรงกับความสนใจในโปรไฟล์ของคุณ ลองดูว่าแต่ละทีมต้องการคนแบบไหน แล้วขอเข้าร่วมทีมที่ใช่`;
+  const content = hello(c.name)
+    + `<p style="margin:0 0 6px;font-size:15px;line-height:1.75;color:${C.body};">${esc(intro)}</p>`
+    + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}</table><div style="height:10px"></div>`
+    + button(one ? `${c.siteUrl}/teams/${one.teamId}` : `${c.siteUrl}/teams`, one ? "ดูทีมและขอเข้าร่วม" : "ดูทีมทั้งหมด")
+    + `<p style="margin:12px 0 0;font-size:13px;line-height:1.7;color:${C.muted};">ถ้าไม่สนใจก็ไม่ต้องทำอะไร หรือจะตั้งทีมของคุณเองก็ได้</p>`;
+  const text = `${subject}\n\n${intro}\n\n${c.items.map((i) => `- ${i.team} (${meta(i)})${wants(i).map((w) => `\n  ${w}`).join("")}\n  ${c.siteUrl}/teams/${i.teamId}`).join("\n")}\n`;
+  return {
+    subject,
+    html: layout({ title: subject, preheader: one ? `${one.team} · ${one.competition}` : c.items.map((i) => i.team).join(" · "), content, reason: `คุณได้รับอีเมลนี้เพราะเปิดรับ “${KIND_LABEL.team_invitation}” และงานแข่งตรงกับความสนใจในโปรไฟล์ของคุณ`, prefsUrl: c.prefsUrl, unsubscribeUrl: c.unsubscribeUrl }),
+    text: text + textFooter(c),
+  };
+}
+
+// ---------------------------------------------------------------------------
 // 7. Invite your friends (occasional, at most once every 45 days)
 // ---------------------------------------------------------------------------
 export function referralInviteEmail(c: Common & { link: string; code: string; successful: number; points: number; badgeAt: number }): Rendered {
