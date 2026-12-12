@@ -4,6 +4,7 @@ import { Lock } from "@/components/ui/icons";
 import { campStatus, describeCamp, getCamp, type CampRow } from "@/lib/data/camps";
 import { PUBLIC_BASE_URL } from "@/lib/env";
 import { OG_SIZE, ogVersion } from "@/lib/og-card";
+import { eventFields } from "@/lib/event-offer";
 import { DEFAULT_OG_IMAGE, SITE_NAME, absoluteUrl, excerpt, jsonLdHtml } from "@/lib/seo";
 import { Card, LinkButton } from "@/components/ui/core";
 import { Page } from "@/components/ui/page";
@@ -62,7 +63,6 @@ function campJsonLd(c: CampRow) {
       name: c.title,
       description: excerpt(c.description, 500) || `${c.title} จัดโดย ${c.organizer}`,
       url, startDate,
-      ...(c.ends_on ? { endDate: c.ends_on } : {}),
       eventStatus: "https://schema.org/EventScheduled",
       eventAttendanceMode: ATTENDANCE[c.location_type],
       location,
@@ -71,11 +71,10 @@ function campJsonLd(c: CampRow) {
       audience: { "@type": "EducationalAudience", educationalRole: "student" },
       inLanguage: "th-TH",
       ...(c.seats ? { maximumAttendeeCapacity: c.seats } : {}),
-      offers: {
-        "@type": "Offer", url: c.official_url, priceCurrency: "THB",
-        ...(c.fee != null ? { price: c.fee } : {}),
-        ...(c.deadline ? { validThrough: c.deadline } : {}),
-      },
+      ...eventFields({
+        startDate, organizer: c.organizer, organizerUrl: c.official_url, offerUrl: c.official_url,
+        deadline: c.deadline, createdAt: c.created_at, endsOn: c.ends_on, price: c.fee,
+      }),
     });
   }
   return { "@context": "https://schema.org", "@graph": graph };
