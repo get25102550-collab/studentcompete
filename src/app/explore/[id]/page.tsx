@@ -2,6 +2,10 @@ import { CompetitionFeesFor } from "@/components/competitions/competition-fees";
 import { CompetitionTracksFor } from "@/components/competitions/competition-tracks";
 import { ScheduleList } from "@/components/competitions/competition-schedule";
 import { getCompetitionSchedule } from "@/lib/data/competition-schedule";
+import { getCompetitionFees } from "@/lib/data/competition-fees";
+import type { ScheduleItem } from "@/lib/competitions/schedule";
+import type { FeeItem } from "@/lib/competitions/fees";
+import { eventFields, lowestFee } from "@/lib/event-offer";
 import { CompetitionLinksFor } from "@/components/competitions/competition-links";
 import { getCompetitionLinks } from "@/lib/data/competition-links";
 import { applyTarget } from "@/lib/competitions/extra-links";
@@ -57,7 +61,7 @@ const ATTENDANCE = {
 } as const;
 
 /** schema.org Event + breadcrumbs, so Google can show the competition's dates and organizer. */
-function competitionJsonLd(c: CompetitionRow, gallery: string[] = [], applyUrl?: string) {
+function competitionJsonLd(c: CompetitionRow, gallery: string[] = [], applyUrl?: string, schedule: ScheduleItem[] = [], fees: FeeItem[] = []) {
   const url = absoluteUrl(`/explore/${c.id}`);
   // No official website (e.g. only a Google Form): point at the apply link, else this page.
   const official = c.official_url ?? applyUrl ?? url;
@@ -90,7 +94,10 @@ function competitionJsonLd(c: CompetitionRow, gallery: string[] = [], applyUrl?:
       organizer: { "@type": "Organization", name: c.organizer, ...(c.official_url ? { url: c.official_url } : {}) },
       audience: { "@type": "EducationalAudience", educationalRole: "student" },
       inLanguage: "th-TH",
-      ...(c.deadline ? { offers: { "@type": "Offer", url: applyUrl ?? official, validThrough: c.deadline } } : {}),
+      ...eventFields({
+        startDate, organizer: c.organizer, organizerUrl: c.official_url, offerUrl: applyUrl ?? official,
+        deadline: c.deadline, createdAt: c.created_at, schedule, price: lowestFee(fees),
+      }),
     });
   }
   return { "@context": "https://schema.org", "@graph": graph };
@@ -103,8 +110,8 @@ export default async function PublicCompetition({ params }: { params: Promise<{ 
   const [c, catalog, gallery] = await Promise.all([getCompetition(id), getCatalog(), getCompetitionGallery(id)]);
   if (!c || !c.is_published) notFound();
   const d = describeCompetition(c);
-  const schedule = await getCompetitionSchedule(c.id);
-  const apply = applyTarget(c.official_url, await getCompetitionLinks(c.id));
+  const [schedule, fees, links] = await Promise.all([getCompetitionSchedule(c.id), getCompetitionFees(c.id), getCompetitionLinks(c.id)]);
+  const apply = applyTarget(c.official_url, links);
   const status = competitionStatus(c.deadline);
   const reqs = (c.competition_requirements ?? []).map((r) => ({ name: catalog.byId.get(r.skill_id)?.name_th ?? "ทักษะ", level: LEVELS.find((l) => l.level === r.required_level) }));
   // No listed skills: show the AI's suggestions (analysed once per competition, then stored).
@@ -116,7 +123,7 @@ export default async function PublicCompetition({ params }: { params: Promise<{ 
 
   return (
     <Page>
-      {!c.is_sample && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(competitionJsonLd(c, gallery, apply?.url))} />}
+      {!c.is_sample && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(competitionJsonLd(c, gallery, apply?.url, schedule, fees))} />}
       <PageHeader eyebrow={categoryLabel(c.category)} title={c.title} description={c.organizer}
         meta={<div className="row" style={{ marginTop: 4 }}><StatusBadge status={status} />{c.is_sample && <span className="sc-badge sc-badge--warning">ตัวอย่างสมมติ ไม่ใช่การแข่งขันจริง</span>}</div>}
         actions={<><LinkButton href="/explore" variant="ghost">กลับไปที่รายการ</LinkButton>{apply && <LinkButton href={apply.url} external iconRight={ExternalLink}>{apply.label}</LinkButton>}</>} />
